@@ -92,8 +92,9 @@ symbols). **Confirmed** from its `main`:
 1. **Drivers:** loads most of the drivers with `insmod` and creates their device files:
    - display: `/dev/pm`, `/dev/fb`, `/dev/lcd`;
    - input and power: `/dev/key`, `/dev/charger`, `/dev/rtc`, `/dev/alarm`;
-   - media: `/dev/fft`, `/dev/hantro` (the video decoder), `/dev/fm`, `/dev/sound`,
-     `/dev/snd_cfg`, `/dev/video_in`;
+   - fonts: `/dev/fft` (the FreeType font engine, not a Fourier transform);
+   - media: `/dev/hantro` (the video decoder), `/dev/fm` (an RDA5807M radio chip),
+     `/dev/sound`, `/dev/snd_cfg`, `/dev/video_in`;
    - TV and HDMI: `/dev/tvout`, `/dev/hdmi`;
    - USB: `/dev/udc`, `/dev/uvc`, `/dev/umonitor`, `/dev/msc`;
    - system: `/dev/misc`, `/dev/kerninfo`, `/dev/wd`, `/dev/upgrade`.
@@ -105,8 +106,8 @@ symbols). **Confirmed** from its `main`:
    - `launcher/launcher.app`.
 5. **Disks:** mounts the user disk (`mount_flash_disk`, `/mnt/disk0`).
 
-Its full message handling (`_config_msg_cb`), and the shut-down path that removes the drivers
-again ("after insmod shutoff…"), are still to do.
+The full write-up of `config.app` and the message server `msg_serv.app` is in
+[`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md).
 
 ## Symbols
 
