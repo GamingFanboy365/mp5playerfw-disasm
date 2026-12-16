@@ -1,7 +1,7 @@
 <!--
 Suggested page title: ATJ2279B MP5 Player (ff.fw)/Unused Content
-Plain MediaWiki markup, no site-specific templates. Upload the files named in [[File:...]]
-(made with tools/actions_pic.py; listed in docs/ff_fw_unused.md).
+Plain MediaWiki markup, no site-specific templates. Upload the files in
+wiki/images/ (names match the [[File:...]] links).
 -->
 ''Main article: [[ATJ2279B MP5 Player (ff.fw)]]''
 
