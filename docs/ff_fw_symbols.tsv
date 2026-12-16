@@ -1,0 +1,81 @@
+address	name	kind	module	source
+0xb4060400	brom_nand_read	func	boot ROM	manual: called by MBREC stage 1 (k0 = 0xb4060400)
+0xb4062a00	mbrec_stage2	func	mbrcf091.bin	manual: second stage entry (word 8 of MBREC)
+0xc0000000	tlb_refill_vector	func	syscfg.sys	manual: mfc0 EntryHi, two-level page walk
+0xc0000180	general_exception_vector	func	syscfg.sys	manual: jumps through exception_handlers[Cause.ExcCode]
+0xc000026c	syscall_saved_status	data	syscfg.sys	manual: Status saved by syscall_handler
+0xc0000300	api_tables	data	syscfg.sys	manual: u32 *api_tables[32], indexed by syscall MOD-1
+0xc0001a70	set_hook_switch	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:75
+0xc0001c18	set_uview_mode	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:135
+0xc0001fc4	ostasksw_debug_cfg	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:290
+0xc0002b8c	config_pcnt	func	syscfg.sys	printk: ../mips/Os_pm_hook.c:116
+0xc00033a8	do_gettimeofday	func	syscfg.sys	printk: ../mips/count.c:174
+0xc0003574	get_ab_timer	func	syscfg.sys	printk: ../mips/count.c:245
+0xc0004070	free_act213x_dma	func	syscfg.sys	printk: ../mips/dma.c:172
+0xc000452c	set_exception_handler	func	syscfg.sys	manual: (code 1..32, handler) -> old handler or -EINVAL
+0xc0006594	losc_switch	func	syscfg.sys	printk: ../mips/time.c:268
+0xc00068e0	parser_atar_file	func	syscfg.sys	printk: ../act_tar.c:199
+0xc0006b10	parser_atar	func	syscfg.sys	printk: ../act_tar.c:305
+0xc0006f80	api_slot_check	func	syscfg.sys	manual: slot < 32 else -22
+0xc0006f94	api_register	func	syscfg.sys	manual: api_tables[slot] = table; refcount++ (also syscall 0x00010028)
+0xc0007014	api_unregister	func	syscfg.sys	manual: refcount--, restores default table when it reaches 0
+0xc0007094	default_null_syscall_handle	func	syscfg.sys	printk: ../api.c:149
+0xc00070fc	api_tables_init	func	syscfg.sys	manual: fills api_default_table[100] and api_tables[32]
+0xc0007e18	parse_module	func	syscfg.sys	printk: ../binfmt_elf.c:552
+0xc000873c	load_elf_binary	func	syscfg.sys	printk: ../binfmt_elf.c:859
+0xc0008e2c	handle_page_invalid	func	syscfg.sys	printk: ../binfmt_elf.c:1451
+0xc000b594	init_bucket_desc	func	syscfg.sys	printk: ../malloc.c:115
+0xc000b81c	sys_free_s	func	syscfg.sys	printk: ../malloc.c:347
+0xc000bc10	inner_malloc	func	syscfg.sys	printk: ../malloc.c:474
+0xc000bf60	free	func	syscfg.sys	printk: ../malloc.c:693
+0xc000c314	realloc	func	syscfg.sys	printk: ../malloc.c:831
+0xc000c8f4	sys_mem_allocate	func	syscfg.sys	printk: ../malloc.c:1866
+0xc000cc24	check_module_id_diff	func	syscfg.sys	printk: ../page.c:234
+0xc000ce04	paddr_to_vaddr	func	syscfg.sys	printk: :310
+0xc000cedc	addr_to_module_id	func	syscfg.sys	printk: ../page.c:702
+0xc000cf48	paddr_to_pte	func	syscfg.sys	printk: :392
+0xc000d3f0	free_map_page	func	syscfg.sys	printk: :532
+0xc000d6bc	move_page	func	syscfg.sys	printk: :444
+0xc000da4c	unload_module	func	syscfg.sys	printk: ../page.c:933
+0xc000dc84	unload_module_so	func	syscfg.sys	printk: ../page.c:1008
+0xc000ded4	copy_page_table	func	syscfg.sys	printk: ../page.c:1078
+0xc000e850	get_free_pages	func	syscfg.sys	printk: ../page.c:2769
+0xc000e960	init_module_info_list	func	syscfg.sys	printk: ../page.c:641
+0xc000f3a8	add_malloc_node	func	syscfg.sys	printk: ../resource_monitor.c:121
+0xc000f644	add_free_node	func	syscfg.sys	printk: ../resource_monitor.c:192
+0xc000fab0	res_monitor	func	syscfg.sys	printk: ../resource_monitor.c:326
+0xc00107f8	printk	func	syscfg.sys	manual: "<lvl>-%s,%d,%s---" file,line,func
+0xc00114e4	tasklet_kill	func	syscfg.sys	printk: ../softirq.c:295
+0xc0011e94	StartTask	func	syscfg.sys	printk: :358
+0xc0012e74	OSEventRealloc	func	syscfg.sys	printk: ../os/Os_core.c:1232
+0xc0014afc	check_deadlock	func	syscfg.sys	printk: ../os/Os_sem.c:322
+0xc0015a68	OSTaskCreateForLibC	func	syscfg.sys	printk: ../os/Os_task.c:478
+0xc0017338	blkdev_request	func	syscfg.sys	printk: ../vfs/blk_dev.c:558
+0xc0018240	d_alloc	func	syscfg.sys	printk: ../vfs/dcache.c:174
+0xc0018a0c	__link_dll	func	syscfg.sys	printk: ../vfs/dl.c:224
+0xc0019314	_dl_find_hash	func	syscfg.sys	printk: ../vfs/dl.c:529
+0xc00197e0	get_unused_fd	func	syscfg.sys	printk: ../vfs/file_table.c:89
+0xc0019bc4	register_blkdev	func	syscfg.sys	printk: ../vfs/genhd.c:91
+0xc0019fe0	add_disk	func	syscfg.sys	printk: ../vfs/genhd.c:299
+0xc001d2b0	set_load_from_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:56
+0xc001d33c	set_image_path_name_of_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:107
+0xc001d958	remote_io_remove	func	syscfg.sys	printk: ../vfs/remote_io.c:402
+0xc001e3a4	sdfs_get_sb	func	syscfg.sys	printk: ../vfs/sd_fs.c:882
+0xc001ea50	shm_fs_open	func	syscfg.sys	printk: ../vfs/shm.c:215
+0xc001ed74	shm_fs_remove	func	syscfg.sys	printk: ../vfs/shm.c:325
+0xc001f6b0	insert_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:113
+0xc001f824	del_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:163
+0xc001f95c	kernel_sym	func	syscfg.sys	printk: ../vfs/symbol.c:231
+0xc001fc88	init_timer	func	syscfg.sys	printk: ../vfs/timer.c:140
+0xc00203d4	create_workqueue_thread	func	syscfg.sys	printk: ../vfs/workqueue.c:229
+0xc0020b6c	local_irq_save	func	syscfg.sys	manual
+0xc0020b78	local_irq_restore	func	syscfg.sys	manual
+0xc0020bd0	syscall_handler	func	syscfg.sys	manual: EPC = api_tables[(v1>>16)-1][v1&0xffff]; eret
+0xc0020c84	tlb_fault_handler	func	syscfg.sys	manual: registered for ExcCode 2 and 3 (tlbp)
+0xc0040450	kernel_api_table_mod2	data	syscfg.sys	manual: registered as slot 1 (MOD 0x02)
+0xc0040998	kernel_api_table_mod1	data	syscfg.sys	manual: registered as slot 0 (MOD 0x01)
+0xc00468f0	sdfs_init	func	syscfg.sys	printk: ../vfs/sd_fs.c:1151
+0xc0046a84	create_timer_thread_lo	func	syscfg.sys	printk: ../vfs/timer.c:347
+0xc0048fd0	api_refcount	data	syscfg.sys	manual: u32[32]
+0xc0049050	api_default_table	data	syscfg.sys	manual: 100 x default_null_syscall_handle
+0xc004de68	exception_handlers	data	syscfg.sys	manual: handler per Cause.ExcCode (BSS)

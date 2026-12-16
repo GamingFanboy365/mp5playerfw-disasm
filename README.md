@@ -2,7 +2,7 @@
 
 Disassembly and reverse engineering of firmware from cheap MP5 media players.
 
-Firmware binaries are **not** committed (see `.gitignore`). Each image is
+Firmware binaries and decoded graphics are **not** committed (see `.gitignore`). Each image is
 identified by its SHA-256 in its notes page under `docs/`.
 
 ## Progress tracker
@@ -21,11 +21,15 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Map module load addresses | ✅ Done: fixed-address ELFs, see notes |
 | Work out the call ABI between modules | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
 | Disassemble the ELF modules | ⏳ In progress: `tools/disasm_elf.sh`, `init.exe` committed |
-| Tie syscall module IDs to their exporting modules | ⬜ To do |
-| Find load addresses of the raw boot binaries (`FWIM_N`, `MBREC`, `syscfg.sys`) | ⬜ To do |
-| Disassemble the boot chain | ⬜ To do |
-| Annotate the kernel (`syscfg.sys`, `libc_sys.ko`, `fs.ko`) | ⬜ To do |
-| Map the hidden disk `HideDsk.img` (apps, UI resources) | ⬜ To do |
+| Tie syscall module IDs to their exporting modules | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
+| Find load addresses of the raw boot binaries | ✅ Done: `docs/ff_fw_loadmap.tsv` |
+| Work out the boot chain (ROM → MBREC → BREC → kernel) | ⏳ In progress: stages 0–1 traced; MBREC stage 2 and BREC still to trace |
+| Disassemble the boot chain | ✅ Done: labelled listings in `disasm/ff_fw/` |
+| Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls and 80 symbols (59 named from printk strings) |
+| Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ⬜ To do |
+| Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
+| Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |
+| List unused and leftover content | ⏳ In progress |
 | Look at the emulator cores (SNES, PS1, MD, GB/GBA, Neo Geo) | ⬜ To do |
 
 Legend: ✅ done · ⏳ in progress · ⬜ to do
@@ -37,6 +41,10 @@ Legend: ✅ done · ⏳ in progress · ⬜ to do
 | `tools/fwu_header.py` | Parse and check the outer header of an Actions FWU image |
 | `tools/afi_sqlite_extract.py` | Extract every file and a manifest from a decrypted "Noya" SQLite AFI |
 | `tools/disasm_elf.sh` | Disassemble every MIPS ELF in a folder with GNU objdump |
+| `tools/disasm_raw.py` | Disassemble raw boot/kernel binaries with load map and symbol labels |
+| `tools/printk_names.py` | Name functions from `printk(file, line, __func__)` calls |
+| `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
+| `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
 
 ## Pipeline
 

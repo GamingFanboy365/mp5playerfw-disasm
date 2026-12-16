@@ -1,0 +1,21 @@
+keyword	file	base	entry	source
+MBREC	mbrcf091.bin	0xb4062800	0xb4062800	call-target fit; stage 2 at 0xB4062A00 (word 8)
+MBREC	mbrsf091.bin	0xb4062800	0xb4062800	same layout as mbrcf091.bin
+FWIM	syscfg.sys	0xc0000000	0xc0000000	call-target fit (2945/3405 at prologues); TLB refill vector at base, general exception at +0x180
+FWIM	sm.drv	0xc1800000		call-target fit (863/863 inside image)
+HWSC	hwsc09.bin	0xc2000000	0xc2000000	upgrade DB download address
+FWSC	fwscf03.bin	0xc3080000	0xc3080000	upgrade DB download address
+RCSL	RCSL.BIN	0xc1000000	0xc1000000	upgrade DB download address
+ADFUS	ADFUS.BIN	0xc0000000	0xc0000000	upgrade DB download address; call-target fit
+FWIM_S	storage.bin	0xc30a0000	0xc30a0288	header {image_end=0xc30c2e70, bss_end=0xc30c3848, base, entry}
+FWIM_N	brecf03.bin	0xc3080000	0xc3083edc	header {image_end=0xc308e1db, bss_end=0xc308ffc8, base, entry}
+FWIM_N	card.bin	0xc0700000	0xc0710510	header {image_end=0xc071159c, bss_end=0xc071163c, base, entry}
+FWIM_N	fb.bin	0xc0200000	0xc0200018	header {image_end=0xc0201ce4, bss_end=0xc0202170, base, entry}
+FWIM_N	key.bin	0xc0d00000	0xc0d01458	header {image_end=0xc0d01d7e, bss_end=0xc0d01dc0, base, entry}
+FWIM_N	lcd.bin	0xc0f00000	0xc0f01410	header {image_end=0xc0f018a4, bss_end=0xc0f018f4, base, entry}
+FWIM_N	mfp.bin	0xc0280000	0xc0280010	header {image_end=0xc0281e24, bss_end=0xc02838c4, base, entry}
+FWIM_N	shutoff.bin	0xb4064e00	0xb4064e10	header {image_end=0xb4065580, bss_end=0xb406558c, base, entry}
+FWIM_N	startup.bin	0xb4064e00	0xb4064f7c	header {image_end=0xb40652ac, bss_end=0xb40652b4, base, entry}
+FWIM_N	upg.bin	0xc0400000	0xc0406a3c	header {image_end=0xc042471c, bss_end=0xc0427000, base, entry}
+FWIM_N	upg_lcd.bin	0xc0500000	0xc0500018	header {image_end=0xc0500c30, bss_end=0xc050109c, base, entry}
+FWIM_N	welcome.bin	0xc0220000	0xc0220b88	header {image_end=0xc0220ea0, bss_end=0xc0221304, base, entry}

@@ -82,7 +82,8 @@ at its own fixed address, so no relocation is needed:
 | `0xC0000000`–`0xD7ffffff` | kernel modules (`*.ko`), in MIPS kseg2 |
 
 The boot-stage files (`FWIM_N/*.bin`, `MBREC`, `HWSC`, `FWSC`, `RCSL.BIN`, `syscfg.sys`,
-`sm.drv`) are raw MIPS code without an ELF header. Their load addresses are still to be found.
+`sm.drv`) are raw MIPS code without an ELF header. Their load addresses are in
+[`ff_fw_loadmap.tsv`](ff_fw_loadmap.tsv); see [Boot chain](#boot-chain).
 
 ### Module call ABI (syscall stubs)
 
@@ -107,7 +108,8 @@ So the kernel dispatches on `v1 = (MOD << 16) | FUNC`. Stub counts across all 13
 | 0x0015 | 72 | 8 | 15 |
 | 0x0003, 0x0008, 0x0009, 0x000a, 0x000c, 0x0011 | ≤27 each | | 1 each |
 
-Next: find the kernel's dispatch table so each `MOD` can be tied to the module that exports it.
+How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) below. The full module-ID map is in
+[`ff_fw_syscall_mods.tsv`](ff_fw_syscall_mods.tsv).
 
 ### Notable contents
 
@@ -134,4 +136,101 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 
 | Module | Status |
 |---|---|
-| `init.exe` (`0x79000000`, entry `0x7900131c`) | raw listing committed |
+| `init.exe` (`0x79000000`, entry `0x7900131c`) | raw listing |
+| `mbrcf091.bin` (MBREC) | labelled listing |
+| `brecf03.bin` (BREC) | raw listing |
+| `storage.bin` | raw listing |
+| `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
+| `syscfg.sys` (kernel) | labelled listing, 80 symbols |
+
+Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
+
+## Boot chain
+
+The upgrade database's `BOOT()` script lays out the start of NAND like this:
+
+| Part | Size | Contents |
+|---|---|---|
+| MBREC | 8 KB | 512-byte stage 1, then stage 2. `afinfo.bin` is patched in at `+0x1C00`. ID words at 500 and 504; checksum at 508 = 32-bit word sum of bytes 0–507 + `0x1234` |
+| BDIR | 1 KB | 32 × `{char name[12]; u8 type; u8 rsv[3]; u32 load_addr; u32 sector; u32 length; u32 checksum}`; entry 0 = `storage.bin` (type 3), then the `FWIM_N` files |
+| Boot files | | each aligned to 1 KB; the `brecchecksum` covers sector 16 to the end |
+
+Every `FWIM_N`/`FWIM_S` boot file starts with a 16-byte header
+`{image_end, bss_end, load_base, entry}`, which gives its load address directly.
+
+| Stage | File | Runs at | What it does |
+|---|---|---|---|
+| 0 | boot ROM | `0xBFC00000` | reads NAND sector 0 into on-chip SRAM; exports a NAND read routine at `0xB4060400` and NAND geometry at `0xB4060014` |
+| 1 | `mbrcf091.bin` (first 512 B) | `0xB4062800` (SRAM, kseg1) | stack at `0xB4067F00`; calls the ROM read routine to load the other 7/14 sectors of MBREC; jumps to `0xB4062A00` |
+| 2 | `mbrcf091.bin` (rest) | `0xB4062A00` | reads BDIR; loads `storage.bin` and `brecf03.bin` (details still to be traced) |
+| 3 | `brecf03.bin` | `0xC3080000`, entry `0xC3083EDC` | boot record. Loads the `FWIM_N` drivers (`welcome` logo, `fb`, `lcd`, `key`, `card`, `mfp`, `startup`/`shutoff` in SRAM at `0xB4064E00`) and then the system image |
+| 3a | `storage.bin` | `0xC30A0000`, entry `0xC30A0288` | NAND storage driver used by BREC |
+| 4 | `syscfg.sys` | `0xC0000000` | µC/OS-based kernel (see below); then `sm.drv` at `0xC1800000`, the `*.ko` modules, and `init.exe` at `0x79000000` |
+
+`ADFUS.BIN` (USB recovery, `0xC0000000`), `HWSC` (`0xC2000000`), `FWSC` (`0xC3080000`) and
+`RCSL` (`0xC1000000`) are used only by the PC upgrade tool in ADFU mode, not in a normal boot.
+
+## Kernel (`syscfg.sys`)
+
+- **Base `0xC0000000`** (kseg2, mapped by the TLB). 2,945 of 3,405 `jal` targets land on function prologues.
+- Built without optimisation (frame pointer `s8` in every function), so it reads almost like C.
+- Contains zlib 1.2.3 (`inflate`/`deflate`), an ELF module loader (`../binfmt_elf.c`: `parse_module`, `load_elf_binary`, demand paging in `handle_page_invalid`), an archive parser (`../act_tar.c`), a VFS (`../vfs/*.c`), a malloc, and a GDB stub (`../src/gdb_stub.c`).
+- Debug prints use `printk("<lvl>-%s,%d,%s--- …", __FILE__, __LINE__, __func__)`.
+  `tools/printk_names.py` reads these to name **59 functions** automatically.
+
+### Exceptions
+
+| Address | What |
+|---|---|
+| `0xC0000000` | TLB refill vector: two-level page-table walk from EntryHi |
+| `0xC0000180` | general exception: `jr exception_handlers[Cause.ExcCode]` (table at `0xC004DE68`, filled by `set_exception_handler` `0xC000452C`) |
+| `0xC0020BD0` | syscall handler (ExcCode 8) |
+| `0xC0020C84` | TLB load/store fault handler (ExcCode 2, 3) |
+
+### Syscall dispatch
+
+```
+syscall_handler:                         # 0xC0020BD0
+    save Status; clear EXL/IE
+    table = api_tables[(v1 >> 16) - 1]   # api_tables at 0xC0000300, 32 slots
+    EPC   = table[v1 & 0xFFFF]
+    restore Status; eret                 # lands in the function, caller's ra intact
+```
+
+- `api_tables_init` (`0xC00070FC`) points all 32 slots at a 100-entry table of
+  `default_null_syscall_handle` (`0xC0007094`). That function prints "NULL syscall… Maybe the
+  module exporting the syscall not loaded!" and returns -203.
+- `api_register(slot, table)` (`0xC0006F94`) is also syscall `0x00010028`, which is how
+  modules publish their APIs. `api_unregister` is at `0xC0007014`.
+
+| MOD | Registered by |
+|---|---|
+| 0x01 | kernel, table `0xC0040998` |
+| 0x02 | kernel, table `0xC0040450` |
+| 0x03 | `gui.so` |
+| 0x06 | `libc_fs.so` |
+| 0x07 | `libc_sys.ko` |
+| 0x08 | shared plugin slot: whichever emulator core (`libsfc`, `libp1`, `libm1`, `libgb1`, `libg1`, `libf1`, `libsg1-3`) or media engine (`libmmm*`) is loaded |
+| 0x09 | `sqlite.so` |
+| 0x0a | `mnavi.so` |
+| 0x0b | `playlist.so` |
+| 0x0c | `mlang.so` |
+| 0x11 | `apconfig.so` |
+| 0x15 | `libsound.so` |
+| 0x16 | `libalc.so` |
+| 0x18 | `libmmmid.so` |
+| 0x1a | `mfp.ko` |
+| 0x1b | `ipp.so` |
+
+The callers of MOD 0x04, 0x05, 0x0d–0x10, 0x12–0x14, 0x17 and 0x19 are not known yet. They may be
+modules that register in a different way.
+
+## Graphics
+
+`tools/actions_pic.py` decodes both picture formats:
+
+- **Raw pictures** (`boot_pic.bin`, `lock_pic.bin`, `lpow_pic.bin`, `upg_pic.bin`): a 32-byte header `{checksum, width, height, bytes_per_pixel = 2, data_len}`, then RGB565.
+- **`.res` resource files** on the hidden disk: `"RES"` magic, `u16 count`, 16-byte entries `{u32 offset, u16 length, u8 type, char name[9]}`. A picture entry is `{u16 w, u16 h, u32 zlib_len}` + zlib data: type 7 = RGB565, type 8 = RGB565 + 8-bit alpha.
+
+The hidden disk is plain FAT32 (`mtools`: `mcopy -s -i HideDsk.img ::/ out/`). The UI theme is named
+`s480272_style_1`, but the full-screen pictures are 800×480.
