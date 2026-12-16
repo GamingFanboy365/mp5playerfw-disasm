@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build a name table for syscall numbers (MOD << 16 | FUNC).
 
-Two sources, best first:
-  1. "table": the exporting module registers an API table (docs/ff_fw_syscall_mods.tsv);
+Sources, best first (a table entry named only by docs/ff_fw_symbols.tsv, i.e. our own
+inferred name, ranks below a stub name):
+  1. "table": the exporting module registers an API table (docs/ff_fw_syscall_mods.tsv;
+     an optional 6th column "entries" limits how many table words are read);
      entry FUNC points at a function, named from that module's ELF symbols or from
      docs/ff_fw_symbols.tsv. The kernel's MOD 1/2 tables are at 0xC0040998/0xC0040450.
   2. "stub": modules that kept their symbol tables have one-function stubs
@@ -69,6 +71,7 @@ def main(listfile, kernel, out):
         elves.setdefault(os.path.basename(p), e)
 
     names = {}  # (mod, func) -> (name, source)
+    weak = {}  # names from docs/ff_fw_symbols.tsv, used only when no stub name exists
     # 1. kernel tables
     kb = open(kernel, "rb").read()
     kw = lambda a: struct.unpack_from("<I", kb, a - 0xC0000000)[0]
@@ -81,18 +84,23 @@ def main(listfile, kernel, out):
     with open(os.path.join(DOCS, "ff_fw_syscall_mods.tsv")) as f:
         next(f)
         for l in f:
-            mod, _slot, module, table, _site = l.rstrip("\n").split("\t")
+            cols = l.rstrip("\n").split("\t")
+            mod, _slot, module, table, _site = cols[:5]
+            count = int(cols[5]) if len(cols) > 5 and cols[5] else 512
             mod = int(mod, 16)
             if mod == 0x08 or module not in elves:  # 0x08 is shared by many plugins
                 continue
             e, t = elves[module], int(table, 16)
-            for i in range(512):
+            for i in range(count):
                 a = e.word(t + 4 * i)
                 if a is None or a == i:
                     continue
-                n = e.syms.get(a) or tsv[module].get(a)
+                n = e.syms.get(a)
                 if n:
                     names[(mod, i)] = (n, f"table {module} 0x{a:08x}")
+                elif tsv[module].get(a):
+                    # our own (inferred) name: a real stub name from another module wins
+                    weak[(mod, i)] = (tsv[module][a], f"table {module} 0x{a:08x} (our name)")
     # 2. stub votes
     votes = collections.defaultdict(collections.Counter)
     for e in elves.values():
@@ -118,6 +126,8 @@ def main(listfile, kernel, out):
             n, k = c.most_common(1)[0]
             names[key] = (n, f"stub name, {k} vote(s)")
 
+    for key, v in weak.items():
+        names.setdefault(key, v)
     with open(out, "w") as f:
         f.write("syscall\tname\tsource\n")
         for (m, fn), (n, s) in sorted(names.items()):

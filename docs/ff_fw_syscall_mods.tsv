@@ -1,4 +1,4 @@
-MOD	slot	module	api_table	call_site
+MOD	slot	module	api_table	call_site	entries
 0x03	2	gui.so	0x40c262fc	0x40c026cc
 0x06	5	libc_fs.so	0x40403d54	0x40400a38
 0x07	6	libc_sys.ko	0xc3c0cda0	0xc3c0daa4
@@ -27,3 +27,7 @@ MOD	slot	module	api_table	call_site
 0x18	23	libmmmid.so	0x4f00a018	0x4f0006a8
 0x1a	25	mfp.ko	0xcb802bc4	0xcb802df0
 0x1b	26	ipp.so	0x54812018	0x54800050
+0x0d	12	style.so	0x47001018	-	10
+0x12	17	applib.so	0x47411c24	-	196
+0x13	18	commonui.so	0x4781e3d4	-	147
+0x17	22	fusion.so	0x48009c7c	-	7

@@ -173,9 +173,10 @@ dispatcher for the five driver calls, is never called.
 ### Is there a touch screen?
 
 **Confirmed** facts:
-- **The driver exists.** `tp.ko` (450,272 bytes, the only kernel module with symbols) is a driver for a Silead **GSL1680**
+- **The driver exists.** `tp.ko` (450,272 bytes, with symbols and debug info) is a driver for a Silead **GSL1680**
   capacitive touch controller. It talks bit-banged I²C (`gslx680_i2c_comm_gpio.c`, `GSLX680_I2C_Read/Write`).
-  It also carries six firmware blobs (`GSLX680_FW`) to load into the chip.
+  It also carries the chip's firmware (`GSLX680_FW`) to load into it: nine identical copies, one per C file
+  that includes the header (see [`ff_fw_drivers_av.md`](ff_fw_drivers_av.md)).
 - **It was built for a 7-inch 800×480 panel.** Its source folder is `tp_lib/7_inch_800_480_GSL1680_TP/`.
 - **It has extras.** There is resistive-style 3-point calibration (`tp_calibration.c`: `_3points_to`, `set_calibration_points`,
   `adc_to_coordinate`), a handwriting queue, and jitter filtering.

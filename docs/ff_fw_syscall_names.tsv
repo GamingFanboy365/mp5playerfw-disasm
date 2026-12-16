@@ -269,6 +269,7 @@ syscall	name	source
 0x0003007c	gui_dc_get_char_dist_x	stub name, 3 vote(s)
 0x0003007d	gui_dc_get_string_dist_x	stub name, 5 vote(s)
 0x0003007f	gui_set_display_mode	stub name, 2 vote(s)
+0x00030080	gui_oem_ctrl	table gui.so 0x40c0c330 (our name)
 0x00030082	gui_set_update_region	stub name, 2 vote(s)
 0x00060000	open	stub name, 24 vote(s)
 0x00060001	close	stub name, 23 vote(s)
@@ -276,9 +277,15 @@ syscall	name	source
 0x00060003	write	stub name, 7 vote(s)
 0x00060004	lseek	stub name, 6 vote(s)
 0x00060005	fcntl	stub name, 9 vote(s)
+0x00060006	creat	table libc_fs.so 0x404033f8 (our name)
 0x00060007	remove	stub name, 8 vote(s)
 0x00060008	rename	stub name, 2 vote(s)
+0x00060009	chdir	table libc_fs.so 0x404034ec (our name)
+0x0006000a	fchdir	table libc_fs.so 0x4040353c (our name)
+0x0006000b	fsync	table libc_fs.so 0x40403590 (our name)
+0x0006000c	truncate	table libc_fs.so 0x404035e4 (our name)
 0x0006000d	ftruncate	stub name, 1 vote(s)
+0x0006000e	getcwd	table libc_fs.so 0x404036b4 (our name)
 0x0006000f	mkdir	stub name, 6 vote(s)
 0x00060010	rmdir	stub name, 2 vote(s)
 0x00060011	fstat	stub name, 2 vote(s)
@@ -286,174 +293,276 @@ syscall	name	source
 0x00060013	utime	stub name, 1 vote(s)
 0x00060014	fopen	stub name, 12 vote(s)
 0x00060015	fclose	stub name, 12 vote(s)
+0x00060016	fdopen	table libc_fs.so 0x40400fac (our name)
 0x00060017	feof	stub name, 2 vote(s)
+0x00060018	fflush	table libc_fs.so 0x404011d4 (our name)
 0x00060019	fread	stub name, 9 vote(s)
 0x0006001a	fwrite	stub name, 4 vote(s)
 0x0006001b	fgetc	stub name, 1 vote(s)
+0x0006001c	fputc	table libc_fs.so 0x40401c14 (our name)
+0x0006001d	fputs	table libc_fs.so 0x40401cf0 (our name)
 0x0006001e	fgets	stub name, 3 vote(s)
 0x0006001f	fileno	stub name, 2 vote(s)
 0x00060020	fseek	stub name, 8 vote(s)
+0x00060021	freopen	table libc_fs.so 0x40402bc8 (our name)
 0x00060022	ftell	stub name, 7 vote(s)
 0x00060023	rewind	stub name, 3 vote(s)
 0x00060024	setbuf	stub name, 1 vote(s)
+0x00060025	ferror	table libc_fs.so 0x40402fb0 (our name)
+0x00060026	clearerr	table libc_fs.so 0x40402fb8 (our name)
+0x00060027	fgetpos	table libc_fs.so 0x40403010 (our name)
+0x00060028	fseek_cur	table libc_fs.so 0x404030c8 (our name)
 0x00060029	geterror	stub name, 2 vote(s)
 0x0006002a	opendir	stub name, 5 vote(s)
 0x0006002b	readdir	stub name, 3 vote(s)
+0x0006002c	prevdir	table libc_fs.so 0x404003b4 (our name)
+0x0006002d	seekdir	table libc_fs.so 0x40400630 (our name)
+0x0006002e	telldir	table libc_fs.so 0x404006e0 (our name)
+0x0006002f	rewinddir	table libc_fs.so 0x40400760 (our name)
 0x00060030	closedir	stub name, 5 vote(s)
+0x00060031	lastdir	table libc_fs.so 0x404008ac (our name)
+0x00060032	reset2parentdir	table libc_fs.so 0x40400984 (our name)
 0x00060033	statfs	stub name, 4 vote(s)
+0x00060034	clearerr_unlocked	table libc_fs.so 0x40402ffc (our name)
+0x00060035	feof_unlocked	table libc_fs.so 0x404010e0 (our name)
+0x00060036	ferror_unlocked	table libc_fs.so 0x40402fa4 (our name)
+0x00060037	fflush_unlocked	table libc_fs.so 0x40401140 (our name)
+0x00060038	fgetc_unlocked	table libc_fs.so 0x40401898 (our name)
+0x00060039	fgets_unlocked	table libc_fs.so 0x40401cf8 (our name)
+0x0006003a	fileno_unlocked	table libc_fs.so 0x40401ec0 (our name)
+0x0006003b	fputc_unlocked	table libc_fs.so 0x40401a9c (our name)
+0x0006003c	fputs_unlocked	table libc_fs.so 0x40401c4c (our name)
+0x0006003d	fread_unlocked	table libc_fs.so 0x40401248 (our name)
+0x0006003e	fwrite_unlocked	table libc_fs.so 0x404015e8 (our name)
 0x0006003f	ioctl	stub name, 20 vote(s)
-0x00070004	__kernel_get_pid	table libc_sys.ko 0xc3c06bc0
-0x00070005	__kernel_release_pid	table libc_sys.ko 0xc3c07170
-0x00070006	libc_sys_api_06	table libc_sys.ko 0xc3c06f14
-0x00070007	__kernel_get_tid	table libc_sys.ko 0xc3c07314
-0x00070008	__kernel_release_tid	table libc_sys.ko 0xc3c074a4
-0x00070009	libc_sys_api_09	table libc_sys.ko 0xc3c076bc
-0x0007000a	libc_sys_api_0a	table libc_sys.ko 0xc3c07710
-0x0007000b	libc_sys_api_0b	table libc_sys.ko 0xc3c0783c
-0x0007000c	_kernel_alloc_sysprio	table libc_sys.ko 0xc3c07868
-0x0007000d	_kernel_free_sysprio	table libc_sys.ko 0xc3c07df4
-0x0007000e	libc_sys_api_0e	table libc_sys.ko 0xc3c0761c
-0x0007000f	execve	table libc_sys.ko 0xc3c08428
-0x00070010	execl	table libc_sys.ko 0xc3c08244
-0x00070011	execle	table libc_sys.ko 0xc3c08300
-0x00070012	execlp	table libc_sys.ko 0xc3c0834c
-0x00070013	execv	table libc_sys.ko 0xc3c08394
-0x00070014	execvp	table libc_sys.ko 0xc3c0847c
-0x00070015	kill	table libc_sys.ko 0xc3c0a3c8
-0x00070016	libc_sys_api_16	table libc_sys.ko 0xc3c08978
-0x00070017	libc_sys_api_17	table libc_sys.ko 0xc3c08a04
-0x00070018	waitpid	table libc_sys.ko 0xc3c08a14
-0x00070019	libc_sys_api_19	table libc_sys.ko 0xc3c08954
-0x0007001a	libc_sys_api_1a	table libc_sys.ko 0xc3c08980
-0x0007001b	libc_sys_api_1b	table libc_sys.ko 0xc3c0898c
-0x0007001c	libc_sys_api_1c	table libc_sys.ko 0xc3c089d8
-0x0007001d	__kernel_set_envp	table libc_sys.ko 0xc3c0913c
-0x0007001e	__kernel_release_envp	table libc_sys.ko 0xc3c08e78
-0x00070020	libc_sys_api_20	table libc_sys.ko 0xc3c09934
-0x00070021	libc_sys_api_21	table libc_sys.ko 0xc3c0985c
-0x00070022	libc_sys_api_22	table libc_sys.ko 0xc3c092b8
-0x00070023	libc_sys_api_23	table libc_sys.ko 0xc3c08e40
-0x00070024	libc_sys_api_24	table libc_sys.ko 0xc3c08e70
-0x00070025	libc_sys_api_25	table libc_sys.ko 0xc3c08e20
-0x00070026	__thread_special	table libc_sys.ko 0xc3c092dc
-0x00070027	__kernel_insert_sub_to_parent	table libc_sys.ko 0xc3c06f94
-0x00070028	__kernel_remove_sub_from_parent	table libc_sys.ko 0xc3c07054
-0x00070029	_put_to_process_cleanup	table libc_sys.ko 0xc3c099b8
-0x0007002a	_get_out_process_cleanup	table libc_sys.ko 0xc3c09734
-0x00070030	mq_open	table libc_sys.ko 0xc3c0045c
-0x00070031	mq_close	table libc_sys.ko 0xc3c001c8
-0x00070032	mq_unlink	table libc_sys.ko 0xc3c015cc
-0x00070033	mq_send	table libc_sys.ko 0xc3c00bd0
-0x00070034	mq_timedsend	table libc_sys.ko 0xc3c01298
-0x00070035	mq_receive	table libc_sys.ko 0xc3c0099c
-0x00070036	mq_timedreceive	table libc_sys.ko 0xc3c00fd0
-0x00070037	mq_setattr	table libc_sys.ko 0xc3c00e6c
-0x00070038	mq_getattr	table libc_sys.ko 0xc3c0034c
-0x00070040	pthread_cond_init	table libc_sys.ko 0xc3c01a14
-0x00070041	pthread_cond_destroy	table libc_sys.ko 0xc3c01920
-0x00070042	pthread_cond_wait	table libc_sys.ko 0xc3c02014
-0x00070043	pthread_cond_timedwait	table libc_sys.ko 0xc3c01db8
-0x00070044	pthread_cond_signal	table libc_sys.ko 0xc3c01c5c
-0x00070045	pthread_cond_broadcast	table libc_sys.ko 0xc3c017bc
-0x00070046	pthread_condattr_init	table libc_sys.ko 0xc3c02308
-0x00070047	pthread_condattr_destroy	table libc_sys.ko 0xc3c02214
-0x00070048	pthread_condattr_getpshared	table libc_sys.ko 0xc3c0227c
-0x00070049	pthread_condattr_setpshared	table libc_sys.ko 0xc3c0232c
-0x00070050	pthread_mutex_init	table libc_sys.ko 0xc3c02884
-0x00070051	pthread_mutex_destroy	table libc_sys.ko 0xc3c027b0
-0x00070052	pthread_mutex_lock	table libc_sys.ko 0xc3c02abc
-0x00070053	pthread_mutex_trylock	table libc_sys.ko 0xc3c02ce0
-0x00070054	pthread_mutex_unlock	table libc_sys.ko 0xc3c02ee4
-0x00070055	pthread_mutexattr_init	table libc_sys.ko 0xc3c03264
-0x00070056	pthread_mutexattr_destroy	table libc_sys.ko 0xc3c030c4
-0x00070057	pthread_mutexattr_setpshared	table libc_sys.ko 0xc3c0328c
-0x00070058	pthread_mutexattr_getpshared	table libc_sys.ko 0xc3c0312c
-0x00070059	pthread_mutexattr_settype	table libc_sys.ko 0xc3c03320
-0x0007005a	pthread_mutexattr_gettype	table libc_sys.ko 0xc3c031b8
-0x0007005d	pthread_getschedparam	table libc_sys.ko 0xc3c04828
-0x0007005e	pthread_setschedparam	table libc_sys.ko 0xc3c04e8c
-0x0007005f	pthread_setschedprio	table libc_sys.ko 0xc3c04fd4
-0x00070060	pthread_create	table libc_sys.ko 0xc3c03ff4
-0x00070061	pthread_exit	table libc_sys.ko 0xc3c044bc
-0x00070062	libc_sys_api_62	table libc_sys.ko 0xc3c044b0
-0x00070063	libc_sys_api_63	table libc_sys.ko 0xc3c04e5c
-0x00070064	pthread_join	table libc_sys.ko 0xc3c04a64
-0x00070065	pthread_detach	table libc_sys.ko 0xc3c0440c
-0x00070066	libc_sys_api_66	table libc_sys.ko 0xc3c0a5d0
-0x00070067	libc_sys_api_67	table libc_sys.ko 0xc3c04dfc
-0x00070068	pthread_key_create	table libc_sys.ko 0xc3c04be4
-0x00070069	pthread_key_delete	table libc_sys.ko 0xc3c04d0c
-0x0007006a	pthread_getspecific	table libc_sys.ko 0xc3c0491c
-0x0007006b	pthread_setspecific	table libc_sys.ko 0xc3c05298
-0x0007006c	pthread_cleanup_push	table libc_sys.ko 0xc3c03e8c
-0x0007006d	libc_sys_api_6d	table libc_sys.ko 0xc3c03e40
-0x0007006e	libc_sys_api_6e	table libc_sys.ko 0xc3c0a630
-0x0007006f	libc_sys_api_6f	table libc_sys.ko 0xc3c0a604
-0x00070070	pthread_attr_init	table libc_sys.ko 0xc3c03920
-0x00070071	pthread_attr_destroy	table libc_sys.ko 0xc3c033c4
-0x00070072	pthread_attr_setinheritsched	table libc_sys.ko 0xc3c03a60
-0x00070073	pthread_attr_getinheritsched	table libc_sys.ko 0xc3c03504
-0x00070074	pthread_attr_setdetachstate	table libc_sys.ko 0xc3c039c4
-0x00070075	pthread_attr_getdetachstate	table libc_sys.ko 0xc3c03458
-0x00070076	libc_sys_api_76	table libc_sys.ko 0xc3c0a568
-0x00070077	libc_sys_api_77	table libc_sys.ko 0xc3c0a4e8
-0x00070078	pthread_attr_setscope	table libc_sys.ko 0xc3c03c58
-0x00070079	pthread_attr_getscope	table libc_sys.ko 0xc3c03708
-0x0007007a	pthread_attr_setschedpolicy	table libc_sys.ko 0xc3c03bb8
-0x0007007b	pthread_attr_getschedpolicy	table libc_sys.ko 0xc3c0365c
-0x0007007c	pthread_attr_setschedparam	table libc_sys.ko 0xc3c03b00
-0x0007007d	pthread_attr_getschedparam	table libc_sys.ko 0xc3c035b0
-0x0007007e	pthread_attr_setstacksize	table libc_sys.ko 0xc3c03dac
-0x0007007f	pthread_attr_getstacksize	table libc_sys.ko 0xc3c03874
-0x00070080	pthread_attr_setstack	table libc_sys.ko 0xc3c03cf4
-0x00070081	pthread_attr_getstack	table libc_sys.ko 0xc3c037b4
-0x00070082	exit	table libc_sys.ko 0xc3c08868
-0x00070083	sleep	table libc_sys.ko 0xc3c064b0
-0x00070084	usleep	table libc_sys.ko 0xc3c064dc
-0x00070085	clock_gettime	table libc_sys.ko 0xc3c06214
-0x00070086	libc_sys_api_86	table libc_sys.ko 0xc3c062e4
-0x00070087	nanosleep	table libc_sys.ko 0xc3c06368
-0x00070088	libc_sys_api_88	table libc_sys.ko 0xc3c0a698
-0x00070089	atexit	table libc_sys.ko 0xc3c08130
-0x00070090	libc_sys_api_90	table libc_sys.ko 0xc3c027a8
-0x00070091	libc_sys_api_91	table libc_sys.ko 0xc3c027a0
-0x00070092	sched_yield	table libc_sys.ko 0xc3c0a674
-0x00070095	mmap	table libc_sys.ko 0xc3c00000
-0x00070096	munmap	table libc_sys.ko 0xc3c000cc
-0x00070097	msync	table libc_sys.ko 0xc3c00078
-0x00070098	shm_open	table libc_sys.ko 0xc3c00120
-0x00070099	shm_unlink	table libc_sys.ko 0xc3c00174
-0x000700a0	sem_open	table libc_sys.ko 0xc3c058d0
-0x000700a1	sem_close	table libc_sys.ko 0xc3c053e0
-0x000700a2	sem_unlink	table libc_sys.ko 0xc3c05f68
-0x000700a3	sem_init	table libc_sys.ko 0xc3c05734
-0x000700a4	sem_destroy	table libc_sys.ko 0xc3c0552c
-0x000700a5	sem_getvalue	table libc_sys.ko 0xc3c05664
-0x000700a6	sem_wait	table libc_sys.ko 0xc3c06100
-0x000700a7	sem_trywait	table libc_sys.ko 0xc3c05e78
-0x000700a8	sem_timedwait	table libc_sys.ko 0xc3c05cf8
-0x000700a9	sem_post	table libc_sys.ko 0xc3c05c2c
+0x00060040	flockfile	table libc_fs.so 0x40403140 (our name)
+0x00060041	funlockfile	table libc_fs.so 0x40403148 (our name)
+0x00060042	__fsetlocking	table libc_fs.so 0x40403150 (our name)
+0x00060043	mmap	table libc_fs.so 0x40403998 (our name)
+0x00060044	munmap	table libc_fs.so 0x404039fc (our name)
+0x00060045	libc_fs_debug_69	table libc_fs.so 0x40403a4c (our name)
+0x00060046	libc_fs_debug_print	table libc_fs.so 0x40403a94 (our name)
+0x00060047	fseek64	table libc_fs.so 0x4040260c (our name)
+0x00060048	ftell64	table libc_fs.so 0x40402d84 (our name)
+0x00070004	__kernel_get_pid	stub name, 33 vote(s)
+0x00070005	__kernel_release_pid	stub name, 33 vote(s)
+0x00070006	__kernel_get_process_struct	stub name, 33 vote(s)
+0x00070007	__kernel_get_tid	table libc_sys.ko 0xc3c07314 (our name)
+0x00070008	__kernel_release_tid	table libc_sys.ko 0xc3c074a4 (our name)
+0x00070009	libc_sys_api_09	table libc_sys.ko 0xc3c076bc (our name)
+0x0007000a	libc_sys_api_0a	table libc_sys.ko 0xc3c07710 (our name)
+0x0007000b	libc_sys_api_0b	table libc_sys.ko 0xc3c0783c (our name)
+0x0007000c	_kernel_alloc_sysprio	table libc_sys.ko 0xc3c07868 (our name)
+0x0007000d	_kernel_free_sysprio	table libc_sys.ko 0xc3c07df4 (our name)
+0x0007000e	_kernel_change_thread_pid	stub name, 33 vote(s)
+0x0007000f	execve	table libc_sys.ko 0xc3c08428 (our name)
+0x00070010	execl	table libc_sys.ko 0xc3c08244 (our name)
+0x00070011	execle	table libc_sys.ko 0xc3c08300 (our name)
+0x00070012	execlp	table libc_sys.ko 0xc3c0834c (our name)
+0x00070013	execv	table libc_sys.ko 0xc3c08394 (our name)
+0x00070014	execvp	stub name, 1 vote(s)
+0x00070015	kill	table libc_sys.ko 0xc3c0a3c8 (our name)
+0x00070016	getpid	stub name, 37 vote(s)
+0x00070017	libc_sys_api_17	table libc_sys.ko 0xc3c08a04 (our name)
+0x00070018	waitpid	stub name, 1 vote(s)
+0x00070019	libc_sys_api_19	table libc_sys.ko 0xc3c08954 (our name)
+0x0007001a	putenv	stub name, 1 vote(s)
+0x0007001b	libc_sys_api_1b	table libc_sys.ko 0xc3c0898c (our name)
+0x0007001c	libc_sys_api_1c	table libc_sys.ko 0xc3c089d8 (our name)
+0x0007001d	__kernel_set_envp	stub name, 33 vote(s)
+0x0007001e	__kernel_release_envp	table libc_sys.ko 0xc3c08e78 (our name)
+0x00070020	libc_sys_api_20	table libc_sys.ko 0xc3c09934 (our name)
+0x00070021	libc_sys_api_21	table libc_sys.ko 0xc3c0985c (our name)
+0x00070022	libc_sys_api_22	table libc_sys.ko 0xc3c092b8 (our name)
+0x00070023	libc_sys_api_23	table libc_sys.ko 0xc3c08e40 (our name)
+0x00070024	__errno	stub name, 37 vote(s)
+0x00070025	__current_pid	stub name, 33 vote(s)
+0x00070026	__thread_special	table libc_sys.ko 0xc3c092dc (our name)
+0x00070027	__kernel_insert_sub_to_parent	stub name, 33 vote(s)
+0x00070028	__kernel_remove_sub_from_parent	stub name, 33 vote(s)
+0x00070029	_put_to_process_cleanup	table libc_sys.ko 0xc3c099b8 (our name)
+0x0007002a	_get_out_process_cleanup	table libc_sys.ko 0xc3c09734 (our name)
+0x00070030	mq_open	stub name, 3 vote(s)
+0x00070031	mq_close	stub name, 3 vote(s)
+0x00070032	mq_unlink	stub name, 2 vote(s)
+0x00070033	mq_send	stub name, 3 vote(s)
+0x00070034	mq_timedsend	table libc_sys.ko 0xc3c01298 (our name)
+0x00070035	mq_receive	stub name, 2 vote(s)
+0x00070036	mq_timedreceive	stub name, 1 vote(s)
+0x00070037	mq_setattr	table libc_sys.ko 0xc3c00e6c (our name)
+0x00070038	mq_getattr	stub name, 2 vote(s)
+0x00070040	pthread_cond_init	table libc_sys.ko 0xc3c01a14 (our name)
+0x00070041	pthread_cond_destroy	table libc_sys.ko 0xc3c01920 (our name)
+0x00070042	pthread_cond_wait	table libc_sys.ko 0xc3c02014 (our name)
+0x00070043	pthread_cond_timedwait	table libc_sys.ko 0xc3c01db8 (our name)
+0x00070044	pthread_cond_signal	table libc_sys.ko 0xc3c01c5c (our name)
+0x00070045	pthread_cond_broadcast	table libc_sys.ko 0xc3c017bc (our name)
+0x00070046	pthread_condattr_init	table libc_sys.ko 0xc3c02308 (our name)
+0x00070047	pthread_condattr_destroy	table libc_sys.ko 0xc3c02214 (our name)
+0x00070048	pthread_condattr_getpshared	table libc_sys.ko 0xc3c0227c (our name)
+0x00070049	pthread_condattr_setpshared	table libc_sys.ko 0xc3c0232c (our name)
+0x00070050	pthread_mutex_init	table libc_sys.ko 0xc3c02884 (our name)
+0x00070051	pthread_mutex_destroy	table libc_sys.ko 0xc3c027b0 (our name)
+0x00070052	pthread_mutex_lock	table libc_sys.ko 0xc3c02abc (our name)
+0x00070053	pthread_mutex_trylock	table libc_sys.ko 0xc3c02ce0 (our name)
+0x00070054	pthread_mutex_unlock	table libc_sys.ko 0xc3c02ee4 (our name)
+0x00070055	pthread_mutexattr_init	table libc_sys.ko 0xc3c03264 (our name)
+0x00070056	pthread_mutexattr_destroy	table libc_sys.ko 0xc3c030c4 (our name)
+0x00070057	pthread_mutexattr_setpshared	table libc_sys.ko 0xc3c0328c (our name)
+0x00070058	pthread_mutexattr_getpshared	table libc_sys.ko 0xc3c0312c (our name)
+0x00070059	pthread_mutexattr_settype	table libc_sys.ko 0xc3c03320 (our name)
+0x0007005a	pthread_mutexattr_gettype	table libc_sys.ko 0xc3c031b8 (our name)
+0x0007005d	pthread_getschedparam	stub name, 14 vote(s)
+0x0007005e	pthread_setschedparam	stub name, 3 vote(s)
+0x0007005f	pthread_setschedprio	table libc_sys.ko 0xc3c04fd4 (our name)
+0x00070060	pthread_create	stub name, 33 vote(s)
+0x00070061	pthread_exit	stub name, 1 vote(s)
+0x00070062	libc_sys_api_62	table libc_sys.ko 0xc3c044b0 (our name)
+0x00070063	pthread_self	stub name, 14 vote(s)
+0x00070064	pthread_join	stub name, 2 vote(s)
+0x00070065	pthread_detach	table libc_sys.ko 0xc3c0440c (our name)
+0x00070066	libc_sys_api_66	table libc_sys.ko 0xc3c0a5d0 (our name)
+0x00070067	libc_sys_api_67	table libc_sys.ko 0xc3c04dfc (our name)
+0x00070068	pthread_key_create	table libc_sys.ko 0xc3c04be4 (our name)
+0x00070069	pthread_key_delete	table libc_sys.ko 0xc3c04d0c (our name)
+0x0007006a	pthread_getspecific	table libc_sys.ko 0xc3c0491c (our name)
+0x0007006b	pthread_setspecific	table libc_sys.ko 0xc3c05298 (our name)
+0x0007006c	pthread_cleanup_push	table libc_sys.ko 0xc3c03e8c (our name)
+0x0007006d	libc_sys_api_6d	table libc_sys.ko 0xc3c03e40 (our name)
+0x0007006e	libc_sys_api_6e	table libc_sys.ko 0xc3c0a630 (our name)
+0x0007006f	libc_sys_api_6f	table libc_sys.ko 0xc3c0a604 (our name)
+0x00070070	pthread_attr_init	stub name, 33 vote(s)
+0x00070071	pthread_attr_destroy	stub name, 33 vote(s)
+0x00070072	pthread_attr_setinheritsched	stub name, 33 vote(s)
+0x00070073	pthread_attr_getinheritsched	table libc_sys.ko 0xc3c03504 (our name)
+0x00070074	pthread_attr_setdetachstate	stub name, 33 vote(s)
+0x00070075	pthread_attr_getdetachstate	table libc_sys.ko 0xc3c03458 (our name)
+0x00070076	libc_sys_api_76	table libc_sys.ko 0xc3c0a568 (our name)
+0x00070077	libc_sys_api_77	table libc_sys.ko 0xc3c0a4e8 (our name)
+0x00070078	pthread_attr_setscope	stub name, 10 vote(s)
+0x00070079	pthread_attr_getscope	table libc_sys.ko 0xc3c03708 (our name)
+0x0007007a	pthread_attr_setschedpolicy	table libc_sys.ko 0xc3c03bb8 (our name)
+0x0007007b	pthread_attr_getschedpolicy	table libc_sys.ko 0xc3c0365c (our name)
+0x0007007c	pthread_attr_setschedparam	stub name, 11 vote(s)
+0x0007007d	pthread_attr_getschedparam	table libc_sys.ko 0xc3c035b0 (our name)
+0x0007007e	pthread_attr_setstacksize	table libc_sys.ko 0xc3c03dac (our name)
+0x0007007f	pthread_attr_getstacksize	table libc_sys.ko 0xc3c03874 (our name)
+0x00070080	pthread_attr_setstack	table libc_sys.ko 0xc3c03cf4 (our name)
+0x00070081	pthread_attr_getstack	table libc_sys.ko 0xc3c037b4 (our name)
+0x00070082	exit	stub name, 34 vote(s)
+0x00070083	sleep	stub name, 6 vote(s)
+0x00070084	usleep	stub name, 21 vote(s)
+0x00070085	clock_gettime	stub name, 1 vote(s)
+0x00070086	libc_sys_api_86	table libc_sys.ko 0xc3c062e4 (our name)
+0x00070087	nanosleep	table libc_sys.ko 0xc3c06368 (our name)
+0x00070088	libc_sys_api_88	table libc_sys.ko 0xc3c0a698 (our name)
+0x00070089	atexit	table libc_sys.ko 0xc3c08130 (our name)
+0x00070090	libc_sys_api_90	table libc_sys.ko 0xc3c027a8 (our name)
+0x00070091	sched_get_priority_max	stub name, 1 vote(s)
+0x00070092	sched_yield	table libc_sys.ko 0xc3c0a674 (our name)
+0x00070095	mmap	stub name, 1 vote(s)
+0x00070096	munmap	table libc_sys.ko 0xc3c000cc (our name)
+0x00070097	msync	table libc_sys.ko 0xc3c00078 (our name)
+0x00070098	shm_open	stub name, 1 vote(s)
+0x00070099	shm_unlink	stub name, 1 vote(s)
+0x000700a0	sem_open	stub name, 1 vote(s)
+0x000700a1	sem_close	stub name, 1 vote(s)
+0x000700a2	sem_unlink	stub name, 1 vote(s)
+0x000700a3	sem_init	stub name, 3 vote(s)
+0x000700a4	sem_destroy	stub name, 2 vote(s)
+0x000700a5	sem_getvalue	table libc_sys.ko 0xc3c05664 (our name)
+0x000700a6	sem_wait	stub name, 3 vote(s)
+0x000700a7	sem_trywait	table libc_sys.ko 0xc3c05e78 (our name)
+0x000700a8	sem_timedwait	stub name, 1 vote(s)
+0x000700a9	sem_post	stub name, 3 vote(s)
 0x00090000	sqlite3_open	stub name, 1 vote(s)
 0x00090001	sqlite3_close	stub name, 1 vote(s)
 0x00090002	sqlite3_exec	stub name, 1 vote(s)
 0x00090003	sqlite3_prepare	stub name, 1 vote(s)
+0x00090004	sqlite3_malloc	table sqlite.so 0x424212d8 (our name)
+0x00090005	sqlite3_realloc	table sqlite.so 0x42421408 (our name)
+0x00090006	sqlite3_free	table sqlite.so 0x424213c4 (our name)
+0x00090007	sqlite3_mprintf	table sqlite.so 0x4242df24 (our name)
+0x00090008	sqlite3_bind_blob	table sqlite.so 0x4243e14c (our name)
 0x00090009	sqlite3_bind_int	stub name, 1 vote(s)
+0x0009000a	sqlite3_bind_null	table sqlite.so 0x4243e288 (our name)
+0x0009000b	sqlite3_bind_text	table sqlite.so 0x4243e290 (our name)
+0x0009000c	sqlite3_bind_text16	table sqlite.so 0x4243e2b8 (our name)
+0x0009000d	sqlite3_bind_value	table sqlite.so 0x4243e2f0 (our name)
+0x0009000e	sqlite3_bind_zeroblob	table sqlite.so 0x4243e370 (our name)
+0x0009000f	sqlite3_bind_parameter_count	table sqlite.so 0x4243e3f8 (our name)
+0x00090010	sqlite3_bind_parameter_name	table sqlite.so 0x4243e474 (our name)
+0x00090011	sqlite3_bind_parameter_index	table sqlite.so 0x4243e4f8 (our name)
+0x00090012	sqlite3_clear_bindings	table sqlite.so 0x4243d330 (our name)
 0x00090013	sqlite3_step	stub name, 1 vote(s)
 0x00090014	sqlite3_finalize	stub name, 1 vote(s)
 0x00090015	sqlite3_reset	stub name, 1 vote(s)
+0x00090016	sqlite3_create_collation	table sqlite.so 0x424208a8 (our name)
+0x00090017	sqlite3_create_collation_v2	table sqlite.so 0x424208e0 (our name)
+0x00090018	sqlite3_create_collation16	table sqlite.so 0x4242091c (our name)
+0x00090019	sqlite3_collation_needed	table sqlite.so 0x424209ac (our name)
+0x0009001a	sqlite3_collation_needed16	table sqlite.so 0x424209c0 (our name)
+0x0009001b	sqlite3_enable_shared_cache	table sqlite.so 0x42403660 (our name)
+0x0009001c	sqlite3_release_memory	table sqlite.so 0x42420ca4 (our name)
+0x0009001d	sqlite3_randomness	table sqlite.so 0x4242dfac (our name)
+0x0009001e	sqlite3_errcode	table sqlite.so 0x42420124 (our name)
 0x0009001f	sqlite3_errmsg	stub name, 1 vote(s)
+0x00090020	sqlite3_limit	table sqlite.so 0x424203a0 (our name)
+0x00090021	sqlite3_sql	table sqlite.so 0x4243e724 (our name)
+0x00090022	sqlite3_column_count	table sqlite.so 0x4243db18 (our name)
+0x00090023	sqlite3_column_name	table sqlite.so 0x4243df50 (our name)
+0x00090024	sqlite3_column_name16	table sqlite.so 0x4243df60 (our name)
+0x00090025	sqlite3_data_count	table sqlite.so 0x4243db2c (our name)
 0x00090026	sqlite3_column_blob	stub name, 1 vote(s)
 0x00090027	sqlite3_column_bytes	stub name, 1 vote(s)
+0x00090028	sqlite3_column_bytes16	table sqlite.so 0x4243dc88 (our name)
 0x00090029	sqlite3_column_int	stub name, 1 vote(s)
 0x0009002a	sqlite3_column_text	stub name, 1 vote(s)
+0x0009002b	sqlite3_column_text16	table sqlite.so 0x4243de18 (our name)
+0x0009002c	sqlite3_column_type	table sqlite.so 0x4243de5c (our name)
+0x0009002d	sqlite3_column_value	table sqlite.so 0x4243dddc (our name)
+0x0009002e	sqlite3_transfer_bindings	table sqlite.so 0x4243e5ac (our name)
+0x0009002f	sqlite3_value_blob	table sqlite.so 0x4243d3e8 (our name)
+0x00090030	sqlite3_value_bytes	table sqlite.so 0x4243d3a8 (our name)
+0x00090031	sqlite3_value_bytes16	table sqlite.so 0x4243d3b0 (our name)
 0x00090032	sqlite3_value_int	stub name, 1 vote(s)
 0x00090033	sqlite3_value_text	stub name, 1 vote(s)
+0x00090034	sqlite3_value_text16	table sqlite.so 0x4243d440 (our name)
+0x00090035	sqlite3_value_type	table sqlite.so 0x4243d468 (our name)
+0x00090036	sqlite3_value_numeric_type	table sqlite.so 0x424394fc (our name)
+0x00090037	sqlite3_aggregate_context	table sqlite.so 0x4243d8d0 (our name)
+0x00090038	sqlite3_user_data	table sqlite.so 0x4243d864 (our name)
 0x00090039	sqlite3_result_blob	stub name, 1 vote(s)
+0x0009003a	sqlite3_result_error	table sqlite.so 0x4243d49c (our name)
 0x0009003b	sqlite3_result_int	stub name, 1 vote(s)
+0x0009003c	sqlite3_result_null	table sqlite.so 0x4243d51c (our name)
 0x0009003d	sqlite3_result_text	stub name, 1 vote(s)
+0x0009003e	sqlite3_result_text16	table sqlite.so 0x4243d548 (our name)
+0x0009003f	sqlite3_result_value	table sqlite.so 0x4243d5c4 (our name)
+0x00090040	sqlite3_result_zeroblob	table sqlite.so 0x4243d5cc (our name)
+0x00090041	sqlite3_get_autocommit	table sqlite.so 0x424209dc (our name)
+0x00090042	sqlite3_db_handle	table sqlite.so 0x4243e67c (our name)
+0x00090043	sqlite3_commit_hook	table sqlite.so 0x4241fe8c (our name)
+0x00090044	sqlite3_rollback_hook	table sqlite.so 0x4241feac (our name)
+0x00090045	sqlite3_update_hook	table sqlite.so 0x4241fe9c (our name)
+0x00090046	sqlite3_declare_vtab	table sqlite.so 0x42444534 (our name)
+0x00090047	sqlite3_overload_function	table sqlite.so 0x4241fdd4 (our name)
+0x00090048	sqlite3_blob_open	table sqlite.so 0x424419f0 (our name)
+0x00090049	sqlite3_blob_close	table sqlite.so 0x42441f14 (our name)
+0x0009004a	sqlite3_blob_bytes	table sqlite.so 0x424420ac (our name)
+0x0009004b	sqlite3_blob_read	table sqlite.so 0x42442064 (our name)
+0x0009004c	sqlite3_blob_write	table sqlite.so 0x42442088 (our name)
 0x0009004d	sqlite3_soft_heap_limit	stub name, 1 vote(s)
+0x0009004e	sqlite3_memory_used	table sqlite.so 0x424211c0 (our name)
+0x0009004f	sqlite3_memory_highwater	table sqlite.so 0x424211e4 (our name)
+0x00090050	sqlite_api_stub_returns_0	table sqlite.so 0x42448ad4 (our name)
+0x00090051	sqlite_set_temp_directory	table sqlite.so 0x424231bc (our name)
+0x00090052	sqlite3_changes	table sqlite.so 0x4241f3d4 (our name)
 0x00090053	sqlite3_last_insert_rowid	stub name, 1 vote(s)
 0x00090054	sqlite3_create_function	stub name, 1 vote(s)
+0x00090055	sqlite3_prepare_v2	table sqlite.so 0x4242d134 (our name)
+0x00090056	sqlite3_snprintf	table sqlite.so 0x4242df50 (our name)
+0x00090057	sqlite3_interrupt	table sqlite.so 0x4241fa64 (our name)
 0x000a0000	fsel_open	stub name, 10 vote(s)
 0x000a0001	fsel_close	stub name, 10 vote(s)
 0x000a0002	fsel_setworkdir	stub name, 10 vote(s)
@@ -469,17 +578,23 @@ syscall	name	source
 0x000a000c	fsel_set_query	stub name, 2 vote(s)
 0x000a000d	fsel_subdir_setting	stub name, 8 vote(s)
 0x000a000e	fsel_getfullpath	stub name, 5 vote(s)
+0x000a000f	fsel_next_file_tree	table mnavi.so 0x41c01bec (our name)
+0x000a0010	fsel_prev_file_tree	table mnavi.so 0x41c01d48 (our name)
 0x000b0000	plist_init	stub name, 8 vote(s)
 0x000b0001	plist_quit	stub name, 8 vote(s)
 0x000b0002	plist_open	stub name, 7 vote(s)
 0x000b0003	plist_close	stub name, 7 vote(s)
 0x000b0004	plist_clear	stub name, 1 vote(s)
 0x000b0005	plist_delete_by_handle	stub name, 1 vote(s)
+0x000b0006	plist_api_06	table playlist.so 0x42806988 (our name)
 0x000b0007	plist_sync_mtp	stub name, 1 vote(s)
 0x000b0008	plist_get_listnum_by_type	stub name, 1 vote(s)
 0x000b0009	plist_get_listname_by_type	stub name, 1 vote(s)
+0x000b000a	plist_api_0a	table playlist.so 0x42807840 (our name)
 0x000b000b	plist_verify_list	stub name, 1 vote(s)
+0x000b000c	plist_api_0c	table playlist.so 0x42808a98 (our name)
 0x000b000d	plist_add_query	stub name, 2 vote(s)
+0x000b000e	plist_api_0e	table playlist.so 0x4280ac4c (our name)
 0x000b000f	plist_get_items_to_mallocbuf	stub name, 6 vote(s)
 0x000b0010	plist_free_buf	stub name, 5 vote(s)
 0x000b0011	plist_get_item_num	stub name, 6 vote(s)
@@ -491,6 +606,8 @@ syscall	name	source
 0x000b0017	plist_del_items	stub name, 6 vote(s)
 0x000b0018	plist_modify_item	stub name, 1 vote(s)
 0x000b0019	plist_name_to_index	stub name, 5 vote(s)
+0x000b001a	plist_api_1a	table playlist.so 0x42810584 (our name)
+0x000b001b	plist_api_1b	table playlist.so 0x42811154 (our name)
 0x000b001c	plist_add_dir	stub name, 2 vote(s)
 0x000b001d	plist_set_filetype_ext	stub name, 5 vote(s)
 0x000b001e	plist_init_detail_info_struct	stub name, 4 vote(s)
@@ -500,328 +617,440 @@ syscall	name	source
 0x000b0022	plist_table_exist	stub name, 1 vote(s)
 0x000b0023	plist_set_table_invalid	stub name, 1 vote(s)
 0x000b0024	plist_delete_by_tblname	stub name, 1 vote(s)
+0x000b0025	plist_api_25	table playlist.so 0x42800020 (our name)
 0x000b0026	plist_get_item_num_filter	stub name, 1 vote(s)
+0x000b0027	plist_api_27	table playlist.so 0x4280b85c (our name)
 0x000b0028	plist_erase_invalid_data	stub name, 1 vote(s)
 0x000b0029	plist_get_ID3_by_name	stub name, 1 vote(s)
+0x000b002a	plist_api_2a	table playlist.so 0x42813134 (our name)
+0x000b002b	plist_api_2b	table playlist.so 0x428131b0 (our name)
+0x000b002c	plist_api_2c	table playlist.so 0x4281400c (our name)
+0x000b002d	plist_api_2d	table playlist.so 0x4280f8c0 (our name)
+0x000b002e	plist_api_2e	table playlist.so 0x42807ac8 (our name)
+0x000b002f	plist_api_2f	table playlist.so 0x4280e1b4 (our name)
+0x000b0030	plist_api_30	table playlist.so 0x428042a0 (our name)
 0x000c0000	mlang_unicode_to_mbcs	stub name, 2 vote(s)
 0x000c0001	mlang_mbcs_to_unicode	stub name, 2 vote(s)
 0x000c0002	mlang_unicode_to_utf8	stub name, 5 vote(s)
 0x000c0003	mlang_utf8_to_unicode	stub name, 3 vote(s)
 0x000c0004	mlang_mbcs_to_utf8	stub name, 3 vote(s)
-0x000d0000	open_style_file	stub name, 19 vote(s)
-0x000d0001	close_style_file	stub name, 19 vote(s)
-0x000d0002	load_scene	stub name, 19 vote(s)
-0x000d0003	free_scene	stub name, 20 vote(s)
-0x000d0004	get_scene_child	stub name, 21 vote(s)
-0x000d0006	get_resgroup_child	stub name, 14 vote(s)
-0x000d0008	get_picregion_frame	stub name, 13 vote(s)
-0x000d0009	get_style_api	stub name, 3 vote(s)
+0x000c0005	mlang_get_locale_name	table mlang.so 0x42002720 (our name)
+0x000c0006	mlang_set_current_language	table mlang.so 0x420013ec (our name)
+0x000c014d	mlang_unicode_to_utf8	table mlang.so 0x420006bc (our name)
+0x000c014f	mlang_utf8_to_unicode	table mlang.so 0x420007d0 (our name)
+0x000c0151	mlang_set_current_language	table mlang.so 0x420013ec (our name)
+0x000c0153	mlang_mbcs_to_unicode	table mlang.so 0x420003dc (our name)
+0x000c0155	mlang_unicode_to_mbcs	table mlang.so 0x42000154 (our name)
+0x000c0157	mlang_get_locale_name	table mlang.so 0x42002720 (our name)
+0x000d0000	open_style_file	table style.so 0x47000050
+0x000d0001	close_style_file	table style.so 0x4700018c
+0x000d0002	load_scene	table style.so 0x4700028c
+0x000d0003	free_scene	table style.so 0x470002d0
+0x000d0004	get_scene_child	table style.so 0x470002ec
+0x000d0005	get_scene_index_child	table style.so 0x47000348
+0x000d0006	get_resgroup_child	table style.so 0x47000380
+0x000d0007	get_resgroup_index_child	table style.so 0x470003dc
+0x000d0008	get_picregion_frame	table style.so 0x47000414
+0x000d0009	get_style_api	table style.so 0x470004dc
 0x00110000	get_config	stub name, 33 vote(s)
 0x00110001	set_config	stub name, 28 vote(s)
 0x00110002	reset_config	stub name, 1 vote(s)
 0x00110003	reset_all_config	stub name, 1 vote(s)
 0x00110004	clear_hds	stub name, 1 vote(s)
+0x00110005	check_config_bin	table apconfig.so 0x41400b20 (our name)
 0x00110006	sync_config	stub name, 4 vote(s)
 0x00110007	nandflash_update	stub name, 1 vote(s)
-0x00120002	is_app_exist	stub name, 3 vote(s)
-0x00120005	get_app_name	stub name, 2 vote(s)
-0x00120006	app_running_list_get_app_info	stub name, 1 vote(s)
-0x00120007	app_running_list_get_this_app_info	stub name, 3 vote(s)
-0x00120008	app_running_list_set_app_info	stub name, 1 vote(s)
-0x0012000a	app_running_list_get_list	stub name, 1 vote(s)
-0x0012000f	set_timer	stub name, 19 vote(s)
-0x00120010	set_single_shot_timer	stub name, 16 vote(s)
-0x00120011	modify_timer	stub name, 6 vote(s)
-0x00120012	stop_timer	stub name, 10 vote(s)
-0x00120013	restart_timer	stub name, 12 vote(s)
-0x00120014	kill_timer	stub name, 20 vote(s)
-0x00120015	kill_timers	stub name, 1 vote(s)
-0x00120016	set_inner_timer	stub name, 2 vote(s)
-0x00120017	set_inner_single_shot_timer	stub name, 1 vote(s)
-0x00120019	stop_inner_timer	stub name, 1 vote(s)
-0x0012001a	restart_inner_timer	stub name, 2 vote(s)
-0x0012001b	kill_inner_timer	stub name, 3 vote(s)
-0x00120021	set_user_bg_pic	stub name, 1 vote(s)
-0x00120022	restore_default_bg_pic	stub name, 2 vote(s)
-0x00120023	get_user_bg_pic	stub name, 17 vote(s)
-0x00120024	canvas_create	stub name, 6 vote(s)
-0x00120025	canvas_delete	stub name, 6 vote(s)
-0x00120026	canvas_show	stub name, 4 vote(s)
-0x00120027	canvas_hide	stub name, 3 vote(s)
-0x00120028	canvas_set_region	stub name, 3 vote(s)
-0x00120029	canvas_erase	stub name, 6 vote(s)
-0x0012002a	canvas_erase_all	stub name, 7 vote(s)
-0x0012002e	canvas_get_info	stub name, 9 vote(s)
-0x00120030	canvas_set_blending_mode	stub name, 2 vote(s)
-0x00120031	desktop_parser_create	stub name, 7 vote(s)
-0x00120032	desktop_parser_get_key	stub name, 7 vote(s)
-0x00120033	desktop_parser_delete	stub name, 7 vote(s)
-0x00120034	applib_register_app	stub name, 1 vote(s)
-0x00120035	applib_unregister_app	stub name, 1 vote(s)
-0x00120036	applib_init	stub name, 33 vote(s)
-0x00120037	applib_quit	stub name, 32 vote(s)
-0x00120038	get_msg	stub name, 35 vote(s)
-0x00120039	send_sync_msg	stub name, 17 vote(s)
-0x0012003a	reply_sync_msg	stub name, 29 vote(s)
-0x0012003b	send_async_msg	stub name, 22 vote(s)
-0x0012003c	broadcast_msg	stub name, 5 vote(s)
-0x0012003d	dispatch_msg	stub name, 35 vote(s)
-0x0012003e	register_sys_dispatcher	stub name, 35 vote(s)
-0x0012003f	unregister_sys_dispatcher	stub name, 35 vote(s)
-0x00120040	exit_msg_loop	stub name, 34 vote(s)
-0x00120041	clear_sys_msg_queue	stub name, 2 vote(s)
-0x00120042	clear_key_msg_queue	stub name, 20 vote(s)
-0x00120043	enter_background_mode	stub name, 4 vote(s)
-0x00120044	enter_foreground_mode	stub name, 3 vote(s)
-0x00120046	check_soft_watchdogs	stub name, 1 vote(s)
-0x00120047	sty_open_common_pic_res	stub name, 20 vote(s)
-0x00120048	sty_open_common_str_res	stub name, 18 vote(s)
-0x00120049	sty_close_common_pic_res	stub name, 20 vote(s)
-0x0012004a	sty_close_common_str_res	stub name, 18 vote(s)
-0x0012004b	sty_open_app_pic_res	stub name, 20 vote(s)
-0x0012004c	sty_open_app_str_res	stub name, 18 vote(s)
-0x0012004d	sty_close_app_pic_res	stub name, 20 vote(s)
-0x0012004e	sty_close_app_str_res	stub name, 18 vote(s)
-0x0012004f	sty_set_app_scene	stub name, 22 vote(s)
-0x00120050	sty_get_app_scene	stub name, 10 vote(s)
-0x00120051	sty_set_common_scene	stub name, 20 vote(s)
-0x00120052	sty_get_common_scene	stub name, 2 vote(s)
-0x00120053	sty_set_text_encoding	stub name, 19 vote(s)
-0x00120054	sty_get_text_encoding	stub name, 2 vote(s)
-0x00120055	sty_get_string	stub name, 6 vote(s)
-0x00120056	sty_truncate_string_by_width	stub name, 2 vote(s)
-0x00120057	sty_set_string_format	stub name, 1 vote(s)
-0x00120058	sty_restore_string_format	stub name, 1 vote(s)
-0x00120059	sty_draw_string_buf	stub name, 2 vote(s)
-0x0012005b	sty_draw_string_res	stub name, 5 vote(s)
-0x0012005c	sty_draw_string_res_ext	stub name, 8 vote(s)
-0x0012005d	sty_create_scroll_string	stub name, 2 vote(s)
-0x0012005e	sty_draw_scroll_string	stub name, 2 vote(s)
-0x0012005f	sty_delete_scroll_string	stub name, 2 vote(s)
-0x00120061	sty_draw_picture_id	stub name, 12 vote(s)
-0x00120062	sty_draw_picture_res	stub name, 15 vote(s)
-0x00120063	sty_draw_picregion_res	stub name, 5 vote(s)
-0x00120065	sty_draw_sub_picture_id	stub name, 10 vote(s)
-0x00120066	sty_draw_bitmap	stub name, 19 vote(s)
-0x00120067	sty_draw_sub_bitmap	stub name, 10 vote(s)
-0x00120068	sty_create_bitmap	stub name, 19 vote(s)
-0x00120069	sty_create_sub_bitmap	stub name, 2 vote(s)
-0x0012006a	sty_delete_bitmap	stub name, 19 vote(s)
-0x0012006d	sty_get_view_rotation	stub name, 22 vote(s)
-0x0012006e	sty_set_screen_rotation	stub name, 22 vote(s)
-0x00120070	sty_lcd_update	stub name, 2 vote(s)
-0x00120071	sys_get_hotplugin_dev_info	stub name, 9 vote(s)
-0x00120072	sys_get_app_theme_res_dir	stub name, 22 vote(s)
-0x00120073	sys_get_cur_theme_name	stub name, 8 vote(s)
-0x00120074	sys_get_app_string_res_dir	stub name, 18 vote(s)
-0x00120075	sys_get_cur_language_codes	stub name, 25 vote(s)
-0x00120076	sys_get_cur_language_id	stub name, 19 vote(s)
-0x00120078	sys_get_language_id	stub name, 1 vote(s)
-0x00120079	sys_get_cur_support_language_list	stub name, 2 vote(s)
-0x0012007a	sys_delete_cur_support_language_list	stub name, 1 vote(s)
-0x0012007b	sys_get_default_font_file	stub name, 19 vote(s)
-0x0012007c	sys_check_media_dir	stub name, 7 vote(s)
-0x0012007d	sys_forbid_screensaver	stub name, 13 vote(s)
-0x0012007e	sys_set_screensaver_idle_time	stub name, 2 vote(s)
-0x0012007f	sys_is_screensaver_forbidden	stub name, 2 vote(s)
-0x00120080	sys_forbid_auto_standby	stub name, 15 vote(s)
-0x00120081	sys_set_auto_standby_idle_time	stub name, 1 vote(s)
-0x00120082	sys_is_auto_standby_forbidden	stub name, 1 vote(s)
-0x00120083	sys_set_timed_shutdown_time	stub name, 1 vote(s)
-0x00120084	sys_set_lcd_backlight	stub name, 1 vote(s)
-0x00120085	sys_set_rtc_date_time	stub name, 1 vote(s)
-0x00120086	sys_get_rtc_date_time	stub name, 5 vote(s)
-0x00120087	sys_set_rtc_drm_date_time	stub name, 1 vote(s)
-0x00120088	sys_get_rtc_drm_date_time	stub name, 1 vote(s)
-0x0012008d	int_sqrt	stub name, 1 vote(s)
-0x0012008e	sys_set_key_tone_enable	stub name, 8 vote(s)
-0x0012008f	sys_pm_set_clk_domain	stub name, 24 vote(s)
-0x00120090	sys_pm_clear_clk_domain	stub name, 23 vote(s)
-0x00120092	basename	stub name, 4 vote(s)
-0x00120093	dirname	stub name, 12 vote(s)
-0x00120094	sys_get_common_theme_res_dir	stub name, 20 vote(s)
-0x00120095	sys_get_common_string_res_dir	stub name, 18 vote(s)
-0x00120096	sys_power_threshold_check	stub name, 4 vote(s)
-0x00120097	grab_msg	stub name, 3 vote(s)
-0x00120098	release_msg	stub name, 3 vote(s)
-0x00120099	restore_default_all_animation	stub name, 2 vote(s)
-0x0012009a	canvas_disable_focus	stub name, 1 vote(s)
-0x0012009c	sys_get_main_disk	stub name, 14 vote(s)
-0x0012009d	sys_set_main_disk	stub name, 4 vote(s)
-0x0012009e	sys_get_main_disk_dir	stub name, 10 vote(s)
-0x0012009f	canvas_get_focus	stub name, 18 vote(s)
-0x001200a0	canvas_get_blending_focus	stub name, 1 vote(s)
-0x001200a1	sys_enable_sys_evt_detect	stub name, 3 vote(s)
-0x001200a2	filter_msg	stub name, 1 vote(s)
-0x001200a6	sys_get_media_dir	stub name, 9 vote(s)
-0x001200a7	create_global_msg_queue	stub name, 1 vote(s)
-0x001200a8	delete_global_msg_queue	stub name, 1 vote(s)
-0x001200a9	connect_global_msg_queue	stub name, 1 vote(s)
-0x001200aa	disconnect_global_msg_queue	stub name, 1 vote(s)
-0x001200ac	get_sys_dispatcher	stub name, 1 vote(s)
-0x001200ad	send_async_msg_to_global_mq	stub name, 2 vote(s)
-0x001200ae	sys_forbid_timed_shutdown	stub name, 2 vote(s)
-0x001200af	sys_is_timed_shutdown_forbidden	stub name, 1 vote(s)
-0x001200b0	sys_forbid_soft_watchdog	stub name, 1 vote(s)
-0x001200b2	sys_forbid_shortcut_key	stub name, 3 vote(s)
-0x001200b3	sys_forbid_interrupt_evt	stub name, 9 vote(s)
-0x001200b4	sys_set_displayer	stub name, 1 vote(s)
-0x001200b5	sys_get_displayer	stub name, 9 vote(s)
-0x001200b6	sty_draw_picture_res_ext	stub name, 1 vote(s)
-0x001200b7	sty_set_screen_size	stub name, 4 vote(s)
-0x001200b9	sys_forbid_key_mapping	stub name, 1 vote(s)
-0x001200ba	sys_load_displayer_config	stub name, 3 vote(s)
-0x001200bb	sys_save_displayer_config	stub name, 1 vote(s)
-0x001200bc	sys_get_default_displayer	stub name, 8 vote(s)
-0x001200be	sys_displayer_to_string	stub name, 1 vote(s)
-0x001200bf	sys_string_to_displayer	stub name, 2 vote(s)
-0x001200c0	sys_detect_displayer	stub name, 1 vote(s)
-0x001200c1	sys_get_displayer_offset	stub name, 1 vote(s)
-0x001200c2	sys_set_displayer_offset	stub name, 1 vote(s)
-0x001200c3	sys_power_compensation_set	stub name, 1 vote(s)
-0x00130000	adjust_proc_gui	stub name, 10 vote(s)
-0x00130001	adjust_create	stub name, 9 vote(s)
-0x00130002	adjust_load_style	stub name, 7 vote(s)
-0x00130003	adjust_delete	stub name, 10 vote(s)
-0x00130004	adjust_paint	stub name, 7 vote(s)
-0x00130005	adjust_get_current_val	stub name, 5 vote(s)
-0x00130006	adjust_get_current_index	stub name, 2 vote(s)
-0x00130007	adjust_get_switch_status	stub name, 4 vote(s)
-0x00130008	adjust_get_setting_time	stub name, 1 vote(s)
-0x00130009	adjust_get_setting_date	stub name, 1 vote(s)
-0x0013000b	dialog_load_style	stub name, 11 vote(s)
-0x0013000c	dialog_paint	stub name, 13 vote(s)
-0x0013000d	dialog_proc_gui	stub name, 13 vote(s)
-0x0013000e	dialog_create	stub name, 12 vote(s)
-0x0013000f	dialog_delete	stub name, 12 vote(s)
-0x00130010	dialog_modal	stub name, 12 vote(s)
-0x00130011	dirlist_create	stub name, 6 vote(s)
-0x00130012	dirlist_delete	stub name, 6 vote(s)
-0x00130013	dirlist_paint	stub name, 6 vote(s)
-0x00130014	dirlist_proc_gui	stub name, 6 vote(s)
-0x00130015	dirlist_proc_sys	stub name, 5 vote(s)
-0x00130016	dirlist_load_style	stub name, 5 vote(s)
-0x00130017	dirlist_show	stub name, 6 vote(s)
-0x00130018	dirlist_hide	stub name, 6 vote(s)
-0x00130019	dirlist_get_bitmap_width	stub name, 3 vote(s)
-0x0013001a	dirlist_get_bitmap_height	stub name, 3 vote(s)
-0x0013001b	dirlist_get_item_bitmap	stub name, 3 vote(s)
-0x0013001c	dirlist_set_item_bitmap	stub name, 4 vote(s)
-0x0013001d	dirlist_paint_bitmap	stub name, 3 vote(s)
-0x0013001e	dirlist_set_search_string	stub name, 5 vote(s)
-0x0013001f	dirlist_get_fsel_handle	stub name, 4 vote(s)
-0x00130020	dirlist_get_total	stub name, 3 vote(s)
-0x00130021	dirlist_get_offset	stub name, 1 vote(s)
-0x00130022	dirlist_get_current	stub name, 3 vote(s)
-0x00130023	dirlist_get_item_name	stub name, 4 vote(s)
-0x00130026	headbar_load_style	stub name, 14 vote(s)
-0x00130027	headbar_paint	stub name, 15 vote(s)
-0x00130028	headbar_proc_gui	stub name, 15 vote(s)
-0x00130029	headbar_create	stub name, 15 vote(s)
-0x0013002a	headbar_delete	stub name, 15 vote(s)
-0x0013002b	loadingbox_create	stub name, 8 vote(s)
-0x0013002c	loadingbox_delete	stub name, 8 vote(s)
-0x0013002d	loadingbox_paint	stub name, 8 vote(s)
-0x0013002e	loadingbox_proc_gui	stub name, 6 vote(s)
-0x0013002f	loadingbox_load_style	stub name, 3 vote(s)
-0x00130030	menuitem_create	stub name, 3 vote(s)
-0x00130031	menuitem_delete	stub name, 3 vote(s)
-0x00130032	menu_create	stub name, 13 vote(s)
-0x00130033	menu_delete	stub name, 13 vote(s)
-0x00130034	menu_set_cur_index	stub name, 13 vote(s)
-0x00130035	menu_get_cur_index	stub name, 8 vote(s)
-0x00130036	menu_set_offset	stub name, 5 vote(s)
-0x00130037	menu_get_offset	stub name, 1 vote(s)
-0x00130038	menu_get_total	stub name, 4 vote(s)
-0x00130039	menu_get_cur_item	stub name, 9 vote(s)
-0x0013003a	menu_get_item	stub name, 11 vote(s)
-0x0013003b	menu_set_item	stub name, 3 vote(s)
-0x0013003d	menu_prepend_item	stub name, 3 vote(s)
-0x0013003e	menu_append_item	stub name, 12 vote(s)
-0x0013003f	menu_append_items	stub name, 7 vote(s)
-0x00130040	menu_remove_item	stub name, 4 vote(s)
-0x00130041	menu_remove_first_item	stub name, 3 vote(s)
-0x00130042	menu_remove_last_item	stub name, 3 vote(s)
-0x00130043	menu_remove_all_items	stub name, 5 vote(s)
-0x00130044	menu_set_global_offset	stub name, 2 vote(s)
-0x00130045	menu_get_global_offset	stub name, 1 vote(s)
-0x00130046	menu_set_global_size	stub name, 6 vote(s)
-0x00130047	menu_get_global_size	stub name, 1 vote(s)
-0x00130048	menuview_create	stub name, 13 vote(s)
-0x00130049	menuview_delete	stub name, 13 vote(s)
-0x0013004a	menuview_paint	stub name, 13 vote(s)
-0x0013004b	menuview_proc_gui	stub name, 13 vote(s)
-0x0013004c	menuview_load_style	stub name, 11 vote(s)
-0x0013004d	menuview_show	stub name, 5 vote(s)
-0x0013004e	menuview_hide	stub name, 6 vote(s)
-0x0013004f	menuview_set_menu	stub name, 13 vote(s)
-0x00130050	menuview_get_menu	stub name, 2 vote(s)
-0x00130052	menuview_get_lines	stub name, 2 vote(s)
-0x00130053	menuview_get_bitmap_width	stub name, 4 vote(s)
-0x00130054	menuview_get_bitmap_height	stub name, 4 vote(s)
-0x00130055	menuview_paint_bitmap	stub name, 3 vote(s)
-0x00130056	msgbox_proc_gui	stub name, 17 vote(s)
-0x00130057	msgbox_proc_sys	stub name, 17 vote(s)
-0x00130058	msgbox_create	stub name, 17 vote(s)
-0x00130059	msgbox_paint	stub name, 13 vote(s)
-0x0013005a	msgbox_delete	stub name, 17 vote(s)
-0x0013005b	msgbox_load_style	stub name, 13 vote(s)
-0x0013005c	slider_set_parameter	stub name, 1 vote(s)
-0x0013005e	slider_create	stub name, 1 vote(s)
-0x0013005f	slider_delete	stub name, 1 vote(s)
-0x00130060	slider_paint	stub name, 1 vote(s)
-0x00130062	slider_load_style	stub name, 1 vote(s)
-0x00130063	softkeyboard_proc_gui	stub name, 8 vote(s)
-0x00130064	softkeyboard_create	stub name, 7 vote(s)
-0x00130065	softkeyboard_paint	stub name, 8 vote(s)
-0x00130066	softkeyboard_delete	stub name, 8 vote(s)
-0x00130067	softkeyboard_get_text	stub name, 7 vote(s)
-0x00130068	softkeyboard_set_text	stub name, 2 vote(s)
-0x0013006a	softkeyboard_load_style	stub name, 5 vote(s)
-0x0013006b	volumebar_proc_gui	stub name, 16 vote(s)
-0x0013006c	volumebar_create	stub name, 16 vote(s)
-0x0013006d	volumebar_delete	stub name, 16 vote(s)
-0x0013006e	volumebar_paint	stub name, 16 vote(s)
-0x0013006f	volumebar_load_style	stub name, 12 vote(s)
-0x00130070	dialog_modal_load_style	stub name, 3 vote(s)
-0x00130071	dialog_modal_paint	stub name, 3 vote(s)
-0x00130077	dirlist_is_item_dir	stub name, 3 vote(s)
-0x00130078	progress_box_create	stub name, 1 vote(s)
-0x00130079	progress_box_delete	stub name, 1 vote(s)
-0x0013007a	progress_box_paint	stub name, 1 vote(s)
-0x0013007b	progress_box_proc_gui	stub name, 1 vote(s)
-0x0013007c	progress_box_load_style	stub name, 1 vote(s)
-0x0013007d	progress_box_set_cur_step	stub name, 1 vote(s)
-0x0013007f	headbar_set_title_id	stub name, 1 vote(s)
-0x00130080	headbar_set_title_buffer	stub name, 2 vote(s)
-0x00130081	menuview_set_prefetch_num	stub name, 1 vote(s)
-0x00130083	menuview_get_prefetch_start	stub name, 1 vote(s)
-0x00130086	dirlist_set_current_filename	stub name, 3 vote(s)
-0x00130087	menuview_proc_gui_music_category	stub name, 1 vote(s)
-0x00130091	softkeyboard_create_ext	stub name, 1 vote(s)
+0x00120000	app_running_list_init	table applib.so 0x474006cc
+0x00120001	app_running_list_deinit	table applib.so 0x474008ac
+0x00120002	is_app_exist	table applib.so 0x47400564
+0x00120003	get_app_type	table applib.so 0x474004fc
+0x00120004	get_app_pid	table applib.so 0x474004ac
+0x00120005	get_app_name	table applib.so 0x47400054
+0x00120006	app_running_list_get_app_info	table applib.so 0x47400460
+0x00120007	app_running_list_get_this_app_info	table applib.so 0x474000a4
+0x00120008	app_running_list_set_app_info	table applib.so 0x474003d4
+0x00120009	app_running_list_set_this_app_info	table applib.so 0x474000f8
+0x0012000a	app_running_list_get_list	table applib.so 0x47400178
+0x0012000b	app_running_list_add	table applib.so 0x47400198
+0x0012000c	app_running_list_delete	table applib.so 0x474005a0
+0x0012000d	print_app_running_list	table applib.so 0x474006c4
+0x0012000f	set_timer	table applib.so 0x474010b4
+0x00120010	set_single_shot_timer	table applib.so 0x47400e80
+0x00120011	modify_timer	table applib.so 0x47400cdc
+0x00120012	stop_timer	table applib.so 0x4740091c
+0x00120013	restart_timer	table applib.so 0x47400bd4
+0x00120014	kill_timer	table applib.so 0x474009ec
+0x00120015	kill_timers	table applib.so 0x47400abc
+0x00120016	set_inner_timer	table applib.so 0x47400f9c
+0x00120017	set_inner_single_shot_timer	table applib.so 0x47400d64
+0x00120018	modify_inner_timer	table applib.so 0x47400c54
+0x00120019	stop_inner_timer	table applib.so 0x47400984
+0x0012001a	restart_inner_timer	table applib.so 0x47400b54
+0x0012001b	kill_inner_timer	table applib.so 0x47400a54
+0x0012001c	kill_inner_timers	table applib.so 0x47400b04
+0x0012001d	delete_timers	table applib.so 0x47401508
+0x0012001e	delete_inner_timers	table applib.so 0x47401498
+0x0012001f	handle_timers	table applib.so 0x474011cc
+0x00120020	get_tick_time_ms	table applib.so 0x47400b4c
+0x00120021	set_user_bg_pic	table applib.so 0x4740271c
+0x00120022	restore_default_bg_pic	table applib.so 0x4740303c
+0x00120023	get_user_bg_pic	table applib.so 0x47403364
+0x00120024	canvas_create	table applib.so 0x47403818
+0x00120025	canvas_delete	table applib.so 0x47403aa8
+0x00120026	canvas_show	table applib.so 0x47403b58
+0x00120027	canvas_hide	table applib.so 0x47403bb8
+0x00120028	canvas_set_region	table applib.so 0x47403c14
+0x00120029	canvas_erase	table applib.so 0x47403e64
+0x0012002a	canvas_erase_all	table applib.so 0x47404058
+0x0012002b	canvas_set_alpha	table applib.so 0x474040dc
+0x0012002c	canvas_get_top	table applib.so 0x47404124
+0x0012002d	canvas_set_top	table applib.so 0x4740416c
+0x0012002e	canvas_get_info	table applib.so 0x47404174
+0x0012002f	canvas_get_blending_top	table applib.so 0x47404348
+0x00120030	canvas_set_blending_mode	table applib.so 0x47404384
+0x00120031	desktop_parser_create	table applib.so 0x47404e50
+0x00120032	desktop_parser_get_key	table applib.so 0x474050c8
+0x00120033	desktop_parser_delete	table applib.so 0x474051fc
+0x00120034	applib_register_app	table applib.so 0x47405330
+0x00120035	applib_unregister_app	table applib.so 0x4740553c
+0x00120036	applib_init	table applib.so 0x47407290
+0x00120037	applib_quit	table applib.so 0x474071d4
+0x00120038	get_msg	table applib.so 0x47405abc
+0x00120039	send_sync_msg	table applib.so 0x47405e54
+0x0012003a	reply_sync_msg	table applib.so 0x47406d08
+0x0012003b	send_async_msg	table applib.so 0x474062e0
+0x0012003c	broadcast_msg	table applib.so 0x474064c8
+0x0012003d	dispatch_msg	table applib.so 0x47406f30
+0x0012003e	register_sys_dispatcher	table applib.so 0x47406fb4
+0x0012003f	unregister_sys_dispatcher	table applib.so 0x47405a88
+0x00120040	exit_msg_loop	table applib.so 0x47407020
+0x00120041	clear_sys_msg_queue	table applib.so 0x47407920
+0x00120042	clear_key_msg_queue	table applib.so 0x47407b94
+0x00120043	enter_background_mode	table applib.so 0x47407e6c
+0x00120044	enter_foreground_mode	table applib.so 0x47407f08
+0x00120045	set_soft_watchdog_timeout	table applib.so 0x474087b4
+0x00120046	check_soft_watchdogs	table applib.so 0x47408c40
+0x00120047	sty_open_common_pic_res	table applib.so 0x47408db4
+0x00120048	sty_open_common_str_res	table applib.so 0x47408dd8
+0x00120049	sty_close_common_pic_res	table applib.so 0x47408dfc
+0x0012004a	sty_close_common_str_res	table applib.so 0x47408e04
+0x0012004b	sty_open_app_pic_res	table applib.so 0x47408e0c
+0x0012004c	sty_open_app_str_res	table applib.so 0x47408e84
+0x0012004d	sty_close_app_pic_res	table applib.so 0x47408efc
+0x0012004e	sty_close_app_str_res	table applib.so 0x47408f4c
+0x0012004f	sty_set_app_scene	table applib.so 0x47408f9c
+0x00120050	sty_get_app_scene	table applib.so 0x47408fac
+0x00120051	sty_set_common_scene	table applib.so 0x47408fb8
+0x00120052	sty_get_common_scene	table applib.so 0x47408fc8
+0x00120053	sty_set_text_encoding	table applib.so 0x47408fd4
+0x00120054	sty_get_text_encoding	table applib.so 0x47408fe4
+0x00120055	sty_get_string	table applib.so 0x47409774
+0x00120056	sty_truncate_string_by_width	table applib.so 0x474091e0
+0x00120057	sty_set_string_format	table applib.so 0x474090e4
+0x00120058	sty_restore_string_format	table applib.so 0x47409180
+0x00120059	sty_draw_string_buf	table applib.so 0x474097a4
+0x0012005a	sty_draw_string_id	table applib.so 0x4740980c
+0x0012005b	sty_draw_string_res	table applib.so 0x47409aa8
+0x0012005c	sty_draw_string_res_ext	table applib.so 0x47409890
+0x0012005d	sty_create_scroll_string	table applib.so 0x47409ab0
+0x0012005e	sty_draw_scroll_string	table applib.so 0x47409d68
+0x0012005f	sty_delete_scroll_string	table applib.so 0x47409e20
+0x00120060	sty_draw_picture_buf	table applib.so 0x47409e5c
+0x00120061	sty_draw_picture_id	table applib.so 0x47409ea8
+0x00120062	sty_draw_picture_res	table applib.so 0x47409ee8
+0x00120063	sty_draw_picregion_res	table applib.so 0x4740a038
+0x00120064	sty_draw_sub_picture_buf	table applib.so 0x4740a0ac
+0x00120065	sty_draw_sub_picture_id	table applib.so 0x4740a130
+0x00120066	sty_draw_bitmap	table applib.so 0x4740a1b0
+0x00120067	sty_draw_sub_bitmap	table applib.so 0x4740a1f8
+0x00120068	sty_create_bitmap	table applib.so 0x4740a2b4
+0x00120069	sty_create_sub_bitmap	table applib.so 0x4740a49c
+0x0012006a	sty_delete_bitmap	table applib.so 0x4740a6e0
+0x0012006b	sty_save_bitmap	table applib.so 0x4740a738
+0x0012006c	sty_restore_bitmap	table applib.so 0x4740a920
+0x0012006d	sty_get_view_rotation	table applib.so 0x4740ac14
+0x0012006e	sty_set_screen_rotation	table applib.so 0x4740ae80
+0x0012006f	sty_get_screen_rotation	table applib.so 0x4740aff4
+0x00120070	sty_lcd_update	table applib.so 0x4740b0e4
+0x00120071	sys_get_hotplugin_dev_info	table applib.so 0x4740b55c
+0x00120072	sys_get_app_theme_res_dir	table applib.so 0x4740c248
+0x00120073	sys_get_cur_theme_name	table applib.so 0x4740c0ec
+0x00120074	sys_get_app_string_res_dir	table applib.so 0x4740c35c
+0x00120075	sys_get_cur_language_codes	table applib.so 0x4740c4b8
+0x00120076	sys_get_cur_language_id	table applib.so 0x4740c720
+0x00120077	sys_get_language_codes	table applib.so 0x4740c5cc
+0x00120078	sys_get_language_id	table applib.so 0x4740c670
+0x00120079	sys_get_cur_support_language_list	table applib.so 0x4740cf0c
+0x0012007a	sys_delete_cur_support_language_list	table applib.so 0x4740c788
+0x0012007b	sys_get_default_font_file	table applib.so 0x4740ca20
+0x0012007c	sys_check_media_dir	table applib.so 0x4740ccfc
+0x0012007d	sys_forbid_screensaver	table applib.so 0x4740d434
+0x0012007e	sys_set_screensaver_idle_time	table applib.so 0x4740d55c
+0x0012007f	sys_is_screensaver_forbidden	table applib.so 0x4740d678
+0x00120080	sys_forbid_auto_standby	table applib.so 0x4740d770
+0x00120081	sys_set_auto_standby_idle_time	table applib.so 0x4740db34
+0x00120082	sys_is_auto_standby_forbidden	table applib.so 0x4740d6f4
+0x00120083	sys_set_timed_shutdown_time	table applib.so 0x4740dc50
+0x00120084	sys_set_lcd_backlight	table applib.so 0x4740dd6c
+0x00120085	sys_set_rtc_date_time	table applib.so 0x4740df38
+0x00120086	sys_get_rtc_date_time	table applib.so 0x4740e1f0
+0x00120087	sys_set_rtc_drm_date_time	table applib.so 0x4740e3c4
+0x00120088	sys_get_rtc_drm_date_time	table applib.so 0x4740e54c
+0x00120089	sys_rtc_change_to_stdsec	table applib.so 0x4740e684
+0x0012008a	sys_open_rtc_dev	table applib.so 0x4740de88
+0x0012008b	sys_close_rtc_dev	table applib.so 0x4740e750
+0x0012008d	int_sqrt	table applib.so 0x474105b8
+0x0012008e	sys_set_key_tone_enable	table applib.so 0x4740e800
+0x0012008f	sys_pm_set_clk_domain	table applib.so 0x4740c020
+0x00120090	sys_pm_clear_clk_domain	table applib.so 0x4740bf54
+0x00120091	sys_pm_get_clk_info	table applib.so 0x4740bdf4
+0x00120092	basename	table applib.so 0x47410608
+0x00120093	dirname	table applib.so 0x4741063c
+0x00120094	sys_get_common_theme_res_dir	table applib.so 0x4740c200
+0x00120095	sys_get_common_string_res_dir	table applib.so 0x4740c470
+0x00120096	sys_power_threshold_check	table applib.so 0x4740b780
+0x00120097	grab_msg	table applib.so 0x474066c8
+0x00120098	release_msg	table applib.so 0x474065b4
+0x00120099	restore_default_all_animation	table applib.so 0x474035e8
+0x0012009a	canvas_disable_focus	table applib.so 0x474043b0
+0x0012009b	canvas_enable_focus	table applib.so 0x474043f0
+0x0012009c	sys_get_main_disk	table applib.so 0x4740ba08
+0x0012009d	sys_set_main_disk	table applib.so 0x4740bbf0
+0x0012009e	sys_get_main_disk_dir	table applib.so 0x4740ce0c
+0x0012009f	canvas_get_focus	table applib.so 0x4740455c
+0x001200a0	canvas_get_blending_focus	table applib.so 0x47404778
+0x001200a1	sys_enable_sys_evt_detect	table applib.so 0x4740e850
+0x001200a2	filter_msg	table applib.so 0x474068b4
+0x001200a3	unfilter_msg	table applib.so 0x474067cc
+0x001200a4	filter_all_msg	table applib.so 0x474069b8
+0x001200a5	unfilter_all_msg	table applib.so 0x47406a4c
+0x001200a6	sys_get_media_dir	table applib.so 0x4740c7d0
+0x001200a7	create_global_msg_queue	table applib.so 0x47407fa0
+0x001200a8	delete_global_msg_queue	table applib.so 0x474081cc
+0x001200a9	connect_global_msg_queue	table applib.so 0x47408400
+0x001200aa	disconnect_global_msg_queue	table applib.so 0x47408608
+0x001200ab	disconnect_all_global_msg_queue	table applib.so 0x474058ec
+0x001200ac	get_sys_dispatcher	table applib.so 0x47406ff0
+0x001200ad	send_async_msg_to_global_mq	table applib.so 0x47406aec
+0x001200ae	sys_forbid_timed_shutdown	table applib.so 0x4740da3c
+0x001200af	sys_is_timed_shutdown_forbidden	table applib.so 0x4740d9c0
+0x001200b0	sys_forbid_soft_watchdog	table applib.so 0x47408928
+0x001200b1	sys_is_soft_watchdog_forbid	table applib.so 0x474088ac
+0x001200b2	sys_forbid_shortcut_key	table applib.so 0x4740e944
+0x001200b3	sys_forbid_interrupt_evt	table applib.so 0x4740eb3c
+0x001200b4	sys_set_displayer	table applib.so 0x4740f60c
+0x001200b5	sys_get_displayer	table applib.so 0x4740eebc
+0x001200b6	sty_draw_picture_res_ext	table applib.so 0x47409f38
+0x001200b7	sty_set_screen_size	table applib.so 0x4740b208
+0x001200b8	sty_get_screen_size	table applib.so 0x4740b3e4
+0x001200b9	sys_forbid_key_mapping	table applib.so 0x4740ea54
+0x001200ba	sys_load_displayer_config	table applib.so 0x4740fe20
+0x001200bb	sys_save_displayer_config	table applib.so 0x4740fed8
+0x001200bc	sys_get_default_displayer	table applib.so 0x47410248
+0x001200bd	sys_set_default_displayer	table applib.so 0x47410324
+0x001200be	sys_displayer_to_string	table applib.so 0x4740ff2c
+0x001200bf	sys_string_to_displayer	table applib.so 0x47410024
+0x001200c0	sys_detect_displayer	table applib.so 0x4741038c
+0x001200c1	sys_get_displayer_offset	table applib.so 0x4740f194
+0x001200c2	sys_set_displayer_offset	table applib.so 0x4740f3bc
+0x001200c3	sys_power_compensation_set	table applib.so 0x4740b8c0
+0x00130000	adjust_proc_gui	table commonui.so 0x478034e0
+0x00130001	adjust_create	table commonui.so 0x47803018
+0x00130002	adjust_load_style	table commonui.so 0x47802850
+0x00130003	adjust_delete	table commonui.so 0x478027bc
+0x00130004	adjust_paint	table commonui.so 0x47803b98
+0x00130005	adjust_get_current_val	table commonui.so 0x4780353c
+0x00130006	adjust_get_current_index	table commonui.so 0x47803560
+0x00130007	adjust_get_switch_status	table commonui.so 0x47803584
+0x00130008	adjust_get_setting_time	table commonui.so 0x478035a8
+0x00130009	adjust_get_setting_date	table commonui.so 0x478035ec
+0x0013000a	adjust_get_recordtime	table commonui.so 0x47803630
+0x0013000b	dialog_load_style	table commonui.so 0x47804468
+0x0013000c	dialog_paint	table commonui.so 0x47804600
+0x0013000d	dialog_proc_gui	table commonui.so 0x478046ac
+0x0013000e	dialog_create	table commonui.so 0x47804c8c
+0x0013000f	dialog_delete	table commonui.so 0x47805094
+0x00130010	dialog_modal	table commonui.so 0x478053d0
+0x00130011	dirlist_create	table commonui.so 0x47808cb8
+0x00130012	dirlist_delete	table commonui.so 0x47807780
+0x00130013	dirlist_paint	table commonui.so 0x478078e0
+0x00130014	dirlist_proc_gui	table commonui.so 0x47807980
+0x00130015	dirlist_proc_sys	table commonui.so 0x47808b90
+0x00130016	dirlist_load_style	table commonui.so 0x478079dc
+0x00130017	dirlist_show	table commonui.so 0x478088f0
+0x00130018	dirlist_hide	table commonui.so 0x4780813c
+0x00130019	dirlist_get_bitmap_width	table commonui.so 0x47807b80
+0x0013001a	dirlist_get_bitmap_height	table commonui.so 0x47807b98
+0x0013001b	dirlist_get_item_bitmap	table commonui.so 0x47807bb0
+0x0013001c	dirlist_set_item_bitmap	table commonui.so 0x47807c34
+0x0013001d	dirlist_paint_bitmap	table commonui.so 0x47807d50
+0x0013001e	dirlist_set_search_string	table commonui.so 0x478081bc
+0x0013001f	dirlist_get_fsel_handle	table commonui.so 0x47809c34
+0x00130020	dirlist_get_total	table commonui.so 0x47808094
+0x00130021	dirlist_get_offset	table commonui.so 0x47807dc4
+0x00130022	dirlist_get_current	table commonui.so 0x47807dfc
+0x00130023	dirlist_get_item_name	table commonui.so 0x47807f2c
+0x00130024	dirlist_get_global_size	table commonui.so 0x478080cc
+0x00130025	dirlist_get_global_offset	table commonui.so 0x47808104
+0x00130026	headbar_load_style	table commonui.so 0x4780a38c
+0x00130027	headbar_paint	table commonui.so 0x4780a790
+0x00130028	headbar_proc_gui	table commonui.so 0x4780acb4
+0x00130029	headbar_create	table commonui.so 0x4780b708
+0x0013002a	headbar_delete	table commonui.so 0x4780bbd4
+0x0013002b	loadingbox_create	table commonui.so 0x4780d270
+0x0013002c	loadingbox_delete	table commonui.so 0x4780cf98
+0x0013002d	loadingbox_paint	table commonui.so 0x4780ce98
+0x0013002e	loadingbox_proc_gui	table commonui.so 0x4780ced4
+0x0013002f	loadingbox_load_style	table commonui.so 0x4780d03c
+0x00130030	menuitem_create	table commonui.so 0x4780d7d4
+0x00130031	menuitem_delete	table commonui.so 0x4780d878
+0x00130032	menu_create	table commonui.so 0x4780d8a0
+0x00130033	menu_delete	table commonui.so 0x4780d944
+0x00130034	menu_set_cur_index	table commonui.so 0x4780d9dc
+0x00130035	menu_get_cur_index	table commonui.so 0x4780da14
+0x00130036	menu_set_offset	table commonui.so 0x4780da28
+0x00130037	menu_get_offset	table commonui.so 0x4780da60
+0x00130038	menu_get_total	table commonui.so 0x4780da74
+0x00130039	menu_get_cur_item	table commonui.so 0x4780daa4
+0x0013003a	menu_get_item	table commonui.so 0x4780da88
+0x0013003b	menu_set_item	table commonui.so 0x4780dabc
+0x0013003c	menu_insert_item	table commonui.so 0x4780dbe0
+0x0013003d	menu_prepend_item	table commonui.so 0x4780dde0
+0x0013003e	menu_append_item	table commonui.so 0x4780ddfc
+0x0013003f	menu_append_items	table commonui.so 0x4780de14
+0x00130040	menu_remove_item	table commonui.so 0x4780de6c
+0x00130041	menu_remove_first_item	table commonui.so 0x4780df9c
+0x00130042	menu_remove_last_item	table commonui.so 0x4780dfb4
+0x00130043	menu_remove_all_items	table commonui.so 0x4780dfd0
+0x00130044	menu_set_global_offset	table commonui.so 0x4780e02c
+0x00130045	menu_get_global_offset	table commonui.so 0x4780e044
+0x00130046	menu_set_global_size	table commonui.so 0x4780e058
+0x00130047	menu_get_global_size	table commonui.so 0x4780e070
+0x00130048	menuview_create	table commonui.so 0x4780ffbc
+0x00130049	menuview_delete	table commonui.so 0x4780f2b8
+0x0013004a	menuview_paint	table commonui.so 0x4780e2e0
+0x0013004b	menuview_proc_gui	table commonui.so 0x4780eee8
+0x0013004c	menuview_load_style	table commonui.so 0x4780f3f0
+0x0013004d	menuview_show	table commonui.so 0x4781030c
+0x0013004e	menuview_hide	table commonui.so 0x4781035c
+0x0013004f	menuview_set_menu	table commonui.so 0x478103ac
+0x00130050	menuview_get_menu	table commonui.so 0x478103d4
+0x00130051	menuview_set_lines	table commonui.so 0x478103e8
+0x00130052	menuview_get_lines	table commonui.so 0x4781040c
+0x00130053	menuview_get_bitmap_width	table commonui.so 0x47810430
+0x00130054	menuview_get_bitmap_height	table commonui.so 0x47810468
+0x00130055	menuview_paint_bitmap	table commonui.so 0x478106d8
+0x00130056	msgbox_proc_gui	table commonui.so 0x47811b14
+0x00130057	msgbox_proc_sys	table commonui.so 0x47813324
+0x00130058	msgbox_create	table commonui.so 0x47811828
+0x00130059	msgbox_paint	table commonui.so 0x47811b60
+0x0013005a	msgbox_delete	table commonui.so 0x47812040
+0x0013005b	msgbox_load_style	table commonui.so 0x47811bac
+0x0013005c	slider_set_parameter	table commonui.so 0x478159a8
+0x0013005d	slider_proc_gui	table commonui.so 0x478159c8
+0x0013005e	slider_create	table commonui.so 0x47815e3c
+0x0013005f	slider_delete	table commonui.so 0x478160a8
+0x00130060	slider_paint	table commonui.so 0x47816150
+0x00130061	slider_switch_type_test	table commonui.so 0x47815d2c
+0x00130062	slider_load_style	table commonui.so 0x478159d0
+0x00130063	softkeyboard_proc_gui	table commonui.so 0x47817158
+0x00130064	softkeyboard_create	table commonui.so 0x47816a64
+0x00130065	softkeyboard_paint	table commonui.so 0x47816424
+0x00130066	softkeyboard_delete	table commonui.so 0x4781649c
+0x00130067	softkeyboard_get_text	table commonui.so 0x4781650c
+0x00130068	softkeyboard_set_text	table commonui.so 0x47817004
+0x00130069	softkeyboard_clear	table commonui.so 0x47816660
+0x0013006a	softkeyboard_load_style	table commonui.so 0x47816700
+0x0013006b	volumebar_proc_gui	table commonui.so 0x4781aee0
+0x0013006c	volumebar_create	table commonui.so 0x4781b6ec
+0x0013006d	volumebar_delete	table commonui.so 0x4781b40c
+0x0013006e	volumebar_paint	table commonui.so 0x4781acf4
+0x0013006f	volumebar_load_style	table commonui.so 0x4781b47c
+0x00130070	dialog_modal_load_style	table commonui.so 0x4780527c
+0x00130071	dialog_modal_paint	table commonui.so 0x478052bc
+0x00130072	usb_select_box_create	table commonui.so 0x4781a718
+0x00130073	usb_select_box_delete	table commonui.so 0x4781a310
+0x00130074	usb_select_box_paint	table commonui.so 0x47819eec
+0x00130075	usb_select_box_proc_gui	table commonui.so 0x47819f28
+0x00130076	usb_select_box_load_style	table commonui.so 0x4781a380
+0x00130077	dirlist_is_item_dir	table commonui.so 0x47808028
+0x00130078	progress_box_create	table commonui.so 0x47814368
+0x00130079	progress_box_delete	table commonui.so 0x47813fe0
+0x0013007a	progress_box_paint	table commonui.so 0x47813f7c
+0x0013007b	progress_box_proc_gui	table commonui.so 0x47813fc8
+0x0013007c	progress_box_load_style	table commonui.so 0x478140e0
+0x0013007d	progress_box_set_cur_step	table commonui.so 0x478146a0
+0x0013007e	progress_box_set_text	table commonui.so 0x47814760
+0x0013007f	headbar_set_title_id	table commonui.so 0x4780a980
+0x00130080	headbar_set_title_buffer	table commonui.so 0x4780a930
+0x00130081	menuview_set_prefetch_num	table commonui.so 0x478104a0
+0x00130082	menuview_get_prefetch_num	table commonui.so 0x478104c4
+0x00130083	menuview_get_prefetch_start	table commonui.so 0x478104e8
+0x00130084	headbar_set_time_format	table commonui.so 0x4780a8e0
+0x00130085	headbar_repaint	table commonui.so 0x4780a9d8
+0x00130086	dirlist_set_current_filename	table commonui.so 0x47807e34
+0x00130087	menuview_proc_gui_music_category	table commonui.so 0x4780f040
+0x00130088	slidebox_create	table commonui.so 0x47815660
+0x00130089	slidebox_delete	table commonui.so 0x47815824
+0x0013008a	slidebox_proc_gui	table commonui.so 0x478150dc
+0x0013008b	slidebox_set_view	table commonui.so 0x4781588c
+0x0013008c	slidebox_get_view	table commonui.so 0x478158c4
+0x0013008d	slidebox_set_content	table commonui.so 0x47815900
+0x0013008e	slidebox_get_content	table commonui.so 0x47815938
+0x0013008f	slidebox_set_snap	table commonui.so 0x47815974
+0x00130090	slidebox_get_snap	table commonui.so 0x4781598c
+0x00130091	softkeyboard_create_ext	table commonui.so 0x47816db8
+0x00130092	menuview_get_param	table commonui.so 0x4781052c
 0x00140000	launcher_scene_desktop	stub name, 7 vote(s)
 0x00150000	mmm_ai_open	stub name, 4 vote(s)
 0x00150001	mmm_ai_cmd	stub name, 4 vote(s)
+0x00150002	mmm_ai_data	table libsound.so 0x4e4005e8 (our name)
 0x00150003	mmm_ai_close	stub name, 4 vote(s)
 0x00150004	mmm_ao_open	stub name, 10 vote(s)
 0x00150005	mmm_ao_cmd	stub name, 7 vote(s)
 0x00150006	mmm_ao_data	stub name, 1 vote(s)
 0x00150007	mmm_ao_close	stub name, 10 vote(s)
-0x00170000	fusion_set_effect	stub name, 16 vote(s)
-0x00170001	fusion_set_first_frame	stub name, 16 vote(s)
-0x00170002	fusion_set_last_frame	stub name, 16 vote(s)
-0x00170003	fusion_display	stub name, 16 vote(s)
-0x00170004	fusion_set_config	stub name, 1 vote(s)
-0x00170005	fusion_get_config	stub name, 16 vote(s)
-0x00170006	fusion_update_config	stub name, 1 vote(s)
+0x00160000	alc_malloc	table libalc.so 0x4e0000a0 (our name)
+0x00160001	alc_free	table libalc.so 0x4e000110 (our name)
+0x00160002	alc_phys_malloc_t18	table libalc.so 0x4e000150 (our name)
+0x00160003	alc_phys_free_t18	table libalc.so 0x4e0001a0 (our name)
+0x00160004	alc_phys_malloc_t10	table libalc.so 0x4e0001c0 (our name)
+0x00160005	alc_phys_free_t10	table libalc.so 0x4e000210 (our name)
+0x00160006	alc_phys_malloc_t6	table libalc.so 0x4e000230 (our name)
+0x00160007	alc_phys_free_t6	table libalc.so 0x4e000268 (our name)
+0x00160008	alc_virt_to_phys	table libalc.so 0x4e000288 (our name)
+0x00160009	alc_dummy_09	table libalc.so 0x4e000020 (our name)
+0x0016000a	alc_dummy_0a	table libalc.so 0x4e0002c0 (our name)
+0x0016000b	alc_get_chip_id	table libalc.so 0x4e000290 (our name)
+0x0016000c	alc_dummy_0c	table libalc.so 0x4e000088 (our name)
+0x0016000d	alc_memcpy	table libalc.so 0x4e0002d0 (our name)
+0x0016000e	alc_memset	table libalc.so 0x4e0002d8 (our name)
+0x0016000f	alc_hexdump	table libalc.so 0x4e0002e0 (our name)
+0x00160010	alc_msleep	table libalc.so 0x4e000398 (our name)
+0x00160011	alc_printf	table libalc.so 0x4e000038 (our name)
+0x00170000	fusion_set_effect	table fusion.so 0x48000974
+0x00170001	fusion_set_first_frame	table fusion.so 0x48000a20
+0x00170002	fusion_set_last_frame	table fusion.so 0x48000b18
+0x00170003	fusion_display	table fusion.so 0x48000e24
+0x00170004	fusion_set_config	table fusion.so 0x48001f8c
+0x00170005	fusion_get_config	table fusion.so 0x480020f8
+0x00170006	fusion_update_config	table fusion.so 0x4800237c
 0x00180000	mmm_id_open	stub name, 5 vote(s)
 0x00180001	mmm_id_cmd	stub name, 5 vote(s)
 0x00180002	mmm_id_close	stub name, 5 vote(s)
+0x001a0000	mfp_request_gpio	table mfp.ko 0xcb8025f8 (our name)
+0x001a0001	mfp_free_gpio	table mfp.ko 0xcb8026f4 (our name)
 0x001a0002	multip_get_pinowner	stub name, 6 vote(s)
 0x001a0003	multip_release_pinowner	stub name, 6 vote(s)
 0x001a0004	enable_module_clk	stub name, 6 vote(s)
 0x001a0005	disable_module_clk	stub name, 6 vote(s)
+0x001a0006	mfp_module_reset	table mfp.ko 0xcb8029b8 (our name)
+0x001a0007	mfp_set_vbus_switch	table mfp.ko 0xcb800a50 (our name)
+0x001a0008	mfp_set_otg_en	table mfp.ko 0xcb800748 (our name)
 0x001a0009	get_gpio	stub name, 7 vote(s)
+0x001a000a	mfp_api_stub	table mfp.ko 0xcb802234 (our name)
+0x001a012b	mfp_init	table mfp.ko 0xcb802dd8 (our name)
+0x001a0134	mfp_exit	table mfp.ko 0xcb802e10 (our name)
 0x001b0000	id_ipp_open	stub name, 5 vote(s)
 0x001b0001	id_ipp_cmd	stub name, 5 vote(s)
 0x001b0002	id_ipp_close	stub name, 5 vote(s)

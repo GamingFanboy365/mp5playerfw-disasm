@@ -28,7 +28,8 @@ How sure each statement is:
 
 **Confirmed** order, with the log message each step prints on failure:
 
-1. **Video memory:** `insmod vram.ko` ("insmod vram.ko fail").
+1. **`vram.ko`:** `insmod vram.ko` ("insmod vram.ko fail"). Despite the name, this is a NAND-backed
+   store for firmware-info and DRM records, not video memory (see [`ff_fw_drivers_av.md`](ff_fw_drivers_av.md)).
 2. **Clocks and power:** looks up kernel functions by name with `kernel_sym` and calls
    them:
    - `set_fwinfo` / `get_fwinfo`;
