@@ -41,7 +41,7 @@ upgrade database.
 | 10 | `fb.bin` | `welcome.bin` |
 | 12 | `shutoff.bin` | MBREC and BREC |
 | 13 | `key.bin` | BREC |
-| 14 | `TEST16.BIN` (16-pixel bitmap font) | `welcome.bin`, `upg_lcd.bin` |
+| 14 | `TEST16.BIN` (16-pixel ASCII font, [decoded below](#the-boot-font-test16bin-type-14)) | `welcome.bin`, `upg_lcd.bin` |
 | 22 | `mfp.bin` | not found yet |
 | 28 | `rr_nfin.bin` (NAND read-retry table, only added when the NAND needs it) | BREC (`load NAND_RR_INDEX`) |
 
@@ -312,6 +312,41 @@ traced; **likely** mode 1 is the log only, and 0 and 2 add the debugger.
 
 The kernel then loads the rest of the `*.ko` modules and `init.exe` (`0x79000000`) from
 the system area. More on the kernel itself is in [`ff_fw.md`](ff_fw.md#kernel-syscfgsys).
+
+## The boot font: `TEST16.BIN` (type 14)
+
+Decoded from the text-drawing code in `upg_lcd.bin` (`0xC05002C4`) and `welcome.bin`
+(`0xC0220090`). Tool: `tools/boot_font.py` (dump, glyph sheet, sample text).
+
+| Item | Value |
+|---|---|
+| Size | 4,224 bytes = 128 records of 33 bytes |
+| Index | the character code: record *n* is at offset `n × 33` |
+| Character set | ASCII. Glyphs exist for the 95 printable codes `0x20`–`0x7E`; codes 0–31 and `0x7F` are empty |
+| Record | 32 bitmap bytes, then **1 width byte** (byte 32). The width is also the advance; there is no extra spacing |
+| Bitmap | rows of `ceil(width / 8)` bytes, most significant bit = leftmost pixel; only `width` bits of each row are used |
+| Height | 16 rows. Glyphs up to 8 pixels wide use 1 byte per row, so their last 16 bytes are padding (all zero in this file); wider glyphs use 2 bytes per row |
+| Widths | 2–14 pixels (proportional): `i` and `l` are 2, digits 8, `W` and `%` 14 |
+| Drawing | set bits become `0xFFFF` (white) in the RGB565 frame buffer, which is cleared to black first |
+
+**`upg_lcd.bin`** (the card upgrader's display) sets the font parameters to
+`{record size 33, height 16}` (`0xC05008A8`–`0xC05008C0`), which matches the file. It
+adds up the widths of a line and centres it. Its strings are "upgrade:000%
+waiting......", "upgrade:000%  ok!" (the digits are filled in at run time) and "update
+err ".
+
+**`welcome.bin`** (the boot display) sets `{record size 129, height 32}`
+(`0xC022007C`), the layout of a 32×32-pixel font with 4 bytes per row. That doesn't
+match `TEST16.BIN`. With a 129-byte stride, only codes 0–31 (all blank) fall inside the
+4,224-byte file. **Likely:** `welcome.bin` was built for a 32-pixel font, and on this
+device any text it draws (BREC's "err_no = 0x........" message) comes out as garbage
+or nothing. This hasn't been tested on hardware.
+
+Images: `wiki/ATJ2279B_ff_TEST16_glyphs.png` (all 95 glyphs, labelled with code and
+width) and `wiki/ATJ2279B_ff_TEST16_sample.png` (the upgrader's strings as
+`upg_lcd.bin` would draw them, plus an `err_no` line rendered correctly).
+
+Source for the ASCII range: [Wikibooks ASCII table](https://en.wikibooks.org/wiki/Template:ASCII-table).
 
 ## Not traced yet
 

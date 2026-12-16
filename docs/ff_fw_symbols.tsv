@@ -324,6 +324,12 @@ address	name	kind	module	source
 0xc004f254	OSFlagTbl	data	syscfg.sys	kernel export table 0xc0047c58
 0xc004f85c	OSEventTbl	data	syscfg.sys	kernel export table 0xc0047c58
 0xc0050a04	OSTCBPrioTbl	data	syscfg.sys	kernel export table 0xc0047c58
+0xc022007c	welcome_font_params	func	welcome.bin	manual: sets font params {129, 32} at 0xc02212f8
+0xc0220090	welcome_draw_text	func	welcome.bin	manual: draws a string with the type-14 font (record size and height from 0xc02212f8)
+0xc0220ea8	welcome_font_ptr	data	welcome.bin	manual: TEST16.BIN buffer (load_boot_file type 14)
+0xc02212f8	welcome_font_info	data	welcome.bin	manual: {record size, height}
+0xc050104c	upg_font_ptr	data	upg_lcd.bin	manual: TEST16.BIN buffer (load_boot_file type 14)
+0xc050108c	upg_font_info	data	upg_lcd.bin	manual: {record size 33, height 16}, set at 0xc05008a8
 0xc0d00028	_wait_tcb	func	key.bin	string: __func__ next to i2c_comm.c
 0xc0d00140	i2c_start	func	key.bin	manual: first call of each I2C transfer ("start err")
 0xc0d001e0	i2c_stop	func	key.bin	string: __func__

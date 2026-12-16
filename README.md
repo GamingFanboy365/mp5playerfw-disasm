@@ -34,7 +34,8 @@ identified by its SHA-256 in its notes page under `docs/`.
 | List unused and leftover content | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
 | Identify the emulator cores | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). 8 of 9 cores identified; the Mega Drive core's CPU (Musashi 3.3) and FM chip (MAME `fm.c`) are known, the rest isn't |
 | Decode the encrypted-game scheme and key files | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
-| Count the arcade sets in `libsg1-3.so` | ⬜ To do |
+| Count the arcade sets | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
+| Decode the boot font (`TEST16.BIN`) | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |
 
 Legend: ✅ done · ⏳ in progress · ⬜ to do
 
@@ -61,6 +62,8 @@ They use plain MediaWiki markup only. The 15 images they link are in `wiki/` nex
 | `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
 | `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
 | `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game headers |
+| `tools/arcade_sets.py` | List the arcade sets in `libsg1-3.so` from their built-in ROM database |
+| `tools/boot_font.py` | Dump and render the `TEST16.BIN` boot font (glyph sheet, sample text) |
 
 ## Pipeline
 

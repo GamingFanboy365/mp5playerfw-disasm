@@ -116,8 +116,9 @@ text, and the file it actually loads is `libemub1.so`, which ships (see [`ff_fw_
 
 This list used to say no code refers to `TEST16.BIN`. That was wrong. It's boot file type 14, and
 `welcome.bin` and `upg_lcd.bin` load it by type number, not by name, through BREC's loader. It's the
-16-pixel bitmap font for the boot screen (see [`ff_fw_boot.md`](ff_fw_boot.md)). Its glyph layout still
-isn't decoded.
+16-pixel ASCII font, decoded in [`ff_fw_boot.md`](ff_fw_boot.md#the-boot-font-test16bin-type-14). Only
+the card upgrader draws with it correctly: `welcome.bin` is set up for a 32-pixel font, so its error
+text **likely** never displays properly (half-used, rather than unused).
 
 ### `1234.txt`: Confirmed unreferenced
 

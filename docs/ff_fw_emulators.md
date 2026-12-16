@@ -29,8 +29,7 @@ How sure each line is:
 as `swfdec_lossless_decompress` and `swfdec_rotate_screen`), which is LGPL. It holds the same game-encryption magic
 as the cores (see below).
 
-I haven't counted the arcade sets exactly. That needs the ROM tables parsed, not just
-their strings.
+The arcade sets are counted [below](#arcade-sets-libsg1-3so).
 
 ### Licence note
 
@@ -73,6 +72,39 @@ the same MAME code, so this can't tell the two apart.
 - **The Z80 and the PSG.** There is no Z80 cycle table in either of the two usual
   layouts (MAME `z80.c`, Marat Fayzullin's or CZ80's), so its Z80 core is unknown. The
   SN76489 has no tables to match.
+
+## Arcade sets (`libsg1-3.so`)
+
+Each NJEMU core carries its own copy of NJEMU's ROM database (`rominfo.cps1`,
+`rominfo.mvs`, `rominfo.cps2`), stored in the binary as text with one
+`FILENAME( set, parent, … )` line per set. The core builds the path
+`%srominfo.<core>` but then reads the copy inside the binary line by line.
+**Likely:** a `rominfo` file on the memory card isn't needed. The full list, with the
+title each set has in the binary, is in [`ff_fw_arcade_sets.tsv`](ff_fw_arcade_sets.tsv).
+Regenerate it with `tools/arcade_sets.py <folder with libsg1-3.so>`.
+
+| Core | System | Sets | Parents | Clones | Notes |
+|---|---|---|---|---|---|
+| `libsg1.so` | CPS1 | 137 | 31 | 106 | 23 sets have no title string, mostly bootleg and hack sets (`wofb`, `dinoh`, `sf2m8`, `knightsb` …) |
+| `libsg2.so` | Neo Geo MVS | 255 | 171 | 84 | 10 homebrew, demo or utility sets (`syscheck`, `neo2500`, `ngem2k`, `cnbe` …) |
+| `libsg3.so` | CPS2 | 220 | 39 | 181 | 20 "Phoenix Edition" sets |
+| **Total** | | **612** | **241** | **371** | |
+
+How sure each line is:
+- **Confirmed:** the counts. They come from the `FILENAME` lines; every set name appears
+  once per core.
+- **Confirmed:** "Phoenix Edition" is in the titles of those 20 CPS2 sets. These are
+  decrypted bootleg sets, made so that a CPS2 board whose battery has died can still
+  run the game.
+- **Confirmed:** the homebrew and demo labels. They're checked against a published Neo
+  Geo set list, or the set's own title in the binary says "PD" or "prototype".
+- **Unknown:** which sets actually run. A set listed in `rominfo` still needs the
+  ROMs, and NJEMU's encrypted sets need converted cache files (see the cores table
+  above). The emulator front end also reads a menu list from
+  `/mnt/diska/sg_list/sg1_list.txt` (`sg2_list.txt`, `sg3_list.txt`), which isn't in
+  the firmware, so the games the device actually offers can't be read from this file.
+- **Unknown:** why 46 sets (23 CPS1, 23 MVS) have no title string. Their titles may be
+  stored in a form the script doesn't find.
 
 ## `libemub1-3.so`: memory placeholders
 
@@ -212,3 +244,8 @@ its checksum.
 - MAME `fm.cpp` (YM2612 tables, licence header): <https://github.com/mamedev/mame/blob/mame0200/src/devices/sound/fm.cpp>
 - Genesis Plus GX `ym2612.c`: <https://github.com/ekeeke/Genesis-Plus-GX/blob/master/core/sound/ym2612.c>
 - DGen/SDL: <https://github.com/jckarter/dgen-sdl>
+- NJEMU CPS2 converter docs (`rominfo.cps2` is the set database): <https://fjtrujy.github.io/NJEMU/doc_cps2.html>
+- NJEMU PSP: <https://www.gamebrew.org/wiki/NJEMU_PSP>
+- Phoenix sets (decrypted CPS2 ROMs): <https://misterfpga.org/viewtopic.php?p=36928>
+- MAME CPS2 encryption credits (`cps2crypt.cpp`): <https://git.redump.net/hbmame/plain/src/mame/machine/cps2crypt.cpp>
+- Neo Geo homebrew set names: <https://retropie.org.uk/forum/post/137433>

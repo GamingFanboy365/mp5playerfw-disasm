@@ -142,8 +142,10 @@ If the chip never answers, the device goes into USB recovery mode instead of boo
 The key names come from the key driver's debug info (<code>key_val_e</code>). Full tables are in <code>docs/ff_fw_keys.md</code>.
 
 === Boot font ===
-[[File:ATJ2279B_ff_TEST16_bitmap.png|thumb|right|Raw view of the TEST16.BIN bitmap data (glyph layout not decoded yet).]]
-<code>TEST16.BIN</code> (boot file type 14) is a 16-pixel bitmap font. It holds ASCII symbols, Latin letters and half-width katakana. The boot display driver (<code>welcome.bin</code>) and the upgrader's display driver (<code>upg_lcd.bin</code>) load it.
+<code>TEST16.BIN</code> is a 16-pixel proportional ASCII font: 128 records of 33 bytes (a 32-byte bitmap, then a width byte), with glyphs for the 95 printable characters. The memory-card upgrader's display driver (<code>upg_lcd.bin</code>) uses it for its "upgrade:000%" progress text. The boot display driver (<code>welcome.bin</code>) is set up for a 32-pixel font instead, so its error text probably doesn't display properly with this file.
+
+[[File:ATJ2279B_ff_TEST16_glyphs.png|frame|none|All 95 glyphs, labelled with code and width]]
+[[File:ATJ2279B_ff_TEST16_sample.png|frame|none|The upgrader's messages drawn the way <code>upg_lcd.bin</code> draws them]]
 <div style="clear:both;"></div>
 
 == Kernel ==
