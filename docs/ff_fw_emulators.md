@@ -20,7 +20,7 @@ How sure each line is:
 | `libg1.so` (898 KB) | Game Boy Advance | **gpSP**. Confirmed | `Failed to load gamepak %s, exiting.` (gpSP `main.c`), `cpu_threaded.c`; needs the 16 KB `/mnt/sdisk/g1_bios.dat`; cache files `/mnt/disk0/{bios,ram,rom}_cache.bin` | GPL v2+ |
 | `libgb1.so` (188 KB) | Game Boy / Game Boy Color | **gnuboy**. Confirmed | Shipped **with full DWARF and a symbol table**. Its source files are gnuboy's (`cpu.c hw.c lcd.c lcdc.c loader.c mem.c refresh.c sound.c keytable.c rccmds.c rckeys.c emu.c fastmem.c`), plus `hw.ilines` | GPL |
 | `libf1.so` (130 KB) | NES / Famicom | **FakeNES**. Likely | `unsupported mapper?` beside `mmc_init`, `Konami VRC6 + ExSound`; the vendor wrapper is `nes_interface.c` | FakeNES: zlib/libpng-style |
-| `libm1.so` (1.1 MB) | Mega Drive / Genesis | **Not identified** | `core/md.c`, `common/romload.c`, `YM2612_STATUS_V1`, `gen_leafname`, `mdinterface.c` | n/a |
+| `libm1.so` (1.1 MB) | Mega Drive / Genesis | **Partly identified:** the 68000 CPU is **Musashi 3.3** and the FM sound chip is **MAME's `fm.c`** YM2612. Both confirmed. The emulator around them isn't matched to a public project | see [below](#libm1so-mega-drive) | Musashi 3.3: **non-commercial**. MAME `fm.c`: GPL-2.0+ in current MAME |
 | `libsg1.so` (858 KB) | CPS1 arcade | **NJEMU** (CPS1PSP). Likely | `rominfo.cps1`, `<game>_cache/` with `cache_info`/`crom`/`srom`/`vrom`; FBA-style ROM tables; `/mnt/diska/sg_list/sg1_list.txt`. Sets include `forgottn`, `ghouls`, `strider`, `ffight`, `1941` | unclear |
 | `libsg2.so` (1.07 MB) | Neo Geo MVS | **NJEMU** (MVSPSP). Likely | `rominfo.mvs`, the same cache layout; uses `mv1_bios.dat`. Sets include `kof95`–`kof98`, `samsho3` | unclear |
 | `libsg3.so` (798 KB) | CPS2 arcade | **NJEMU** (CPS2PSP). Likely | `rominfo.cps2`; built-in zlib 1.2.3 deflate and unzip 0.15. Sets include `ssf2` variants, `vsav`, `vsav2` | unclear |
@@ -36,6 +36,43 @@ their strings.
 
 The firmware ships with no source code and no licence text. gnuboy, gpSP, PCSX and
 P.E.Op.S. are GPL, and swfdec is LGPL. Snes9x's licence forbids commercial use outright.
+
+## `libm1.so` (Mega Drive)
+
+The library is stripped and has only about 30 readable strings, so this is built from
+two fingerprints.
+
+**68000 CPU: Musashi 3.3. Confirmed.**
+- The CPU-name table reads `M68000`, `M68010`, `M68EC020Invalid CPU`, `M68020`. The
+  joined string comes from a missing comma after `"M68EC020"` in Musashi's
+  `m68ki_cpu_names`. The comma is missing in 3.3 and 3.4, and was fixed upstream in
+  2021. Musashi 3.32 as copied into FinalBurn Alpha has the comma.
+- Next to it is the list `CPU_TYPE`, `D0`–`D7`, `A0`–`A7`, `PPC`, `PC`, `USP`, `ISP`,
+  `MSP`, `VBR`, `SFC`, `DFC`, `CACR`, `CAAR`, `SR`, `INT_LEVEL`, `INT_CYCLES`,
+  `STOPPED`, `HALTED`, `PREF_ADDR`, `PREF_DATA`. That is exactly the order of the
+  `save_value()` calls in Musashi 3.3's `m68k_save_context()` (released 2001-01-29).
+  Musashi 3.4 (2002) dropped that function for MAME's state-save calls, which have no
+  `CPU_TYPE` or `D0` names.
+- The code is 910 KB, which fits Musashi's generated table of opcode handlers.
+- Musashi 3.3's licence: "This code may be freely used for non-commercial purposes …
+  All other licensing terms must be negotiated with the author". Musashi became MIT
+  only in 2013, from version 3.4 on.
+
+**YM2612 FM sound: MAME `fm.c`. Confirmed.** Four of its constant tables are in the
+binary byte for byte: `eg_inc` (152 bytes, at file offset `0xDD9FC`), `eg_rate_shift`
+(128 bytes), `dt_tab` (128 bytes) and `opn_fktable` (16 bytes). The save-state tag
+`YM2612_STATUS_V1` is next to the Musashi names. Genesis Plus's `ym2612.c` comes from
+the same MAME code, so this can't tell the two apart.
+
+**Not identified:**
+- **The emulator itself.** Its source names are `core/md.c` (`mdLoadRom`, `mdReset`,
+  `mdSaveState`, `mdLoadState`, `mdFreeRom`), `mdinterface.c` (the Actions wrapper) and
+  `common/romload.c` (the encrypted-ROM loader, which no other core has). A web search
+  for these names together with `gen_leafname` and `YM2612_STATUS_V1` found nothing.
+  It isn't DGen/SDL, which uses an older Musashi (2.0a) and C++ files.
+- **The Z80 and the PSG.** There is no Z80 cycle table in either of the two usual
+  layouts (MAME `z80.c`, Marat Fayzullin's or CZ80's), so its Z80 core is unknown. The
+  SN76489 has no tables to match.
 
 ## `libemub1-3.so`: memory placeholders
 
@@ -171,3 +208,7 @@ its checksum.
 - NJEMU: <https://github.com/phoe-nix/NJEMU>, <https://fjtrujy.github.io/NJEMU/doc_mvs.html>, <https://gamebrew.org/wiki/NJEMU_PSP>
 - swfdec: <https://en.wikipedia.org/wiki/Swfdec>, <https://wiki.freedesktop.org/swfdec/Developers>
 - RC4 and its test vectors: <https://en.wikipedia.org/wiki/RC4>
+- Musashi: <https://github.com/kstenerud/Musashi> (3.4 import and the 2021 cpu-name fix, commit `0d5b364`); Musashi 3.3 source: <https://github.com/vinriviere/68kemu/tree/master/musashi>; Musashi 3.32 in FinalBurn Alpha: <https://github.com/libretro/fbalpha/blob/master/src/cpu/m68k/m68kcpu.c>
+- MAME `fm.cpp` (YM2612 tables, licence header): <https://github.com/mamedev/mame/blob/mame0200/src/devices/sound/fm.cpp>
+- Genesis Plus GX `ym2612.c`: <https://github.com/ekeeke/Genesis-Plus-GX/blob/master/core/sound/ym2612.c>
+- DGen/SDL: <https://github.com/jckarter/dgen-sdl>

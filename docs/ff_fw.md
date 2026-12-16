@@ -119,7 +119,7 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
   - `libg1.so`: GBA, gpSP; needs `g1_bios.dat`
   - `libgb1.so`: GB/GBC, gnuboy
   - `libf1.so`: NES, FakeNES
-  - `libm1.so`: Mega Drive, not identified
+  - `libm1.so`: Mega Drive. 68000 CPU is Musashi 3.3, YM2612 is MAME `fm.c`; the rest isn't identified
   - `libsg1-3.so`: CPS1, Neo Geo MVS (with `mv1_bios.dat`) and CPS2, from NJEMU
 
   The `key_*.txt` files are **decryption key files** for encrypted games, not button

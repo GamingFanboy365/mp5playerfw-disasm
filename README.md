@@ -32,7 +32,7 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |
 | List unused and leftover content | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
-| Identify the emulator cores | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). 8 of 9 cores identified; Mega Drive core still unknown |
+| Identify the emulator cores | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). 8 of 9 cores identified; the Mega Drive core's CPU (Musashi 3.3) and FM chip (MAME `fm.c`) are known, the rest isn't |
 | Decode the encrypted-game scheme and key files | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
 | Count the arcade sets in `libsg1-3.so` | ⬜ To do |
 
@@ -76,3 +76,20 @@ tools/disasm_elf.sh out/FWIM disasm/             # needs binutils-mipsel-linux-g
 
 - Rockbox `atjboottool` (FWU/AFI/FW decryption and unpacking):
   https://github.com/Rockbox/rockbox/tree/master/utils/atj2137/atjboottool
+
+## Licence
+
+The repository is released under **CC0 1.0** (see [`LICENSE`](LICENSE)). That covers
+our own work: the notes in `docs/`, the scripts in `tools/`, and the text of the wiki
+articles.
+
+CC0 can't cover what we don't own:
+- **Vendor material:** the images in `wiki/` are decoded from the firmware, and the
+  listings in `disasm/` are disassembled from the vendor's code. Both remain the
+  property of their copyright holders and are here for research and documentation.
+- **Third-party projects** named in the notes (Musashi, MAME, Snes9x, gpSP, gnuboy,
+  PCSX, P.E.Op.S., NJEMU, FakeNES, swfdec, Rockbox and others) keep their own licences.
+  No source code from them is copied into this repository; the notes cite them as
+  evidence only.
+- The firmware files themselves, and the console BIOS files inside them, are never
+  committed (see `.gitignore`).

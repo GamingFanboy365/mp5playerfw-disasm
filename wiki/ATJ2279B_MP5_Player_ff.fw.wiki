@@ -74,7 +74,7 @@ Each emulator core is a shared library that registers in syscall slot 8 when loa
 |-
 | <code>libf1.so</code> || NES / Famicom || FakeNES (likely)
 |-
-| <code>libm1.so</code> || Mega Drive / Genesis || not identified
+| <code>libm1.so</code> || Mega Drive / Genesis || unknown emulator, using the Musashi 3.3 68000 core and MAME's YM2612 sound code
 |-
 | <code>libsg1.so</code> || CPS1 arcade || NJEMU (CPS1PSP)
 |-
