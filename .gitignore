@@ -14,3 +14,4 @@ firmware/
 *.sys
 # full disassembly is ~117 MB; regenerate with tools/disasm_elf.sh
 !disasm/**/*.S
+__pycache__/
