@@ -76,6 +76,8 @@ address	name	kind	module	source
 0xc0009c80	r4k_dma_cache_wback_inv	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0009e80	cal_checksum	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0009f54	check_checksum_magic	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000a3b0	system_codecheck	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
+0xc000a584	load_codecheck	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000af58	sprintf	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000afac	strswab	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b000	simple_strtoul	func	syscfg.sys	kernel export table 0xc0047c58
@@ -87,20 +89,27 @@ address	name	kind	module	source
 0xc000b21c	is_stub_installed	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b228	install_stub	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b234	set_run_mode	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b240	get_ddr_prio	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
+0xc000b26c	set_ddr_prio	func	syscfg.sys	Confirmed: kernel API table MOD1 entry named by user-side syscall stubs (and set_ddr_prio by its __func__ string)
 0xc000b310	set_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b3cc	mod_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b45c	del_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b594	init_bucket_desc	func	syscfg.sys	printk: ../malloc.c:115
 0xc000b81c	sys_free_s	func	syscfg.sys	printk: ../malloc.c:347
+0xc000bb48	heap_node_err_print	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000bc10	inner_malloc	func	syscfg.sys	printk: ../malloc.c:474
 0xc000bf60	free	func	syscfg.sys	printk: ../malloc.c:693; confirmed by kernel export table 0xc0047c58
 0xc000c314	realloc	func	syscfg.sys	printk: ../malloc.c:831; confirmed by kernel export table 0xc0047c58
 0xc000c7b4	malloc	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000c8f4	sys_mem_allocate	func	syscfg.sys	printk: ../malloc.c:1866
+0xc000cae4	sys_mem_free	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
+0xc000cc18	sys_get_max_free	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
 0xc000cc24	check_module_id_diff	func	syscfg.sys	printk: ../page.c:234
+0xc000ccc8	relate_paddr_vaddr	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000ce04	paddr_to_vaddr	func	syscfg.sys	printk: :310
 0xc000cedc	addr_to_module_id	func	syscfg.sys	printk: ../page.c:702
 0xc000cf48	paddr_to_pte	func	syscfg.sys	printk: :392
+0xc000d2c8	free_pages	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000d3f0	free_map_page	func	syscfg.sys	printk: :532
 0xc000d6bc	move_page	func	syscfg.sys	printk: :444
 0xc000da4c	unload_module	func	syscfg.sys	printk: ../page.c:933
@@ -115,6 +124,7 @@ address	name	kind	module	source
 0xc000f348	rand	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000f3a8	add_malloc_node	func	syscfg.sys	printk: ../resource_monitor.c:121
 0xc000f644	add_free_node	func	syscfg.sys	printk: ../resource_monitor.c:192
+0xc000f898	inner_res_monitor	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000fab0	res_monitor	func	syscfg.sys	printk: ../resource_monitor.c:326
 0xc000fc8c	reset_baudrate	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000fe78	serial_getc	func	syscfg.sys	kernel export table 0xc0047c58
@@ -141,14 +151,24 @@ address	name	kind	module	source
 0xc0012454	flush_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012490	put_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012500	get_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00126a4	OSIntExit	func	syscfg.sys	Confirmed: uC/OS-II; OSRunning check, OSIntNesting--, OSLockNesting check, OSUnMapTbl lookup
 0xc00127c8	OSSchedLock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012820	OSTimeTick	func	syscfg.sys	Confirmed: uC/OS-II; OSTime++ then walks OSTCBList
+0xc0012950	OS_EventTaskRdy	func	syscfg.sys	Confirmed: uC/OS-II; OSUnMapTbl lookups on OSEventGrp/OSEventTbl, OSTCBPrioTbl[prio], clears status bits
+0xc0012a34	OS_EventTaskWait	func	syscfg.sys	Confirmed: uC/OS-II; sets OSTCBEventPtr, clears the ready bit, sets the event wait bits
+0xc0012ab8	OS_EventTO	func	syscfg.sys	Confirmed: uC/OS-II; clears the wait bits, OSTCBStat = 0, OSTCBEventPtr = 0
+0xc0012b14	OS_EventWaitListInit	func	syscfg.sys	Likely: uC/OS-II; clears OSEventGrp and OSEventTbl[]
 0xc0012b30	OS_Sched	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012c30	OSSchedUnlock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012cb4	OS_TCBInit	func	syscfg.sys	Confirmed: uC/OS-II; takes a TCB from OSTCBFreeList, computes prio >> 3 and prio & 7
 0xc0012e3c	OS_Getidfromprio	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012e68	OS_GetTaskID	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012e74	OSEventRealloc	func	syscfg.sys	printk: ../os/Os_core.c:1232
 0xc0012f94	OSFlagAccept	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0013154	OSFlagCreate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013218	OS_FlagBlock	func	syscfg.sys	Confirmed: uC/OS-II; OSTCBStat |= OS_STAT_FLAG (0x20), sets timeout and flag node, links it into the wait list
+0xc00132b8	OS_FlagUnlink	func	syscfg.sys	Likely: uC/OS-II; called by OS_FlagTaskRdy and OSTaskDel, as in the source
+0xc00132f8	OS_FlagTaskRdy	func	syscfg.sys	Confirmed: uC/OS-II; sets OSTCBFlagsRdy, clears OS_STAT_FLAG, readies the task, calls OS_FlagUnlink
 0xc0013378	OSFlagDel	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00134ec	OSFlagPend	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00137d8	OSFlagPost	func	syscfg.sys	kernel export table 0xc0047c58
@@ -161,6 +181,7 @@ address	name	kind	module	source
 0xc00141b8	OSQPost	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00142ec	OSQPostByPrio	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0014568	OSQPostISR	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0014690	change_sem_owner	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc0014afc	check_deadlock	func	syscfg.sys	printk: ../os/Os_sem.c:322
 0xc0014cec	OSSemAccept	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0014dc8	OSSemCreate	func	syscfg.sys	kernel export table 0xc0047c58
@@ -175,8 +196,11 @@ address	name	kind	module	source
 0xc0015e64	OSTaskDel	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00161f4	OSTaskDelReq	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00162a8	OSTaskResume	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00163a0	OSTaskStkChk	func	syscfg.sys	Confirmed: uC/OS-II; returns 42 (OS_ERR_PRIO_INVALID), zeroes OSFree/OSUsed of the result
 0xc00164a8	OSTaskSuspend	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00165d8	OSTaskQuery	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00166a4	OSTaskNameGet	func	syscfg.sys	Likely: uC/OS-II; returns 12 (OS_ERR_PNAME_NULL) for a null name; before OSTaskNameSet as in os_task.c
+0xc00167a8	OSTaskNameSet	func	syscfg.sys	Likely: uC/OS-II; returns 12 (OS_ERR_PNAME_NULL) for a null name
 0xc00168c0	OSTimeDly	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0016960	OSTimeDlyResume	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0016a44	OSTimeGet	func	syscfg.sys	kernel export table 0xc0047c58
@@ -188,6 +212,7 @@ address	name	kind	module	source
 0xc0017a44	sys_fsync	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0017b58	register_chrdev	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0017cdc	unregister_chrdev	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017ebc	add_partition	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc00180dc	sys_getcwd	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0018240	d_alloc	func	syscfg.sys	printk: ../vfs/dcache.c:174
 0xc001846c	get_rel_name	func	syscfg.sys	kernel export table 0xc0047c58
@@ -255,7 +280,13 @@ address	name	kind	module	source
 0xc001d230	sys_write	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001d2b0	set_load_from_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:56; confirmed by kernel export table 0xc0047c58
 0xc001d33c	set_image_path_name_of_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:107; confirmed by kernel export table 0xc0047c58
+0xc001d628	get_udisk_path_from_local_path	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc001d958	remote_io_remove	func	syscfg.sys	printk: ../vfs/remote_io.c:402
+0xc001da20	remote_io_mkdir	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc001dabc	remote_io_rmdir	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc001db4c	remote_io_stat	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc001dbe8	remote_io_statfs	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc001dc9c	remote_io_truncate	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc001e3a4	sdfs_get_sb	func	syscfg.sys	printk: ../vfs/sd_fs.c:882
 0xc001ea50	shm_fs_open	func	syscfg.sys	printk: ../vfs/shm.c:215
 0xc001ed74	shm_fs_remove	func	syscfg.sys	printk: ../vfs/shm.c:325
@@ -290,6 +321,7 @@ address	name	kind	module	source
 0xc00204ec	schedule_delayed_work	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0020504	flush_scheduled_work	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0020590	cancel_rearming_delayed_work	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00207d8	OSStartHighRdy	func	syscfg.sys	Likely: uC/OS-II port; tail-called by OSStart
 0xc0020b6c	os_cpu_save_sr	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from local_irq_save; manual)
 0xc0020b78	os_cpu_store_sr	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from local_irq_restore; manual)
 0xc0020bb0	CP0_vEnableIM	func	syscfg.sys	kernel export table 0xc0047c58
@@ -299,12 +331,74 @@ address	name	kind	module	source
 0xc00213c0	memset	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00215c8	act_uncompress	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0021688	act_uncompress2	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0022d68	inflateReset	func	syscfg.sys	Confirmed: zlib 1.2.3; sets dmax = 32768 and lencode = codes (offset 1328)
+0xc0022e38	inflateInit2_	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0022f54	inflateInit_	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0022f64	updatewindow	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00230e0	inflate	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0024930	inflateEnd	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00249a4	inflateSetDictionary	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0024b34	syncsearch	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0024bac	inflateSync	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0024d64	inflateCopy	func	syscfg.sys	Likely: zlib 1.2.3; allocates and memcpy()s state and window
+0xc0024edc	inflate_table	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0025460	uncompress	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0025664	zlibVersion	func	syscfg.sys	Confirmed: zlib 1.2.3; returns the string "1.2.3" at 0xc00442f8
+0xc0025670	zlibCompileFlags	func	syscfg.sys	Likely: zlib 1.2.3; returns a constant (0x01000055)
+0xc0025684	zError	func	syscfg.sys	Confirmed: zlib 1.2.3; returns z_errmsg[2 - err]
+0xc00256a4	zcalloc	func	syscfg.sys	Likely: zlib 1.2.3; kmalloc(items * size, 208)
+0xc00256b0	zcfree	func	syscfg.sys	Likely: zlib 1.2.3; tail-calls kfree
+0xc00256b8	adler32	func	syscfg.sys	Confirmed: zlib 1.2.3; divides by 65521 via reciprocal 0x80078071, NMAX 5552 loop
+0xc0025af4	crc32	func	syscfg.sys	Likely: zlib 1.2.3 crc32 (byte-table loop, no BYFOUR); called with adler32 by inflate
+0xc0025c6c	gf2_matrix_times	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0025c98	gf2_matrix_square	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0025cfc	crc32_combine	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0025e18	deflateEnd	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0025f70	deflateSetDictionary	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0026208	putShortMSB	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0026234	flush_pending	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00262fc	deflate	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0026de0	deflateParams	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0026f18	deflateReset	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc002708c	deflateInit2_	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00273d0	deflateInit_	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc002740c	deflateCopy	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00275f4	longest_match	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc00277e0	longest_match_fast	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0027900	fill_window	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0027b30	deflate_stored	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0027cf0	deflate_fast	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0028188	deflate_slow	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0028728	inflate_fast	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0028c48	bi_reverse	func	syscfg.sys	Likely: zlib 1.2.3 trees.c; 9-instruction bit-reverse loop
+0xc0028c6c	gen_codes	func	syscfg.sys	Likely: zlib 1.2.3 trees.c; calls bi_reverse
+0xc0028d64	init_block	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0028dc8	_tr_init	func	syscfg.sys	Likely: zlib 1.2.3 trees.c, with tr_static_init inlined (L_CODES+2=288, D_CODES=30; calls gen_codes, bi_reverse, init_block)
+0xc00291dc	pqdownheap	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc00292ec	build_tree	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc00297ec	scan_tree	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc002995c	send_tree	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc0029ef8	bi_flush	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0029f8c	_tr_align	func	syscfg.sys	Likely: zlib 1.2.3 trees.c; bi_buf/bi_valid (5816/5820) and bi_flush calls
+0xc002a244	compress_block	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc002a6b4	bi_windup	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc002a730	_tr_stored_block	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
+0xc002a888	_tr_flush_block	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc002aff4	compress2	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc002b0bc	compress	func	syscfg.sys	Likely: zlib 1.2.3; calls compress2. compressBound (>>12, >>14, +11) follows inside the same range
 0xc002eac0	stub_start	func	syscfg.sys	manual: stores mode, dispatches 1 -> 0xc00332a8, 2 -> 0xc00338ec, 3 -> 0xc0033578
 0xc002ec40	stub_config	func	syscfg.sys	manual: applies the stub settings word from boot_info+648
 0xc0040450	kernel_api_table_mod2	data	syscfg.sys	manual: registered as slot 1 (MOD 0x02)
 0xc0040998	kernel_api_table_mod1	data	syscfg.sys	manual: registered as slot 0 (MOD 0x01)
+0xc0040bb8	OSUnMapTbl	data	syscfg.sys	Confirmed: uC/OS-II table, starts 0,0,1,0,2,0,1,0
+0xc0040cb8	OSMapTbl	data	syscfg.sys	Confirmed: uC/OS-II table 1,2,4..128
 0xc0045660	mem_init	func	syscfg.sys	manual: hangs if run_mode == 11; reads the memory layout at boot_info+0x64
+0xc004631c	create_softirq_thread	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc0046570	OSStart	func	syscfg.sys	Confirmed: uC/OS-II; if !OSRunning, sets OSPrioHighRdy/OSPrioCur/OSTCBHighRdy/OSTCBCur and jumps to OSStartHighRdy
+0xc0046610	OSInit	func	syscfg.sys	Likely: uC/OS-II; zeroes OSTime, OSIntNesting, OSLockNesting, OSRunning and the 5-entry OSRdyTbl (OS_InitMisc/OS_InitRdyList inlined)
+0xc00467c0	blkdev_init	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc00468f0	sdfs_init	func	syscfg.sys	printk: ../vfs/sd_fs.c:1151
+0xc00469dc	shm_fs_init	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc0046a84	create_timer_thread_lo	func	syscfg.sys	printk: ../vfs/timer.c:347
 0xc00483f8	serial_print_enable	data	syscfg.sys	manual: cleared when init_param bit 1 is set
 0xc0048464	device_driver_header	data	syscfg.sys	kernel export table 0xc0047c58
@@ -321,7 +415,19 @@ address	name	kind	module	source
 0xc004e194	module	data	syscfg.sys	kernel export table 0xc0047c58
 0xc004f1bc	module_so	data	syscfg.sys	kernel export table 0xc0047c58
 0xc004f23c	resource_monitor	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f248	OSLockNesting	data	syscfg.sys	Confirmed: uC/OS-II, checked by OSIntExit
+0xc004f249	OSRunning	data	syscfg.sys	Confirmed: uC/OS-II, checked by OSStart/OSIntExit/OSTimeTick
+0xc004f250	OSPrioHighRdy	data	syscfg.sys	Confirmed: uC/OS-II, set by OSStart
 0xc004f254	OSFlagTbl	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f36c	OSPrioCur	data	syscfg.sys	Confirmed: uC/OS-II, set by OSStart
+0xc004f3f4	OSTCBList	data	syscfg.sys	Likely: uC/OS-II, walked by OSTimeTick
+0xc004f400	OSTCBFreeList	data	syscfg.sys	Confirmed: uC/OS-II, read by OS_TCBInit
+0xc004f5e8	OSTCBHighRdy	data	syscfg.sys	Confirmed: uC/OS-II, set by OSStart
+0xc004f5f0	OSRdyGrp	data	syscfg.sys	Confirmed: used as OSRdyGrp by OSIntExit/OSStart
+0xc004f5f4	OSRdyTbl	data	syscfg.sys	Confirmed: uC/OS-II ready table
+0xc004f651	OSIntNesting	data	syscfg.sys	Confirmed: uC/OS-II, decremented by OSIntExit
+0xc004f654	OSTCBCur	data	syscfg.sys	Confirmed: uC/OS-II
+0xc004f658	OSTime	data	syscfg.sys	Confirmed: uC/OS-II, incremented by OSTimeTick
 0xc004f85c	OSEventTbl	data	syscfg.sys	kernel export table 0xc0047c58
 0xc0050a04	OSTCBPrioTbl	data	syscfg.sys	kernel export table 0xc0047c58
 0xc022007c	welcome_font_params	func	welcome.bin	manual: sets font params {129, 32} at 0xc02212f8

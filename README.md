@@ -31,7 +31,7 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
 | Decode `storage.bin` (boot-time NAND driver and FTL) | 4 | 100% | ✅ Done: [`docs/ff_fw_storage.md`](docs/ff_fw_storage.md) (24 commands, 107 labels; chip tables are in the upgrade files) |
 | Disassemble the boot chain | 2 | 100% | ✅ Done: labelled listings in `disasm/ff_fw/` |
-| Annotate the kernel (`syscfg.sys`) | 15 | 35% | ⏳ In progress: 271 of about 774 functions named (293 symbols: 227 from its export table, 59 from printk strings) |
+| Annotate the kernel (`syscfg.sys`) | 15 | 38% | ⏳ In progress: 364 of about 950 functions named (export table, printk strings, 56 zlib 1.2.3 matches, µC/OS-II by reading) |
 | Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | 3 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |

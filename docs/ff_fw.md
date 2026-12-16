@@ -164,7 +164,7 @@ Listings with extra hand annotation:
 | `storage.bin` (boot-time NAND driver and FTL) | labelled listing, 107 labels; see [`ff_fw_storage.md`](ff_fw_storage.md) |
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
 | `key.bin` (boot key driver) | labelled listing, 28 symbols |
-| `syscfg.sys` (kernel) | labelled listing, 293 symbols (227 from the kernel export table at `0xC0047C58`) |
+| `syscfg.sys` (kernel) | labelled listing, 399 symbols (227 from the kernel export table at `0xC0047C58`, 56 zlib functions) |
 | `libc_sys.ko` (POSIX layer, syscall module `0x07`) | labelled listing, 173 symbols; see [`ff_fw_modules.md`](ff_fw_modules.md) |
 | `fs.ko` (FAT file system) | labelled listing, 31 symbols |
 | `sm.drv` (NAND driver and flash translation layer) | labelled listing, 62 symbols |
@@ -202,10 +202,50 @@ The full trace, with error codes, boot keys and the standby-resume path, is in
 ## Kernel (`syscfg.sys`)
 
 - **Base `0xC0000000`** (kseg2, mapped by the TLB). 2,945 of 3,405 `jal` targets land on function prologues.
-- Built without optimisation (frame pointer `s8` in every function), so it reads almost like C.
+- Mostly built with optimisation (GCC 3.4, delay slots filled, no frame pointer), including µC/OS-II and zlib. Only some of Actions' own files are built without it (frame pointer `s8`). An earlier version of these notes said the whole kernel was unoptimised; that was wrong.
+- About **950 functions**; **364 are named (38%)**. How they were named is under [Naming the kernel](#naming-more-kernel-functions).
 - Contains zlib 1.2.3 (`inflate`/`deflate`), an ELF module loader (`../binfmt_elf.c`: `parse_module`, `load_elf_binary`, demand paging in `handle_page_invalid`), an archive parser (`../act_tar.c`), a VFS (`../vfs/*.c`), a malloc, and a GDB stub (`../src/gdb_stub.c`).
 - Debug prints use `printk("<lvl>-%s,%d,%s--- …", __FILE__, __LINE__, __func__)`.
   `tools/printk_names.py` reads these to name **59 functions** automatically.
+
+### Naming more kernel functions
+
+**How many functions there are.** About **950**. There are 946 well-formed function starts: 774 `addiu sp,sp,-N` prologues, plus `jal` targets, API-table entries and function pointers. Each start is checked to follow a `jr ra`, an unconditional jump or padding. A few leaf functions without a stack frame sit inside other ranges, such as zlib's `zlibVersion` … `zcfree`, so the true number is slightly higher.
+
+**Corrections to earlier notes.**
+- **Optimisation:** most of the kernel is optimised: delay slots are filled and there's no frame pointer. That includes µC/OS-II and zlib. Only some of Actions' own files are built without optimisation (`s8` frame code at `0xc00014ac`, `0xc00025e8` …).
+- **Function order:** with GCC 3.4, `-O2` turns on unit-at-a-time compilation, which doesn't keep functions in source order. So address order isn't evidence here.
+
+**Methods**
+1. **zlib 1.2.3 by matching against a reference build.**
+   - **Reference:** zlib 1.2.3 was compiled for mipsel at `-O2` with GCC 12. Its sizes match the kernel's closely: `inflate` is 1,629 instructions against 1,556.
+   - **Scoring:** each function was compared on things that don't depend on the compiler: struct field offsets in loads and stores, constants, shift amounts and size. Pairs were assigned greedily one to one.
+   - **Checks:** the result was checked against the call graph, and two weak matches (`zError`, `compressBound`) were dropped. The remaining gaps were filled by reading the code:
+     - `adler32` divides by 65521 through the reciprocal `0x80078071`;
+     - `inflateReset` stores `dmax = 32768`;
+     - `zlibVersion` returns "1.2.3";
+     - `zError` indexes `z_errmsg[2 - err]`;
+     - `zcalloc`/`zcfree` call `kmalloc(…, 208)`/`kfree`.
+   - **Result:** 56 zlib functions.
+2. **µC/OS-II by reading the code.** This kernel's µC/OS is an older, modified version (an `OSEventTbl`-style wait list, `OSQPostByPrio`, `OSTaskCreateForLibC`). Matching against the current 2.93 release scored badly, and propagating along call order was unreliable. So each name below was confirmed by reading the function:
+   - `OS_EventTaskWait`, `OS_EventTaskRdy`, `OS_EventTO`, `OS_EventWaitListInit`, `OS_TCBInit`;
+   - `OS_FlagBlock`, `OS_FlagTaskRdy`, `OS_FlagUnlink`;
+   - `OSIntExit`, `OSTimeTick`, `OSStart`, `OSStartHighRdy`, `OSInit`;
+   - `OSTaskStkChk`, `OSTaskNameGet`, `OSTaskNameSet`.
+
+   Error codes 12 (`OS_ERR_PNAME_NULL`) and 42 (`OS_ERR_PRIO_INVALID`) match µC/OS-II's `ucos_ii.h`. The same code locates 14 µC/OS globals. `OSUnMapTbl` and `OSMapTbl` were checked against their standard contents. The others are `OSRdyGrp`, `OSRdyTbl`, `OSTCBCur`, `OSTCBList`, `OSTCBFreeList`, `OSTCBHighRdy`, `OSRunning`, `OSLockNesting`, `OSIntNesting`, `OSTime`, `OSPrioCur` and `OSPrioHighRdy`.
+3. **`__func__` strings.** 16 functions pass their own name to `printk` (`remote_io_mkdir`, `free_pages`, `add_partition`, `blkdev_init` …). The earlier printk pass missed them because they weren't in its function list.
+4. **Syscall stubs.** User-side stub symbols name five unnamed MOD1 API entries: `sys_mem_free`, `sys_get_max_free`, `system_codecheck`, `get_ddr_prio` and `set_ddr_prio`. The stubs call MOD1 `0x3c`/`0x3d` `malloc_dma`/`free_dma`. The kernel's export table calls the same functions `kmalloc`/`kfree`, and those names are kept.
+
+**Count:** 107 new symbols: 93 functions and 14 data. 67 are confirmed and 40 likely. Named kernel functions go from 271 to **364 of about 950 (38%)**.
+
+Sources:
+- zlib 1.2.3 source (tag `v1.2.3`): <https://github.com/madler/zlib/tree/v1.2.3>
+- µC/OS-II (Apache-2.0 release, used for names and error codes): <https://github.com/weston-embedded/uC-OS2>
+- GCC 3.4 changes (unit-at-a-time implied by `-O2`): <https://gcc.gnu.org/gcc-3.4/changes.html>
+- Function order with unit-at-a-time in GCC 3.4: <https://gcc.gnu.org/pipermail/gcc-help/2008-March/076414.html>
+
+No third-party source or compiled code was added to the repository. The reference builds stayed in the scratchpad.
 
 ### Exceptions
 

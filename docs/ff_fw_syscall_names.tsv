@@ -104,14 +104,14 @@ syscall	name	source
 0x0001006f	dlerror	table syscfg.sys 0xc001943c
 0x00010070	do_gettimeofday	table syscfg.sys 0xc00033a8
 0x00010072	sys_mem_allocate	table syscfg.sys 0xc000c8f4
-0x00010073	sys_mem_free	stub name, 10 vote(s)
-0x00010075	sys_get_max_free	stub name, 1 vote(s)
+0x00010073	sys_mem_free	table syscfg.sys 0xc000cae4
+0x00010075	sys_get_max_free	table syscfg.sys 0xc000cc18
 0x00010078	get_ic_version	table syscfg.sys 0xc000b1e8
 0x00010079	get_ic_type	table syscfg.sys 0xc000b1f4
 0x0001007a	get_sdram_cap	table syscfg.sys 0xc000b200
-0x0001007d	system_codecheck	stub name, 1 vote(s)
-0x00010080	get_ddr_prio	stub name, 2 vote(s)
-0x00010081	set_ddr_prio	stub name, 2 vote(s)
+0x0001007d	system_codecheck	table syscfg.sys 0xc000a3b0
+0x00010080	get_ddr_prio	table syscfg.sys 0xc000b240
+0x00010081	set_ddr_prio	table syscfg.sys 0xc000b26c
 0x00020000	os_cpu_save_sr	table syscfg.sys 0xc0020b6c
 0x00020001	os_cpu_store_sr	table syscfg.sys 0xc0020b78
 0x00020002	memcpy	table syscfg.sys 0xc00211c0

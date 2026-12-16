@@ -149,8 +149,7 @@ The key names come from the key driver's debug info (<code>key_val_e</code>). Fu
 <div style="clear:both;"></div>
 
 == Kernel ==
-The kernel is built without optimisation and logs with the source file, line and function name, so
-much of it can be named straight from its strings. It contains zlib 1.2.3, an ELF module loader with
+The kernel logs with the source file, line and function name, so much of it can be named straight from its strings. About 950 functions; 364 are named, 56 of them zlib 1.2.3 functions matched against a reference build. It contains zlib 1.2.3, an ELF module loader with
 demand paging, a VFS and a GDB stub.
 
 === System calls ===
