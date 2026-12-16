@@ -113,11 +113,17 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
 
 ### Notable contents
 
-- **Emulators:** `libsfc.so` (SNES), `libp1.so` (PlayStation, needs `SCPH1001.BIN`),
-  `libm1.so` (Mega Drive, `mdLoadRom`), `libgb1.so`, `libg1.so` with `g1_bios.dat`
-  (16 KB ARM code, likely GBA), `libsg1-3.so`, `libf1.so`, `mv1_bios.dat` (ZIP of
-  Neo Geo BIOS ROMs). There are key-map files for `ps`, `gba`, `sfc`, `cp1`, `nes`, `md` and `gb1`.
-  The BIOS files are copyrighted and are never committed.
+- **Emulators** (details in [`ff_fw_emulators.md`](ff_fw_emulators.md)):
+  - `libsfc.so`: SNES, Snes9x
+  - `libp1.so`: PlayStation, PCSX family + P.E.Op.S.; needs `SCPH1001.BIN`
+  - `libg1.so`: GBA, gpSP; needs `g1_bios.dat`
+  - `libgb1.so`: GB/GBC, gnuboy
+  - `libf1.so`: NES, FakeNES
+  - `libm1.so`: Mega Drive, not identified
+  - `libsg1-3.so`: CPS1, Neo Geo MVS (with `mv1_bios.dat`) and CPS2, from NJEMU
+
+  The `key_*.txt` files are **decryption key files** for encrypted games, not button
+  maps. The BIOS files are copyrighted and are never committed.
 - **Media:** audio decoders `ad*.so`, players `ap*.so`, encoders `ae*.so`, video
   demuxers `avd_*.so`, video decoders `vd_*.so` (H.264, RV, WMV, VP6, XviD), and the
   Hantro hardware video decoder driver `hantro.ko`.

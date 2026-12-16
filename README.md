@@ -30,7 +30,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |
 | List unused and leftover content | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
-| Look at the emulator cores (SNES, PS1, MD, GB/GBA, Neo Geo) | ⬜ To do |
+| Identify the emulator cores | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). 8 of 9 cores identified; Mega Drive core still unknown |
+| Decode the encrypted-game scheme and key files | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
+| Count the arcade sets in `libsg1-3.so` | ⬜ To do |
 
 Legend: ✅ done · ⏳ in progress · ⬜ to do
 
@@ -56,6 +58,7 @@ They use plain MediaWiki markup only. The 15 images they link are in `wiki/` nex
 | `tools/printk_names.py` | Name functions from `printk(file, line, __func__)` calls |
 | `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
 | `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
+| `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game headers |
 
 ## Pipeline
 

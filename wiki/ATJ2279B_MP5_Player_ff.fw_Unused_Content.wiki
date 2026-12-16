@@ -116,8 +116,6 @@ The code tries to load these, but they aren't in the firmware:
 | <code>udc4uvc.ko</code> || <code>camera.app</code> || USB webcam ("PC camera") mode
 |-
 | <code>tunnel.ko</code> || <code>usb.app</code> || unknown
-|-
-| <code>libemubuf.so</code> || <code>libg1.so</code> || emulator helper
 |}
 
 == Test data ==
@@ -128,8 +126,11 @@ After 64 zero bytes it holds a 1-bit bitmap font: ASCII symbols, Latin letters a
 <div style="clear:both;"></div>
 
 === 1234.txt ===
-A 64-byte file in the same encoded format as the eight identical <code>key_*.txt</code> button maps, with
-different contents. Nothing refers to it. It's probably a test key map.
+A 64-byte emulator decryption key file, in the same format as the eight identical <code>key_*.txt</code> files. Its checksum is valid.
+* '''Date:''' 2010 (the shipped ones are from 2012).
+* '''Device:''' tied to one device serial number; the shipped ones aren't.
+* '''Key:''' "1234567890123456" written as hex, which explains the file name.
+Nothing refers to it. It's probably a leftover test key.
 
 == Development leftovers ==
 === Build paths ===

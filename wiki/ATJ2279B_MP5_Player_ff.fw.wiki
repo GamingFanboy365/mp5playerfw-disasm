@@ -61,16 +61,38 @@ settings, the scripts the PC tool runs, and the original build paths and times o
 
 === Emulators ===
 Each emulator core is a shared library that registers in syscall slot 8 when loaded:
-* <code>libsfc.so</code>: Super NES / Super Famicom
-* <code>libp1.so</code>: PlayStation (uses <code>SCPH1001.BIN</code>)
-* <code>libm1.so</code>: Mega Drive / Genesis
-* <code>libgb1.so</code>, <code>libg1.so</code> (with the 16 KB ARM-code <code>g1_bios.dat</code>): Game Boy / Game Boy Advance (which is which is not confirmed yet)
-* <code>mv1_bios.dat</code>: a ZIP of Neo Geo BIOS ROMs, for the arcade core
-* <code>libsg1–3.so</code>, <code>libf1.so</code>: other cores, not yet identified
+{| class="wikitable"
+! File !! System !! Based on
+|-
+| <code>libsfc.so</code> || Super NES / Super Famicom || Snes9x (1.43-era port)
+|-
+| <code>libp1.so</code> || PlayStation (needs <code>SCPH1001.BIN</code>) || PCSX family, with the P.E.Op.S. sound driver
+|-
+| <code>libg1.so</code> || Game Boy Advance (needs <code>g1_bios.dat</code>) || gpSP
+|-
+| <code>libgb1.so</code> || Game Boy / Game Boy Color || gnuboy (shipped with full debug symbols)
+|-
+| <code>libf1.so</code> || NES / Famicom || FakeNES (likely)
+|-
+| <code>libm1.so</code> || Mega Drive / Genesis || not identified
+|-
+| <code>libsg1.so</code> || CPS1 arcade || NJEMU (CPS1PSP)
+|-
+| <code>libsg2.so</code> || Neo Geo MVS (with <code>mv1_bios.dat</code>) || NJEMU (MVSPSP)
+|-
+| <code>libsg3.so</code> || CPS2 arcade || NJEMU (CPS2PSP)
+|}
+The flash-game player <code>libmmmfp.so</code> is based on swfdec.
 
-Button maps are stored per system (<code>key_ps</code>, <code>key_gba</code>, <code>key_sfc</code>, <code>key_cp1</code>,
-<code>key_nes</code>, <code>key_md</code>, <code>key_gb1</code>). The 40 game entries in the live menu point to ROM files on the
-user's disk, which aren't part of the firmware.
+==== Encrypted games ====
+Every core can load encrypted ROMs. These have a 128-byte header that starts with the same 16-byte signature as the firmware file.
+* The ROM is encrypted with RC4.
+* Part of the header is encrypted with RC4 too.
+* The header is protected by a simple XOR-fold checksum.
+* Some header versions also need a 64-byte key file. The <code>key_*.txt</code> files (one per system, all identical) are these key files, not button maps.
+The full format is in <code>docs/ff_fw_emulators.md</code> in the repository.
+
+The 40 game entries in the live menu point to ROM files on the user's disk, which aren't part of the firmware.
 
 == Boot process ==
 {| class="wikitable"

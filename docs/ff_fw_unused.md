@@ -98,7 +98,9 @@ Nothing refers to the folder.
 | `decrypt.so` | `libminfo.so`, all `libmmm*.so` media engines | DRM decryption |
 | `tunnel.ko` | `usb.app` | unknown (named only in the USB app) |
 | `udc4uvc.ko` | `camera.app` ("udc4uvc.ko insmod err") | USB webcam (UVC) mode for the PC-camera entry |
-| `libemubuf.so` | `libg1.so` ("dlopen libemubuf.so") | buffer helper for one emulator core |
+
+An earlier list here also had `libemubuf.so`. That was wrong: the name only appears in `libg1.so`'s log
+text, and the file it actually loads is `libemub1.so`, which ships (see [`ff_fw_emulators.md`](ff_fw_emulators.md)).
 
 ### `TEST16.BIN` boot file: Confirmed
 
@@ -109,8 +111,14 @@ the exact glyph layout isn't decoded yet. File: `ATJ2279B_ff_TEST16_bitmap.png`.
 
 ### `1234.txt`: Confirmed unreferenced
 
-64 bytes in the same encoded format as the eight `key_*.txt` button-map files (which are identical
-to each other), but different contents. Nothing refers to it by name. Probably a test key map.
+A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files
+(which are identical to each other). Decoded with `tools/emu_keyfile.py`, its checksum is valid.
+- **Date:** 2010-11-03, against 2012-07-11 for the shipped ones.
+- **Device:** tied to one device serial (`DiskSN` `0xDA3F6E08`); the shipped ones use 0.
+- **Key:** the ASCII text "1234567890123456" written as hex, which explains the file name.
+
+Nothing refers to it by name. It's probably a leftover test key. See
+[`ff_fw_emulators.md`](ff_fw_emulators.md#key-files-struct-_keyfileformat-64-bytes).
 
 ## Development leftovers
 
