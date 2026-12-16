@@ -9,36 +9,38 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 90%** `██████████████████░░` (the plain average of the 26 steps below)
+**Overall: 69%** `██████████████░░░░░░`
 
-| Step | % | Status |
-|---|---|---|
-| Join the split upload (`ff.fwaa` + `ff.fwab` + `ff.fwac`) | 100% | ✅ Done |
-| Identify the container format | 100% | ✅ Done: Actions FWU, v3 |
-| Parse the outer header | 100% | ✅ Done: `tools/fwu_header.py` |
-| Check the payload (entropy, ECB, XOR) | 100% | ✅ Done: fully encrypted |
-| Decrypt the FWU payload | 100% | ✅ Done: Rockbox `atjboottool --fwu-decrypt` |
-| Unpack the inner container | 100% | ✅ Done: an SQLite DB with 224 files, `tools/afi_sqlite_extract.py` |
-| Identify the SoC model and CPU architecture | 100% | ✅ Done: ATJ2279B, MIPS32r2 little-endian |
-| Map module load addresses | 100% | ✅ Done: fixed-address ELFs, see notes |
-| Work out the call ABI between modules | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
-| Disassemble the ELF modules | 2% | ⏳ In progress: listings for 3 of 136 modules committed (`init.exe`, `libc_sys.ko`, `fs.ko`); `tools/disasm_elf.sh` can produce the rest |
-| Tie syscall module IDs to their exporting modules | 100% | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
-| Find load addresses of the raw boot binaries | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
-| Work out the boot chain (ROM → MBREC → BREC → kernel) | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
-| Decode `storage.bin` (boot-time NAND driver and FTL) | 100% | ✅ Done: [`docs/ff_fw_storage.md`](docs/ff_fw_storage.md) (24 commands, 107 labels; chip tables are in the upgrade files) |
-| Disassemble the boot chain | 100% | ✅ Done: labelled listings in `disasm/ff_fw/` |
-| Annotate the kernel (`syscfg.sys`) | 35% | ⏳ In progress: 271 of about 774 functions named (293 symbols: 227 from its export table, 59 from printk strings) |
-| Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
-| Decode the boot keys and button map (`key.bin`, `key.ko`) | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
-| Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
-| Decode picture formats (raw pictures and `.res`) | 100% | ✅ Done: `tools/actions_pic.py` |
-| Map the hidden disk `HideDsk.img` (apps, UI resources) | ~60% | ⏳ In progress: FAT32, 23 `.res` files decoded |
-| List unused and leftover content | ~50% | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
-| Identify the emulator cores | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
-| Decode the encrypted-game scheme and key files | ~90% | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
-| Count the arcade sets | 100% | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
-| Decode the boot font (`TEST16.BIN`) | 100% | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (94). Unweighted, the average would be 90%.
+
+| Step | Weight | % | Status |
+|---|---|---|---|
+| Join the split upload (`ff.fwaa` + `ff.fwab` + `ff.fwac`) | 1 | 100% | ✅ Done |
+| Identify the container format | 1 | 100% | ✅ Done: Actions FWU, v3 |
+| Parse the outer header | 1 | 100% | ✅ Done: `tools/fwu_header.py` |
+| Check the payload (entropy, ECB, XOR) | 1 | 100% | ✅ Done: fully encrypted |
+| Decrypt the FWU payload | 2 | 100% | ✅ Done: Rockbox `atjboottool --fwu-decrypt` |
+| Unpack the inner container | 2 | 100% | ✅ Done: an SQLite DB with 224 files, `tools/afi_sqlite_extract.py` |
+| Identify the SoC model and CPU architecture | 1 | 100% | ✅ Done: ATJ2279B, MIPS32r2 little-endian |
+| Map module load addresses | 1 | 100% | ✅ Done: fixed-address ELFs, see notes |
+| Work out the call ABI between modules | 2 | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
+| Disassemble the ELF modules | 15 | 2% | ⏳ In progress: listings for 3 of 136 modules committed (`init.exe`, `libc_sys.ko`, `fs.ko`); `tools/disasm_elf.sh` can produce the rest |
+| Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
+| Find load addresses of the raw boot binaries | 2 | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
+| Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
+| Decode `storage.bin` (boot-time NAND driver and FTL) | 4 | 100% | ✅ Done: [`docs/ff_fw_storage.md`](docs/ff_fw_storage.md) (24 commands, 107 labels; chip tables are in the upgrade files) |
+| Disassemble the boot chain | 2 | 100% | ✅ Done: labelled listings in `disasm/ff_fw/` |
+| Annotate the kernel (`syscfg.sys`) | 15 | 35% | ⏳ In progress: 271 of about 774 functions named (293 symbols: 227 from its export table, 59 from printk strings) |
+| Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | 3 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
+| Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
+| Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
+| Decode picture formats (raw pictures and `.res`) | 3 | 100% | ✅ Done: `tools/actions_pic.py` |
+| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~60% | ⏳ In progress: FAT32, 23 `.res` files decoded |
+| List unused and leftover content | 5 | ~50% | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
+| Identify the emulator cores | 5 | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
+| Decode the encrypted-game scheme and key files | 3 | ~90% | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
+| Count the arcade sets | 2 | 100% | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
+| Decode the boot font (`TEST16.BIN`) | 2 | 100% | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |
 
 Legend: ✅ done · ⏳ in progress · ⬜ to do. A percentage with `~` is an estimate; the others are counted (functions named, modules listed, files decoded).
 
