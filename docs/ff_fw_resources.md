@@ -132,6 +132,13 @@ What the hits mean depends on length, because a 32-bit hash has only 2³² value
   only accepted ones are `SRS_EQ1_RESGROUP` to `SRS_EQ7_RESGROUP` in `music.sty`: seven ids
   matching one series independently (the `_RESGROUP` suffix mixes each digit through 9 more steps),
   which chance would not produce. **Likely**.
+- **8 characters** (`--max 8`, 85 seconds, run once to check): every one of the 432 still-unnamed
+  ids got between 742 and 3,363 matches (median 827, against about 820 expected by chance), 485,209
+  in all. 257 of them are made only of vocabulary words plus digits, against about 270 expected by
+  chance (for example `PIC_XFN50376`, `REG_PXP_N_T7`, `PIC_TIT960_A`). A stricter test, middles
+  made only of words from names confirmed in the binaries and no digits, would expect about 0.004
+  chance hits; it found none. **No names accepted.** The run doesn't rule anything out: the real
+  name is probably among the ~827 matches for its id, but nothing tells which one.
 
 | Layout | Names found |
 |---|---|

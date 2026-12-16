@@ -7,7 +7,7 @@ undone (16777619 is odd, so it has an inverse mod 2^32), which allows a
 meet-in-the-middle search: for a name PREFIX + MIDDLE + SUFFIX with a MIDDLE of n
 characters, hash PREFIX + the first f characters forwards, unwind SUFFIX + the last
 n - f characters backwards from the target, and look for equal states. That finds
-every MIDDLE of up to --max characters (default 7) over A-Z, 0-9 and "_" without
+every MIDDLE of up to --max characters (default 7; 8 takes a few minutes) over A-Z, 0-9 and "_" without
 trying the 37^n strings one by one.
 
 A 32-bit hash has 2^32 values, so from about 6 characters on, random strings match
@@ -104,16 +104,20 @@ def search(prefix, suffix, targets, max_len):
             order = np.argsort(fs, kind="stable")
             fwd_cache[f] = (fs[order], order)
         fs, order = fwd_cache[f]
-        bs = backward(tarr, b) if b else tarr[:, None]
-        flat = bs.ravel()
-        lo = np.searchsorted(fs, flat, "left")
-        hi = np.searchsorted(fs, flat, "right")
-        for k in np.nonzero(hi > lo)[0]:
-            ti, bi = divmod(int(k), bs.shape[1])
-            for j in range(lo[k], hi[k]):
-                mid = decode(int(order[j]), f) + (decode(bi, b) if b else "")
-                if fnv0(prefix + mid + suffix) in targets:
-                    yield fnv0(prefix + mid + suffix), mid
+        # unwind the targets in chunks, so that n = 8 (37^4 states per target) fits in memory
+        chunk = max(1, (1 << 22) // 37 ** b)
+        for c0 in range(0, len(tarr), chunk):
+            bs = backward(tarr[c0:c0 + chunk], b) if b else tarr[c0:c0 + chunk, None]
+            flat = bs.ravel()
+            lo = np.searchsorted(fs, flat, "left")
+            hi = np.searchsorted(fs, flat, "right")
+            for k in np.nonzero(hi > lo)[0]:
+                bi = int(k) % bs.shape[1]
+                for j in range(lo[k], hi[k]):
+                    mid = decode(int(order[j]), f) + (decode(bi, b) if b else "")
+                    h = fnv0(prefix + mid + suffix)
+                    if h in targets:
+                        yield h, mid
 
 
 def main():
