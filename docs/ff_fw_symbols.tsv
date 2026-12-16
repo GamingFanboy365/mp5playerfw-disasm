@@ -2403,6 +2403,27 @@ address	name	kind	module	source
 0xc1814d04	sm_export_table	data	sm.drv	17 {addr, name} pairs, inserted into the kernel symbol table
 0xc1814d8c	flash_blk_driver	data	sm.drv	driver struct named "flash" (block device /dev/flasha)
 0xc1814de8	sm_module_desc	data	sm.drv	{image size, export table start, export table end, fn, ...} returned by sm_entry
+0xc280036c	register_callbacks_to_uoc	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28004a4	unregister_callbacks_from_uoc	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28005cc	otg_set_transceiver	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28006d0	otg_get_transceiver	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28015b4	enable_usb_interrupt	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28017f4	is_extern_irq	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc280187c	umonitor_open	func	umonitor.ko	Confirmed: fops +24
+0xc28018a8	umonitor_release	func	umonitor.ko	Confirmed: fops +28
+0xc280196c	umonitor_ioctl	func	umonitor.ko	Confirmed: fops +16; base 0x4800
+0xc280213c	otg_distinguish_charger	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc2802174	uhc_update_uoc_state	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28038d0	get_usb_connection	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc2803acc	enable_usb_detection	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc2803ccc	get_usb_port_mode	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc2803dc4	is_detection_running	func	umonitor.ko	Confirmed: __ksymtab export name
+0xc28072b8	umonitor_ioctl_table	data	umonitor.ko	Confirmed: 45-entry jump table for cmds 0x4800-0x482C
+0xc2807a7c	umonitor_init	func	umonitor.ko	Confirmed: module struct init pointer (+96)
+0xc2807d80	umonitor_exit	func	umonitor.ko	Confirmed: module struct exit pointer (+132)
+0xc2808008	uhost_pin_power_en	data	umonitor.ko	Confirmed: __ksymtab export name
+0xc2808014	uhost_pin_vbus_switch	data	umonitor.ko	Confirmed: __ksymtab export name
+0xc2808020	umonitor_fops	data	umonitor.ko	Confirmed: register_chrdev(0x0A,"UsbMonitor",...) argument
 0xc3080e00	brec_api_dispatch	func	brecf03.bin	manual: v1 = group<<4 | func; jumps through brec_api_table
 0xc3080e34	sysparam_read	func	brecf03.bin	manual: (offset, buf, len) from a cached 512-byte parameter sector
 0xc3080f4c	welcome_cmd	func	brecf03.bin	manual: calls welcome.bin's entry (boot display)
@@ -2712,3 +2733,159 @@ address	name	kind	module	source
 0xc3c0cda0	libc_sys_api_table	data	libc_sys.ko	api_install(6, table): syscall MOD 0x07; unused slots hold their own index
 0xc3c0da74	libc_sys_init	func	libc_sys.ko	ELF .init; registers the MOD 0x07 table
 0xc3c0dabc	libc_sys_exit	func	libc_sys.ko	ELF .fini
+0xc4405994	usb_gadget_register_driver	func	udc.ko	Confirmed: __ksymtab export name
+0xc4405c88	usb_gadget_unregister_driver	func	udc.ko	Confirmed: __ksymtab export name
+0xc4405de0	aotg_udc_ctrl	func	udc.ko	Confirmed: __ksymtab export name
+0xc4406700	fill_fifo_data	func	udc.ko	Confirmed: __ksymtab export name
+0xc44068ac	throw_array_fifo_data	func	udc.ko	Confirmed: __ksymtab export name
+0xc44074b8	udc_init	func	udc.ko	Confirmed: module struct init pointer (+96)
+0xc4407594	udc_exit	func	udc.ko	Confirmed: module struct exit pointer (+132)
+0xc4801c64	msc_enter_adfu	func	msc.ko	Confirmed: "MASS PRODUCT SWITCH TO ADFU"; writes 0x55AA55AA marker
+0xc4801d78	msc_wdt_reset	func	msc.ko	Confirmed: RTC_WDCTL reset sequence after OSSchedLock
+0xc4803044	msc_worker_task	func	msc.ko	Confirmed: OSTaskCreate entry in init
+0xc4804c0c	msc_ioctl	func	msc.ko	Confirmed: fops +16; cmds 0x4860-0x4866
+0xc480514c	msc_hidden_disk_cmd_unused	func	msc.ko	Likely: hidden_disk.c handler; no caller found
+0xc480616c	msc_ioctl_table	data	msc.ko	Confirmed: 7-entry jump table for 0x4860-0x4866
+0xc4806c44	msc_init	func	msc.ko	Confirmed: module struct init pointer (+96)
+0xc48070b8	msc_exit	func	msc.ko	Confirmed: module struct exit pointer (+132)
+0xc48080f0	msc_device_desc	data	msc.ko	Confirmed: USB device descriptor 12 01 00 02
+0xc4808168	msc_fops	data	msc.ko	Confirmed: register_chrdev(13,"msc",...) argument
+0xc48082dc	msc_arg	data	msc.ko	Confirmed: module argument: task priority, VID/PID/release
+0xc4c016c4	do_disconnect	func	uvc.ko	Confirmed: __ksymtab export name
+0xc4c024f8	uvc_task	func	uvc.ko	Confirmed: OSTaskCreate entry
+0xc4c0310c	uvc_open	func	uvc.ko	Confirmed: fops +24; returns 0
+0xc4c03138	uvc_release	func	uvc.ko	Confirmed: fops +28; returns 0
+0xc4c03164	uvc_ioctl	func	uvc.ko	Confirmed: fops +16; only cmd 0x48A0 calls do_disconnect
+0xc4c031c4	uvc_get_ksyms	func	uvc.ko	Confirmed: kernel_sym for vram_read, aotg_udc_ctrl, gadget and vi_* functions
+0xc4c0498c	uvc_init	func	uvc.ko	Confirmed: module struct init pointer (+96)
+0xc4c04c70	uvc_exit	func	uvc.ko	Confirmed: module struct exit pointer (+132)
+0xc4c05000	uvc_device_desc	data	uvc.ko	Confirmed: USB device descriptor class 0xEF/2/1
+0xc4c052a0	uvc_fops	data	uvc.ko	Confirmed: register_chrdev(0xd,"uvc",...) argument
+0xc5c0007c	misc_clk7_on	func	misc.ko	Likely: ioctl 0x4801 path; enable_module_clk(7) and register writes
+0xc5c000dc	misc_clk1_on	func	misc.ko	Likely: ioctl 0x4803 path; enable_module_clk(1) and divider
+0xc5c00160	misc_clkadjust_cb	func	misc.ko	Confirmed: callback passed to request_clkadjust(8,"misc",...)
+0xc5c0024c	act_misc_open	func	misc.ko	Confirmed: __ksymtab export name
+0xc5c00300	act_misc_ioctl	func	misc.ko	Confirmed: __ksymtab export name
+0xc5c00468	act_misc_release	func	misc.ko	Confirmed: __ksymtab export name
+0xc5c00504	misc_suspend	func	misc.ko	Confirmed: device_driver +16; saves 0xB0010020/24, 0xB02E0000
+0xc5c00510	misc_resume	func	misc.ko	Confirmed: device_driver +20; restores saved registers
+0xc5c00640	misc_init	func	misc.ko	Confirmed: module struct init pointer (+96)
+0xc5c006bc	misc_exit	func	misc.ko	Confirmed: module struct exit pointer (+132)
+0xc5c01000	misc_fops	data	misc.ko	Confirmed: register_chrdev(0xFF,"misc",...) third argument
+0xc5c01020	misc_driver	data	misc.ko	Confirmed: driver_register argument, name "misc"
+0xc6c0011c	kerninfo_put_msg	func	kerninfo.ko	Confirmed: __ksymtab export name
+0xc6c00350	kerninfo_get_msg	func	kerninfo.ko	Confirmed: __ksymtab export name
+0xc6c00414	kerninfo_open	func	kerninfo.ko	Confirmed: fops +24
+0xc6c0041c	kerninfo_release	func	kerninfo.ko	Confirmed: fops +28
+0xc6c00424	kerninfo_ioctl	func	kerninfo.ko	Confirmed: fops +16; cmds 0 put, 1 get, 2 dev status
+0xc6c0063c	kerninfo_init	func	kerninfo.ko	Confirmed: module struct init pointer (+96)
+0xc6c006c4	kerninfo_exit	func	kerninfo.ko	Confirmed: module struct exit pointer (+132)
+0xc6c01000	kerninfo_ring_free	data	kerninfo.ko	Likely: free-slot count of the 10-slot ring
+0xc6c010c4	kerninfo_fops	data	kerninfo.ko	Confirmed: register_chrdev(0xE5,"sysinfo",...) argument
+0xc7801be0	usb_stor_init	func	usb_stor.ko	Confirmed: module struct init pointer (+96)
+0xc7801c54	usb_stor_exit	func	usb_stor.ko	Confirmed: module struct exit pointer (+132)
+0xc78063f8	ustor_blkdev	data	usb_stor.ko	Confirmed: register_blkdev struct: name "ustor", major 0x46
+0xc7c00064	usb_deregister	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c003c8	usb_register	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c00d48	usb_hcd_giveback_urb	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c00ddc	usb_create_hcd	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c00e88	usb_add_hcd	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c00fb4	usb_remove_hcd	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c01000	usb_calc_bus_time	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c01440	usb_control_msg	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c01980	usb_string	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c03868	usb_alloc_urb	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c038e8	usb_free_urb	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c03900	usb_submit_urb	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c03b00	usb_unlink_urb	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c04958	usb_reset_device	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c04cc0	usb_poll_port_event	func	ucore.ko	Confirmed: __ksymtab export name
+0xc7c05248	ucore_port_thread_start	func	ucore.ko	Likely: calls OSTaskCreate at 0xC7C05290
+0xc7c0656c	ucore_init	func	ucore.ko	Confirmed: module struct init pointer (+96)
+0xc7c065c4	ucore_exit	func	ucore.ko	Confirmed: module struct exit pointer (+132)
+0xc80014c4	aotg_connection_on	func	uhc.ko	Confirmed: __ksymtab export name
+0xc8008a14	uhc_init	func	uhc.ko	Confirmed: module struct init pointer (+96)
+0xc8008a88	uhc_exit	func	uhc.ko	Confirmed: module struct exit pointer (+132)
+0xc88001ec	uview_flush_sync_data	func	uview.ko	Confirmed: __ksymtab export name
+0xc8800238	uview_flush_invalid_data	func	uview.ko	Confirmed: __ksymtab export name
+0xc8800900	uview_send_date	func	uview.ko	Confirmed: __ksymtab export name
+0xc8801288	uview_init	func	uview.ko	Confirmed: module struct init pointer (+96)
+0xc88012d8	uview_exit	func	uview.ko	Confirmed: module struct exit pointer (+132)
+0xc9c00018	oem_init	func	oem.ko	Confirmed: module struct init pointer (+96)
+0xc9c00020	oem_exit	func	oem.ko	Confirmed: module struct exit pointer (+132)
+0xc9c00088	oem_decrypt_file	func	oem.ko	Confirmed: decrypts oem.bin blocks with key from file bytes 64-79
+0xc9c001b4	oem_read_chipid_buf_unused	func	oem.ko	Confirmed: reads kernel_sym("chipid_buf"); no caller found
+0xc9c00354	get_oem_feature	func	oem.ko	Confirmed: __ksymtab export name
+0xc9c00764	oem_cache_load_wipe	func	oem.ko	Confirmed: CACHE 0x15 then 0x14 per 32-byte line then zero RAM
+0xc9c00dcc	oem_cipher_encrypt	func	oem.ko	Likely: 64-bit block encrypt, Blowfish-like
+0xc9c00e18	oem_cipher_decrypt	func	oem.ko	Likely: 64-bit block decrypt, Blowfish-like
+0xc9c013c0	oem_cipher_key_setup	func	oem.ko	Likely: fills 18-word P table and S-boxes from 0xC9C017FC/0xC9C01844
+0xc9c01614	oem_encrypt_reply	func	oem.ko	Confirmed: encrypts reply with rand() key in bytes 0-31
+0xc9c016d0	oem_check_request	func	oem.ko	Confirmed: decrypts request bytes 32-63 and compares with 0-31
+0xc9c017fc	oem_cipher_p_init	data	oem.ko	Likely: 18-word P start table used by key setup
+0xc9c01844	oem_cipher_s_seed	data	oem.ko	Likely: S-box generation table with constant 0x87234512
+0xc9c02000	oem_fops_unused	data	oem.ko	Confirmed: file_operations with empty handlers; never registered
+0xca000210	wd_force_reset	func	watchdog.ko	Confirmed: writes 0x71 to RTC_WDCTL and spins
+0xca000244	wd_writel	func	watchdog.ko	Likely: writes a0 to *(a1); register write helper
+0xca0002d0	wd_readl	func	watchdog.ko	Likely: returns *(a0)
+0xca0002fc	wd_timer_tick	func	watchdog.ko	Confirmed: adds 500 to each soft watchdog; kicks or resets
+0xca000454	wd_hw_start	func	watchdog.ko	Confirmed: writes 0x79 to RTC_WDCTL 0xB001801C and starts 500 ms timer
+0xca0006d0	watchdog_open	func	watchdog.ko	Confirmed: __ksymtab export name
+0xca000870	watchdog_ioctl	func	watchdog.ko	Confirmed: __ksymtab export name
+0xca000928	watchdog_release	func	watchdog.ko	Confirmed: __ksymtab export name
+0xca0009b0	watchdog_init_module	func	watchdog.ko	Confirmed: __ksymtab export name
+0xca000a6c	watchdog_cleanup_module	func	watchdog.ko	Confirmed: __ksymtab export name
+0xca001004	wd_fops	data	watchdog.ko	Confirmed: register_chrdev(0xFA,"wd",...) argument
+0xca4000d8	alarm_open	func	alarm.ko	Confirmed: __ksymtab export name
+0xca400104	alarm_release	func	alarm.ko	Confirmed: __ksymtab export name
+0xca400130	alarm_ioctl	func	alarm.ko	Confirmed: __ksymtab export name
+0xca400454	alarm_load_info_and_init	func	alarm.ko	Confirmed: __ksymtab export name
+0xca4004dc	alarm_store_info_and_release	func	alarm.ko	Confirmed: __ksymtab export name
+0xca40053c	alarm_suspend	func	alarm.ko	Confirmed: device_driver +16
+0xca400580	alarm_resume	func	alarm.ko	Confirmed: device_driver +20
+0xca4005ac	alarm_shutdown	func	alarm.ko	Confirmed: device_driver +12
+0xca402bfc	alarm_irq	func	alarm.ko	Confirmed: request_irq(10, 0xCA402BFC, ..., "alarm"); string "alarm irq recieve"
+0xca403604	alarm_delete_mode	func	alarm.ko	Likely: ioctl 6; frees clocks of one mode
+0xca4042a0	alarm_reset_next	func	alarm.ko	Likely: ioctl 5 "reset alarm"; programs next alarm
+0xca4046a8	alarm_ioctl_table	data	alarm.ko	Confirmed: 8-entry jump table used by alarm_ioctl
+0xca4047f4	alarm_init_module	func	alarm.ko	Confirmed: __ksymtab export name
+0xca404948	alarm_cleanup_module	func	alarm.ko	Confirmed: __ksymtab export name
+0xca405000	alarm_fops	data	alarm.ko	Confirmed: register_chrdev(0xFE,"alarm",...) argument
+0xca405020	alarm_driver	data	alarm.ko	Confirmed: driver_register argument
+0xca405044	alarm_month_days	data	alarm.ko	Likely: days-per-month table
+0xcb800000	mfp_usb_pin_setup	func	mfp.ko	Confirmed: called by init after api_install; VBUS_SWITCH/OTG_EN set-up
+0xcb8004a0	mfp_drive_usb_pin	func	mfp.ko	Likely: called by slot 8; writes GPIO or ExtIrq0 pin
+0xcb800748	mfp_set_otg_en	func	mfp.ko	Confirmed: API slot 8; drives gpio_cfg pin OTG_EN via 0xCB8004A0
+0xcb800a50	mfp_set_vbus_switch	func	mfp.ko	Confirmed: API slot 7; drives gpio_cfg pin VBUS_SWITCH
+0xcb8020cc	mfp_get_gpio	func	mfp.ko	Confirmed: API slot 9; looks up name in gpio_cfg.bin table
+0xcb802234	mfp_api_stub	func	mfp.ko	Confirmed: API slot 10; returns 0
+0xcb80223c	mfp_get_pinowner_wait	func	mfp.ko	Confirmed: string mfp_get_pinowner and pin-busy timeout message
+0xcb802410	mfp_release_pinowner_inner	func	mfp.ko	Likely: called only by slot 3
+0xcb8024a4	mfp_multip_get_pinowner	func	mfp.ko	Confirmed: API slot 2; calls 0xCB80223C with string mfp_get_pinowner
+0xcb8024c0	mfp_multip_release_pinowner	func	mfp.ko	Confirmed: API slot 3; calls 0xCB802410
+0xcb8024c8	mfp_reset_table_init	func	mfp.ko	Likely: fills per-id reset bit table
+0xcb8025dc	mfp_tables_init	func	mfp.ko	Likely: called first by init; fills tables
+0xcb8025f8	mfp_request_gpio	func	mfp.ko	Confirmed: API slot 0 of table 0xCB802BC4; log string "request_gpio(%d, %d)"
+0xcb8026f4	mfp_free_gpio	func	mfp.ko	Likely: API slot 1; inverse of request_gpio
+0xcb8027a8	mfp_enable_module_clk	func	mfp.ko	Confirmed: API slot 4; sets bit id in 0xB0010080/84 with refcount
+0xcb8028b4	mfp_disable_module_clk	func	mfp.ko	Confirmed: API slot 5; clears clock bit when refcount reaches 0
+0xcb8029b8	mfp_module_reset	func	mfp.ko	Likely: API slot 6; clear/udelay(10)/set bit in 0xB0010088/8C
+0xcb802bc4	mfp_api_table	data	mfp.ko	Confirmed: api_install(25, 0xCB802BC4) -> MOD 0x1a
+0xcb802dd8	mfp_init	func	mfp.ko	Confirmed: module struct init pointer (+96)
+0xcb802e10	mfp_exit	func	mfp.ko	Confirmed: module struct exit pointer (+132)
+0xcb804a48	mfp_clk_table	data	mfp.ko	Confirmed: 70 x 12-byte {id, refcount, reset bit} used by slots 4-6
+0xd4800008	card_irq	func	card.ko	Confirmed: request_irq(0x1a, 0xD4800008, ..., "card")
+0xd4800384	act_blk_request	func	card.ko	Confirmed: __ksymtab export name
+0xd480058c	act_open	func	card.ko	Confirmed: __ksymtab export name
+0xd4800594	act_release	func	card.ko	Confirmed: __ksymtab export name
+0xd4800758	card_rw_via_usb	func	card.ko	Confirmed: __ksymtab export name
+0xd48009b0	card_init	func	card.ko	Confirmed: __ksymtab export name
+0xd4800dd8	act_blk_register	func	card.ko	Confirmed: __ksymtab export name
+0xd4801020	act_blk_unregister	func	card.ko	Confirmed: __ksymtab export name
+0xd4801058	init_blklayer	func	card.ko	Confirmed: __ksymtab export name
+0xd480110c	exit_blklayer	func	card.ko	Confirmed: __ksymtab export name
+0xd48012b8	card_dev_ioctl	func	card.ko	Confirmed: __ksymtab export name
+0xd48019e4	card_get_capacity64	func	card.ko	Likely: returns 64-bit value for ioctl 0x381
+0xd4802324	mmc_suspend_host	func	card.ko	Confirmed: __ksymtab export name
+0xd4802400	mmc_resume_host	func	card.ko	Confirmed: __ksymtab export name
+0xd480387c	mmc_get_info	func	card.ko	Confirmed: __ksymtab export name
