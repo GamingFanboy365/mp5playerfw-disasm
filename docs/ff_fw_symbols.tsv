@@ -110,6 +110,34 @@ address	name	kind	module	source
 0xc0048fd0	api_refcount	data	syscfg.sys	manual: u32[32]
 0xc0049050	api_default_table	data	syscfg.sys	manual: 100 x default_null_syscall_handle
 0xc004de68	exception_handlers	data	syscfg.sys	manual: handler per Cause.ExcCode (BSS)
+0xc0d00028	_wait_tcb	func	key.bin	string: __func__ next to i2c_comm.c
+0xc0d00140	i2c_start	func	key.bin	manual: first call of each I2C transfer ("start err")
+0xc0d001e0	i2c_stop	func	key.bin	string: __func__
+0xc0d002b0	i2c_write_byte	func	key.bin	manual
+0xc0d00304	i2c_read_byte	func	key.bin	string: __func__
+0xc0d0039c	i2c_puts	func	key.bin	string: __func__
+0xc0d00464	i2c_gets	func	key.bin	string: __func__
+0xc0d0054c	i2c_write_one_reg	func	key.bin	string: __func__
+0xc0d00668	i2c_write_one_reg1	func	key.bin	string: __func__
+0xc0d00758	i2c_read_one_reg	func	key.bin	string: __func__
+0xc0d008f4	i2c_init	func	key.bin	string: __func__
+0xc0d00aa8	i2c_release	func	key.bin	manual: frees the I2C pins
+0xc0d00afc	i2c_read_one_reg1	func	key.bin	string: __func__
+0xc0d00d38	onoff_key_init	func	key.bin	manual: clears Standby_ONOFF_INT_CTL, long press = 3 s
+0xc0d00d74	onoff_key_read	func	key.bin	string: key power onoff (long) press
+0xc0d00e2c	remote_adc_enable	func	key.bin	datasheet: PMU_CTL1 bit 20 REMOTEADCEN
+0xc0d00e4c	remote_adc_disable	func	key.bin	datasheet: PMU_CTL1 bit 20 REMOTEADCEN
+0xc0d00e74	adc_key_read	func	key.bin	datasheet: PMU_BDG_CTL bits 18-23 REMOTEADC6, looked up in adc_key_map
+0xc0d00f5c	matrix_bits_to_keys	func	key.bin	manual: KEY_DAT bit -> key_val_e
+0xc0d01030	key_matrix_init	func	key.bin	datasheet: KEY_CTL = 0x1ff01
+0xc0d01084	key_matrix_exit	func	key.bin	manual
+0xc0d01140	key_matrix_read	func	key.bin	datasheet: KEY_DAT
+0xc0d011fc	goto_encrypt_check	func	key.bin	string: __func__; I2C 0xa6 then GPIO A13
+0xc0d01354	boot_key_scan	func	key.bin	manual: registered as BREC API 13/0
+0xc0d01458	key_entry	func	key.bin	header entry; registers boot_key_scan
+0xc0d0159c	brec_printf	func	key.bin	manual: BREC API stub 0/10
+0xc0d015b8	brec_delay_ms	func	key.bin	manual: BREC API stub 0/11
+0xc0d01828	adc_key_map	data	key.bin	manual: {min, max, key} x 10, same as key.ko adc_key_maps
 0xc3080e00	brec_api_dispatch	func	brecf03.bin	manual: v1 = group<<4 | func; jumps through brec_api_table
 0xc3080e34	sysparam_read	func	brecf03.bin	manual: (offset, buf, len) from a cached 512-byte parameter sector
 0xc3080f4c	welcome_cmd	func	brecf03.bin	manual: calls welcome.bin's entry (boot display)

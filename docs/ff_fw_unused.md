@@ -44,6 +44,9 @@ Files: `ATJ2279B_ff_anim_on_480x272.gif`, `ATJ2279B_ff_anim_off_480x272.gif` (+ 
 `lock_pic.bin` is a 480×272 RGB565 padlock on the same blue tiles as the stock animations. The other
 raw pictures (`boot_pic.bin` boot logo, `lpow_pic.bin` battery screen) are 800×480. File: `ATJ2279B_ff_lock_pic_480x272.png`.
 
+It also can't be shown. The only code that displays it is BREC's "NOW ENTER LOCK" boot path, and no key
+can trigger that path (see the next section).
+
 ### Other 480×272 pictures: Likely
 
 | Resource | Content |
@@ -80,6 +83,13 @@ it has 12 emulator games (not 40), two more flash games (`flash7`, `flash8`), an
 
 `apps/camera___/` has only copies of `camera.desktop`, `dv.desktop` and `pccam.desktop`.
 Nothing refers to the folder.
+
+### Boot-key paths no key can trigger: Confirmed
+
+`key.bin` checks the boot keys for `KEY_HOME`, `KEY_LOCK` and `KEY_RESERVED_MAX`, and BREC has handlers for
+them: "NOW ENTER LOCK" with `lock_pic.bin`, and "WILL DISABLE_KERNEL_PRINT". But none of `key.bin`'s inputs
+(button ADC, key matrix, power key) ever produce those codes, so only Volume + (USB recovery) and Volume −
+(debug stub) work as boot keys. Details are in [`ff_fw_keys.md`](ff_fw_keys.md).
 
 ### Menu entries for apps that aren't there: Confirmed
 
@@ -138,7 +148,8 @@ The upgrade database keeps the build machine's paths:
 - Debug hooks with switches (`../mips/Os_debug_hook.c`: `set_hook_switch`, `set_uview_mode`, `ostasksw_debug_cfg`).
 - Source file names and function names in every log message (`printk(__FILE__, __LINE__, __func__)`).
 
-Whether the GDB stub can be reached on a retail unit hasn't been checked.
+**Likely** reachable: holding Volume − at power-on makes BREC print "WILL ENTER STUB" and pass boot flag 2 to the
+kernel (see [`ff_fw_keys.md`](ff_fw_keys.md)). How the kernel acts on that flag hasn't been traced yet.
 
 ## Oddities (used, but wrong or wasteful)
 

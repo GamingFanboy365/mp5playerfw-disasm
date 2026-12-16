@@ -183,14 +183,14 @@ BREC prints `[BOOT] brec_entry.c module_entry Jun  8 2012 14:58:27 283`.
 
         | Key result | Effect |
         |---|---|
-        | -1 | "NOW ENTER ADFU": returns `0x30000001` to MBREC, which drops into the boot ROM's recovery code |
-        | 2 | "WILL ENTER STUB": boot flag 2 (**likely:** starts the kernel's GDB stub) |
-        | 3 | "NOW ENTER LOCK": shows `lock_pic.bin` for a second, calls `shutoff.bin` mode 2, boot flag 3 |
-        | 100 | "WILL DISABLE_KERNEL_PRINT": turns off kernel logging |
+        | -1 (**Volume +** held, or the hardware check failed) | "NOW ENTER ADFU": returns `0x30000001` to MBREC, which drops into the boot ROM's recovery code |
+        | 2 (**Volume −** held) | "WILL ENTER STUB": boot flag 2 (**likely:** starts the kernel's GDB stub) |
+        | 3 (`KEY_LOCK`, which nothing produces) | "NOW ENTER LOCK": shows `lock_pic.bin` for a second, calls `shutoff.bin` mode 2, boot flag 3 |
+        | 100 (`KEY_RESERVED_MAX`, which nothing produces) | "WILL DISABLE_KERNEL_PRINT": turns off kernel logging |
         | anything else | normal boot |
 
-        Which physical buttons give which result is decided inside `key.bin`, which
-        I haven't traced.
+        How `key.bin` reads the buttons, and its hardware check, are described in
+        [`ff_fw_keys.md`](ff_fw_keys.md).
    6. Sets clock registers and takes 10 readings with `c3089990`. **Unknown:** what
       is being read.
    7. Prints `disp_inited_in_boot`. If it's 1, it shows `boot_pic.bin` (the boot
@@ -235,7 +235,6 @@ area.
 
 - Inside `storage.bin` (35,000 lines). Only its command numbers are known from the
   calls.
-- `key.bin`'s button-to-code table.
 - What `shutoff.bin` modes 1–3 actually test, beyond the pin names.
 - Who loads `mfp.bin` (type 22). None of the boot drivers ask for it through the BREC
   API.

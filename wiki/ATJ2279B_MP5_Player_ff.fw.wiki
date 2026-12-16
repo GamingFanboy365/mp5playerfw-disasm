@@ -112,19 +112,34 @@ The 40 game entries in the live menu point to ROM files on the user's disk, whic
 If something fails, BREC shows the error number on screen and tries the memory-card upgrader. If that fails too, it drops into the boot ROM's USB recovery mode.
 
 === Boot keys ===
-While booting, BREC asks the key driver (<code>key.bin</code>) for a code:
+Hold one of these while switching on:
 {| class="wikitable"
-! Code !! What happens
+! Key !! What happens
 |-
-| -1 || USB recovery mode ("NOW ENTER ADFU")
+| Volume + || USB recovery / firmware-upgrade mode ("NOW ENTER ADFU")
 |-
-| 2 || debug stub ("WILL ENTER STUB")
-|-
-| 3 || lock screen (<code>lock_pic.bin</code>), then power off
-|-
-| 100 || kernel logging off
+| Volume − || debug stub ("WILL ENTER STUB"), probably the kernel's GDB stub
 |}
-Which buttons give which code hasn't been traced yet.
+<code>key.bin</code> also checks for HOME, LOCK and a reserved key, but no button produces them (see [[ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki|Unused Content]]).
+
+=== Hardware check ===
+With no boot key held, <code>key.bin</code> does the following:
+# writes to a chip at I2C address 0xA6;
+# waits for it to raise GPIO A13 (log: "解密成功", "decryption succeeded");
+# tries up to 6 times.
+If the chip never answers, the device goes into USB recovery mode instead of booting. So the firmware only boots on boards that have that chip, which is probably an anti-copy measure.
+
+=== Buttons ===
+{| class="wikitable"
+! Input !! Keys
+|-
+| Resistor-ladder ADC || R, START, SELECT, L, Volume −, Volume +, and one reserved key
+|-
+| 4×2 key matrix || X, Y, Up, Left, A, B, Down, Right
+|-
+| Power key || short and long press (long press is 3 s at boot)
+|}
+The key names come from the key driver's debug info (<code>key_val_e</code>). Full tables are in <code>docs/ff_fw_keys.md</code>.
 
 === Boot font ===
 [[File:ATJ2279B_ff_TEST16_bitmap.png|thumb|right|Raw view of the TEST16.BIN bitmap data (glyph layout not decoded yet).]]

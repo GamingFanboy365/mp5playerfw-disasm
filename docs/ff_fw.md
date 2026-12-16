@@ -147,6 +147,7 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 | `brecf03.bin` (BREC) | labelled listing, 26 symbols |
 | `storage.bin` | raw listing |
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
+| `key.bin` (boot key driver) | labelled listing, 28 symbols |
 | `syscfg.sys` (kernel) | labelled listing, 79 symbols |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
@@ -165,7 +166,7 @@ Every `FWIM_N`/`FWIM_S` boot file starts with a 16-byte header
 `{image_end, bss_end, load_base, entry}`, which gives its load address directly.
 
 The full trace, with error codes, boot keys and the standby-resume path, is in
-[`ff_fw_boot.md`](ff_fw_boot.md).
+[`ff_fw_boot.md`](ff_fw_boot.md). Boot keys and the button map are in [`ff_fw_keys.md`](ff_fw_keys.md).
 
 | Stage | File | Runs at | What it does |
 |---|---|---|---|

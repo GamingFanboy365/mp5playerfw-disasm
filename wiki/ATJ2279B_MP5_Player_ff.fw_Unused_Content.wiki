@@ -49,6 +49,7 @@ The animation apps can fall back to a GIF (<code>def_poweron_pic_sidelong_name</
 [[File:ATJ2279B_ff_lock_pic_480x272.png|thumb|right|<code>lock_pic.bin</code>]]
 <code>lock_pic.bin</code> is a 480×272 padlock on the same blue tiles as the stock animations. The other
 raw pictures (<code>boot_pic.bin</code>, the boot logo, and <code>lpow_pic.bin</code>, the battery screen) are 800×480.
+It can't be shown either: only the boot loader's "lock" path displays it, and no button can trigger that path (see below).
 <div style="clear:both;"></div>
 
 === Other 480×272 pictures ===
@@ -137,6 +138,9 @@ F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oemo.bin
 The project folder is named after the '''ATJ2273B''', a related chip, so this firmware was probably
 adapted from an ATJ2273B project. The package also carries the SDK header <code>mfp.h</code> and two
 Excel pin-configuration sheets (<code>gpio_2279.xls</code>, <code>mfp_config_S227C_TV600.xls</code>).
+
+=== Boot keys that can't be pressed ===
+The boot key driver (<code>key.bin</code>) checks for three keys no button produces: HOME, LOCK and a reserved key. The boot loader has handlers for them: a "NOW ENTER LOCK" screen and "WILL DISABLE_KERNEL_PRINT". Only two boot keys actually work: Volume + for USB recovery and Volume − for the debug stub.
 
 === Debugging code ===
 The kernel includes a GDB remote stub (<code>gdb_stub.c</code>), which mentions the Insight debugger:
