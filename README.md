@@ -9,9 +9,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 69%** `██████████████░░░░░░`
+**Overall: 70%** `██████████████░░░░░░`
 
-The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (94). Unweighted, the average would be 90%.
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (97). Unweighted, the average would be 90%.
 
 | Step | Weight | % | Status |
 |---|---|---|---|
@@ -24,7 +24,8 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Identify the SoC model and CPU architecture | 1 | 100% | ✅ Done: ATJ2279B, MIPS32r2 little-endian |
 | Map module load addresses | 1 | 100% | ✅ Done: fixed-address ELFs, see notes |
 | Work out the call ABI between modules | 2 | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
-| Disassemble the ELF modules | 15 | 2% | ⏳ In progress: listings for 3 of 136 modules committed (`init.exe`, `libc_sys.ko`, `fs.ko`); `tools/disasm_elf.sh` can produce the rest |
+| Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels and 90% of syscalls named |
+| Hand-annotate the ELF modules (beyond automatic labels) | 15 | 1% | ⏳ 2 of 174 done (`libc_sys.ko`, `fs.ko`); the emulator cores are identified but not annotated |
 | Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
 | Find load addresses of the raw boot binaries | 2 | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
 | Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
@@ -61,7 +62,9 @@ They use plain MediaWiki markup only. The 15 images they link are in `wiki/` nex
 |---|---|
 | `tools/fwu_header.py` | Parse and check the outer header of an Actions FWU image |
 | `tools/afi_sqlite_extract.py` | Extract every file and a manifest from a decrypted "Noya" SQLite AFI |
-| `tools/disasm_elf.sh` | Disassemble every MIPS ELF in a folder with GNU objdump |
+| `tools/disasm_elf.sh` | Disassemble every MIPS ELF in a folder with GNU objdump | (plain; superseded by `label_listings.py`)
+| `tools/label_listings.py` | Labelled listings of every ELF module: symbols and named syscalls |
+| `tools/syscall_names.py` | Build `docs/ff_fw_syscall_names.tsv`: a name for each syscall number |
 | `tools/disasm_raw.py` | Disassemble raw boot/kernel binaries with load map and symbol labels |
 | `tools/printk_names.py` | Name functions from `printk(file, line, __func__)` calls |
 | `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
@@ -77,7 +80,7 @@ cat ff.fwaa ff.fwab ff.fwac > ff.fw
 python3 tools/fwu_header.py ff.fw
 atjboottool -c --fwu-decrypt -o ff.afi ff.fw     # Rockbox utils/atj2137/atjboottool
 python3 tools/afi_sqlite_extract.py ff.afi out/
-tools/disasm_elf.sh out/FWIM disasm/             # needs binutils-mipsel-linux-gnu
+python3 tools/label_listings.py elf_list.txt out/FWIM disasm/ff_fw   # needs binutils-mipsel-linux-gnu
 ```
 
 ## References

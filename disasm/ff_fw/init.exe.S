@@ -1,19 +1,8 @@
 # init.exe
 # sha256 1ec6646a27829cd218700173bb0deceeed013457bf6d1ce4bfe143131b7af287
-# 
-# /tmp/claude-0/s/713759574642/scratchpad/files/FWIM/init.exe:     file format elf32-tradlittlemips
-# /tmp/claude-0/s/713759574642/scratchpad/files/FWIM/init.exe
 # architecture: mips:isa32r2, flags 0x00000002:
 # EXEC_P
 # start address 0x7900131c
-# 
-# Program Header:
-#     LOAD off    0x00000074 vaddr 0x79000000 paddr 0x79000000 align 2**2
-#          filesz 0x00001e90 memsz 0x00001e90 flags r-x
-#     LOAD off    0x00001f04 vaddr 0x79002000 paddr 0x79002000 align 2**2
-#          filesz 0x00000018 memsz 0x0000002c flags rw-
-# private flags = 70001001: [abi=O32] [mips32r2] [not 32bitmode] [noreorder]
-# 
 # Sections:
 # Idx Name          Size      VMA       LMA       File off  Algn
 #   0 .init         00000020  79000000  79000000  00000074  2**2
@@ -34,12 +23,7 @@
 #                   CONTENTS, READONLY, LINK_ONCE_SAME_SIZE
 #   8 .mdebug.abi32 00000000  00000000  00000000  00001f34  2**0
 #                   CONTENTS, READONLY
-# SYMBOL TABLE:
-# no symbols
-# 
-# 
 
-/tmp/claude-0/s/713759574642/scratchpad/files/FWIM/init.exe:     file format elf32-tradlittlemips
 
 
 Disassembly of section .init:
@@ -1429,150 +1413,150 @@ Disassembly of section .text:
 79001584:	00000000 	nop
 79001588:	3c030007 	lui	v1,0x7
 7900158c:	34630012 	ori	v1,v1,0x12
-79001590:	0000000c 	syscall
+79001590:	0000000c 	syscall	# syscall 0x00070012 execlp
 79001594:	3c030007 	lui	v1,0x7
 79001598:	34630005 	ori	v1,v1,0x5
-7900159c:	0000000c 	syscall
+7900159c:	0000000c 	syscall	# syscall 0x00070005 __kernel_release_pid
 790015a0:	3c030007 	lui	v1,0x7
 790015a4:	34630016 	ori	v1,v1,0x16
-790015a8:	0000000c 	syscall
+790015a8:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
 790015ac:	3c030007 	lui	v1,0x7
 790015b0:	3463001a 	ori	v1,v1,0x1a
-790015b4:	0000000c 	syscall
+790015b4:	0000000c 	syscall	# syscall 0x0007001a libc_sys_api_1a
 790015b8:	3c030007 	lui	v1,0x7
 790015bc:	3463001d 	ori	v1,v1,0x1d
-790015c0:	0000000c 	syscall
+790015c0:	0000000c 	syscall	# syscall 0x0007001d __kernel_set_envp
 790015c4:	3c030007 	lui	v1,0x7
 790015c8:	34630006 	ori	v1,v1,0x6
-790015cc:	0000000c 	syscall
+790015cc:	0000000c 	syscall	# syscall 0x00070006 libc_sys_api_06
 790015d0:	3c030007 	lui	v1,0x7
 790015d4:	34630024 	ori	v1,v1,0x24
-790015d8:	0000000c 	syscall
+790015d8:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
 790015dc:	3c030007 	lui	v1,0x7
 790015e0:	34630025 	ori	v1,v1,0x25
-790015e4:	0000000c 	syscall
+790015e4:	0000000c 	syscall	# syscall 0x00070025 libc_sys_api_25
 790015e8:	3c030007 	lui	v1,0x7
 790015ec:	34630027 	ori	v1,v1,0x27
-790015f0:	0000000c 	syscall
+790015f0:	0000000c 	syscall	# syscall 0x00070027 __kernel_insert_sub_to_parent
 790015f4:	3c030007 	lui	v1,0x7
 790015f8:	34630028 	ori	v1,v1,0x28
-790015fc:	0000000c 	syscall
+790015fc:	0000000c 	syscall	# syscall 0x00070028 __kernel_remove_sub_from_parent
 79001600:	3c030007 	lui	v1,0x7
 79001604:	34630060 	ori	v1,v1,0x60
-79001608:	0000000c 	syscall
+79001608:	0000000c 	syscall	# syscall 0x00070060 pthread_create
 7900160c:	3c030007 	lui	v1,0x7
 79001610:	34630004 	ori	v1,v1,0x4
-79001614:	0000000c 	syscall
+79001614:	0000000c 	syscall	# syscall 0x00070004 __kernel_get_pid
 79001618:	3c030007 	lui	v1,0x7
 7900161c:	34630070 	ori	v1,v1,0x70
-79001620:	0000000c 	syscall
+79001620:	0000000c 	syscall	# syscall 0x00070070 pthread_attr_init
 79001624:	3c030007 	lui	v1,0x7
 79001628:	34630071 	ori	v1,v1,0x71
-7900162c:	0000000c 	syscall
+7900162c:	0000000c 	syscall	# syscall 0x00070071 pthread_attr_destroy
 79001630:	3c030007 	lui	v1,0x7
 79001634:	34630072 	ori	v1,v1,0x72
-79001638:	0000000c 	syscall
+79001638:	0000000c 	syscall	# syscall 0x00070072 pthread_attr_setinheritsched
 7900163c:	3c030007 	lui	v1,0x7
 79001640:	34630074 	ori	v1,v1,0x74
-79001644:	0000000c 	syscall
+79001644:	0000000c 	syscall	# syscall 0x00070074 pthread_attr_setdetachstate
 79001648:	3c030007 	lui	v1,0x7
 7900164c:	34630082 	ori	v1,v1,0x82
-79001650:	0000000c 	syscall
+79001650:	0000000c 	syscall	# syscall 0x00070082 exit
 79001654:	3c030007 	lui	v1,0x7
 79001658:	3463000e 	ori	v1,v1,0xe
-7900165c:	0000000c 	syscall
+7900165c:	0000000c 	syscall	# syscall 0x0007000e libc_sys_api_0e
 79001660:	3c030007 	lui	v1,0x7
 79001664:	34630083 	ori	v1,v1,0x83
-79001668:	0000000c 	syscall
+79001668:	0000000c 	syscall	# syscall 0x00070083 sleep
 7900166c:	3c030006 	lui	v1,0x6
 79001670:	3463000f 	ori	v1,v1,0xf
-79001674:	0000000c 	syscall
+79001674:	0000000c 	syscall	# syscall 0x0006000f mkdir
 79001678:	3c030006 	lui	v1,0x6
 7900167c:	34630001 	ori	v1,v1,0x1
-79001680:	0000000c 	syscall
+79001680:	0000000c 	syscall	# syscall 0x00060001 close
 79001684:	3c030006 	lui	v1,0x6
 79001688:	3463003f 	ori	v1,v1,0x3f
-7900168c:	0000000c 	syscall
+7900168c:	0000000c 	syscall	# syscall 0x0006003f ioctl
 79001690:	3c030006 	lui	v1,0x6
-79001694:	0000000c 	syscall
+79001694:	0000000c 	syscall	# syscall 0x00060000
 79001698:	3c030001 	lui	v1,0x1
 7900169c:	34630002 	ori	v1,v1,0x2
-790016a0:	0000000c 	syscall
+790016a0:	0000000c 	syscall	# syscall 0x00010002 OSSchedLock
 790016a4:	3c030001 	lui	v1,0x1
 790016a8:	34630003 	ori	v1,v1,0x3
-790016ac:	0000000c 	syscall
+790016ac:	0000000c 	syscall	# syscall 0x00010003 OSSchedUnlock
 790016b0:	3c030001 	lui	v1,0x1
 790016b4:	34630032 	ori	v1,v1,0x32
-790016b8:	0000000c 	syscall
+790016b8:	0000000c 	syscall	# syscall 0x00010032 printf
 790016bc:	3c030001 	lui	v1,0x1
 790016c0:	3463003a 	ori	v1,v1,0x3a
-790016c4:	0000000c 	syscall
+790016c4:	0000000c 	syscall	# syscall 0x0001003a malloc
 790016c8:	3c030001 	lui	v1,0x1
 790016cc:	3463003b 	ori	v1,v1,0x3b
-790016d0:	0000000c 	syscall
+790016d0:	0000000c 	syscall	# syscall 0x0001003b free
 790016d4:	3c030001 	lui	v1,0x1
 790016d8:	34630041 	ori	v1,v1,0x41
-790016dc:	0000000c 	syscall
+790016dc:	0000000c 	syscall	# syscall 0x00010041 sys_mount
 790016e0:	3c030001 	lui	v1,0x1
 790016e4:	34630043 	ori	v1,v1,0x43
-790016e8:	0000000c 	syscall
+790016e8:	0000000c 	syscall	# syscall 0x00010043 sys_mknod
 790016ec:	3c030001 	lui	v1,0x1
 790016f0:	3463006a 	ori	v1,v1,0x6a
-790016f4:	0000000c 	syscall
+790016f4:	0000000c 	syscall	# syscall 0x0001006a insmod
 790016f8:	3c030001 	lui	v1,0x1
 790016fc:	3463006c 	ori	v1,v1,0x6c
-79001700:	0000000c 	syscall
+79001700:	0000000c 	syscall	# syscall 0x0001006c dlopen
 79001704:	3c030001 	lui	v1,0x1
 79001708:	3463006d 	ori	v1,v1,0x6d
-7900170c:	0000000c 	syscall
+7900170c:	0000000c 	syscall	# syscall 0x0001006d dlclose
 79001710:	3c030001 	lui	v1,0x1
 79001714:	3463006e 	ori	v1,v1,0x6e
-79001718:	0000000c 	syscall
+79001718:	0000000c 	syscall	# syscall 0x0001006e dlsym
 7900171c:	3c030001 	lui	v1,0x1
 79001720:	34630071 	ori	v1,v1,0x71
-79001724:	0000000c 	syscall
+79001724:	0000000c 	syscall	# syscall 0x00010071
 79001728:	3c030002 	lui	v1,0x2
 7900172c:	34630001 	ori	v1,v1,0x1
-79001730:	0000000c 	syscall
+79001730:	0000000c 	syscall	# syscall 0x00020001 os_cpu_store_sr
 79001734:	3c030002 	lui	v1,0x2
 79001738:	34630002 	ori	v1,v1,0x2
-7900173c:	0000000c 	syscall
+7900173c:	0000000c 	syscall	# syscall 0x00020002 memcpy
 79001740:	3c030002 	lui	v1,0x2
 79001744:	34630003 	ori	v1,v1,0x3
-79001748:	0000000c 	syscall
+79001748:	0000000c 	syscall	# syscall 0x00020003 memset
 7900174c:	3c030002 	lui	v1,0x2
 79001750:	3463003e 	ori	v1,v1,0x3e
-79001754:	0000000c 	syscall
+79001754:	0000000c 	syscall	# syscall 0x0002003e kernel_sym
 79001758:	3c030002 	lui	v1,0x2
-7900175c:	0000000c 	syscall
+7900175c:	0000000c 	syscall	# syscall 0x00020000 os_cpu_save_sr
 79001760:	3c030002 	lui	v1,0x2
 79001764:	34630055 	ori	v1,v1,0x55
-79001768:	0000000c 	syscall
+79001768:	0000000c 	syscall	# syscall 0x00020055 config_pcnt
 7900176c:	3c030002 	lui	v1,0x2
 79001770:	34630062 	ori	v1,v1,0x62
-79001774:	0000000c 	syscall
+79001774:	0000000c 	syscall	# syscall 0x00020062 printk
 79001778:	3c030011 	lui	v1,0x11
 7900177c:	34630001 	ori	v1,v1,0x1
-79001780:	0000000c 	syscall
+79001780:	0000000c 	syscall	# syscall 0x00110001 set_config
 79001784:	00000000 	nop
 79001788:	3c030011 	lui	v1,0x11
 7900178c:	34630003 	ori	v1,v1,0x3
-79001790:	0000000c 	syscall
+79001790:	0000000c 	syscall	# syscall 0x00110003 reset_all_config
 79001794:	00000000 	nop
 79001798:	3c030011 	lui	v1,0x11
 7900179c:	34630004 	ori	v1,v1,0x4
-790017a0:	0000000c 	syscall
+790017a0:	0000000c 	syscall	# syscall 0x00110004 clear_hds
 790017a4:	00000000 	nop
 790017a8:	3c030011 	lui	v1,0x11
 790017ac:	34630005 	ori	v1,v1,0x5
-790017b0:	0000000c 	syscall
+790017b0:	0000000c 	syscall	# syscall 0x00110005
 790017b4:	00000000 	nop
 790017b8:	3c030011 	lui	v1,0x11
-790017bc:	0000000c 	syscall
+790017bc:	0000000c 	syscall	# syscall 0x00110000
 790017c0:	00000000 	nop
 790017c4:	3c030011 	lui	v1,0x11
 790017c8:	34630006 	ori	v1,v1,0x6
-790017cc:	0000000c 	syscall
+790017cc:	0000000c 	syscall	# syscall 0x00110006 sync_config
 790017d0:	00000000 	nop
 790017d4:	5f746573 	.word	0x5f746573
 790017d8:	61666564 	.word	0x61666564

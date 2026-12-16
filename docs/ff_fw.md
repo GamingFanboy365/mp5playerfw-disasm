@@ -133,16 +133,32 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
 ## Disassembly
 
 ```bash
-tools/disasm_elf.sh out/FWIM disasm/
+python3 tools/syscall_names.py elf_list.txt out/FWIM/syscfg.sys docs/ff_fw_syscall_names.tsv
+python3 tools/label_listings.py elf_list.txt out/FWIM disasm/ff_fw
 ```
 
 This needs `binutils-mipsel-linux-gnu`. GNU objdump gives the right `jal` targets;
-`llvm-objdump` 18 drops the top 4 bits. Listings of all 136 ELFs come to about 117 MB,
-so only finished or annotated modules are committed under `disasm/ff_fw/`:
+`llvm-objdump` 18 drops the top 4 bits.
+
+**Every ELF module has a listing** in `disasm/ff_fw/`: the 136 in the firmware, plus the
+38 on the hidden disk in `disasm/ff_fw/hidden_disk/` (one of those is a copy of a firmware
+file). Together they're about 134 MB. `tools/label_listings.py` adds to objdump's output:
+- labels from `ff_fw_symbols.tsv`, and those names on bare `jal` targets;
+- a comment on every syscall with its number and name, for example
+  `syscall # syscall 0x00070012 execlp`. 6,527 of the 7,283 syscalls (90%) get a name.
+
+The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (815 numbers),
+built by `tools/syscall_names.py` from two sources, best first:
+- the exporting module's own API table: entry *n* points at a function whose name is
+  known (the kernel's tables for MOD 1 and 2, `libc_sys.ko`'s for MOD 7);
+- the names of one-function stubs in modules that kept their symbol tables (votes).
+
+MOD `0x08` is shared by whichever plugin is loaded, so its names come from stubs only.
+
+Listings with extra hand annotation:
 
 | Module | Status |
 |---|---|
-| `init.exe` (`0x79000000`, entry `0x7900131c`) | raw listing |
 | `mbrcf091.bin` (MBREC) | labelled listing, 30 symbols |
 | `brecf03.bin` (BREC) | labelled listing, 26 symbols |
 | `storage.bin` (boot-time NAND driver and FTL) | labelled listing, 107 labels; see [`ff_fw_storage.md`](ff_fw_storage.md) |

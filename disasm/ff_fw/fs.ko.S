@@ -1,19 +1,8 @@
 # fs.ko
 # sha256 440124662674c6575aa8595b014c461a3b83757261349f09803094c3f9626e5e
-# 
-# /tmp/claude-0/s/713759574642/scratchpad/modwork/elfin/fs.ko:     file format elf32-tradlittlemips
-# /tmp/claude-0/s/713759574642/scratchpad/modwork/elfin/fs.ko
 # architecture: mips:isa32r2, flags 0x00000002:
 # EXEC_P
 # start address 0xc080e0c8
-# 
-# Program Header:
-#     LOAD off    0x00000074 vaddr 0xc0800000 paddr 0xc0800000 align 2**2
-#          filesz 0x000129d1 memsz 0x000129d1 flags r-x
-#     LOAD off    0x00012a48 vaddr 0xc0813000 paddr 0xc0813000 align 2**2
-#          filesz 0x00000570 memsz 0x00001b58 flags rw-
-# private flags = 70001001: [abi=O32] [mips32r2] [not 32bitmode] [noreorder]
-# 
 # Sections:
 # Idx Name          Size      VMA       LMA       File off  Algn
 #   0 .text         000129d1  c0800000  c0800000  00000074  2**2
@@ -28,12 +17,7 @@
 #                   CONTENTS, READONLY, LINK_ONCE_SAME_SIZE
 #   5 .mdebug.abi32 00000000  00000000  00000000  00012fd0  2**0
 #                   CONTENTS, READONLY
-# SYMBOL TABLE:
-# no symbols
-# 
-# 
 
-/tmp/claude-0/s/713759574642/scratchpad/modwork/elfin/fs.ko:     file format elf32-tradlittlemips
 
 
 Disassembly of section .text:
@@ -13884,7 +13868,7 @@ c080d844:	8c850064 	lw	a1,100(a0)
 c080d848:	1000ffe3 	b	0xc080d7d8
 c080d84c:	ac850068 	sw	a1,104(a0)
 
-fat_get_sb:
+c080d850 <fat_get_sb>:
 c080d850:	27bdffd8 	addiu	sp,sp,-40
 c080d854:	00c02021 	move	a0,a2
 c080d858:	afb20018 	sw	s2,24(sp)
@@ -13960,7 +13944,7 @@ c080d96c:	02601021 	move	v0,s3
 c080d970:	1000ffc7 	b	0xc080d890
 c080d974:	8fbf0020 	lw	ra,32(sp)
 
-fat_kill_sb:
+c080d978 <fat_kill_sb>:
 c080d978:	27bdffd8 	addiu	sp,sp,-40
 c080d97c:	afb20018 	sw	s2,24(sp)
 c080d980:	afb00010 	sw	s0,16(sp)
@@ -14430,7 +14414,7 @@ c080e0bc:	00000000 	nop
 c080e0c0:	1000ffe8 	b	0xc080e064
 c080e0c4:	8e070050 	lw	a3,80(s0)
 
-fs_init:
+c080e0c8 <fs_init>:
 c080e0c8:	27bdffe8 	addiu	sp,sp,-24
 c080e0cc:	3c02c081 	lui	v0,0xc081
 c080e0d0:	afbf0014 	sw	ra,20(sp)
@@ -14478,7 +14462,7 @@ c080e174:	2402ffff 	li	v0,-1
 c080e178:	03e00008 	jr	ra
 c080e17c:	27bd0018 	addiu	sp,sp,24
 
-fs_exit:
+c080e180 <fs_exit>:
 c080e180:	27bdffe8 	addiu	sp,sp,-24
 c080e184:	afbf0010 	sw	ra,16(sp)
 c080e188:	0c2037ae 	jal	0xc080deb8
@@ -18682,137 +18666,137 @@ c081231c:	00a03021 	move	a2,a1
 c0812320:	082048f7 	j	0xc08123dc <stub_blk_ioctl>
 c0812324:	00002821 	move	a1,zero
 
-stub_OSSemCreate:
+c0812328 <stub_OSSemCreate>:
 c0812328:	3c030001 	lui	v1,0x1
 c081232c:	3463001d 	ori	v1,v1,0x1d
-c0812330:	0000000c 	syscall
+c0812330:	0000000c 	syscall	# syscall 0x0001001d OSSemCreate
 
-stub_OSSemDel:
+c0812334 <stub_OSSemDel>:
 c0812334:	3c030001 	lui	v1,0x1
 c0812338:	3463001e 	ori	v1,v1,0x1e
-c081233c:	0000000c 	syscall
+c081233c:	0000000c 	syscall	# syscall 0x0001001e OSSemDel
 
-stub_OSSemPend:
+c0812340 <stub_OSSemPend>:
 c0812340:	3c030001 	lui	v1,0x1
 c0812344:	3463001f 	ori	v1,v1,0x1f
-c0812348:	0000000c 	syscall
+c0812348:	0000000c 	syscall	# syscall 0x0001001f OSSemPend
 
-stub_OSSemPost:
+c081234c <stub_OSSemPost>:
 c081234c:	3c030001 	lui	v1,0x1
 c0812350:	34630020 	ori	v1,v1,0x20
-c0812354:	0000000c 	syscall
+c0812354:	0000000c 	syscall	# syscall 0x00010020 OSSemPost
 
-stub_printf:
+c0812358 <stub_printf>:
 c0812358:	3c030001 	lui	v1,0x1
 c081235c:	34630032 	ori	v1,v1,0x32
-c0812360:	0000000c 	syscall
+c0812360:	0000000c 	syscall	# syscall 0x00010032 printf
 
-stub_memcmp:
+c0812364 <stub_memcmp>:
 c0812364:	3c030002 	lui	v1,0x2
 c0812368:	3463000f 	ori	v1,v1,0xf
-c081236c:	0000000c 	syscall
+c081236c:	0000000c 	syscall	# syscall 0x0002000f memcmp
 
-stub_os_cpu_store_sr:
+c0812370 <stub_os_cpu_store_sr>:
 c0812370:	3c030002 	lui	v1,0x2
 c0812374:	34630001 	ori	v1,v1,0x1
-c0812378:	0000000c 	syscall
+c0812378:	0000000c 	syscall	# syscall 0x00020001 os_cpu_store_sr
 
-stub_memcpy:
+c081237c <stub_memcpy>:
 c081237c:	3c030002 	lui	v1,0x2
 c0812380:	34630002 	ori	v1,v1,0x2
-c0812384:	0000000c 	syscall
+c0812384:	0000000c 	syscall	# syscall 0x00020002 memcpy
 
-stub_kmalloc:
+c0812388 <stub_kmalloc>:
 c0812388:	3c030002 	lui	v1,0x2
 c081238c:	34630023 	ori	v1,v1,0x23
-c0812390:	0000000c 	syscall
+c0812390:	0000000c 	syscall	# syscall 0x00020023 kmalloc
 
-stub_kfree:
+c0812394 <stub_kfree>:
 c0812394:	3c030002 	lui	v1,0x2
 c0812398:	34630024 	ori	v1,v1,0x24
-c081239c:	0000000c 	syscall
+c081239c:	0000000c 	syscall	# syscall 0x00020024 kfree
 
-stub_memset:
+c08123a0 <stub_memset>:
 c08123a0:	3c030002 	lui	v1,0x2
 c08123a4:	34630003 	ori	v1,v1,0x3
-c08123a8:	0000000c 	syscall
+c08123a8:	0000000c 	syscall	# syscall 0x00020003 memset
 
-stub_register_filesystem:
+c08123ac <stub_register_filesystem>:
 c08123ac:	3c030002 	lui	v1,0x2
 c08123b0:	34630029 	ori	v1,v1,0x29
-c08123b4:	0000000c 	syscall
+c08123b4:	0000000c 	syscall	# syscall 0x00020029 register_filesystem
 
-stub_unregister_filesystem:
+c08123b8 <stub_unregister_filesystem>:
 c08123b8:	3c030002 	lui	v1,0x2
 c08123bc:	3463002a 	ori	v1,v1,0x2a
-c08123c0:	0000000c 	syscall
+c08123c0:	0000000c 	syscall	# syscall 0x0002002a unregister_filesystem
 
-stub_blk_read:
+c08123c4 <stub_blk_read>:
 c08123c4:	3c030002 	lui	v1,0x2
 c08123c8:	34630035 	ori	v1,v1,0x35
-c08123cc:	0000000c 	syscall
+c08123cc:	0000000c 	syscall	# syscall 0x00020035 blk_read
 
-stub_blk_write:
+c08123d0 <stub_blk_write>:
 c08123d0:	3c030002 	lui	v1,0x2
 c08123d4:	34630036 	ori	v1,v1,0x36
-c08123d8:	0000000c 	syscall
+c08123d8:	0000000c 	syscall	# syscall 0x00020036 blk_write
 
-stub_blk_ioctl:
+c08123dc <stub_blk_ioctl>:
 c08123dc:	3c030002 	lui	v1,0x2
 c08123e0:	34630037 	ori	v1,v1,0x37
-c08123e4:	0000000c 	syscall
+c08123e4:	0000000c 	syscall	# syscall 0x00020037 blk_ioctl
 
-stub_get_rel_name:
+c08123e8 <stub_get_rel_name>:
 c08123e8:	3c030002 	lui	v1,0x2
 c08123ec:	34630038 	ori	v1,v1,0x38
-c08123f0:	0000000c 	syscall
+c08123f0:	0000000c 	syscall	# syscall 0x00020038 get_rel_name
 
-stub_lookup_dentry:
+c08123f4 <stub_lookup_dentry>:
 c08123f4:	3c030002 	lui	v1,0x2
 c08123f8:	3463003a 	ori	v1,v1,0x3a
-c08123fc:	0000000c 	syscall
+c08123fc:	0000000c 	syscall	# syscall 0x0002003a lookup_dentry
 
-stub_kernel_sym:
+c0812400 <stub_kernel_sym>:
 c0812400:	3c030002 	lui	v1,0x2
 c0812404:	3463003e 	ori	v1,v1,0x3e
-c0812408:	0000000c 	syscall
+c0812408:	0000000c 	syscall	# syscall 0x0002003e kernel_sym
 
-stub__spin_lock_irqsave:
+c081240c <stub__spin_lock_irqsave>:
 c081240c:	3c030002 	lui	v1,0x2
 c0812410:	34630048 	ori	v1,v1,0x48
-c0812414:	0000000c 	syscall
+c0812414:	0000000c 	syscall	# syscall 0x00020048 _spin_lock_irqsave
 
-stub__spin_unlock_irqrestore:
+c0812418 <stub__spin_unlock_irqrestore>:
 c0812418:	3c030002 	lui	v1,0x2
 c081241c:	34630049 	ori	v1,v1,0x49
-c0812420:	0000000c 	syscall
+c0812420:	0000000c 	syscall	# syscall 0x00020049 _spin_unlock_irqrestore
 c0812424:	3c030002 	lui	v1,0x2
-c0812428:	0000000c 	syscall
+c0812428:	0000000c 	syscall	# syscall 0x00020000 os_cpu_save_sr
 
-stub_strncmp:
+c081242c <stub_strncmp>:
 c081242c:	3c030002 	lui	v1,0x2
 c0812430:	34630008 	ori	v1,v1,0x8
-c0812434:	0000000c 	syscall
+c0812434:	0000000c 	syscall	# syscall 0x00020008 strncmp
 
-stub_0002_0060:
+c0812438 <stub_0002_0060>:
 c0812438:	3c030002 	lui	v1,0x2
 c081243c:	34630060 	ori	v1,v1,0x60
-c0812440:	0000000c 	syscall
+c0812440:	0000000c 	syscall	# syscall 0x00020060
 
-stub_0002_0061:
+c0812444 <stub_0002_0061>:
 c0812444:	3c030002 	lui	v1,0x2
 c0812448:	34630061 	ori	v1,v1,0x61
-c081244c:	0000000c 	syscall
+c081244c:	0000000c 	syscall	# syscall 0x00020061
 
-stub_printk:
+c0812450 <stub_printk>:
 c0812450:	3c030002 	lui	v1,0x2
 c0812454:	34630062 	ori	v1,v1,0x62
-c0812458:	0000000c 	syscall
+c0812458:	0000000c 	syscall	# syscall 0x00020062 printk
 
-stub_strlen:
+c081245c <stub_strlen>:
 c081245c:	3c030002 	lui	v1,0x2
 c0812460:	3463000b 	ori	v1,v1,0xb
-c0812464:	0000000c 	syscall
+c0812464:	0000000c 	syscall	# syscall 0x0002000b strlen
 c0812468:	33746166 	andi	s4,k1,0x6166
 c081246c:	6e695f32 	.word	0x6e695f32
 c0812470:	635f7469 	.word	0x635f7469
