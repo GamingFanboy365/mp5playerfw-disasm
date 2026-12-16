@@ -9,9 +9,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 90%** `██████████████████░░`
+**Overall: 91%** `██████████████████░░`
 
-The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (119). Unweighted, the average would be 96%.
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (123). Unweighted, the average would be 97%.
 
 | Step | Weight | % | Status |
 |---|---|---|---|
@@ -36,8 +36,9 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
 | Decode picture formats (raw pictures and `.res`) | 3 | 100% | ✅ Done: `tools/actions_pic.py` |
-| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~75% | ⏳ In progress: FAT32, 23 `.res` files decoded, every app and library documented; `.sty` layouts and `.str` strings only partly decoded |
-| List unused and leftover content | 5 | ~70% | ✅ Covers every module: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages; unused pictures and strings not yet checked |
+| Decode the UI layouts (`.sty`) and string files (`.str`) | 4 | 100% | ✅ Done: `tools/actions_sty.py`, `tools/actions_str.py`, [`docs/ff_fw_resources.md`](docs/ff_fw_resources.md). All 23 layouts and 550 of 551 string files parse (the last is all zeros); names are an FNV-0 hash, 1,010 of 1,490 named |
+| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~90% | ✅ Mostly done: FAT32, 23 `.res` files, 23 `.sty` layouts and 551 `.str` files decoded, every app and library documented; a third of the layout name hashes still unnamed |
+| List unused and leftover content | 5 | ~85% | ✅ Covers every module, plus pictures and strings no code looks up: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
 | Identify the emulator cores | 5 | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
 | Annotate the emulator front end (`emulator.app`, `libemu.so`) | 4 | 100% | ✅ Done: [`docs/ff_fw_emulator_frontend.md`](docs/ff_fw_emulator_frontend.md) (engine commands, core loading and updates, launch arguments, the slot-8 core interface; 17 built-in game shortcuts with no ROMs shipped) |
 | Annotate the launcher and `init.exe` | 4 | 100% | ✅ Done: [`docs/ff_fw_launcher.md`](docs/ff_fw_launcher.md) (3-page home screen, what each of the 30 tiles starts) and [`docs/ff_fw_init.md`](docs/ff_fw_init.md) (start-up sequence up to `manager.app`, unused DRM path) |
@@ -58,7 +59,7 @@ MediaWiki-format articles, ready to paste into a wiki, are in [`wiki/`](wiki/):
 | [`ATJ2279B_MP5_Player_ff.fw.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw.wiki) | ATJ2279B MP5 Player (ff.fw) |
 | [`ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki) | ATJ2279B MP5 Player (ff.fw)/Unused Content |
 
-They use plain MediaWiki markup only. The 17 images they link are in `wiki/` next to the pages, named as the `[[File:]]` links expect. Links between the pages use the `.wiki` file names so they work on GitHub; change them to page titles on a real MediaWiki.
+They use plain MediaWiki markup only. The 15 images they link are in `wiki/` next to the pages, named as the `[[File:]]` links expect. Links between the pages use the `.wiki` file names so they work on GitHub; change them to page titles on a real MediaWiki.
 
 ## Tools
 
@@ -73,6 +74,8 @@ They use plain MediaWiki markup only. The 17 images they link are in `wiki/` nex
 | `tools/printk_names.py` | Name functions from `printk(file, line, __func__)` calls |
 | `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
 | `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
+| `tools/actions_sty.py` | Decode `.sty` UI layouts (scene tree, name hashes, unused-resource check) |
+| `tools/actions_str.py` | Decode `.str` string files |
 | `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game trailers |
 | `tools/arcade_sets.py` | List the arcade sets in `libsg1-3.so` from their built-in ROM database |
 | `tools/boot_font.py` | Dump and render the `TEST16.BIN` boot font (glyph sheet, sample text) |

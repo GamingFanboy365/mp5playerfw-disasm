@@ -239,7 +239,7 @@ table. `loop.c` / `shuffle.c` give the next/previous index for the six `loop_mod
   (scan speed, replay times, replay interval), EQ Settings (user EQ and SRS user widgets),
   Information. All `1` in `config.txt`.
 - **Display modes:** spectrum (`mmm_ao_cmd 0x4D414F41` returns the spectrum, painted by
-  `playing_paint_effect`), lyrics, effects 1–3.
+  `playing_paint_effect`), lyrics, effects 1–3 (**Likely** only effects 1 and 2 are offered: the layout code never loads the "Effect 3" label; see [`ff_fw_resources.md`](ff_fw_resources.md)).
 - **Lyrics (`music_playing_lyric.c`):** opens `<song>.lrc` next to the song, parses `[mm:ss]`
   tags and builds a time index in a RAM buffer (the `_write_vsector_to_sd` names refer to
   SDRAM, not an SD card). **Confirmed.**
@@ -450,7 +450,7 @@ driver `fm.ko`); their names are **Unknown** except where a log string names the
 
 ## Resource files
 
-Each app has `<app>.res`, `<app>.sty` and 31 `<app>_<lang>.str` files in `s480272_style_1/`
+Each app has `<app>.res`, `<app>.sty` and 29 `<app>_<lang>.str` files (one per language; see [`ff_fw_resources.md`](ff_fw_resources.md)) in `s480272_style_1/`
 (the video ones are named `VIDEO.*`). **Confirmed:**
 - `.str`: header `RES\x19`, a count, then 16-byte entries (offset, length, type 3, name
   `STR1`…`STRn`); the strings are UTF-8.

@@ -52,18 +52,23 @@ raw pictures (<code>boot_pic.bin</code>, the boot logo, and <code>lpow_pic.bin</
 It can't be shown either: only the boot loader's "lock" path displays it, and no button can trigger that path (see below).
 <div style="clear:both;"></div>
 
-=== Other 480×272 pictures ===
-{| class="wikitable"
-! Resource !! Picture !! Notes
-|-
-| <code>music.res</code> PIC57 || [[File:ATJ2279B_ff_music_PIC57_480x272.png|240px]] || 480×272 music player frame
-|-
-| <code>music.res</code> PIC78 || [[File:ATJ2279B_ff_music_PIC78_480x272.png|240px]] || a second copy of the frame
-|-
-| <code>calculat.res</code> PIC1 || [[File:ATJ2279B_ff_calculat_PIC1_480x272.png|240px]] || the bubble wallpaper at 480×272; the 800×480 copy (PIC32) is the one that fits
-|-
-| <code>commonui.res</code> PIC227 || (solid black) || 480×272 black fill
-|}
+=== Calculator portrait background ===
+[[File:ATJ2279B_ff_calculat_PIC1_480x272.png|thumb|right|The calculator's 480×272 background.]]
+<code>calculat.res</code> PIC1 is the bubble wallpaper at 480×272 (the 800×480 copy, PIC32, is the one that fits). It belongs to the calculator's portrait layout, which is probably only shown in portrait screen mode, and Settings hides that option.
+<div style="clear:both;"></div>
+
+=== Pictures and text no code looks up ===
+Every picture and string is placed in some layout, but the code never looks up 42 of the 905 pictures and 22 of the 604 strings:
+* '''Flash:''' the whole key-mapping and settings screen.
+* '''USB:''' a firmware-upgrade screen with a progress bar.
+* '''Music:''' the SRS effect labels (3D, TruBass, Focus…), "Fade In/Out", "Effect 3" and "Search".
+* '''E-book:''' the text-to-speech speaker icons.
+* '''Emulator:''' L3 and R3 button pictures.
+* '''Common UI:''' a 480-wide header bar and a game-list layout.
+* '''Camera:''' the label "Activity".
+
+=== Blank Traditional Chinese text ===
+The common-UI string file for Traditional Chinese (<code>commonui_zh_TW.str</code>) is all zero bytes, so every shared dialog, header bar and keyboard label is blank in that language.
 
 == Unused programs ==
 

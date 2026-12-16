@@ -47,13 +47,33 @@ raw pictures (`boot_pic.bin` boot logo, `lpow_pic.bin` battery screen) are 800×
 It also can't be shown. The only code that displays it is BREC's "NOW ENTER LOCK" boot path, and no key
 can trigger that path (see the next section).
 
-### Other 480×272 pictures: Likely
+### Calculator portrait background: Likely
 
-| Resource | Content |
-|---|---|
-| `music.res` `PIC57`, `PIC78` | aqua panel with a tab, the 480×272 music player frame |
-| `calculat.res` `PIC1` | the aqua-bubble wallpaper at 480×272 (the 800×480 copy is `PIC32`) |
-| `commonui.res` `PIC227` | solid black 480×272 |
+`calculat.res` `PIC1` is the aqua-bubble wallpaper at 480×272 (the 800×480 copy is `PIC32`). It is
+the background of the calculator's portrait scene (240×400), which is Likely only shown in portrait
+screen mode, and Settings hides that option.
+
+An earlier version of this page also listed `music.res` `PIC57`/`PIC78` and `commonui.res` `PIC227`
+as unused 480×272 pictures. They are used: the first two are the User EQ and SRS EQ panels, drawn as
+480×272 dialogs in the middle of the screen, and `PIC227` is the "Searching…" box. See
+[`ff_fw_resources.md`](ff_fw_resources.md).
+
+### Pictures and strings no code looks up: Confirmed
+
+Every picture and string is placed in some layout (`.sty`) record, but no code looks up 42 of the
+905 pictures and 22 of the 604 strings (per language). Method and full list:
+[`ff_fw_resources.md`](ff_fw_resources.md). Highlights:
+- **Flash:** the whole key-mapping and settings screen.
+- **USB:** a firmware-upgrade scene with a progress bar.
+- **Music:** the SRS effect labels (3D, TruBass, Focus…), "Fade In/Out", "Effect 3" and "Search".
+- **E-book:** the text-to-speech speaker icons. **Emulator:** L3/R3 button pictures.
+- **Common UI:** a 480-wide header bar and a game-list layout. **Camera:** "Activity".
+
+### Broken Traditional Chinese strings: Confirmed
+
+`commonui_zh_TW.str` is 1,168 zero bytes, so every common-UI string (dialogs, header bar, soft
+keyboard) is blank in Traditional Chinese. Several language codes are also wrong, for example
+`se_FI` for Finnish.
 
 ## Programs and data
 
@@ -311,6 +331,5 @@ tool. Details are in [`ff_fw_boot.md`](ff_fw_boot.md#usb-debug-mode).
 
 ## Not yet checked
 
-- Which `.res` pictures no layout (`.sty`) or code refers to. The `.sty` record format is only
-  partly understood (`{u8 kind, u32 name hash, u32 size, s16 x, y, w, h, …, u16 picture id}`).
-- Strings in the 29 language files (`*.str`) that nothing uses.
+- About a third of the layout name hashes have no name yet, so a few lookups may be missed
+  (see [`ff_fw_resources.md`](ff_fw_resources.md)).
