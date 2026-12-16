@@ -36,8 +36,8 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
 | Decode picture formats (raw pictures and `.res`) | 3 | 100% | ✅ Done: `tools/actions_pic.py` |
-| Decode the UI layouts (`.sty`) and string files (`.str`) | 4 | 100% | ✅ Done: `tools/actions_sty.py`, `tools/actions_str.py`, [`docs/ff_fw_resources.md`](docs/ff_fw_resources.md). All 23 layouts and 550 of 551 string files parse (the last is all zeros); names are an FNV-0 hash, 1,010 of 1,490 named |
-| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~90% | ✅ Mostly done: FAT32, 23 `.res` files, 23 `.sty` layouts and 551 `.str` files decoded, every app and library documented; a third of the layout name hashes still unnamed |
+| Decode the UI layouts (`.sty`) and string files (`.str`) | 4 | 100% | ✅ Done: `tools/actions_sty.py`, `tools/actions_str.py`, [`docs/ff_fw_resources.md`](docs/ff_fw_resources.md). All 23 layouts and 550 of 551 string files parse (the last is all zeros); names are an FNV-0 hash: 1,058 of 1,490 named, including an exhaustive search of every name with an unknown part of up to 7 characters (`tools/sty_hash_search.py`) |
+| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~90% | ✅ Mostly done: FAT32, 23 `.res` files, 23 `.sty` layouts and 551 `.str` files decoded, every app and library documented; 432 layout names are not recorded anywhere in the firmware and too long to search for |
 | List unused and leftover content | 5 | ~85% | ✅ Covers every module, plus pictures and strings no code looks up: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
 | Identify the emulator cores | 5 | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
 | Annotate the emulator front end (`emulator.app`, `libemu.so`) | 4 | 100% | ✅ Done: [`docs/ff_fw_emulator_frontend.md`](docs/ff_fw_emulator_frontend.md) (engine commands, core loading and updates, launch arguments, the slot-8 core interface; 17 built-in game shortcuts with no ROMs shipped) |
@@ -76,6 +76,7 @@ They use plain MediaWiki markup only. The 15 images they link are in `wiki/` nex
 | `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
 | `tools/actions_sty.py` | Decode `.sty` UI layouts (scene tree, name hashes, unused-resource check) |
 | `tools/actions_str.py` | Decode `.str` string files |
+| `tools/sty_hash_search.py` | Exhaustive meet-in-the-middle search for short `.sty` names |
 | `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game trailers |
 | `tools/arcade_sets.py` | List the arcade sets in `libsg1-3.so` from their built-in ROM database |
 | `tools/boot_font.py` | Dump and render the `TEST16.BIN` boot font (glyph sheet, sample text) |

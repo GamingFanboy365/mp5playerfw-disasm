@@ -111,8 +111,45 @@ in a binary. `--names FILE` takes a list (lines `NAME` or `hash<TAB>name<TAB>sou
 A token search added about 640 more names (from DWARF member names, identifiers and the English
 strings, joined as `PREFIX_TOKEN[_TOKEN][digit]`). Run against shifted target sets, the same
 search gives about 60 chance matches. So about 6 % of those guessed names are wrong. In all,
-1,010 of the 1,490 distinct ids have a name. The list is kept outside the repository; dumps mark
-guessed names with `?`.
+1,010 of the 1,490 distinct ids had a name after that search; dumps mark guessed names with `?`.
+
+### Exhaustive search of short names
+
+`tools/sty_hash_search.py` then tried **every** name whose unknown part is 1–7 characters long
+(A–Z, 0–9, `_`), for each record type's naming patterns (`PIC_…`, `STR_…`, `REG_…`, `PICREG_…`,
+`PICREGION_…`, `…_RESGROUP`, `…_SCENE`). That's about 95 billion strings per pattern. Because each
+FNV-0 step can be undone, it runs as a meet-in-the-middle search (4 characters forwards from the
+prefix, the rest backwards from the target) and takes about 5 seconds.
+
+Test: with `PIC_BG` removed from the known names, the search finds it again as the only candidate.
+
+What the hits mean depends on length, because a 32-bit hash has only 2³² values:
+- **Up to 5 characters:** chance hits are rare, about 0.016 per target and pattern. Expected by
+  chance across all 480 unnamed ids: about 11. Found: 46. The 5 unreadable ones (`52YG6_SCENE`,
+  `R1RS3_RESGROUP`, `PICREGION_OZCU3`, `REG_I3OUS`, `REG_MII6`) were rejected as chance; the other
+  41 are readable and fit their layout, so they were accepted as **Likely**.
+- **6–7 characters:** every target gets about 22 chance hits, so a hit alone means nothing. The
+  only accepted ones are `SRS_EQ1_RESGROUP` to `SRS_EQ7_RESGROUP` in `music.sty`: seven ids
+  matching one series independently (the `_RESGROUP` suffix mixes each digit through 9 more steps),
+  which chance would not produce. **Likely**.
+
+| Layout | Names found |
+|---|---|
+| `emulator.sty` | PlayStation buttons `PIC_CIR`/`PIC_CIRH`, `PIC_CRO`/`PIC_CROH`, `PIC_SQH`, `PIC_TRIH`, `PIC_L1H`, `PIC_L2H`, `PIC_R1H`, `PIC_R2H`, `PIC_R3H`; right stick `PIC_RUP`/`PIC_RUPH`, `PIC_RDOWN`/`PIC_RDOWH`, `PIC_RLEFT`, `PIC_RRIGH`; d-pad `PIC_UPH`, `PIC_DOWNH`, `PIC_LEFTH`, `PIC_RIGH`; `PIC_HOMEH`, `PIC_SELH`, `PIC_STARH`, `PIC_MUTI`/`PIC_MUTIH`, `PIC_NA`/`PIC_NAH` (the trailing `H` is the highlighted version) |
+| `browser.sty` | highlighted file-type icons `PIC_FILEH`, `PIC_FOLDH`, `PIC_GAMEH`, `PIC_TXTH`, `PIC_FLAH` |
+| `calculat.sty` | `PIC_MADD`, `PIC_MSUB` (M+ and M−) |
+| `commonui.sty` | keyboard pictures `PIC_CKB_E`, `PIC_CKB_O`, `PIC_EKB_E`, `PIC_EKB_O`; region `PIC_AD_NO` |
+| `ebook.sty` | region `REG_VOL` |
+| `music.sty` | `SRS_EQ1_RESGROUP` … `SRS_EQ7_RESGROUP` |
+
+Names that differ only in their last character (such as `PIC_CKB_E`/`PIC_CKB_O`) are not
+independent evidence: if one matches, the other follows from the hash. Pairs that differ by an
+added character (`PIC_CIR`/`PIC_CIRH`) are independent.
+
+In all, **1,058 of the 1,490 ids** have a name. The remaining 432 have no short name in these
+patterns; their names are longer and don't appear in the firmware, so they can't be told apart
+from chance matches. The full list is [`ff_fw_sty_names.tsv`](ff_fw_sty_names.tsv)
+(hash, name, source: `binary`, `guess` or `search`).
 
 ## How apps look up resources
 
