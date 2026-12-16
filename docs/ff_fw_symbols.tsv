@@ -1,4 +1,243 @@
 address	name	kind	module	source
+0x4e800020	vp_malloc	func	libmmmvp.so	Likely: allocates from libalc (mode 1) or with sys_mem_allocate (other modes)
+0x4e8000a8	vp_free	func	libmmmvp.so	Likely: frees with libalc free (mode 1) or sys_mem_free
+0x4e800228	audio_fifo_create	func	libmmmvp.so	Confirmed: "malloc audio_fifo_io failed!", "malloc audio_fifo_io->port failed!"; builds a stream_fifo for audio packets
+0x4e800458	clock_set_audio_offset	func	libmmmvp.so	Confirmed: clock.c; "audio_offset now %d,old %d"
+0x4e8004b8	clock_set_current_time	func	libmmmvp.so	Confirmed: clock.c; "current_time now %d,old %d"
+0x4e800ad0	demuxer_thread	func	libmmmvp.so	Confirmed: demuxer.c thread body ("terminated", "sem_post err"); calls the parse loop
+0x4e800c98	demuxer_cmd	func	libmmmvp.so	Confirmed: demuxer.c command handler; dlopens "avd_"+extension+".so", get_plugin_info, plugin open/seek/SET_TRACK/SET_SUBPIC
+0x4e801630	demuxer_close	func	libmmmvp.so	Confirmed: own name in "demuxer_close start"/"demuxer_close end"
+0x4e8017f0	demuxer_open	func	libmmmvp.so	Confirmed: own name in "demuxer_open start"/"demuxer_open end"; "demuxer_engine malloc err"
+0x4e801a70	fb_fifo_create	func	libmmmvp.so	Confirmed: "malloc fb_fifo_io->port failed!"; raw_fifo for decoded frames
+0x4e801b20	mmm_vp_module_init	func	libmmmvp.so	Confirmed: .ctors entry (mmm_entry.c); dlopens libalc.so and libsound.so, opens /dev/misc, api_install(7, table 0x4e81c018) = syscall MOD 0x08
+0x4e801c68	mmm_vp_module_exit	func	libmmmvp.so	Confirmed: .dtors entry; api_uninstall, /dev/misc ioctl 0x4804, close, dlclose
+0x4e801f18	raw_fifo_reset	func	libmmmvp.so	Confirmed: raw_fifo.c; "raw_fifo_reset!"
+0x4e802098	raw_fifo_init	func	libmmmvp.so	Confirmed: raw_fifo.c; "====raw_fifo_init====", "malloc No.%d raw_fifo failed!"
+0x4e802318	raw_fifo_create	func	libmmmvp.so	Confirmed: "malloc raw buf_element failed!", "malloc raw fifo_io failed!"
+0x4e8024a8	raw_fifo_get_wbuf_timed	func	libmmmvp.so	Confirmed: raw_fifo_timewait.c; "wbuf timedout"
+0x4e802688	raw_fifo_get_rbuf_timed	func	libmmmvp.so	Confirmed: raw_fifo_timewait.c; "rbuf timedout"
+0x4e8029e8	stream_fifo_get_wbuf	func	libmmmvp.so	Likely: stream_fifo.c; waits on a condition for write space
+0x4e802d40	stream_fifo_get_rbuf	func	libmmmvp.so	Confirmed: stream_fifo.c; "get_rbuf received stop_flag 0x%x"
+0x4e803580	stream_fifo_wakeup	func	libmmmvp.so	Confirmed: stream_fifo.c; "fifo_wakeup get/put"
+0x4e803650	stream_fifo_init	func	libmmmvp.so	Confirmed: stream_fifo.c; "====stream_fifo_init====", "mpool_start_addr malloc err"
+0x4e8037c8	stream_fifo_dispose	func	libmmmvp.so	Likely: stream_fifo.c; destroys mutex/condition ("pthread_cond_destroy err") and frees
+0x4e803970	stream_fifo_create	func	libmmmvp.so	Confirmed: "malloc stream fifo_io failed!", "malloc stream buf_element failed!"
+0x4e803c88	stream_manager_detect_format	func	libmmmvp.so	Confirmed: stream_manager.c; reads the file header and picks the extension (mp4, avi, CDXA/wav, mpg, wmv, flv, ogm, mkv); "not support file format!!"
+0x4e804058	video_decoder_thread	func	libmmmvp.so	Confirmed: video_decoder.c thread body ("received data_len 0,that is stop packet", "decode_data return %d")
+0x4e8046d8	video_decoder_cmd	func	libmmmvp.so	Confirmed: video_decoder.c command handler; dlopens "vd_"+codec+".so" (vp3t, mpeg, rv34, rvg2, flv1, msm4, h263, wmv9, wmv8, vp6, xvid), sizes the frame pool from free memory
+0x4e805378	video_decoder_close	func	libmmmvp.so	Confirmed: own name in "video_decoder_close end"
+0x4e805568	video_decoder_open	func	libmmmvp.so	Confirmed: own name in "video_decoder_open start/end"
+0x4e805838	video_out_setup	func	libmmmvp.so	Likely: video_out.c; computes the display window and sends FBIOSET_START_VIDEO to /dev/fb
+0x4e805c28	video_out_show_frame	func	libmmmvp.so	Likely: video_out.c; A/V-sync wait and frame hand-off to the frame buffer ("left_time > 5000", "parser found_video_time != decoder frame time")
+0x4e8063d0	video_out_thread	func	libmmmvp.so	Confirmed: video_out.c thread body ("recevied pause cmd,update bk video start", "terminated")
+0x4e8065a8	video_out_cmd	func	libmmmvp.so	Confirmed: video_out.c; "vo_engine->cmd %d", "FBIOSET_END_VIDEO now"
+0x4e806940	video_out_close	func	libmmmvp.so	Confirmed: own name in "video_out_close start/end"
+0x4e806b48	video_out_open	func	libmmmvp.so	Confirmed: video_out.c; opens /dev/fb, "vo_engine malloc err", creates the output thread
+0x4e806df0	pm_open	func	libmmmvp.so	Confirmed: opens /dev/pm ("open %s failed!")
+0x4e806e60	pm_close	func	libmmmvp.so	Confirmed: closes /dev/pm ("close %s failed!")
+0x4e806ef0	vp_set_clk	func	libmmmvp.so	Likely: /dev/pm ioctl 5; called where "mmmvp set clk success/failed" is printed
+0x4e806f88	vp_clear_clk	func	libmmmvp.so	Likely: /dev/pm ioctl 6; called from the player thread and mmm_vp_close ("mmmvp clear clk success/failed")
+0x4e807020	video_play_init	func	libmmmvp.so	Likely: video_player.c; "video init err", "attention,video init buf is null!"; named in "video_play_init err"
+0x4e807100	audio_decoder_init	func	libmmmvp.so	Confirmed: video_player.c; maps the audio codec name to ad<codec>.so ("do not support ad%s.so", "cur audio track:%d"); named in "audio_decoder_init start/end"
+0x4e807418	play_init	func	libmmmvp.so	Likely: calls video_play_init, audio_decoder_init and demuxer_play_init; named in "PLAY/RESUME play_init err"
+0x4e807550	play_stream_line	func	libmmmvp.so	Likely: starts or resumes audio and video (AD_CMD_PLAY/AD_CMD_RESUME, VD_CMD_PLAY); named in "play_stream_line err"/"continue_stream_line err"
+0x4e807aa0	stop_stream_line	func	libmmmvp.so	Confirmed: own name in "stop_stream_line start/end" (AD_CMD_STOP, VD_CMD_STOP)
+0x4e807d30	decode_one_frame	func	libmmmvp.so	Confirmed: own name in "decode_one_frame start/end"
+0x4e807e78	video_player_thread	func	libmmmvp.so	Confirmed: video_player.c main loop (14.8 KB): PLAY, SEEK, FFB, SET_TRACK, micro picture, subtitles; "%d player err,stop it"
+0x4e80b868	cmd_check	func	libmmmvp.so	Confirmed: "%s %d cmd_check err:0x%x"; checks a command against the player state
+0x4e80bc00	mmm_vp_cmd	func	libmmmvp.so	Confirmed: API table 0x4e81c018 entry 1 = syscall 0x00080001 (mmm_vp_cmd stub in video.app); "cmd handle NULL,please mmm_vp_open first"
+0x4e80be20	mmm_vp_close	func	libmmmvp.so	Confirmed: API table entry 2; own name in "mmm_vp_close start/end"
+0x4e80c0c8	mmm_vp_open	func	libmmmvp.so	Confirmed: API table entry 0; own name in "mmm_vp_open start/end"; allocates ALdec_engine and its parts
+0x4e80c640	storage_io_tell	func	libmmmvp.so	Likely: method 3 (offset 12) of the storageio.c object set up by storage_io_create; returns the 64-bit position
+0x4e80c6d8	storage_io_fill_buf	func	libmmmvp.so	Likely: refills the storageio.c read buffer with fread after a 64-bit seek/tell (libc_fs 0x60047/0x60048)
+0x4e80c8a0	storage_io_read	func	libmmmvp.so	Likely: method 0 of the storageio.c object; copies from the buffer, refills with fread, adds the time spent to the io-elapsed counter
+0x4e80cba8	storage_io_write	func	libmmmvp.so	Confirmed: method 1 of the storageio.c object; fwrite, prints "write fail, size = %d, count = %d"
+0x4e80cd00	storage_io_seek	func	libmmmvp.so	Confirmed: method 2 of the storageio.c object; prints "seek fail, whence = %d, offset = 0x%x%08x"
+0x4e80d1f8	storage_io_create	func	libmmmvp.so	Likely: allocates the 96-byte storageio.c object, fills its read/write/seek/tell table, gets a buffer from libalc and dlopens decrypt.so/decryptBuf
+0x4e80d318	storage_io_close_file	func	libmmmvp.so	Likely: flushes and fcloses the open file of a storageio.c object
+0x4e80d3b0	storage_io_reset_pos	func	libmmmvp.so	Likely: moves the file position to the start of the file or of the range set by storage_io_set_range (64-bit seek/tell)
+0x4e80d4e8	storage_io_open	func	libmmmvp.so	Confirmed: storageio.c; fopen with " open %s, flag: %d", "file %s open read err" / "open write err" / "file empty"
+0x4e80d6e0	storage_io_dispose	func	libmmmvp.so	Likely: closes the file, frees buffers (libalc free / phys free) and dlcloses decrypt.so
+0x4e80d780	storage_get_space	func	libmmmvp.so	Confirmed: storageio.c; statfs and "statfs error"; multiplies block size by free blocks
+0x4e80d838	storage_flash_ioctl	func	libmmmvp.so	Confirmed: opens /dev/flashu ("open flash device error") and issues an ioctl
+0x4e80d8b0	storage_io_reopen	func	libmmmvp.so	Likely: storage_io_open followed by storage_io_reset_pos
+0x4e80d910	stream_input_read	func	libmmmvp.so	Confirmed: stream_input_io.c; "disk_read err", "block file read"; method 0 of the stream-input object
+0x4e80d9b0	stream_input_write	func	libmmmvp.so	Confirmed: stream_input_io.c; "disk_write err"; method 1
+0x4e80da18	stream_input_seek	func	libmmmvp.so	Confirmed: stream_input_io.c; "disk_seek err"; method 2
+0x4e80db18	stream_input_tell	func	libmmmvp.so	Likely: method 3 of the stream-input object
+0x4e80db38	stream_input_close	func	libmmmvp.so	Likely: closes the wrapped storageio file
+0x4e80db58	stream_input_dispose	func	libmmmvp.so	Likely: disposes the wrapped storageio object and frees itself
+0x4e80db90	stream_input_create	func	libmmmvp.so	Confirmed: stream_input_io.c; "disk manager open error"; wraps a storage_io_create object
+0x4e80dc70	micropic_set_abort	func	libmmmvp.so	Likely: sets the abort flag (offset 32) of the micro-picture object; ABORT_MICRO_PIC (15) handler
+0x4e812c38	ipp_process_unused	func	libmmmvp.so	Likely: unreferenced image-processing entry ("Mirror para err", "ipp open fail", "dither malloc err"); no caller anywhere in the module
+0x4e815cc8	video_scaler	func	libmmmvp.so	Likely: checks parameters ("scaler param err") and scales a decoded frame; called from video_decoder_cmd ("video_scaler err")
+0x4e815f4c	strcat	func	libmmmvp.so	Confirmed: appends a1 to a0 with NULL checks
+0x4e815f98	strcmp	func	libmmmvp.so	Confirmed: byte compare loop returning the difference
+0x4e815fc4	strcpy	func	libmmmvp.so	Confirmed: byte copy to NUL
+0x4e815ff0	strncmp	func	libmmmvp.so	Confirmed: bounded byte compare
+0x4e816034	strrchr	func	libmmmvp.so	Likely: strlen then scans backwards for a character
+0x4e8160a0	memcpy	func	libmmmvp.so	Confirmed: prefetching word/byte copy
+0x4e8162a0	memset	func	libmmmvp.so	Confirmed: byte replicated with ins, 64-byte unrolled store loop
+0x4e8163c0	strlen	func	libmmmvp.so	Confirmed: counts bytes to NUL
+0x4e8163e0	__divdi3	func	libmmmvp.so	Likely: libgcc signed 64-bit divide (sign tests on a1/a3; callers multiply the result back by the divisor)
+0x4e816ce8	crt_run_dtors	func	libmmmvp.so	Confirmed: called from .fini; walks the .dtors list
+0x4e816d50	crt_run_ctors	func	libmmmvp.so	Confirmed: called from .init; walks the .ctors list (which holds the module constructor)
+0x4e81c018	mmm_vp_api_table	data	libmmmvp.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x08
+0x4f000020	id_input_read	func	libmmmid.so	Likely: com_api.c input layer; copies from the memory buffer or calls fread on the file
+0x4f0000e8	id_input_seek	func	libmmmid.so	Confirmed: com_api.c; SEEK_SET/CUR/END over memory buffer, file or embedded album picture; prints "seek err"
+0x4f000230	id_input_tell	func	libmmmid.so	Likely: returns the buffer position, or ftell minus the album-picture offset
+0x4f000288	id_input_rewind	func	libmmmid.so	Likely: clears the abort flag and seeks back to the start (file or album offset)
+0x4f0003c0	id_input_set_file	func	libmmmid.so	Likely: copies the file name into the input layer (strcpy)
+0x4f0003e8	id_input_open	func	libmmmid.so	Confirmed: com_api.c; fopen and fseek to the album offset; "open %s error ,fstream"
+0x4f0004c0	id_input_close	func	libmmmid.so	Likely: fclose of the input file
+0x4f000530	id_input_set_abort	func	libmmmid.so	Likely: sets the global abort flag that makes id_input_read return 0
+0x4f000548	id_input_set_album	func	libmmmid.so	Likely: stores file name, data_offset and data_len (mmm_id_album_info_t) for a picture embedded in another file
+0x4f000598	id_input_set_buffer	func	libmmmid.so	Likely: stores a memory buffer and length as the input (command 0x92)
+0x4f0005c0	id_nop_cmd_9a	func	libmmmid.so	Confirmed: returns 0 and does nothing; the only thing command 0x9A calls
+0x4f0005c8	id_input_init_ops	func	libmmmid.so	Likely: fills the 13-slot input-ops table at 0x4f012088 that is handed to the decoder plugins
+0x4f000638	id_input_init_ops2	func	libmmmid.so	Likely: fills a second ops table at 0x4f01206c with id_input_read, id_input_seek, id_input_tell and a return-0 stub
+0x4f000678	mmm_id_module_init	func	libmmmid.so	Confirmed: .ctors entry (mmm_entry.c); dlopens libalc.so and api_install = syscall MOD 0x18 (table 0x4f00a018)
+0x4f0006f0	mmm_id_module_exit	func	libmmmid.so	Confirmed: .dtors entry; api_uninstall and dlclose
+0x4f000748	id_get_time_ms	func	libmmmid.so	Confirmed: do_gettimeofday, seconds*1000 + usec/1000
+0x4f0007a8	id_mem_free	func	libmmmid.so	Confirmed: sys_mem_free if the pointer is not NULL
+0x4f0007c8	id_dlclose	func	libmmmid.so	Confirmed: tail call to dlclose
+0x4f0007d0	id_load_plugin	func	libmmmid.so	Confirmed: mmm_image_api.c; picks jpg/bmp/gif/tif/png from the file, dlopens "id_"+type+".so" and calls get_plugin_info ("error file type:not jpg/bmp/gif/tif/png", "error load lib:%s")
+0x4f000c30	id_decode_thread	func	libmmmid.so	Confirmed: mmm_image_api.c worker: runs commands 0x91-0x9A and the internal quit command 0x101, decodes through the plugin, calls the user callback
+0x4f0015c0	mmm_id_cmd	func	libmmmid.so	Confirmed: API table 0x4f00a018 entry 1 = syscall 0x00180001 (mmm_id_cmd stub in photo/music/camera/anim apps); "midware is busy now" messages
+0x4f001918	mmm_id_close	func	libmmmid.so	Confirmed: API table entry 2 = syscall 0x00180002; "id close ...", "id close ok"
+0x4f001a08	mmm_id_open	func	libmmmid.so	Confirmed: API table entry 0 = syscall 0x00180000; "id open version 0319...", creates the worker thread
+0x4f006678	img_transform_unused	func	libmmmid.so	Likely: entry of an unreferenced image-transform library (angle field checked < 361, 21-case switch, calls ~20 per-format kernels 0x4f001c80-0x4f008c00); its only caller is itself
+0x4f008f10	strcat	func	libmmmid.so	Confirmed: same code as libmmmmp strcat
+0x4f008f5c	strcmp	func	libmmmid.so	Confirmed: byte compare loop
+0x4f008f88	strcpy	func	libmmmid.so	Confirmed: byte copy to NUL
+0x4f008fc0	memcpy	func	libmmmid.so	Confirmed: prefetching word/byte copy
+0x4f0091c0	memset	func	libmmmid.so	Confirmed: same code as libmmmmp memset
+0x4f009460	crt_run_dtors	func	libmmmid.so	Confirmed: called from .fini; walks .dtors
+0x4f0094c8	crt_run_ctors	func	libmmmid.so	Confirmed: called from .init; walks .ctors
+0x4f009594	mmm_id_cmd_table	data	libmmmid.so	Confirmed: 13-entry jump table for commands 0x91-0x9D
+0x4f00a018	mmm_id_api_table	data	libmmmid.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x18
+0x4f00a024	id_type_names	data	libmmmid.so	Confirmed: 6 pointers to "jpg", "bmp", "gif", "tif", "png", "ipp"
+0x4f800020	audio_decoder_decode_frame	func	libmmmmp.so	Confirmed: audio_decoder.c; calls the decoder plugin and mmm_ao_data, prints "frame_decode error, ret = %d." and "last chunk detected"
+0x4f800280	audio_decoder_reset_state	func	libmmmmp.so	Likely: clears three state words of the audio decoder object
+0x4f800290	audio_decoder_thread	func	libmmmmp.so	Confirmed: audio_decoder.c thread body ("prio = %d", "cmd = %#X.", "ready to terminate."); started by audio_decoder_open
+0x4f800510	audio_decoder_cmd	func	libmmmmp.so	Confirmed: audio_decoder.c command switch (AD commands 0x4144xx, 12-entry table 0x4f80589c); dlopens "ad"+format+".so" and calls get_plugin_info
+0x4f800a30	audio_decoder_close	func	libmmmmp.so	Likely: joins the decoder thread, destroys semaphores, mmm_ao_close
+0x4f800b20	audio_decoder_open	func	libmmmmp.so	Confirmed: audio_decoder.c; "audiodec malloc err", "mmm_ao_open err", "pthread_create_with_attr err"
+0x4f800d00	mmm_mp_module_init	func	libmmmmp.so	Confirmed: .ctors entry (mmm_entry.c); dlopens libalc.so and libsound.so, opens /dev/misc (ioctl 0x4803), api_install(7, table 0x4f807018) = syscall MOD 0x08
+0x4f800e30	mmm_mp_module_exit	func	libmmmmp.so	Confirmed: .dtors entry; api_uninstall(7), /dev/misc ioctl 0x4804 and close, dlclose of both libraries
+0x4f800f00	music_parser_get_chunk	func	libmmmmp.so	Confirmed: music_parser.c; "get_wbuf error", "end of file", "get_chunk ret = %d"; fills the shared chunk stream from the parser plugin
+0x4f8010a8	music_parser_thread	func	libmmmmp.so	Confirmed: music_parser.c thread body ("prio = %d", "cmd = %#X.", "ready to terminate."); started by music_parser_open
+0x4f801258	music_parser_cmd	func	libmmmmp.so	Confirmed: music_parser.c command switch (parser commands 0x4d50xx); dlopens "ap"+format+".so" and calls get_plugin_info ("open parser fail")
+0x4f8015f8	music_parser_close	func	libmmmmp.so	Likely: joins the parser thread, frees the parser object
+0x4f8016a8	music_parser_open	func	libmmmmp.so	Confirmed: music_parser.c; "parser malloc err", "sem_init err", "pthread_create_with_attr err"
+0x4f801860	music_parser_is_active	func	libmmmmp.so	Likely: returns 1 if either of two parser flags (offsets 8, 24) is set
+0x4f801888	music_player_get_time	func	libmmmmp.so	Likely: returns the play position: base time plus the decoder's time (AD command 0x414405) while playing
+0x4f8018f0	music_player_stop_stream	func	libmmmmp.so	Likely: saves the position, stops the decoder (0x414402), wakes the stream, stops the parser (0x4d5002), resets the stream
+0x4f801970	music_player_pause_stream	func	libmmmmp.so	Likely: saves the position and sends AD command 0x414403 (pause) to the decoder
+0x4f8019d0	music_player_start_stream	func	libmmmmp.so	Likely: starts the parser (0x4d5001) and decoder for the current position; called by PLAY, RESUME, CANCEL_FFB and SEEK
+0x4f801bb0	music_player_seek	func	libmmmmp.so	Likely: SEEK (0x4d4d5021) handler: stop_stream then start_stream at the new time
+0x4f801c40	music_player_thread	func	libmmmmp.so	Confirmed: music_player.c thread body; "player loop cur_time", "ffb seek_time", "ff seek error", "ab seek error"; drives fast-forward/backward and A-B repeat
+0x4f802038	mmm_mp_cmd	func	libmmmmp.so	Confirmed: API table 0x4f807018 entry 1 = syscall 0x00080001 (mmm_mp_cmd stub in m_engine.app/dict.app); "cmd = %#X in", "cmd %#X does not exist"
+0x4f802980	mmm_mp_close	func	libmmmmp.so	Confirmed: API table entry 2 = syscall 0x00080002 (mmm_mp_close stub)
+0x4f802a50	mmm_mp_open	func	libmmmmp.so	Confirmed: API table entry 0 = syscall 0x00080000 (mmm_mp_open stub); "music_player malloc err", dlopens libminfo.so/format_check
+0x4f802dc8	storage_io_tell	func	libmmmmp.so	Likely: method 3 (offset 12) of the storageio.c object set up by storage_io_create; returns the 64-bit position
+0x4f802e60	storage_io_fill_buf	func	libmmmmp.so	Likely: refills the storageio.c read buffer with fread after a 64-bit seek/tell (libc_fs 0x60047/0x60048)
+0x4f803028	storage_io_read	func	libmmmmp.so	Likely: method 0 of the storageio.c object; copies from the buffer, refills with fread, adds the time spent to the io-elapsed counter
+0x4f803330	storage_io_write	func	libmmmmp.so	Confirmed: method 1 of the storageio.c object; fwrite, prints "write fail, size = %d, count = %d"
+0x4f803488	storage_io_seek	func	libmmmmp.so	Confirmed: method 2 of the storageio.c object; prints "seek fail, whence = %d, offset = 0x%x%08x"
+0x4f803980	storage_io_create	func	libmmmmp.so	Likely: allocates the 96-byte storageio.c object, fills its read/write/seek/tell table, gets a buffer from libalc and dlopens decrypt.so/decryptBuf
+0x4f803aa0	storage_io_close_file	func	libmmmmp.so	Likely: flushes and fcloses the open file of a storageio.c object
+0x4f803b38	storage_io_reset_pos	func	libmmmmp.so	Likely: moves the file position to the start of the file or of the range set by storage_io_set_range (64-bit seek/tell)
+0x4f803c18	storage_io_set_range	func	libmmmmp.so	Likely: stores a type, 64-bit offset and 64-bit length in the storageio.c object; command 0x4d4d5081 handler
+0x4f803c70	storage_io_open	func	libmmmmp.so	Confirmed: storageio.c; fopen with " open %s, flag: %d", "file %s open read err" / "open write err" / "file empty"
+0x4f803e68	storage_io_dispose	func	libmmmmp.so	Likely: closes the file, frees buffers (libalc free / phys free) and dlcloses decrypt.so
+0x4f803ef8	storage_io_get_elapsed	func	libmmmmp.so	Likely: returns field 60, the io time accumulated by read/write/seek (always 0 here: the libalc timestamp call returns 0)
+0x4f803f08	storage_get_space	func	libmmmmp.so	Confirmed: storageio.c; statfs and "statfs error"; multiplies block size by free blocks
+0x4f803fc0	storage_flash_ioctl	func	libmmmmp.so	Confirmed: opens /dev/flashu ("open flash device error") and issues an ioctl
+0x4f804038	storage_io_reopen	func	libmmmmp.so	Likely: storage_io_open followed by storage_io_reset_pos
+0x4f804098	stream_input_read	func	libmmmmp.so	Confirmed: stream_input_io.c; "disk_read err", "block file read"; method 0 of the stream-input object
+0x4f804138	stream_input_write	func	libmmmmp.so	Confirmed: stream_input_io.c; "disk_write err"; method 1
+0x4f8041a0	stream_input_seek	func	libmmmmp.so	Confirmed: stream_input_io.c; "disk_seek err"; method 2
+0x4f8042a0	stream_input_tell	func	libmmmmp.so	Likely: method 3 of the stream-input object
+0x4f8042c0	stream_input_close	func	libmmmmp.so	Likely: closes the wrapped storageio file
+0x4f8042e0	stream_input_dispose	func	libmmmmp.so	Likely: disposes the wrapped storageio object and frees itself
+0x4f804318	stream_input_create	func	libmmmmp.so	Confirmed: stream_input_io.c; "disk manager open error"; wraps a storage_io_create object
+0x4f804420	ring_align4	func	libmmmmp.so	Confirmed: rounds a pointer up to a multiple of 4
+0x4f804440	ring_create	func	libmmmmp.so	Likely: mt_streamio.c ring buffer: allocates the 32-byte header and the data area
+0x4f8044c8	ring_free	func	libmmmmp.so	Likely: frees the ring buffer data, node table and header
+0x4f804540	ring_reset	func	libmmmmp.so	Likely: rebuilds the circular list of 12-byte chunk nodes
+0x4f804608	ring_set_chunk	func	libmmmmp.so	Likely: sets the chunk size/count and (re)allocates the node table
+0x4f8046d8	ring_peek_write	func	libmmmmp.so	Likely: returns the next free chunk or -1
+0x4f804700	ring_commit_write	func	libmmmmp.so	Likely: marks the write chunk full and advances
+0x4f804718	ring_peek_read	func	libmmmmp.so	Likely: returns the next full chunk or -1
+0x4f804748	ring_release_read	func	libmmmmp.so	Likely: marks the read chunk free and advances
+0x4f804768	mt_stream_get_wbuf	func	libmmmmp.so	Confirmed: mt_streamio.c; waits on a condition for a free chunk ("get_wbuf stop after sleep")
+0x4f804850	mt_stream_put_wbuf	func	libmmmmp.so	Likely: commits a written chunk and signals the reader
+0x4f8048a8	mt_stream_get_rbuf	func	libmmmmp.so	Confirmed: mt_streamio.c; waits for a full chunk ("get_rbuf stop after sleep")
+0x4f804988	mt_stream_put_rbuf	func	libmmmmp.so	Likely: releases a read chunk and signals the writer
+0x4f8049d0	mt_stream_create	func	libmmmmp.so	Confirmed: mt_streamio.c; "pthread_mutex_init error", "pthread_cond_init error"; method table get_wbuf/put_wbuf/get_rbuf/put_rbuf
+0x4f804af8	mt_stream_set_chunk	func	libmmmmp.so	Likely: tail-calls ring_set_chunk on the stream's ring
+0x4f804b00	mt_stream_reset	func	libmmmmp.so	Likely: ring_reset under the stream mutex
+0x4f804b48	mt_stream_stop	func	libmmmmp.so	Likely: sets the stop flag and broadcasts the condition (wakes waiting threads)
+0x4f804b90	mt_stream_dispose	func	libmmmmp.so	Likely: destroys the condition and mutex and frees the ring
+0x4f804ca8	strcat	func	libmmmmp.so	Confirmed: appends a1 to a0 with NULL checks
+0x4f804cf4	strcmp	func	libmmmmp.so	Confirmed: byte compare loop returning the difference
+0x4f804d20	strcpy	func	libmmmmp.so	Confirmed: byte copy to NUL
+0x4f804d60	memset	func	libmmmmp.so	Confirmed: byte replicated with ins, 64-byte unrolled store loop
+0x4f804e80	__divdi3	func	libmmmmp.so	Likely: libgcc signed 64-bit divide (sign tests on a1/a3; callers multiply the result back by the divisor)
+0x4f805734	crt_run_dtors	func	libmmmmp.so	Confirmed: called from .fini; walks the .dtors list
+0x4f80579c	crt_run_ctors	func	libmmmmp.so	Confirmed: called from .init; walks the .ctors list (which holds the module constructor)
+0x4f80596c	mmm_mp_cmd_table	data	libmmmmp.so	Confirmed: 129-entry jump table for commands 0x4d4d5001-0x4d4d5081
+0x4f807018	mmm_mp_api_table	data	libmmmmp.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x08
+0x4fc00020	audio_encoder_thread	func	libmmmmr.so	Confirmed: audio_encoder.c thread body; reads PCM with mmm_ai_data (0x00150002), "mmm_ai_data error", writes "WAV" headers, "libmmmmr write failed"
+0x4fc00510	audio_encoder_cmd	func	libmmmmr.so	Confirmed: audio_encoder.c switch on AE commands 0x414500-0x41450a (table 0x4fc043f4): INIT (dlopens "ae"+format+".so"), START, STOP, PAUSE, RESUME, SET_DIGTAL_MONITOR, RESET, status
+0x4fc00cf8	audio_encoder_close	func	libmmmmr.so	Likely: joins the encoder thread, frees buffers, dlcloses the plugin, mmm_ai_close and mmm_ao_close
+0x4fc00e98	audio_encoder_open	func	libmmmmr.so	Confirmed: audio_encoder.c; allocates buffers, mmm_ai_open + mmm_ao_open, creates the encoder thread ("open error, no = %d")
+0x4fc010e0	mmm_mr_module_init	func	libmmmmr.so	Confirmed: .ctors entry (mmm_entry.c); dlopens libalc.so and api_install(7, table 0x4fc05018) = syscall MOD 0x08
+0x4fc01158	mmm_mr_module_exit	func	libmmmmr.so	Confirmed: .dtors entry; api_uninstall(7) and dlclose
+0x4fc011b0	music_recorder_stop	func	libmmmmr.so	Likely: STOP (0x4d4d5202) handler: AE STOP then storage_io_close_file
+0x4fc01220	mmm_mr_cmd	func	libmmmmr.so	Confirmed: API table 0x4fc05018 entry 1 = syscall 0x00080001 (mmm_mr_cmd stub in recorder.app/radio.app); own __func__ string "mmm_mr_cmd"
+0x4fc01758	mmm_mr_close	func	libmmmmr.so	Confirmed: API table entry 2 = syscall 0x00080002 (mmm_mr_close stub)
+0x4fc017f8	mmm_mr_open	func	libmmmmr.so	Confirmed: API table entry 0 = syscall 0x00080000 (mmm_mr_open stub); music_recorder.c "open error, no = %d"
+0x4fc01910	storage_io_tell	func	libmmmmr.so	Likely: method 3 (offset 12) of the storageio.c object set up by storage_io_create; returns the 64-bit position
+0x4fc019a8	storage_io_fill_buf	func	libmmmmr.so	Likely: refills the storageio.c read buffer with fread after a 64-bit seek/tell (libc_fs 0x60047/0x60048)
+0x4fc01b70	storage_io_read	func	libmmmmr.so	Likely: method 0 of the storageio.c object; copies from the buffer, refills with fread, adds the time spent to the io-elapsed counter
+0x4fc01e78	storage_io_write	func	libmmmmr.so	Confirmed: method 1 of the storageio.c object; fwrite, prints "write fail, size = %d, count = %d"
+0x4fc01fd0	storage_io_seek	func	libmmmmr.so	Confirmed: method 2 of the storageio.c object; prints "seek fail, whence = %d, offset = 0x%x%08x"
+0x4fc024c8	storage_io_create	func	libmmmmr.so	Likely: allocates the 96-byte storageio.c object, fills its read/write/seek/tell table, gets a buffer from libalc and dlopens decrypt.so/decryptBuf
+0x4fc025e8	storage_io_close_file	func	libmmmmr.so	Likely: flushes and fcloses the open file of a storageio.c object
+0x4fc02680	storage_io_reset_pos	func	libmmmmr.so	Likely: moves the file position to the start of the file or of the range set by storage_io_set_range (64-bit seek/tell)
+0x4fc027b8	storage_io_open	func	libmmmmr.so	Confirmed: storageio.c; fopen with " open %s, flag: %d", "file %s open read err" / "open write err" / "file empty"
+0x4fc029b0	storage_io_dispose	func	libmmmmr.so	Likely: closes the file, frees buffers (libalc free / phys free) and dlcloses decrypt.so
+0x4fc02a40	storage_io_get_elapsed	func	libmmmmr.so	Likely: returns field 60, the io time accumulated by read/write/seek (always 0 here: the libalc timestamp call returns 0)
+0x4fc02a50	storage_get_space	func	libmmmmr.so	Confirmed: storageio.c; statfs and "statfs error"; multiplies block size by free blocks
+0x4fc02b08	storage_flash_ioctl	func	libmmmmr.so	Confirmed: opens /dev/flashu ("open flash device error") and issues an ioctl
+0x4fc02b80	storage_io_reopen	func	libmmmmr.so	Likely: storage_io_open followed by storage_io_reset_pos
+0x4fc02be0	stream_input_read	func	libmmmmr.so	Confirmed: stream_input_io.c; "disk_read err", "block file read"; method 0 of the stream-input object
+0x4fc02c80	stream_input_write	func	libmmmmr.so	Confirmed: stream_input_io.c; "disk_write err"; method 1
+0x4fc02ce8	stream_input_seek	func	libmmmmr.so	Confirmed: stream_input_io.c; "disk_seek err"; method 2
+0x4fc02de8	stream_input_tell	func	libmmmmr.so	Likely: method 3 of the stream-input object
+0x4fc02e08	stream_input_close	func	libmmmmr.so	Likely: closes the wrapped storageio file
+0x4fc02e28	stream_input_dispose	func	libmmmmr.so	Likely: disposes the wrapped storageio object and frees itself
+0x4fc02e60	stream_input_create	func	libmmmmr.so	Confirmed: stream_input_io.c; "disk manager open error"; wraps a storage_io_create object
+0x4fc02f68	mem_buf_get	func	libmmmmr.so	Likely: header-buffer object method: returns the buffer pointer
+0x4fc02f78	mem_buf_set_len	func	libmmmmr.so	Likely: header-buffer object method: stores a length
+0x4fc02f80	mem_buf_get_len	func	libmmmmr.so	Likely: header-buffer object method: returns pointer and length
+0x4fc02f90	mem_buf_nop	func	libmmmmr.so	Likely: empty method of the header-buffer object
+0x4fc02f98	mem_buf_create	func	libmmmmr.so	Likely: allocates a 28-byte object plus buffer and fills its 4-method table
+0x4fc03048	mem_buf_reserve	func	libmmmmr.so	Likely: grows the buffer when the requested size is larger
+0x4fc030d8	mem_buf_dispose	func	libmmmmr.so	Likely: frees the buffer and the object
+0x4fc031f8	strcat	func	libmmmmr.so	Confirmed: appends a1 to a0 with NULL checks
+0x4fc03244	strcmp	func	libmmmmr.so	Confirmed: byte compare loop returning the difference
+0x4fc03270	strcpy	func	libmmmmr.so	Confirmed: byte copy to NUL
+0x4fc032a0	memset	func	libmmmmr.so	Confirmed: byte replicated with ins, 64-byte unrolled store loop
+0x4fc033c0	__divdi3	func	libmmmmr.so	Likely: libgcc signed 64-bit divide (sign tests on a1/a3; callers multiply the result back by the divisor)
+0x4fc03a5c	__udivdi3	func	libmmmmr.so	Likely: libgcc unsigned 64-bit divide (no sign handling); used by GET_DISK_INFO to turn free bytes into seconds
+0x4fc04274	crt_run_dtors	func	libmmmmr.so	Confirmed: called from .fini; walks the .dtors list
+0x4fc042dc	crt_run_ctors	func	libmmmmr.so	Confirmed: called from .init; walks the .ctors list (which holds the module constructor)
+0x4fc04440	mmm_mr_cmd_table	data	libmmmmr.so	Confirmed: 35-entry jump table for commands 0x4d4d5201-0x4d4d5223
+0x4fc044cc	mmm_mr_format_table	data	libmmmmr.so	Confirmed: 5-entry jump table on mmm_mr_audio_param_t.encode_mode in SET_AUDIO_PARAM (MP3/WMA/WAV/AAC variants)
+0x4fc05018	mmm_mr_api_table	data	libmmmmr.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x08
 0x50800020	get_oem_feature	func	libemu.so	Confirmed: own __func__ string; loads /mnt/sdisk/oem.ko
 0x50800140	emu_load_secret_key	func	libemu.so	Likely: command 17 handler; reads a key file (fopen/fread) and passes it to the core with emu_core_control
 0x50800330	input_init	func	libemu.so	Confirmed: own __func__ string (simcommon/hw/input_device.c); opens /dev/key
