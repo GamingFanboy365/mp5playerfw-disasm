@@ -477,6 +477,116 @@ address	name	kind	module	source
 0xc308c264	key_get_boot_key	func	brecf03.bin	manual: API stub group 13 (key.bin), func 0
 0xc308e210	boot2kernel_info	data	brecf03.bin	printk: passed to kernel_entry in a0
 0xc308fbbc	brec_api_table	data	brecf03.bin	manual: 16 functions per group
+0xc30a0010	storage_boot_cfg	data	storage.bin	manual: header word +4 = boot page size in sectors (default 4); set by cmd 20
+0xc30a0024	boot_zone_a	data	storage.bin	manual: {?, first block 0, last block 3, blocks per copy}; likely the MBREC copies
+0xc30a0034	boot_zone_b	data	storage.bin	manual: {total, first block 4, last block 7, count}; likely the BREC copies
+0xc30a0060	lower_page_table	data	storage.bin	manual: 128-byte page-index table (starts 0x55AA in the image), filled by cmds 19/21
+0xc30a00f8	storage_ptrs	data	storage.bin	manual: pointers to driver globals (nand_info 0xc30c30d4 first)
+0xc30a01e8	boot_ecc_cfg_2k	data	storage.bin	manual: ECC config used when the boot page size is 4 sectors
+0xc30a0288	storage_entry	func	storage.bin	manual: header entry; registers storage_dispatch as BREC API group 3
+0xc30a02cc	is_bad_marker	func	storage.bin	manual: returns 1 if the first spare byte is not 0xFF
+0xc30a031c	phy_mark_bad_block	func	storage.bin	printk: PhyBlkMarkBad
+0xc30a04ac	nand_phy_erase_single	func	storage.bin	printk: nand_phy_erase_single
+0xc30a0560	boot_phy_read	func	storage.bin	manual: secure/raw page read for the boot area
+0xc30a05d4	boot_phy_write	func	storage.bin	manual: secure/raw page write for the boot area
+0xc30a0680	nand_bad_blk_check	func	storage.bin	printk: nand_bad_blk_check
+0xc30a0750	boot_area_op	func	storage.bin	manual: cmds 0-4,18,23: (op, block, page, buf) on the boot blocks with boot ECC/page settings
+0xc30a115c	boot_build_req	func	storage.bin	manual: fills a request {chip, page, block, ...} for boot_area_op
+0xc30a1388	get_disk_info	func	storage.bin	manual: cmd 12; 24-byte geometry/capacity record
+0xc30a14b0	set_boot_page_size	func	storage.bin	manual: cmd 20; caps at 16 sectors ("need chang to 8KB in Brom read case")
+0xc30a1578	get_boot_geometry	func	storage.bin	manual: cmd 16; also re-selects the ECC config for boot ROM types 16/19
+0xc30a18f8	storage_dispatch	func	storage.bin	manual: BREC group 3 func 0; switch on cmd 0-23 (table 0xc30c19a0)
+0xc30a1ce4	boot_read_page	func	storage.bin	manual: boot_area_op 2
+0xc30a1f10	boot_write_page	func	storage.bin	manual: boot_area_op 3
+0xc30a21dc	boot_op23	func	storage.bin	manual: boot_area_op 23; calls boot_phy_write
+0xc30a2248	total_phys_sectors	func	storage.bin	manual: dies x chips x blocks x pages x sectors (or a per-zone sum when flag 0x100)
+0xc30a236c	logical_capacity	func	storage.bin	manual: (total_phys_sectors >> 10) x a u16 ratio at 0xc30c2e74
+0xc30a2400	storage_close	func	storage.bin	manual: cmd 6; flushes and copies driver state to SRAM 0xb4060400-0xb4060e00 for sm.drv
+0xc30a272c	ftl_mount	func	storage.bin	manual: cmd 5; allocates and loads the FTL tables
+0xc30a2d0c	scan_bad_blocks_report	func	storage.bin	printk: "%d ------ %d is a BadBlock!"
+0xc30a2f94	scan_bad_blocks	func	storage.bin	manual: cmd 10
+0xc30a3130	nand_check_boot_chip	func	storage.bin	printk: "There is no nand flash on boot chip"
+0xc30a3360	scan_nand_storage	func	storage.bin	printk: ScanNandStorage; cmd 14, reads the IDs and applies the 64-byte chip record
+0xc30a5a78	scan_read_die_blk_info	func	storage.bin	printk: ScanReadDieBlkInfo
+0xc30a6d84	sublk_page_rw_test	func	storage.bin	printk: SuBlkPageWrite/SuBlkPageRead w/r compare
+0xc30a7758	skip_bad_block_scan	func	storage.bin	printk: "skip bad block(die:%d,blk:%d.)"
+0xc30a9130	build_zone_tables	func	storage.bin	manual: cmd 11; "Need rebuild zonetbl" / "No Need rebuild zonetbl"
+0xc30aaafc	ftl_flush	func	storage.bin	manual: cmd 9
+0xc30aabb0	ftl_read	func	storage.bin	manual: cmd 7 (sector, count, buf)
+0xc30aafd8	ftl_write	func	storage.bin	manual: cmd 8 (sector, count, buf)
+0xc30ab650	ftl_init_tables	func	storage.bin	manual: called by ftl_mount
+0xc30ab804	ftl_exit	func	storage.bin	manual: called by storage_close
+0xc30abd98	calc_phy_op_param	func	storage.bin	printk: "Nand Flash Err Paras"
+0xc30ac508	get_data_block	func	storage.bin	printk: "get data block number error"
+0xc30ac958	get_free_block	func	storage.bin	printk: _GetFreeBlk
+0xc30accdc	create_new_log_block	func	storage.bin	printk: "... when create new log block"
+0xc30ad57c	ftl_logic_page_read	func	storage.bin	manual: likely; page-level read path (switch block/page mapping tables)
+0xc30ad9ec	ftl_logic_page_write	func	storage.bin	printk: "... when logic page write"
+0xc30aee50	get_lower_page	func	storage.bin	manual: returns lower_page_table[i] (no callers in storage.bin)
+0xc30aeeb0	set_lower_page_table	func	storage.bin	manual: copies 128 bytes into lower_page_table
+0xc30aef30	secure_write_page	func	storage.bin	printk: "Invalid Secure Write Page"
+0xc30af0e0	secure_read_page	func	storage.bin	printk: "Invalid Secure Read Page"
+0xc30aff28	hy20_rrt_inverse_check	func	storage.bin	printk: hy20RRTSetInverseChk
+0xc30affe8	init_hy20_rr_table	func	storage.bin	printk: InitHy20RRTable
+0xc30b014c	hynix_get_rrt	func	storage.bin	manual: Hynix OTP read-retry table read (0x36/0x16, page read, 0xFF, 0x38)
+0xc30b0a88	sandisk_rr_set_param	func	storage.bin	manual: likely; commands 0x3B 0xB9 then 0x53
+0xc30b0e80	sandisk_read_retry	func	storage.bin	printk: "[SD-ERR] rr max retry"
+0xc30b1394	onfi_set_features	func	storage.bin	manual: 0xEF SET FEATURES, 4 data bytes
+0xc30b1568	onfi_set_rr_option	func	storage.bin	manual: SET FEATURES at address 0x89 (ONFI read retry)
+0xc30b1620	onfi_read_retry	func	storage.bin	printk: "[ERR] %d rr max retry"
+0xc30b1818	toshiba_rr_enter	func	storage.bin	manual: likely; commands 0x5C 0xC5
+0xc30b18e4	trr_set_rr_data	func	storage.bin	printk: trr_set_rr_data; commands 0x55, 0x26 0x5D
+0xc30b1bfc	toshiba_read_retry	func	storage.bin	printk: "[TRR] ... terminate!"
+0xc30b1e8c	read_retry	func	storage.bin	printk: "[ERR] %d rr(index:%d) max retry"; picks the vendor routine
+0xc30b27a4	swap_data_and_log_merge	func	storage.bin	printk: _SwapDataAndLogMerge
+0xc30b2c6c	process_page0	func	storage.bin	printk: _ProcessPage0
+0xc30b2fe4	move_merge_align_bank	func	storage.bin	printk: _MoveMergeAlignBank
+0xc30b33e4	move_data_to_log_merge	func	storage.bin	printk: _MoveDataToLogMerge
+0xc30b3680	simple_merge_data_and_log	func	storage.bin	printk: _SimpleMergeDataAndLog
+0xc30b3dc0	merge_log_block	func	storage.bin	manual: picks swap / move / simple merge
+0xc30b45e0	rebuild_page_map_tbl	func	storage.bin	printk: _RebuildPageMapTbl
+0xc30b4ea0	write_page_map_tbl	func	storage.bin	printk: _WritePageMapTbl
+0xc30b56e4	update_page_map_tbl_cache	func	storage.bin	printk: _UpdatePageMapTblCache
+0xc30b5cbc	read_blk_map_tbl	func	storage.bin	printk: _ReadBlkMapTbl
+0xc30b6410	write_blk_map_tbl	func	storage.bin	printk: _WriteBlkMapTbl
+0xc30b7d20	write_bad_block_flag	func	storage.bin	printk: "... when write bad block flag"
+0xc30b813c	swap_bad_block	func	storage.bin	printk: _SwapBadBlock
+0xc30b831c	bad_block_manage	func	storage.bin	manual: calls swap_bad_block / write_bad_block_flag
+0xc30b86ec	nand_set_clock	func	storage.bin	printk: "No such pll source"
+0xc30b8f78	onfi_set_features8	func	storage.bin	manual: 0xEF SET FEATURES, 8-byte transfer setting
+0xc30b9144	nand_enter_nvddr	func	storage.bin	manual: SET FEATURES 0x01 = 0x11 (NV-DDR timing mode 1); no direct callers
+0xc30b9204	nand_init_hw	func	storage.bin	printk: PAD_DRV0; cmd 13
+0xc30b985c	dump_mem	func	storage.bin	printk: dump_mem
+0xc30b9b10	panic_nand	func	storage.bin	printk: panic_nand
+0xc30ba7f8	ecc_error_report	func	storage.bin	printk: "ecc error  b %d, p %d, s %d"
+0xc30bb428	nand_select_chip	func	storage.bin	printk: "nand chip number 0x%x is invalid when selected chip"
+0xc30bb49c	nand_deselect_chip	func	storage.bin	manual: pairs with nand_select_chip
+0xc30bc6e8	randomizer_seed	func	storage.bin	manual: derives a 32-bit pattern from an 8-word seed table at 0xc30c2c78
+0xc30bcae0	randomizer_xor	func	storage.bin	manual: XORs 128 words with a byte pattern from (page, seed)
+0xc30bcc74	phy_randomize_buffer	func	storage.bin	printk: PhyRandomizerBuffer
+0xc30be558	get_aligned_page_data	func	storage.bin	printk: "err _GetAlignedPageData"
+0xc30be994	nand_read_id	func	storage.bin	manual: command 0x90, reads N ID bytes
+0xc30beb78	nand_reset	func	storage.bin	manual: command 0xFF
+0xc30bed5c	nand_read_status	func	storage.bin	manual: command 0x70/0x71/0x78
+0xc30bf20c	nand_sync_op	func	storage.bin	printk: "nand physic operate failed, when sync nand operation"
+0xc30bf428	phy_page_read	func	storage.bin	printk: _GetPageData / "empty page , no need rr"; command 0x00 0x30, calls read_retry
+0xc30bfbec	phy_page_write	func	storage.bin	printk: _SendPageData; commands 0x80 ... 0x10
+0xc30c0b64	phy_block_erase	func	storage.bin	manual: commands 0x60 ... 0xD0
+0xc30c0f90	erase_super_block	func	storage.bin	printk: "erase super block failed"
+0xc30c1534	st_memcpy	func	storage.bin	manual: local memcpy
+0xc30c15c4	st_memset	func	storage.bin	manual: local memset
+0xc30c163c	brec_api_register	func	storage.bin	manual: BREC API stub group 0 func 0
+0xc30c1658	brec_load_boot_file	func	storage.bin	manual: BREC API stub group 0 func 1
+0xc30c1674	brec_malloc	func	storage.bin	manual: BREC API stub group 0 func 2 (takes a size, returns a pointer)
+0xc30c1690	brec_free	func	storage.bin	manual: BREC API stub group 0 func 3
+0xc30c1754	brec_printf	func	storage.bin	manual: BREC API stub group 0 func 10
+0xc30c178c	brec_api_12	func	storage.bin	manual: BREC API stub group 0 func 12; called between NAND command steps (likely a short delay)
+0xc30c1908	boot_op_table	data	storage.bin	manual: 24 case addresses for boot_area_op
+0xc30c19a0	storage_cmd_table	data	storage.bin	manual: 24 case addresses for storage_dispatch
+0xc30c2c78	randomizer_seeds	data	storage.bin	manual: 8 x 32-bit seeds
+0xc30c30d4	nand_info	data	storage.bin	manual: chip geometry and flags (bss); +5 sectors/page, +6 pages/block, +10 blocks/die, +12 flags
+0xc30c3100	rr_record_buf	data	storage.bin	manual: 512-byte copy of the rr_nfin.bin record (cmd 21) (bss)
+0xc30c3300	chip_param_buf	data	storage.bin	manual: 128-byte copy of the cmd-14 chip parameters (bss)
 0xc3c00000	mmap	func	libc_sys.ko	likely: wraps sys_mmap; syscall 0x00070095; used by 5 stubs in 5 files
 0xc3c00078	msync	func	libc_sys.ko	likely: wraps sys_msync; syscall 0x00070097; no callers found
 0xc3c000cc	munmap	func	libc_sys.ko	likely: wraps sys_munmap; syscall 0x00070096; used by 4 stubs in 4 files

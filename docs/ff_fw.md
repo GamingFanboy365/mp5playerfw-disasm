@@ -119,7 +119,7 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
   - `libg1.so`: GBA, gpSP; needs `g1_bios.dat`
   - `libgb1.so`: GB/GBC, gnuboy
   - `libf1.so`: NES, FakeNES
-  - `libm1.so`: Mega Drive. 68000 CPU is Musashi 3.3, YM2612 is MAME `fm.c`; the rest isn't identified
+  - `libm1.so`: Mega Drive. Two switchable 68000 cores (Musashi 3.3, C68K), CZ80 Z80, MAME `fm.c` YM2612, old MAME `sn76496.c` PSG; the VDP and frame loop are the vendor's own
   - `libsg1-3.so`: CPS1, Neo Geo MVS (with `mv1_bios.dat`) and CPS2, from NJEMU
 
   The `key_*.txt` files are **decryption key files** for encrypted games, not button
@@ -145,7 +145,7 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 | `init.exe` (`0x79000000`, entry `0x7900131c`) | raw listing |
 | `mbrcf091.bin` (MBREC) | labelled listing, 30 symbols |
 | `brecf03.bin` (BREC) | labelled listing, 26 symbols |
-| `storage.bin` | raw listing |
+| `storage.bin` (boot-time NAND driver and FTL) | labelled listing, 107 labels; see [`ff_fw_storage.md`](ff_fw_storage.md) |
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
 | `key.bin` (boot key driver) | labelled listing, 28 symbols |
 | `syscfg.sys` (kernel) | labelled listing, 293 symbols (227 from the kernel export table at `0xC0047C58`) |

@@ -20,7 +20,7 @@ How sure each line is:
 | `libg1.so` (898 KB) | Game Boy Advance | **gpSP**. Confirmed | `Failed to load gamepak %s, exiting.` (gpSP `main.c`), `cpu_threaded.c`; needs the 16 KB `/mnt/sdisk/g1_bios.dat`; cache files `/mnt/disk0/{bios,ram,rom}_cache.bin` | GPL v2+ |
 | `libgb1.so` (188 KB) | Game Boy / Game Boy Color | **gnuboy**. Confirmed | Shipped **with full DWARF and a symbol table**. Its source files are gnuboy's (`cpu.c hw.c lcd.c lcdc.c loader.c mem.c refresh.c sound.c keytable.c rccmds.c rckeys.c emu.c fastmem.c`), plus `hw.ilines` | GPL |
 | `libf1.so` (130 KB) | NES / Famicom | **FakeNES**. Likely | `unsupported mapper?` beside `mmc_init`, `Konami VRC6 + ExSound`; the vendor wrapper is `nes_interface.c` | FakeNES: zlib/libpng-style |
-| `libm1.so` (1.1 MB) | Mega Drive / Genesis | **Partly identified:** the 68000 CPU is **Musashi 3.3** and the FM sound chip is **MAME's `fm.c`** YM2612. Both confirmed. The emulator around them isn't matched to a public project | see [below](#libm1so-mega-drive) | Musashi 3.3: **non-commercial**. MAME `fm.c`: GPL-2.0+ in current MAME |
+| `libm1.so` (1.1 MB) | Mega Drive / Genesis | Vendor-written emulator around third-party chips: **Musashi 3.3** and **C68K** (two 68000 cores, switchable), **CZ80** Z80, **MAME `fm.c`** YM2612 (all confirmed) and MAME's old `sn76496.c` PSG (likely). The VDP and frame loop match no public project | see [below](#libm1so-mega-drive) | Musashi 3.3: **non-commercial**. MAME `fm.c`: GPL-2.0+ in current MAME. C68K/CZ80: Stéphane Dallongeville's copyright (GPL v2+ in Yabause) |
 | `libsg1.so` (858 KB) | CPS1 arcade | **NJEMU** (CPS1PSP). Likely | `rominfo.cps1`, `<game>_cache/` with `cache_info`/`crom`/`srom`/`vrom`; FBA-style ROM tables; `/mnt/diska/sg_list/sg1_list.txt`. Sets include `forgottn`, `ghouls`, `strider`, `ffight`, `1941` | unclear |
 | `libsg2.so` (1.07 MB) | Neo Geo MVS | **NJEMU** (MVSPSP). Likely | `rominfo.mvs`, the same cache layout; uses `mv1_bios.dat`. Sets include `kof95`–`kof98`, `samsho3` | unclear |
 | `libsg3.so` (798 KB) | CPS2 arcade | **NJEMU** (CPS2PSP). Likely | `rominfo.cps2`; built-in zlib 1.2.3 deflate and unzip 0.15. Sets include `ssf2` variants, `vsav`, `vsav2` | unclear |
@@ -39,7 +39,7 @@ P.E.Op.S. are GPL, and swfdec is LGPL. Snes9x's licence forbids commercial use o
 ## `libm1.so` (Mega Drive)
 
 The library is stripped and has only about 30 readable strings, so this is built from
-two fingerprints.
+fingerprints: strings, constant tables and data-structure layouts.
 
 **68000 CPU: Musashi 3.3. Confirmed.**
 - The CPU-name table reads `M68000`, `M68010`, `M68EC020Invalid CPU`, `M68020`. The
@@ -63,15 +63,73 @@ binary byte for byte: `eg_inc` (152 bytes, at file offset `0xDD9FC`), `eg_rate_s
 `YM2612_STATUS_V1` is next to the Musashi names. Genesis Plus's `ym2612.c` comes from
 the same MAME code, so this can't tell the two apart.
 
-**Not identified:**
-- **The emulator itself.** Its source names are `core/md.c` (`mdLoadRom`, `mdReset`,
-  `mdSaveState`, `mdLoadState`, `mdFreeRom`), `mdinterface.c` (the Actions wrapper) and
-  `common/romload.c` (the encrypted-ROM loader, which no other core has). A web search
-  for these names together with `gen_leafname` and `YM2612_STATUS_V1` found nothing.
-  It isn't DGen/SDL, which uses an older Musashi (2.0a) and C++ files.
-- **The Z80 and the PSG.** There is no Z80 cycle table in either of the two usual
-  layouts (MAME `z80.c`, Marat Fayzullin's or CZ80's), so its Z80 core is unknown. The
-  SN76489 has no tables to match.
+**Two 68000 cores, picked at run time.** Besides Musashi, the library has a second
+68000 core: Stéphane Dallongeville's **C68K**. Confirmed:
+- About 2,100 opcode functions (`0x51400068`–`0x51484598`) work through a context
+  pointer held in a global (`0x514F0B74`). The context layout is exactly C68K's
+  `c68k_struc`: `D[8]` at +0, `A[8]` at +32, `flag_C` +64, `flag_V` +68,
+  `flag_notZ` +72, `flag_N` +76, `flag_X` +80, `flag_I` +84, `flag_S` +88, `USP` +92,
+  `PC` +96, `Status` +104, `CycleIO` +116, `Read_Byte` +128, `Read_Word` +132,
+  `Interrupt_CallBack` +144.
+- `0x514827B0` is `C68k_Exec(cpu, cycles)`. It stores the CPU pointer, loads `PC` from
+  +96, and returns `Status | 0x80000000` when the CPU isn't runnable. The 71 KB
+  function at `0x514710E0` is C68K's jump-table set-up: it fills 65,536 entries with the
+  illegal-opcode handler, then fills each opcode's range in its own loop.
+- It's a modified build. Stock C68K (as in Yabause) is one large function using computed
+  gotos. Here every opcode is its own function, with `Opcode` and `PC` held in globals.
+
+The frame loop (`0x51400A00`) checks a byte at `0x514F0C3F`. If it's 0 the loop calls
+Musashi's `m68k_execute` (`0x514837B0`); otherwise it calls `C68k_Exec`. Both cores are
+reset together (`0x51403C50`). **Likely:** the function at `0x51403AB8`, which sets that
+byte, also copies the CPU state from one core to the other when the setting changes.
+
+Musashi's own opcode-handler table is in `.data` at file offset `0xDEB04`: 1,962
+entries of `{handler, mask, match, cycles[3]}`. 278 of them have no 68000 timing (they
+are 68010/68020-only opcodes such as the bit-field instructions). So Musashi was built
+with its 010/020 support switched on.
+
+**Z80: CZ80 0.91/0.92. Confirmed.** This is Stéphane Dallongeville's C Z80, the same
+author as C68K.
+- **Register layout:** the Z80 core at `0x514C8658` (15 KB) addresses 8-bit registers
+  as `r8[r ^ 1]`, with `A` at +6 and `F` at +7 (an `FA` pair). That matches CZ80
+  0.91/0.92's `#define zR8(A) CPU->r8[(A) ^ 1]` and `union16 FA`. PicoDrive's later
+  CZ80 uses an `AF` pair and a pointer table instead.
+- **Struct offsets:** they match `cz80_struc` 0.91/0.92: `SP` +12, `IFF` +30, `IM`
+  +33, `Status` +35, `BasePC` +36, `CycleToDo` +44, `CycleSup` +48. `Write_Byte` (+56)
+  follows `Read_Byte` (+52), as in the build without word handlers.
+- **Status bits:** they match CZ80's `CZ80_HAS_NMI` (0x08), `CZ80_RUNNING` (0x10) and
+  `CZ80_HALTED` (0x20). An NMI pushes `PC` and jumps to `0x66`.
+- **Dispatch:** five 256-entry `switch` jump tables (main, CB, DD/FD, ED, DDCB/FDCB) at
+  file offsets `0xDC328`–`0xDD7A8`. Cycle counts are written inline (`RET(4)`,
+  `RET(10)` and so on), which is why there's no cycle table to find. Opcodes `0x04`/`0x0C`
+  (`INC r`) use a 256-byte `SZHV_inc` flag table, as in CZ80.
+
+**PSG: MAME's old `sn76496.c`. Likely.** The handler for `0xC00011`/`0xA07F11` calls
+`0x514D6100` with chip 0 first, like `SN76496Write(int chip, int data)`.
+- It uses that file's constants: white-noise feedback `FB_WNOISE 0x12000`, periodic
+  `FB_PNOISE 0x8000` and preset `NG_PRESET 0x0F35`.
+- The register write keeps `(Register[r] & 0x3F0) | (data & 0x0F)` and `LastRegister`
+  at +108. Noise period 3 is `UpdateStep << (5 + n)`.
+- `0x12000` is the older value. It's in DGen's copy, while MAME 2003, Genesis Plus 1.x
+  and PicoDrive use `0x14002`.
+- The chip struct here is 164 bytes, against 184 in DGen's copy, so it has been trimmed.
+
+**Unknown:**
+- **The VDP.** Its ports are `0x514CFF98` (data) and `0x514D0328` (control). The control
+  code holds the first command word until the second arrives. It then builds the access
+  code as `(second & 0x30) | ((first & 0xC000) >> 12)`. That differs from Genesis Plus
+  1.x, DGen and PicoDrive, and none of their constant tables are in the binary. **Likely**
+  written by the vendor.
+- **The rest of the emulator:** `core/md.c` (the frame loop with 224/240 lines),
+  `mdinterface.c` and `common/romload.c`. **Likely** the vendor's own code tying
+  third-party cores together; nothing public matched.
+
+Musashi itself wasn't compared function by function against 3.3, so any changes the
+vendor made to it are unknown.
+
+Licences, for the new parts: C68K and CZ80 carry Stéphane Dallongeville's copyright.
+The copies in Yabause are GPL v2+; CZ80 0.91 as shipped in CrabEmu carries only the
+copyright line. The old MAME `sn76496.c` came under the MAME licence of the time.
 
 ## Arcade sets (`libsg1-3.so`)
 
@@ -249,3 +307,9 @@ its checksum.
 - Phoenix sets (decrypted CPS2 ROMs): <https://misterfpga.org/viewtopic.php?p=36928>
 - MAME CPS2 encryption credits (`cps2crypt.cpp`): <https://git.redump.net/hbmame/plain/src/mame/machine/cps2crypt.cpp>
 - Neo Geo homebrew set names: <https://retropie.org.uk/forum/post/137433>
+- C68K (Yabause copy): <https://github.com/Yabause/yabause/tree/master/yabause/src/c68k>
+- CZ80 0.92 (RACE): <https://github.com/libretro/RACE/blob/master/cz80.h>, <https://github.com/libretro/RACE/blob/master/cz80.inc>
+- CZ80 0.91 (CrabEmu): <https://github.com/OpenEmu/CrabEmu-Core/blob/master/cpu/cz80/cz80.h>
+- PicoDrive CZ80 and FAME/C (for comparison): <https://github.com/notaz/picodrive/tree/master/cpu>
+- Old MAME `sn76496.c` as shipped with DGen: <https://github.com/jckarter/dgen-sdl/blob/master/sn76496.c>, <https://sources.debian.org/src/dgen/1.23-9/sn76496.c>
+- Genesis Plus 1.x sources (early Genesis Plus GX history, for comparison): <https://github.com/ekeeke/Genesis-Plus-GX>

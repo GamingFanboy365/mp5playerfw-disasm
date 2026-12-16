@@ -155,7 +155,8 @@ BREC prints `[BOOT] brec_entry.c module_entry Jun  8 2012 14:58:27 283`.
 
 1. **Setup:** saves the parameter block, prints the build line, takes a 4 MB heap
    (map type 18) and calls `storage.bin`'s entry.
-2. **NAND driver:** a series of `storage_cmd` calls. They set the boot size (from
+2. **NAND driver:** a series of `storage_cmd` calls (each command is described in
+   [`ff_fw_storage.md`](ff_fw_storage.md)). They set the boot size (from
    `afinfo + 3`, default 1024), start the NAND hardware ("nand inithw ok"), and pass
    it `afinfo` settings and the page size. If the NAND needs it, it also loads
    `rr_nfin.bin` (type 28). Failures return `0x300000xx`.
@@ -350,8 +351,6 @@ Source for the ASCII range: [Wikibooks ASCII table](https://en.wikibooks.org/wik
 
 ## Not traced yet
 
-- Inside `storage.bin` (35,000 lines). Only its command numbers are known from the
-  calls.
 - What `shutoff.bin` modes 1–3 actually test, beyond the pin names.
 - Who loads `mfp.bin` (type 22). None of the boot drivers ask for it through the BREC
   API.
