@@ -1,8 +1,6 @@
 <!--
 Suggested page title: ATJ2279B MP5 Player (ff.fw)
 Plain MediaWiki markup: no site-specific templates, so it pastes into any MediaWiki.
-On The Cutting Room Floor, add that wiki's own infobox and category-flag templates
-(their syntax could not be checked from here: tcrf.net refuses automated access).
 Images: upload the PNG/GIF files named in [[File:...]] links (made with tools/actions_pic.py).
 -->
 '''ff.fw''' is a firmware upgrade image for an unbranded touch-screen "MP5" media player built on the
