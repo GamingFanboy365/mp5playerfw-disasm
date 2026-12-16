@@ -103,6 +103,16 @@ live menu, it lists 12 emulator games instead of 40, two more flash games, and n
 | <code>lang_s400240.desktop</code>, <code>lang_s480272.desktop</code> || (blank) || per-resolution menu entries nothing selects
 |}
 
+=== Built-in games ===
+The launcher has fixed shortcuts for 17 games, chosen by desktop tile (<code>game1</code>–<code>game17</code>, setting <code>CUR_APP_ID</code> 10–19 and 23–29). Each one starts <code>emulator.app playing /mnt/diska/res_diska/launcher/</code>''file'', for example <code>sf2.zip</code>, <code>Metal_Slug.gba</code> and <code>Contra.nes</code>. IDs 21 and 22 open the built-in folders <code>res_diska/game_gba</code> and <code>res_diska/game_128bit_game</code>.
+
+None of these files or folders are in the firmware: the hidden disk holds only <code>apps</code> and <code>lib</code>. The games were probably copied on at the factory, if at all.
+
+=== Emulator leftovers ===
+* <code>emulator.app</code> can play Flash (<code>.swf</code>) files itself, with its own 13 key settings, but <code>config.txt</code> comments out the <code>swf</code> extension, so Flash games go to <code>flash.app</code> instead.
+* It reads three settings that <code>config.txt</code> doesn't have: <code>emu_hide_emulator</code>, <code>app_support_ext_emulator_classic</code> and <code>app_support_ext_emulator_3d</code>.
+* With <code>emu_path_mode = 0</code>, only <code>key_all.txt</code> is read; the seven per-system key files (all identical to it) are never opened.
+
 === Missing modules ===
 The code tries to load these, but they aren't in the firmware:
 {| class="wikitable"

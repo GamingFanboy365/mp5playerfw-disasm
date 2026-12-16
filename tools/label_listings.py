@@ -45,6 +45,21 @@ def load_tables():
     return syms, calls
 
 
+# MOD 0x08 is the shared plugin slot. Every emulator core registers the same 3-function
+# table there (names from gnuboy's symbols: gbcCoreLoop, gbcEnqueueKey, gbc_control);
+# the media engines register their own 3 functions.
+EMU_MODULES = {"libemu.so", "emulator.app", "libsfc.so", "libp1.so", "libg1.so", "libgb1.so",
+               "libf1.so", "libm1.so", "libsg1.so", "libsg2.so", "libsg3.so"}
+EMU_PLUGIN = {0x00080000: "emu_core_loop", 0x00080001: "emu_core_enqueue_key",
+              0x00080002: "emu_core_control"}
+
+
+def plugin_name(module, num):
+    if module in EMU_MODULES:
+        return EMU_PLUGIN.get(num)
+    return f"plugin_func_{num & 0xFFFF}"
+
+
 def label(path, name, syms, calls):
     module = os.path.basename(path)
     mine = syms.get(module, {})
@@ -56,6 +71,22 @@ def label(path, name, syms, calls):
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     out = [f"# {name}", f"# sha256 {sha}"]
     out += ["# " + l for l in hdr.splitlines() if l.strip() and "file format" not in l]
+    # pre-pass: find syscall stubs (lui v1,MOD / ori v1,v1,FUNC / syscall at a 3-word
+    # sequence) so bare `jal <stub>` calls in stripped modules can be named
+    stubs = {}
+    seq = []
+    for l in raw.splitlines():
+        m = INSN.match(l)
+        if not m:
+            continue
+        seq.append((int(m.group(1), 16), m.group(3), m.group(4)))
+    for i in range(len(seq) - 2):
+        (a0, o0, r0), (_, o1, r1), (_, o2, _) = seq[i], seq[i + 1], seq[i + 2]
+        if o0 == "lui" and r0.startswith("v1,") and o1 == "ori" and r1.startswith("v1,v1,") \
+                and o2 == "syscall":
+            num = (int(r0.split(",")[1], 0) << 16) | int(r1.split(",")[2], 0)
+            n = plugin_name(module, num) if num >> 16 == 0x08 else calls.get(num)
+            stubs[a0] = n or f"syscall_{num:08x}"
     have = set()
     v1_hi = v1 = None
     added = annotated = 0
@@ -82,6 +113,8 @@ def label(path, name, syms, calls):
             t = int(j.group(2), 16)
             if t in mine:
                 l += f" <{mine[t]}>"
+            elif t in stubs:
+                l += f" <{stubs[t]}>"
         # track lui v1 / ori v1 for syscall numbers
         if op == "lui" and args.startswith("v1,"):
             v1_hi = int(args.split(",")[1], 0)
@@ -90,7 +123,7 @@ def label(path, name, syms, calls):
             v1 = (v1_hi << 16) | int(args.split(",")[2], 0)
         elif op == "syscall":
             if v1 is not None:
-                n = calls.get(v1)
+                n = plugin_name(module, v1) if v1 >> 16 == 0x08 else calls.get(v1)
                 l += f"\t# syscall 0x{v1:08x}" + (f" {n}" if n else "")
                 annotated += 1
             v1_hi = v1 = None

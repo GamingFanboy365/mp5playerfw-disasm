@@ -1,4 +1,33 @@
 address	name	kind	module	source
+0x50800020	get_oem_feature	func	libemu.so	Confirmed: own __func__ string; loads /mnt/sdisk/oem.ko
+0x50800140	emu_load_secret_key	func	libemu.so	Likely: command 17 handler; reads a key file (fopen/fread) and passes it to the core with emu_core_control
+0x50800330	input_init	func	libemu.so	Confirmed: own __func__ string (simcommon/hw/input_device.c); opens /dev/key
+0x50800450	input_deinit	func	libemu.so	Confirmed: own __func__ string
+0x508004b0	key_buttons_read	func	libemu.so	Confirmed: own __func__ string
+0x50800570	input_shock_clean	func	libemu.so	Confirmed: own __func__ string
+0x508006c8	input_shock	func	libemu.so	Confirmed: own __func__ string
+0x508007f8	lib_load	func	libemu.so	Confirmed: own __func__ string (simcommon/sys_dep/lib_api.c)
+0x508008c8	adjust_task_priority	func	libemu.so	Confirmed: own __func__ string
+0x508009e0	mq_post	func	libemu.so	Confirmed: own __func__ string (simcommon/sys_dep/mq_api.c)
+0x50800a78	msgqueue_create	func	libemu.so	Confirmed: own __func__ string
+0x50800cd8	output_commit_buf	func	libemu.so	Confirmed: own __func__ string (simcommon/hw/output_device.c)
+0x50800ed8	output_tvout_cfg	func	libemu.so	Confirmed: own __func__ string
+0x50800f98	emu_make_miniature	func	libemu.so	Likely: command 12 handler; scales the frame into the save-state thumbnail (_miniature_info in emulator.app)
+0x50801380	output_init	func	libemu.so	Confirmed: own __func__ string; opens /dev/fb; video_buffer_init is inlined
+0x50801620	emu_set_sound	func	libemu.so	Likely: command 5 handler
+0x50801668	emu_set_disp_mode	func	libemu.so	Likely: command 6 handler
+0x508016d8	uninstallEmuCore	func	libemu.so	Confirmed: "uninstallEmuCore emuCoreNo =%d"
+0x50801748	check_m1_rom	func	libemu.so	Likely: reads the ROM file and prints "check M1 rom error"
+0x50801958	emu_open_rom	func	libemu.so	Likely: "selected file: %s", "no support file", "installEmuCore error"; picks and installs the core
+0x50801db8	sendEcho	func	libemu.so	Confirmed: own __func__ string (simcomm_loop.c); replies to emulator.app
+0x50801e40	simcomm_game_loop	func	libemu.so	Likely: reads keys, calls emu_core_enqueue_key/emu_core_loop/emu_core_control, commits frames ("prepare_output_buf error", "ui_msg = pause")
+0x50802af8	simcomm_dispatch	func	libemu.so	Confirmed: switch on msg.type (20 cases, table 0x50805204); emuOnPlay/emuOnContinue/emuOnReset/emuOnSwitch inlined (their __func__ strings)
+0x50803378	simcomm_open_queues	func	libemu.so	Likely: opens /tmp/emulator/.emulator_fifo, .emualtor_syn, .emulator_keymsg
+0x50803490	main	func	libemu.so	Confirmed: own __func__ string (simcomm_main.c); starts the emulator thread
+0x5080491c	strcpy	func	libemu.so	Confirmed: byte copy loop to NUL
+0x50804948	strlen	func	libemu.so	Confirmed: counts bytes to NUL
+0x50804aa0	memcpy	func	libemu.so	Confirmed: prefetching word/byte copy
+0x50805204	simcomm_dispatch_table	data	libemu.so	Confirmed: 20-entry jump table on msg.type
 0xb4060400	brom_nand_read	func	boot ROM	manual: called by MBREC stage 1 (k0 = 0xb4060400)
 0xb4062800	mbrec_stage1	func	mbrcf091.bin	manual: NAND sector 0, run by the boot ROM
 0xb4062a00	mbrec_stage2	func	mbrcf091.bin	manual: second stage entry (word 8 of MBREC)

@@ -18858,16 +18858,16 @@ Disassembly of section .text:
 66c11944 <mmm_vp_cmd>:
 66c11944:	3c030008 	lui	v1,0x8
 66c11948:	34630001 	ori	v1,v1,0x1
-66c1194c:	0000000c 	syscall	# syscall 0x00080001 fusion_set_effect
+66c1194c:	0000000c 	syscall	# syscall 0x00080001 plugin_func_1
 
 66c11950 <mmm_vp_close>:
 66c11950:	3c030008 	lui	v1,0x8
 66c11954:	34630002 	ori	v1,v1,0x2
-66c11958:	0000000c 	syscall	# syscall 0x00080002 mmm_mr_close
+66c11958:	0000000c 	syscall	# syscall 0x00080002 plugin_func_2
 
 66c1195c <mmm_vp_open>:
 66c1195c:	3c030008 	lui	v1,0x8
-66c11960:	0000000c 	syscall	# syscall 0x00080000
+66c11960:	0000000c 	syscall	# syscall 0x00080000 plugin_func_0
 66c11964:	00000000 	nop
 
 66c11968 <get_sub_lang>:

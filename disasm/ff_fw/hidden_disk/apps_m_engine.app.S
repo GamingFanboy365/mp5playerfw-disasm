@@ -6588,16 +6588,16 @@ Disassembly of section .text:
 690060fc <mmm_mp_cmd>:
 690060fc:	3c030008 	lui	v1,0x8
 69006100:	34630001 	ori	v1,v1,0x1
-69006104:	0000000c 	syscall	# syscall 0x00080001 fusion_set_effect
+69006104:	0000000c 	syscall	# syscall 0x00080001 plugin_func_1
 
 69006108 <mmm_mp_close>:
 69006108:	3c030008 	lui	v1,0x8
 6900610c:	34630002 	ori	v1,v1,0x2
-69006110:	0000000c 	syscall	# syscall 0x00080002 mmm_mr_close
+69006110:	0000000c 	syscall	# syscall 0x00080002 plugin_func_2
 
 69006114 <mmm_mp_open>:
 69006114:	3c030008 	lui	v1,0x8
-69006118:	0000000c 	syscall	# syscall 0x00080000
+69006118:	0000000c 	syscall	# syscall 0x00080000 plugin_func_0
 
 6900611c <os_sched_lock>:
 6900611c:	3c030001 	lui	v1,0x1

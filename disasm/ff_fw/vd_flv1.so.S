@@ -308,7 +308,7 @@ Disassembly of section .text:
 53c00428:	00c01021 	move	v0,a2
 53c0042c:	03e00008 	jr	ra
 53c00430:	27bd0018 	addiu	sp,sp,24
-53c00434:	0cf00efc 	jal	0x53c03bf0
+53c00434:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00438:	00000000 	nop
 53c0043c:	2406ffff 	li	a2,-1
 53c00440:	8fbf0010 	lw	ra,16(sp)
@@ -365,10 +365,10 @@ Disassembly of section .text:
 53c0050c:	00601021 	move	v0,v1
 53c00510:	03e00008 	jr	ra
 53c00514:	27bd0030 	addiu	sp,sp,48
-53c00518:	0cf00efc 	jal	0x53c03bf0
+53c00518:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c0051c:	00000000 	nop
 53c00520:	3c0553c0 	lui	a1,0x53c0
-53c00524:	0cf00efc 	jal	0x53c03bf0
+53c00524:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00528:	24a46eb4 	addiu	a0,a1,28340
 53c0052c:	2403ffff 	li	v1,-1
 53c00530:	8fbf0028 	lw	ra,40(sp)
@@ -513,16 +513,16 @@ Disassembly of section .text:
 53c0075c:	3c0453c0 	lui	a0,0x53c0
 53c00760:	24846ee4 	addiu	a0,a0,28388
 53c00764:	25656ecc 	addiu	a1,t3,28364
-53c00768:	0cf00efc 	jal	0x53c03bf0
+53c00768:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c0076c:	24060094 	li	a2,148
 53c00770:	1000ffb4 	b	0x53c00644
 53c00774:	320c0020 	andi	t4,s0,0x20
 53c00778:	3c1053c0 	lui	s0,0x53c0
-53c0077c:	0cf00efc 	jal	0x53c03bf0
+53c0077c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00780:	26046ea8 	addiu	a0,s0,28328
 53c00784:	3c0253c0 	lui	v0,0x53c0
 53c00788:	24446eec 	addiu	a0,v0,28396
-53c0078c:	0cf00efc 	jal	0x53c03bf0
+53c0078c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00790:	00000000 	nop
 53c00794:	1000ffd3 	b	0x53c006e4
 53c00798:	2404ffff 	li	a0,-1
@@ -614,7 +614,7 @@ Disassembly of section .text:
 53c008f0:	1000fff7 	b	0x53c008d0
 53c008f4:	ae53005c 	sw	s3,92(s2)
 53c008f8:	3c0453c0 	lui	a0,0x53c0
-53c008fc:	0cf00efc 	jal	0x53c03bf0
+53c008fc:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00900:	24846ef8 	addiu	a0,a0,28408
 53c00904:	1000fff3 	b	0x53c008d4
 53c00908:	2402ffff 	li	v0,-1
@@ -818,7 +818,7 @@ Disassembly of section .text:
 53c00c20:	24060066 	li	a2,102
 53c00c24:	3c0553c0 	lui	a1,0x53c0
 53c00c28:	24a46f0c 	addiu	a0,a1,28428
-53c00c2c:	0cf00efc 	jal	0x53c03bf0
+53c00c2c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c00c30:	00000000 	nop
 53c00c34:	8fbf0034 	lw	ra,52(sp)
 53c00c38:	8fbe0030 	lw	s8,48(sp)
@@ -1096,7 +1096,7 @@ Disassembly of section .text:
 53c01078:	27bd0040 	addiu	sp,sp,64
 53c0107c:	3c1153c0 	lui	s1,0x53c0
 53c01080:	26246f58 	addiu	a0,s1,28504
-53c01084:	0cf00efc 	jal	0x53c03bf0
+53c01084:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c01088:	00000000 	nop
 53c0108c:	1000ffb8 	b	0x53c00f70
 53c01090:	8fbf0038 	lw	ra,56(sp)
@@ -1205,7 +1205,7 @@ Disassembly of section .text:
 53c0122c:	1000ffb8 	b	0x53c01110
 53c01230:	aca00004 	sw	zero,4(a1)
 53c01234:	3c0453c0 	lui	a0,0x53c0
-53c01238:	0cf00efc 	jal	0x53c03bf0
+53c01238:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c0123c:	24846f70 	addiu	a0,a0,28528
 53c01240:	1000ffd9 	b	0x53c011a8
 53c01244:	2402ffff 	li	v0,-1
@@ -1273,7 +1273,7 @@ Disassembly of section .text:
 53c0133c:	00c01021 	move	v0,a2
 53c01340:	03e00008 	jr	ra
 53c01344:	27bd0020 	addiu	sp,sp,32
-53c01348:	0cf00eff 	jal	0x53c03bfc
+53c01348:	0cf00eff 	jal	0x53c03bfc <syscall_00160009>
 53c0134c:	00000000 	nop
 53c01350:	00003021 	move	a2,zero
 53c01354:	8fbf0018 	lw	ra,24(sp)
@@ -1327,7 +1327,7 @@ Disassembly of section .text:
 53c01414:	1080fff8 	beqz	a0,0x53c013f8
 53c01418:	02002021 	move	a0,s0
 53c0141c:	3c0253c0 	lui	v0,0x53c0
-53c01420:	0cf00efc 	jal	0x53c03bf0
+53c01420:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c01424:	24446fc0 	addiu	a0,v0,28608
 53c01428:	02002021 	move	a0,s0
 53c0142c:	24050004 	li	a1,4
@@ -1350,7 +1350,7 @@ Disassembly of section .text:
 53c01470:	03e00008 	jr	ra
 53c01474:	27bd0028 	addiu	sp,sp,40
 53c01478:	24646fa0 	addiu	a0,v1,28576
-53c0147c:	0cf00efc 	jal	0x53c03bf0
+53c0147c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c01480:	00402821 	move	a1,v0
 53c01484:	2402ffff 	li	v0,-1
 53c01488:	8fbf0020 	lw	ra,32(sp)
@@ -1361,7 +1361,7 @@ Disassembly of section .text:
 53c0149c:	03e00008 	jr	ra
 53c014a0:	27bd0028 	addiu	sp,sp,40
 53c014a4:	3c0453c0 	lui	a0,0x53c0
-53c014a8:	0cf00efc 	jal	0x53c03bf0
+53c014a8:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c014ac:	24846fe4 	addiu	a0,a0,28644
 53c014b0:	1000fff5 	b	0x53c01488
 53c014b4:	2402ffff 	li	v0,-1
@@ -1615,7 +1615,7 @@ Disassembly of section .text:
 53c01894:	00e00008 	jr	a3
 53c01898:	00000000 	nop
 53c0189c:	24a47038 	addiu	a0,a1,28728
-53c018a0:	0cf00efc 	jal	0x53c03bf0
+53c018a0:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c018a4:	02002821 	move	a1,s0
 53c018a8:	1000ffed 	b	0x53c01860
 53c018ac:	02202021 	move	a0,s1
@@ -1692,7 +1692,7 @@ Disassembly of section .text:
 53c019c8:	24100140 	li	s0,320
 53c019cc:	1000ffba 	b	0x53c018b8
 53c019d0:	240600f0 	li	a2,240
-53c019d4:	0cf00efc 	jal	0x53c03bf0
+53c019d4:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c019d8:	24847010 	addiu	a0,a0,28688
 53c019dc:	2402ffff 	li	v0,-1
 53c019e0:	8fbf001c 	lw	ra,28(sp)
@@ -1702,7 +1702,7 @@ Disassembly of section .text:
 53c019f0:	03e00008 	jr	ra
 53c019f4:	27bd0020 	addiu	sp,sp,32
 53c019f8:	3c0b53c0 	lui	t3,0x53c0
-53c019fc:	0cf00fd8 	jal	0x53c03f60
+53c019fc:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c01a00:	2564706c 	addiu	a0,t3,28780
 53c01a04:	1000fff6 	b	0x53c019e0
 53c01a08:	2402ffff 	li	v0,-1
@@ -1806,11 +1806,11 @@ Disassembly of section .text:
 53c01b90:	1000000b 	b	0x53c01bc0
 53c01b94:	00001021 	move	v0,zero
 53c01b98:	3c0853c0 	lui	t0,0x53c0
-53c01b9c:	0cf00efc 	jal	0x53c03bf0
+53c01b9c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c01ba0:	2504709c 	addiu	a0,t0,28828
 53c01ba4:	00000000 	nop
 53c01ba8:	3c0953c0 	lui	t1,0x53c0
-53c01bac:	0cf00efc 	jal	0x53c03bf0
+53c01bac:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c01bb0:	252470c4 	addiu	a0,t1,28868
 53c01bb4:	0cf00840 	jal	0x53c02100
 53c01bb8:	02202021 	move	a0,s1
@@ -1971,7 +1971,7 @@ Disassembly of section .text:
 53c01e24:	27bd0018 	addiu	sp,sp,24
 53c01e28:	8fbf0014 	lw	ra,20(sp)
 53c01e2c:	8fb00010 	lw	s0,16(sp)
-53c01e30:	08f00efc 	j	0x53c03bf0
+53c01e30:	08f00efc 	j	0x53c03bf0 <syscall_00160011>
 53c01e34:	27bd0018 	addiu	sp,sp,24
 53c01e38:	27bdfef8 	addiu	sp,sp,-264
 53c01e3c:	afb40100 	sw	s4,256(sp)
@@ -2093,7 +2093,7 @@ Disassembly of section .text:
 53c0200c:	24030001 	li	v1,1
 53c02010:	1000ffeb 	b	0x53c01fc0
 53c02014:	ae030074 	sw	v1,116(s0)
-53c02018:	0cf00efc 	jal	0x53c03bf0
+53c02018:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c0201c:	254470fc 	addiu	a0,t2,28924
 53c02020:	1000ffe1 	b	0x53c01fa8
 53c02024:	2404ffff 	li	a0,-1
@@ -2147,7 +2147,7 @@ Disassembly of section .text:
 53c020e4:	00e01021 	move	v0,a3
 53c020e8:	03e00008 	jr	ra
 53c020ec:	27bd0020 	addiu	sp,sp,32
-53c020f0:	0cf00efc 	jal	0x53c03bf0
+53c020f0:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c020f4:	00000000 	nop
 53c020f8:	1000fff7 	b	0x53c020d8
 53c020fc:	2407ffff 	li	a3,-1
@@ -2251,7 +2251,7 @@ Disassembly of section .text:
 53c02284:	3c0553c0 	lui	a1,0x53c0
 53c02288:	24847160 	addiu	a0,a0,29024
 53c0228c:	24a5718c 	addiu	a1,a1,29068
-53c02290:	0cf00efc 	jal	0x53c03bf0
+53c02290:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c02294:	24060185 	li	a2,389
 53c02298:	1000ffa0 	b	0x53c0211c
 53c0229c:	00000000 	nop
@@ -2371,7 +2371,7 @@ Disassembly of section .text:
 53c02464:	248471b8 	addiu	a0,a0,29112
 53c02468:	1000ffca 	b	0x53c02394
 53c0246c:	ae020000 	sw	v0,0(s0)
-53c02470:	0cf00efc 	jal	0x53c03bf0
+53c02470:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c02474:	00000000 	nop
 53c02478:	1000ffe8 	b	0x53c0241c
 53c0247c:	2407ffff 	li	a3,-1
@@ -2449,7 +2449,7 @@ Disassembly of section .text:
 53c0259c:	258b0001 	addiu	t3,t4,1
 53c025a0:	ad0b8048 	sw	t3,-32696(t0)
 53c025a4:	8ca50000 	lw	a1,0(a1)
-53c025a8:	0cf00eff 	jal	0x53c03bfc
+53c025a8:	0cf00eff 	jal	0x53c03bfc <syscall_00160009>
 53c025ac:	afb10010 	sw	s1,16(sp)
 53c025b0:	02001021 	move	v0,s0
 53c025b4:	8fbf002c 	lw	ra,44(sp)
@@ -2483,7 +2483,7 @@ Disassembly of section .text:
 53c02624:	10660004 	beq	v1,a2,0x53c02638
 53c02628:	ace38048 	sw	v1,-32696(a3)
 53c0262c:	8fbf0010 	lw	ra,16(sp)
-53c02630:	08f00eff 	j	0x53c03bfc
+53c02630:	08f00eff 	j	0x53c03bfc <syscall_00160009>
 53c02634:	27bd0018 	addiu	sp,sp,24
 53c02638:	8fbf0010 	lw	ra,16(sp)
 53c0263c:	03e00008 	jr	ra
@@ -2496,7 +2496,7 @@ Disassembly of section .text:
 53c02658:	3c0453c0 	lui	a0,0x53c0
 53c0265c:	8fbf0010 	lw	ra,16(sp)
 53c02660:	24847254 	addiu	a0,a0,29268
-53c02664:	08f00eff 	j	0x53c03bfc
+53c02664:	08f00eff 	j	0x53c03bfc <syscall_00160009>
 53c02668:	27bd0018 	addiu	sp,sp,24
 53c0266c:	00000000 	nop
 53c02670:	08f00aa0 	j	0x53c02a80
@@ -2547,7 +2547,7 @@ Disassembly of section .text:
 53c02724:	24c47290 	addiu	a0,a2,29328
 53c02728:	03e00008 	jr	ra
 53c0272c:	ac650004 	sw	a1,4(v1)
-53c02730:	08f00eff 	j	0x53c03bfc
+53c02730:	08f00eff 	j	0x53c03bfc <syscall_00160009>
 53c02734:	00000000 	nop
 53c02738:	00801821 	move	v1,a0
 53c0273c:	3c0453c0 	lui	a0,0x53c0
@@ -2557,7 +2557,7 @@ Disassembly of section .text:
 53c0274c:	03e00008 	jr	ra
 53c02750:	ac620000 	sw	v0,0(v1)
 53c02754:	00000000 	nop
-53c02758:	08f00eff 	j	0x53c03bfc
+53c02758:	08f00eff 	j	0x53c03bfc <syscall_00160009>
 53c0275c:	00000000 	nop
 53c02760:	03e00008 	jr	ra
 53c02764:	8c820000 	lw	v0,0(a0)
@@ -2606,7 +2606,7 @@ Disassembly of section .text:
 53c02810:	00601021 	move	v0,v1
 53c02814:	03e00008 	jr	ra
 53c02818:	27bd0018 	addiu	sp,sp,24
-53c0281c:	0cf00efc 	jal	0x53c03bf0
+53c0281c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c02820:	00000000 	nop
 53c02824:	2403ffff 	li	v1,-1
 53c02828:	00601021 	move	v0,v1
@@ -2638,7 +2638,7 @@ Disassembly of section .text:
 53c02890:	244472dc 	addiu	a0,v0,29404
 53c02894:	afb00010 	sw	s0,16(sp)
 53c02898:	afbf001c 	sw	ra,28(sp)
-53c0289c:	0cf00efc 	jal	0x53c03bf0
+53c0289c:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c028a0:	00c08021 	move	s0,a2
 53c028a4:	3c0453c0 	lui	a0,0x53c0
 53c028a8:	12000021 	beqz	s0,0x53c02930
@@ -2675,7 +2675,7 @@ Disassembly of section .text:
 53c02924:	00601021 	move	v0,v1
 53c02928:	03e00008 	jr	ra
 53c0292c:	27bd0020 	addiu	sp,sp,32
-53c02930:	0cf00efc 	jal	0x53c03bf0
+53c02930:	0cf00efc 	jal	0x53c03bf0 <syscall_00160011>
 53c02934:	00000000 	nop
 53c02938:	1000ffde 	b	0x53c028b4
 53c0293c:	3c0353c1 	lui	v1,0x53c1
@@ -2691,19 +2691,19 @@ Disassembly of section .text:
 53c02964:	00001021 	move	v0,zero
 53c02968:	03e00008 	jr	ra
 53c0296c:	00001021 	move	v0,zero
-53c02970:	08f00fdb 	j	0x53c03f6c
+53c02970:	08f00fdb 	j	0x53c03f6c <sys_mem_allocate>
 53c02974:	24050012 	li	a1,18
-53c02978:	08f00fde 	j	0x53c03f78
+53c02978:	08f00fde 	j	0x53c03f78 <sys_mem_free>
 53c0297c:	00000000 	nop
 53c02980:	27bdffe0 	addiu	sp,sp,-32
 53c02984:	afb10014 	sw	s1,20(sp)
 53c02988:	00a08821 	move	s1,a1
 53c0298c:	24050012 	li	a1,18
 53c02990:	afbf0018 	sw	ra,24(sp)
-53c02994:	0cf00fdb 	jal	0x53c03f6c
+53c02994:	0cf00fdb 	jal	0x53c03f6c <sys_mem_allocate>
 53c02998:	afb00010 	sw	s0,16(sp)
 53c0299c:	00402021 	move	a0,v0
-53c029a0:	0cf00fe1 	jal	0x53c03f84
+53c029a0:	0cf00fe1 	jal	0x53c03f84 <syscall_00010074>
 53c029a4:	00408021 	move	s0,v0
 53c029a8:	ae220000 	sw	v0,0(s1)
 53c029ac:	8fbf0018 	lw	ra,24(sp)
@@ -2713,17 +2713,17 @@ Disassembly of section .text:
 53c029bc:	03e00008 	jr	ra
 53c029c0:	27bd0020 	addiu	sp,sp,32
 53c029c4:	00000000 	nop
-53c029c8:	08f00fde 	j	0x53c03f78
+53c029c8:	08f00fde 	j	0x53c03f78 <sys_mem_free>
 53c029cc:	00000000 	nop
 53c029d0:	27bdffe0 	addiu	sp,sp,-32
 53c029d4:	afb10014 	sw	s1,20(sp)
 53c029d8:	00a08821 	move	s1,a1
 53c029dc:	2405000a 	li	a1,10
 53c029e0:	afbf0018 	sw	ra,24(sp)
-53c029e4:	0cf00fdb 	jal	0x53c03f6c
+53c029e4:	0cf00fdb 	jal	0x53c03f6c <sys_mem_allocate>
 53c029e8:	afb00010 	sw	s0,16(sp)
 53c029ec:	00402021 	move	a0,v0
-53c029f0:	0cf00fe1 	jal	0x53c03f84
+53c029f0:	0cf00fe1 	jal	0x53c03f84 <syscall_00010074>
 53c029f4:	00408021 	move	s0,v0
 53c029f8:	ae220000 	sw	v0,0(s1)
 53c029fc:	8fbf0018 	lw	ra,24(sp)
@@ -2733,17 +2733,17 @@ Disassembly of section .text:
 53c02a0c:	03e00008 	jr	ra
 53c02a10:	27bd0020 	addiu	sp,sp,32
 53c02a14:	00000000 	nop
-53c02a18:	08f00fde 	j	0x53c03f78
+53c02a18:	08f00fde 	j	0x53c03f78 <sys_mem_free>
 53c02a1c:	00000000 	nop
 53c02a20:	27bdffe0 	addiu	sp,sp,-32
 53c02a24:	afb10014 	sw	s1,20(sp)
 53c02a28:	00a08821 	move	s1,a1
 53c02a2c:	24050006 	li	a1,6
 53c02a30:	afbf0018 	sw	ra,24(sp)
-53c02a34:	0cf00fdb 	jal	0x53c03f6c
+53c02a34:	0cf00fdb 	jal	0x53c03f6c <sys_mem_allocate>
 53c02a38:	afb00010 	sw	s0,16(sp)
 53c02a3c:	00402021 	move	a0,v0
-53c02a40:	0cf00fe1 	jal	0x53c03f84
+53c02a40:	0cf00fe1 	jal	0x53c03f84 <syscall_00010074>
 53c02a44:	00408021 	move	s0,v0
 53c02a48:	ae220000 	sw	v0,0(s1)
 53c02a4c:	8fbf0018 	lw	ra,24(sp)
@@ -2753,9 +2753,9 @@ Disassembly of section .text:
 53c02a5c:	03e00008 	jr	ra
 53c02a60:	27bd0020 	addiu	sp,sp,32
 53c02a64:	00000000 	nop
-53c02a68:	08f00fde 	j	0x53c03f78
+53c02a68:	08f00fde 	j	0x53c03f78 <sys_mem_free>
 53c02a6c:	00000000 	nop
-53c02a70:	08f00fe1 	j	0x53c03f84
+53c02a70:	08f00fe1 	j	0x53c03f84 <syscall_00010074>
 53c02a74:	00000000 	nop
 53c02a78:	08f00f08 	j	0x53c03c20
 53c02a7c:	00000000 	nop
@@ -2763,7 +2763,7 @@ Disassembly of section .text:
 53c02a84:	00000000 	nop
 53c02a88:	27bdffe8 	addiu	sp,sp,-24
 53c02a8c:	afbf0010 	sw	ra,16(sp)
-53c02a90:	0cf00f02 	jal	0x53c03c08
+53c02a90:	0cf00f02 	jal	0x53c03c08 <syscall_0016000b>
 53c02a94:	00000000 	nop
 53c02a98:	304500ff 	andi	a1,v0,0xff
 53c02a9c:	38a20003 	xori	v0,a1,0x3
@@ -2777,7 +2777,7 @@ Disassembly of section .text:
 53c02abc:	00000000 	nop
 53c02ac0:	27bdffe8 	addiu	sp,sp,-24
 53c02ac4:	afbf0010 	sw	ra,16(sp)
-53c02ac8:	0cf00f02 	jal	0x53c03c08
+53c02ac8:	0cf00f02 	jal	0x53c03c08 <syscall_0016000b>
 53c02acc:	00000000 	nop
 53c02ad0:	8fbf0010 	lw	ra,16(sp)
 53c02ad4:	00021203 	sra	v0,v0,0x8
@@ -2799,7 +2799,7 @@ Disassembly of section .text:
 53c02b14:	00601021 	move	v0,v1
 53c02b18:	03e00008 	jr	ra
 53c02b1c:	27bd0018 	addiu	sp,sp,24
-53c02b20:	0cf00fd8 	jal	0x53c03f60
+53c02b20:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c02b24:	00000000 	nop
 53c02b28:	2403ffff 	li	v1,-1
 53c02b2c:	8fbf0010 	lw	ra,16(sp)
@@ -2816,7 +2816,7 @@ Disassembly of section .text:
 53c02b58:	1440000a 	bnez	v0,0x53c02b84
 53c02b5c:	2403ffff 	li	v1,-1
 53c02b60:	3c0253c1 	lui	v0,0x53c1
-53c02b64:	0cf00fd3 	jal	0x53c03f4c
+53c02b64:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02b68:	8c448058 	lw	a0,-32680(v0)
 53c02b6c:	3c0453c1 	lui	a0,0x53c1
 53c02b70:	2484805c 	addiu	a0,a0,-32676
@@ -2891,7 +2891,7 @@ Disassembly of section .text:
 53c02c84:	afb30040 	sw	s3,64(sp)
 53c02c88:	00b35021 	addu	t2,a1,s3
 53c02c8c:	24054667 	li	a1,18023
-53c02c90:	0cf00fd3 	jal	0x53c03f4c
+53c02c90:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02c94:	afaa0044 	sw	t2,68(sp)
 53c02c98:	8fbf0064 	lw	ra,100(sp)
 53c02c9c:	8fb40060 	lw	s4,96(sp)
@@ -2903,7 +2903,7 @@ Disassembly of section .text:
 53c02cb4:	03e00008 	jr	ra
 53c02cb8:	27bd0068 	addiu	sp,sp,104
 53c02cbc:	00000000 	nop
-53c02cc0:	0cf00fd3 	jal	0x53c03f4c
+53c02cc0:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02cc4:	8e448058 	lw	a0,-32680(s2)
 53c02cc8:	02802021 	move	a0,s4
 53c02ccc:	27a50010 	addiu	a1,sp,16
@@ -2915,7 +2915,7 @@ Disassembly of section .text:
 53c02ce4:	afb30040 	sw	s3,64(sp)
 53c02ce8:	00b35021 	addu	t2,a1,s3
 53c02cec:	24054667 	li	a1,18023
-53c02cf0:	0cf00fd3 	jal	0x53c03f4c
+53c02cf0:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02cf4:	afaa0044 	sw	t2,68(sp)
 53c02cf8:	8fbf0064 	lw	ra,100(sp)
 53c02cfc:	8fb40060 	lw	s4,96(sp)
@@ -2967,7 +2967,7 @@ Disassembly of section .text:
 53c02db4:	000d6083 	sra	t4,t5,0x2
 53c02db8:	014c5821 	addu	t3,t2,t4
 53c02dbc:	afab0048 	sw	t3,72(sp)
-53c02dc0:	0cf00fd3 	jal	0x53c03f4c
+53c02dc0:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02dc4:	afaa0044 	sw	t2,68(sp)
 53c02dc8:	8fbf0064 	lw	ra,100(sp)
 53c02dcc:	8fb40060 	lw	s4,96(sp)
@@ -2979,7 +2979,7 @@ Disassembly of section .text:
 53c02de4:	03e00008 	jr	ra
 53c02de8:	27bd0068 	addiu	sp,sp,104
 53c02dec:	00000000 	nop
-53c02df0:	0cf00fd3 	jal	0x53c03f4c
+53c02df0:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02df4:	8e448058 	lw	a0,-32680(s2)
 53c02df8:	02802021 	move	a0,s4
 53c02dfc:	27a50010 	addiu	a1,sp,16
@@ -2994,7 +2994,7 @@ Disassembly of section .text:
 53c02e20:	000d6083 	sra	t4,t5,0x2
 53c02e24:	014c5821 	addu	t3,t2,t4
 53c02e28:	afab0048 	sw	t3,72(sp)
-53c02e2c:	0cf00fd3 	jal	0x53c03f4c
+53c02e2c:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02e30:	afaa0044 	sw	t2,68(sp)
 53c02e34:	8fbf0064 	lw	ra,100(sp)
 53c02e38:	8fb40060 	lw	s4,96(sp)
@@ -3041,7 +3041,7 @@ Disassembly of section .text:
 53c02edc:	afb30040 	sw	s3,64(sp)
 53c02ee0:	00b35021 	addu	t2,a1,s3
 53c02ee4:	24054667 	li	a1,18023
-53c02ee8:	0cf00fd3 	jal	0x53c03f4c
+53c02ee8:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02eec:	afaa0044 	sw	t2,68(sp)
 53c02ef0:	8fbf0064 	lw	ra,100(sp)
 53c02ef4:	8fb40060 	lw	s4,96(sp)
@@ -3053,7 +3053,7 @@ Disassembly of section .text:
 53c02f0c:	03e00008 	jr	ra
 53c02f10:	27bd0068 	addiu	sp,sp,104
 53c02f14:	00000000 	nop
-53c02f18:	0cf00fd3 	jal	0x53c03f4c
+53c02f18:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02f1c:	8e448058 	lw	a0,-32680(s2)
 53c02f20:	02802021 	move	a0,s4
 53c02f24:	27a50010 	addiu	a1,sp,16
@@ -3065,7 +3065,7 @@ Disassembly of section .text:
 53c02f3c:	afb30040 	sw	s3,64(sp)
 53c02f40:	00b35021 	addu	t2,a1,s3
 53c02f44:	24054667 	li	a1,18023
-53c02f48:	0cf00fd3 	jal	0x53c03f4c
+53c02f48:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c02f4c:	afaa0044 	sw	t2,68(sp)
 53c02f50:	8fbf0064 	lw	ra,100(sp)
 53c02f54:	8fb40060 	lw	s4,96(sp)
@@ -3113,7 +3113,7 @@ Disassembly of section .text:
 53c02ffc:	afb30040 	sw	s3,64(sp)
 53c03000:	00b35021 	addu	t2,a1,s3
 53c03004:	24054667 	li	a1,18023
-53c03008:	0cf00fd3 	jal	0x53c03f4c
+53c03008:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c0300c:	afaa0044 	sw	t2,68(sp)
 53c03010:	8fbf0064 	lw	ra,100(sp)
 53c03014:	8fb40060 	lw	s4,96(sp)
@@ -3125,7 +3125,7 @@ Disassembly of section .text:
 53c0302c:	03e00008 	jr	ra
 53c03030:	27bd0068 	addiu	sp,sp,104
 53c03034:	00000000 	nop
-53c03038:	0cf00fd3 	jal	0x53c03f4c
+53c03038:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c0303c:	8e448058 	lw	a0,-32680(s2)
 53c03040:	02802021 	move	a0,s4
 53c03044:	27a50010 	addiu	a1,sp,16
@@ -3137,7 +3137,7 @@ Disassembly of section .text:
 53c0305c:	afb30040 	sw	s3,64(sp)
 53c03060:	00b35021 	addu	t2,a1,s3
 53c03064:	24054667 	li	a1,18023
-53c03068:	0cf00fd3 	jal	0x53c03f4c
+53c03068:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c0306c:	afaa0044 	sw	t2,68(sp)
 53c03070:	8fbf0064 	lw	ra,100(sp)
 53c03074:	8fb40060 	lw	s4,96(sp)
@@ -3152,7 +3152,7 @@ Disassembly of section .text:
 53c03098:	3c0253c1 	lui	v0,0x53c1
 53c0309c:	24054661 	li	a1,18017
 53c030a0:	8c448058 	lw	a0,-32680(v0)
-53c030a4:	08f00fd3 	j	0x53c03f4c
+53c030a4:	08f00fd3 	j	0x53c03f4c <ioctl>
 53c030a8:	00003021 	move	a2,zero
 53c030ac:	00000000 	nop
 53c030b0:	27bdffb0 	addiu	sp,sp,-80
@@ -3175,11 +3175,11 @@ Disassembly of section .text:
 53c030f4:	afa00010 	sw	zero,16(sp)
 53c030f8:	afa00020 	sw	zero,32(sp)
 53c030fc:	afa00030 	sw	zero,48(sp)
-53c03100:	0cf00fd3 	jal	0x53c03f4c
+53c03100:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c03104:	afa00034 	sw	zero,52(sp)
 53c03108:	8e048058 	lw	a0,-32680(s0)
 53c0310c:	27a60010 	addiu	a2,sp,16
-53c03110:	0cf00fd3 	jal	0x53c03f4c
+53c03110:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c03114:	24054676 	li	a1,18038
 53c03118:	8fbf004c 	lw	ra,76(sp)
 53c0311c:	8fb00048 	lw	s0,72(sp)
@@ -3225,7 +3225,7 @@ Disassembly of section .text:
 53c031bc:	02001021 	move	v0,s0
 53c031c0:	8e050000 	lw	a1,0(s0)
 53c031c4:	3c0453c0 	lui	a0,0x53c0
-53c031c8:	0cf00fd8 	jal	0x53c03f60
+53c031c8:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c031cc:	2484734c 	addiu	a0,a0,29516
 53c031d0:	ae000008 	sw	zero,8(s0)
 53c031d4:	02001021 	move	v0,s0
@@ -3318,7 +3318,7 @@ Disassembly of section .text:
 53c03330:	1000ff9b 	b	0x53c031a0
 53c03334:	ae0f0008 	sw	t7,8(s0)
 53c03338:	3c1053c0 	lui	s0,0x53c0
-53c0333c:	0cf00fd8 	jal	0x53c03f60
+53c0333c:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03340:	26047378 	addiu	a0,s0,29560
 53c03344:	8fbf0014 	lw	ra,20(sp)
 53c03348:	8fb00010 	lw	s0,16(sp)
@@ -3328,7 +3328,7 @@ Disassembly of section .text:
 53c03358:	3c0253c1 	lui	v0,0x53c1
 53c0335c:	24051000 	li	a1,4096
 53c03360:	8c448030 	lw	a0,-32720(v0)
-53c03364:	08f00fd3 	j	0x53c03f4c
+53c03364:	08f00fd3 	j	0x53c03f4c <ioctl>
 53c03368:	2406012c 	li	a2,300
 53c0336c:	00000000 	nop
 53c03370:	3c0553c1 	lui	a1,0x53c1
@@ -3360,7 +3360,7 @@ Disassembly of section .text:
 53c033d8:	8e038030 	lw	v1,-32720(s0)
 53c033dc:	04600005 	bltz	v1,0x53c033f4
 53c033e0:	00602021 	move	a0,v1
-53c033e4:	0cf00fd0 	jal	0x53c03f40
+53c033e4:	0cf00fd0 	jal	0x53c03f40 <close>
 53c033e8:	00000000 	nop
 53c033ec:	2402ffff 	li	v0,-1
 53c033f0:	ae028030 	sw	v0,-32720(s0)
@@ -3382,10 +3382,10 @@ Disassembly of section .text:
 53c03430:	8d28004c 	lw	t0,76(t1)
 53c03434:	27bd0018 	addiu	sp,sp,24
 53c03438:	8d070080 	lw	a3,128(t0)
-53c0343c:	08f00fd3 	j	0x53c03f4c
+53c0343c:	08f00fd3 	j	0x53c03f4c <ioctl>
 53c03440:	00000000 	nop
 53c03444:	00000000 	nop
-53c03448:	0cf00fd8 	jal	0x53c03f60
+53c03448:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0344c:	00000000 	nop
 53c03450:	2406ffff 	li	a2,-1
 53c03454:	ae068030 	sw	a2,-32720(s0)
@@ -3405,7 +3405,7 @@ Disassembly of section .text:
 53c0348c:	8e248030 	lw	a0,-32720(s1)
 53c03490:	00003021 	move	a2,zero
 53c03494:	8ce30080 	lw	v1,128(a3)
-53c03498:	0cf00fd3 	jal	0x53c03f4c
+53c03498:	0cf00fd3 	jal	0x53c03f4c <ioctl>
 53c0349c:	00000000 	nop
 53c034a0:	8e038088 	lw	v1,-32632(s0)
 53c034a4:	8c620008 	lw	v0,8(v1)
@@ -3414,7 +3414,7 @@ Disassembly of section .text:
 53c034b0:	8e258030 	lw	a1,-32720(s1)
 53c034b4:	04a00005 	bltz	a1,0x53c034cc
 53c034b8:	00a02021 	move	a0,a1
-53c034bc:	0cf00fd0 	jal	0x53c03f40
+53c034bc:	0cf00fd0 	jal	0x53c03f40 <close>
 53c034c0:	00000000 	nop
 53c034c4:	2404ffff 	li	a0,-1
 53c034c8:	ae248030 	sw	a0,-32720(s1)
@@ -3443,7 +3443,7 @@ Disassembly of section .text:
 53c03524:	24c47418 	addiu	a0,a2,29720
 53c03528:	3c0753c0 	lui	a3,0x53c0
 53c0352c:	24e47440 	addiu	a0,a3,29760
-53c03530:	0cf00fd8 	jal	0x53c03f60
+53c03530:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03534:	00000000 	nop
 53c03538:	00001021 	move	v0,zero
 53c0353c:	8fbf0014 	lw	ra,20(sp)
@@ -3451,13 +3451,13 @@ Disassembly of section .text:
 53c03544:	03e00008 	jr	ra
 53c03548:	27bd0018 	addiu	sp,sp,24
 53c0354c:	00000000 	nop
-53c03550:	0cf00fd8 	jal	0x53c03f60
+53c03550:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03554:	00000000 	nop
 53c03558:	0cf00cdc 	jal	0x53c03370
 53c0355c:	00000000 	nop
 53c03560:	1000fff6 	b	0x53c0353c
 53c03564:	00001021 	move	v0,zero
-53c03568:	0cf00fd8 	jal	0x53c03f60
+53c03568:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0356c:	00000000 	nop
 53c03570:	8fbf0014 	lw	ra,20(sp)
 53c03574:	8fb00010 	lw	s0,16(sp)
@@ -3484,7 +3484,7 @@ Disassembly of section .text:
 53c035c8:	24040002 	li	a0,2
 53c035cc:	12040022 	beq	s0,a0,0x53c03658
 53c035d0:	3c0a53c0 	lui	t2,0x53c0
-53c035d4:	0cf00fd8 	jal	0x53c03f60
+53c035d4:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c035d8:	2544748c 	addiu	a0,t2,29836
 53c035dc:	00001021 	move	v0,zero
 53c035e0:	8fbf001c 	lw	ra,28(sp)
@@ -3503,7 +3503,7 @@ Disassembly of section .text:
 53c03614:	8cf1005c 	lw	s1,92(a3)
 53c03618:	02402021 	move	a0,s2
 53c0361c:	8e300000 	lw	s0,0(s1)
-53c03620:	0cf00fd8 	jal	0x53c03f60
+53c03620:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03624:	02002821 	move	a1,s0
 53c03628:	3c060004 	lui	a2,0x4
 53c0362c:	02062824 	and	a1,s0,a2
@@ -3513,12 +3513,12 @@ Disassembly of section .text:
 53c0363c:	02098024 	and	s0,s0,t1
 53c03640:	ae300000 	sw	s0,0(s1)
 53c03644:	8e250000 	lw	a1,0(s1)
-53c03648:	0cf00fd8 	jal	0x53c03f60
+53c03648:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0364c:	02402021 	move	a0,s2
 53c03650:	1000ffe3 	b	0x53c035e0
 53c03654:	00001021 	move	v0,zero
 53c03658:	3c0e53c0 	lui	t6,0x53c0
-53c0365c:	0cf00fd8 	jal	0x53c03f60
+53c0365c:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03660:	25c474f4 	addiu	a0,t6,29940
 53c03664:	0cf00cf0 	jal	0x53c033c0
 53c03668:	00000000 	nop
@@ -3549,7 +3549,7 @@ Disassembly of section .text:
 53c036cc:	3c1153c0 	lui	s1,0x53c0
 53c036d0:	8e500000 	lw	s0,0(s2)
 53c036d4:	02002821 	move	a1,s0
-53c036d8:	0cf00fd8 	jal	0x53c03f60
+53c036d8:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c036dc:	ac500064 	sw	s0,100(v0)
 53c036e0:	3c1f0004 	lui	ra,0x4
 53c036e4:	021fc025 	or	t8,s0,ra
@@ -3557,11 +3557,11 @@ Disassembly of section .text:
 53c036ec:	0319800a 	movz	s0,t8,t9
 53c036f0:	ae500000 	sw	s0,0(s2)
 53c036f4:	8e450000 	lw	a1,0(s2)
-53c036f8:	0cf00fd8 	jal	0x53c03f60
+53c036f8:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c036fc:	2624754c 	addiu	a0,s1,30028
 53c03700:	1000ffb7 	b	0x53c035e0
 53c03704:	00001021 	move	v0,zero
-53c03708:	0cf00fd8 	jal	0x53c03f60
+53c03708:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0370c:	24a47470 	addiu	a0,a1,29808
 53c03710:	0cf00c50 	jal	0x53c03140
 53c03714:	24040001 	li	a0,1
@@ -3585,15 +3585,15 @@ Disassembly of section .text:
 53c0375c:	1000ffa0 	b	0x53c035e0
 53c03760:	00001021 	move	v0,zero
 53c03764:	3c0b53c0 	lui	t3,0x53c0
-53c03768:	0cf00fd8 	jal	0x53c03f60
+53c03768:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0376c:	256473cc 	addiu	a0,t3,29644
 53c03770:	1000ff9b 	b	0x53c035e0
 53c03774:	2402ffff 	li	v0,-1
-53c03778:	0cf00fe7 	jal	0x53c03f9c
+53c03778:	0cf00fe7 	jal	0x53c03f9c <enable_module_clk>
 53c0377c:	24040001 	li	a0,1
 53c03780:	1000ff97 	b	0x53c035e0
 53c03784:	00001021 	move	v0,zero
-53c03788:	0cf00fe7 	jal	0x53c03f9c
+53c03788:	0cf00fe7 	jal	0x53c03f9c <enable_module_clk>
 53c0378c:	24040007 	li	a0,7
 53c03790:	1000ffc8 	b	0x53c036b4
 53c03794:	00000000 	nop
@@ -3615,7 +3615,7 @@ Disassembly of section .text:
 53c037d4:	24040002 	li	a0,2
 53c037d8:	12040009 	beq	s0,a0,0x53c03800
 53c037dc:	3c0553c0 	lui	a1,0x53c0
-53c037e0:	0cf00fd8 	jal	0x53c03f60
+53c037e0:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c037e4:	24a475a0 	addiu	a0,a1,30112
 53c037e8:	00001021 	move	v0,zero
 53c037ec:	8fbf0018 	lw	ra,24(sp)
@@ -3624,7 +3624,7 @@ Disassembly of section .text:
 53c037f8:	03e00008 	jr	ra
 53c037fc:	27bd0020 	addiu	sp,sp,32
 53c03800:	3c0953c0 	lui	t1,0x53c0
-53c03804:	0cf00fd8 	jal	0x53c03f60
+53c03804:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03808:	252475cc 	addiu	a0,t1,30156
 53c0380c:	8e288088 	lw	t0,-32632(s1)
 53c03810:	8d06005c 	lw	a2,92(t0)
@@ -3676,7 +3676,7 @@ Disassembly of section .text:
 53c038c8:	1000ffc8 	b	0x53c037ec
 53c038cc:	00001021 	move	v0,zero
 53c038d0:	27e47584 	addiu	a0,ra,30084
-53c038d4:	0cf00fd8 	jal	0x53c03f60
+53c038d4:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c038d8:	00000000 	nop
 53c038dc:	8e238088 	lw	v1,-32632(s1)
 53c038e0:	2464000c 	addiu	a0,v1,12
@@ -3717,15 +3717,15 @@ Disassembly of section .text:
 53c0396c:	1000ff9f 	b	0x53c037ec
 53c03970:	00001021 	move	v0,zero
 53c03974:	3c0653c0 	lui	a2,0x53c0
-53c03978:	0cf00fd8 	jal	0x53c03f60
+53c03978:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c0397c:	24c473cc 	addiu	a0,a2,29644
 53c03980:	1000ff9a 	b	0x53c037ec
 53c03984:	2402ffff 	li	v0,-1
-53c03988:	0cf00fea 	jal	0x53c03fa8
+53c03988:	0cf00fea 	jal	0x53c03fa8 <disable_module_clk>
 53c0398c:	24040001 	li	a0,1
 53c03990:	1000ff96 	b	0x53c037ec
 53c03994:	00001021 	move	v0,zero
-53c03998:	0cf00fea 	jal	0x53c03fa8
+53c03998:	0cf00fea 	jal	0x53c03fa8 <disable_module_clk>
 53c0399c:	24040007 	li	a0,7
 53c039a0:	0cf00d1a 	jal	0x53c03468
 53c039a4:	00000000 	nop
@@ -3753,7 +3753,7 @@ Disassembly of section .text:
 53c039fc:	1040000a 	beqz	v0,0x53c03a28
 53c03a00:	24111391 	li	s1,5009
 53c03a04:	3c0353c0 	lui	v1,0x53c0
-53c03a08:	0cf00fd8 	jal	0x53c03f60
+53c03a08:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03a0c:	246475e8 	addiu	a0,v1,30184
 53c03a10:	8fbf0018 	lw	ra,24(sp)
 53c03a14:	8fb10014 	lw	s1,20(sp)
@@ -3764,12 +3764,12 @@ Disassembly of section .text:
 53c03a28:	0cf00e6c 	jal	0x53c039b0
 53c03a2c:	ae038088 	sw	v1,-32632(s0)
 53c03a30:	8e068088 	lw	a2,-32632(s0)
-53c03a34:	0cf00fe4 	jal	0x53c03f90
+53c03a34:	0cf00fe4 	jal	0x53c03f90 <get_ic_type>
 53c03a38:	acd10068 	sw	s1,104(a2)
 53c03a3c:	24050009 	li	a1,9
 53c03a40:	10450011 	beq	v0,a1,0x53c03a88
 53c03a44:	8e078088 	lw	a3,-32632(s0)
-53c03a48:	0cf00fe4 	jal	0x53c03f90
+53c03a48:	0cf00fe4 	jal	0x53c03f90 <get_ic_type>
 53c03a4c:	00000000 	nop
 53c03a50:	24080003 	li	t0,3
 53c03a54:	10480011 	beq	v0,t0,0x53c03a9c
@@ -3809,7 +3809,7 @@ Disassembly of section .text:
 53c03adc:	03e00008 	jr	ra
 53c03ae0:	acc58088 	sw	a1,-32632(a2)
 53c03ae4:	00000000 	nop
-53c03ae8:	08f00fd8 	j	0x53c03f60
+53c03ae8:	08f00fd8 	j	0x53c03f60 <printf>
 53c03aec:	00000000 	nop
 53c03af0:	27bdffe0 	addiu	sp,sp,-32
 53c03af4:	afb10014 	sw	s1,20(sp)
@@ -3830,7 +3830,7 @@ Disassembly of section .text:
 53c03b30:	00800008 	jr	a0
 53c03b34:	00000000 	nop
 53c03b38:	3c0f53c0 	lui	t7,0x53c0
-53c03b3c:	0cf00fd8 	jal	0x53c03f60
+53c03b3c:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03b40:	25e47378 	addiu	a0,t7,29560
 53c03b44:	00000000 	nop
 53c03b48:	8e110008 	lw	s1,8(s0)
@@ -3871,7 +3871,7 @@ Disassembly of section .text:
 53c03bd4:	1000ffdc 	b	0x53c03b48
 53c03bd8:	25100048 	addiu	s0,t0,72
 53c03bdc:	3c1053c0 	lui	s0,0x53c0
-53c03be0:	0cf00fd8 	jal	0x53c03f60
+53c03be0:	0cf00fd8 	jal	0x53c03f60 <printf>
 53c03be4:	2604762c 	addiu	a0,s0,30252
 53c03be8:	1000ffda 	b	0x53c03b54
 53c03bec:	00001821 	move	v1,zero

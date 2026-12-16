@@ -103,7 +103,12 @@ def main(listfile, kernel, out):
                 if ws[i] >> 16 == 0x3C03 and ws[i + 1] >> 16 == 0x3463 and ws[i + 2] == 0xC:
                     votes[(ws[i] & 0xFFFF, ws[i + 1] & 0xFFFF)][n] += 1
                     break
+    # MOD 0x08 is a shared plugin slot: emulator cores and media engines each put their
+    # own 3-function table there, so a stub name from one plugin is wrong for another.
+    # label_listings.py names 0x0008xxxx per module instead.
     for key, c in votes.items():
+        if key[0] == 0x08:
+            continue
         if key not in names:
             n, k = c.most_common(1)[0]
             names[key] = (n, f"stub name, {k} vote(s)")

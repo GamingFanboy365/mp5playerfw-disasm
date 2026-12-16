@@ -29202,16 +29202,16 @@ Disassembly of section .text:
 6801b8d4 <mmm_cam_cmd>:
 6801b8d4:	3c030008 	lui	v1,0x8
 6801b8d8:	34630001 	ori	v1,v1,0x1
-6801b8dc:	0000000c 	syscall	# syscall 0x00080001 fusion_set_effect
+6801b8dc:	0000000c 	syscall	# syscall 0x00080001 plugin_func_1
 
 6801b8e0 <mmm_cam_close>:
 6801b8e0:	3c030008 	lui	v1,0x8
 6801b8e4:	34630002 	ori	v1,v1,0x2
-6801b8e8:	0000000c 	syscall	# syscall 0x00080002 mmm_mr_close
+6801b8e8:	0000000c 	syscall	# syscall 0x00080002 plugin_func_2
 
 6801b8ec <mmm_cam_open>:
 6801b8ec:	3c030008 	lui	v1,0x8
-6801b8f0:	0000000c 	syscall	# syscall 0x00080000
+6801b8f0:	0000000c 	syscall	# syscall 0x00080000 plugin_func_0
 
 6801b8f4 <mmm_ai_open>:
 6801b8f4:	3c030015 	lui	v1,0x15

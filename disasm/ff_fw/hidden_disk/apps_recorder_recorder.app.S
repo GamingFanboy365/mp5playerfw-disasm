@@ -7377,16 +7377,16 @@ Disassembly of section .text:
 67406cb0 <mmm_mr_cmd>:
 67406cb0:	3c030008 	lui	v1,0x8
 67406cb4:	34630001 	ori	v1,v1,0x1
-67406cb8:	0000000c 	syscall	# syscall 0x00080001 fusion_set_effect
+67406cb8:	0000000c 	syscall	# syscall 0x00080001 plugin_func_1
 
 67406cbc <mmm_mr_close>:
 67406cbc:	3c030008 	lui	v1,0x8
 67406cc0:	34630002 	ori	v1,v1,0x2
-67406cc4:	0000000c 	syscall	# syscall 0x00080002 mmm_mr_close
+67406cc4:	0000000c 	syscall	# syscall 0x00080002 plugin_func_2
 
 67406cc8 <mmm_mr_open>:
 67406cc8:	3c030008 	lui	v1,0x8
-67406ccc:	0000000c 	syscall	# syscall 0x00080000
+67406ccc:	0000000c 	syscall	# syscall 0x00080000 plugin_func_0
 
 67406cd0 <mmm_ai_open>:
 67406cd0:	3c030015 	lui	v1,0x15

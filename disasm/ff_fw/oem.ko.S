@@ -234,7 +234,7 @@ c9c00334:	8fb00010 	lw	s0,16(sp)
 c9c00338:	00001021 	move	v0,zero
 c9c0033c:	03e00008 	jr	ra
 c9c00340:	27bd0028 	addiu	sp,sp,40
-c9c00344:	0e7005fc 	jal	0xc9c017f0
+c9c00344:	0e7005fc 	jal	0xc9c017f0 <kernel_sym>
 c9c00348:	25041c44 	addiu	a0,t0,7236
 c9c0034c:	1000ffc2 	b	0xc9c00258
 c9c00350:	ae024148 	sw	v0,16712(s0)
@@ -259,7 +259,7 @@ c9c00398:	8ef60040 	lw	s6,64(s7)
 c9c0039c:	06c0009c 	bltz	s6,0xc9c00610
 c9c003a0:	24050060 	li	a1,96
 c9c003a4:	27a40010 	addiu	a0,sp,16
-c9c003a8:	0e7005f9 	jal	0xc9c017e4
+c9c003a8:	0e7005f9 	jal	0xc9c017e4 <memset>
 c9c003ac:	24060014 	li	a2,20
 c9c003b0:	93ac0010 	lbu	t4,16(sp)
 c9c003b4:	93ab0011 	lbu	t3,17(sp)
@@ -317,13 +317,13 @@ c9c00480:	24040c00 	li	a0,3072
 c9c00484:	2462000e 	addiu	v0,v1,14
 c9c00488:	00002821 	move	a1,zero
 c9c0048c:	a3a20021 	sb	v0,33(sp)
-c9c00490:	0e7005f3 	jal	0xc9c017cc
+c9c00490:	0e7005f3 	jal	0xc9c017cc <kmalloc>
 c9c00494:	a3a00022 	sb	zero,34(sp)
 c9c00498:	1040005d 	beqz	v0,0xc9c00610
 c9c0049c:	00409821 	move	s3,v0
 c9c004a0:	27a40010 	addiu	a0,sp,16
 c9c004a4:	00002821 	move	a1,zero
-c9c004a8:	0e7005e7 	jal	0xc9c0179c
+c9c004a8:	0e7005e7 	jal	0xc9c0179c <sys_open>
 c9c004ac:	240601b6 	li	a2,438
 c9c004b0:	04400055 	bltz	v0,0xc9c00608
 c9c004b4:	00408021 	move	s0,v0
@@ -332,11 +332,11 @@ c9c004bc:	026e6824 	and	t5,s3,t6
 c9c004c0:	25b20100 	addiu	s2,t5,256
 c9c004c4:	00402021 	move	a0,v0
 c9c004c8:	02402821 	move	a1,s2
-c9c004cc:	0e7005ed 	jal	0xc9c017b4
+c9c004cc:	0e7005ed 	jal	0xc9c017b4 <sys_read>
 c9c004d0:	24060c00 	li	a2,3072
 c9c004d4:	1840004a 	blez	v0,0xc9c00600
 c9c004d8:	00408821 	move	s1,v0
-c9c004dc:	0e7005ea 	jal	0xc9c017a8
+c9c004dc:	0e7005ea 	jal	0xc9c017a8 <sys_close>
 c9c004e0:	02002021 	move	a0,s0
 c9c004e4:	02402021 	move	a0,s2
 c9c004e8:	02402821 	move	a1,s2
@@ -365,7 +365,7 @@ c9c00540:	40016000 	mfc0	at,c0_status
 c9c00544:	7ea10004 	ins	at,s5,0x0,0x1
 c9c00548:	40816000 	mtc0	at,c0_status
 c9c0054c:	000000c0 	ehb
-c9c00550:	0e7005f6 	jal	0xc9c017d8
+c9c00550:	0e7005f6 	jal	0xc9c017d8 <kfree>
 c9c00554:	02602021 	move	a0,s3
 c9c00558:	00118002 	srl	s0,s1,0x0
 c9c0055c:	240f1000 	li	t7,4096
@@ -382,12 +382,12 @@ c9c00584:	24020801 	li	v0,2049
 c9c00588:	241f0501 	li	ra,1281
 c9c0058c:	12df0065 	beq	s6,ra,0xc9c00724
 c9c00590:	32160080 	andi	s6,s0,0x80
-c9c00594:	0e7005e4 	jal	0xc9c01790
+c9c00594:	0e7005e4 	jal	0xc9c01790 <rand>
 c9c00598:	00000000 	nop
 c9c0059c:	aee20044 	sw	v0,68(s7)
 c9c005a0:	02e08021 	move	s0,s7
 c9c005a4:	24110007 	li	s1,7
-c9c005a8:	0e7005e4 	jal	0xc9c01790
+c9c005a8:	0e7005e4 	jal	0xc9c01790 <rand>
 c9c005ac:	2631ffff 	addiu	s1,s1,-1
 c9c005b0:	ae020000 	sw	v0,0(s0)
 c9c005b4:	0621fffc 	bgez	s1,0xc9c005a8
@@ -409,9 +409,9 @@ c9c005f0:	8fb00030 	lw	s0,48(sp)
 c9c005f4:	00601021 	move	v0,v1
 c9c005f8:	03e00008 	jr	ra
 c9c005fc:	27bd0058 	addiu	sp,sp,88
-c9c00600:	0e7005ea 	jal	0xc9c017a8
+c9c00600:	0e7005ea 	jal	0xc9c017a8 <sys_close>
 c9c00604:	02002021 	move	a0,s0
-c9c00608:	0e7005f6 	jal	0xc9c017d8
+c9c00608:	0e7005f6 	jal	0xc9c017d8 <kfree>
 c9c0060c:	02602021 	move	a0,s3
 c9c00610:	2403fffd 	li	v1,-3
 c9c00614:	8fbf0050 	lw	ra,80(sp)
@@ -1511,7 +1511,7 @@ c9c01728:	0621fffa 	bgez	s1,0xc9c01714
 c9c0172c:	26100008 	addiu	s0,s0,8
 c9c01730:	02602021 	move	a0,s3
 c9c01734:	26650020 	addiu	a1,s3,32
-c9c01738:	0e7005f0 	jal	0xc9c017c0
+c9c01738:	0e7005f0 	jal	0xc9c017c0 <memcmp>
 c9c0173c:	24060020 	li	a2,32
 c9c01740:	00408821 	move	s1,v0
 c9c01744:	1620000b 	bnez	s1,0xc9c01774

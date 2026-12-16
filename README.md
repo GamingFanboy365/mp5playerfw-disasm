@@ -9,9 +9,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 70%** `██████████████░░░░░░`
+**Overall: 71%** `██████████████░░░░░░`
 
-The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (97). Unweighted, the average would be 90%.
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (101). Unweighted, the average would be 91%.
 
 | Step | Weight | % | Status |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Map module load addresses | 1 | 100% | ✅ Done: fixed-address ELFs, see notes |
 | Work out the call ABI between modules | 2 | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
 | Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels and 90% of syscalls named |
-| Hand-annotate the ELF modules (beyond automatic labels) | 15 | 1% | ⏳ 2 of 174 done (`libc_sys.ko`, `fs.ko`); the emulator cores are identified but not annotated |
+| Hand-annotate the ELF modules (beyond automatic labels) | 15 | 2% | ⏳ 4 of 174 done (`libc_sys.ko`, `fs.ko`, `emulator.app`, `libemu.so`); the emulator cores are identified but not annotated |
 | Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
 | Find load addresses of the raw boot binaries | 2 | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
 | Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
@@ -39,6 +39,7 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~60% | ⏳ In progress: FAT32, 23 `.res` files decoded |
 | List unused and leftover content | 5 | ~50% | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
 | Identify the emulator cores | 5 | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
+| Annotate the emulator front end (`emulator.app`, `libemu.so`) | 4 | 100% | ✅ Done: [`docs/ff_fw_emulator_frontend.md`](docs/ff_fw_emulator_frontend.md) (engine commands, core loading and updates, launch arguments, the slot-8 core interface; 17 built-in game shortcuts with no ROMs shipped) |
 | Decode the encrypted-game scheme and key files | 3 | ~90% | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
 | Count the arcade sets | 2 | 100% | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
 | Decode the boot font (`TEST16.BIN`) | 2 | 100% | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |

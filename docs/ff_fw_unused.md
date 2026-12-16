@@ -120,6 +120,19 @@ This list used to say no code refers to `TEST16.BIN`. That was wrong. It's boot 
 the card upgrader draws with it correctly: `welcome.bin` is set up for a 32-pixel font, so its error
 text **likely** never displays properly (half-used, rather than unused).
 
+### Emulator app leftovers
+
+Details are in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md).
+
+| Item | Status | Why |
+|---|---|---|
+| Built-in game folders `/mnt/diska/res_diska/game_gba` and `game_128bit_game` (arguments `built_in_gba`, `built_in_128bit_game`) | Confirmed missing | `emulator.app` opens them, and the launcher passes those arguments for `CUR_APP_ID` 21 and 22, but neither folder is on the hidden disk image |
+| 17 fixed game shortcuts to `/mnt/diska/res_diska/launcher/*.zip`, `.gba`, `.nes` (Street Fighter II, Metal Slug, Contra and others, by file name) | Confirmed missing | `launcher.app` starts them for `CUR_APP_ID` 10–19 and 23–29 (desktop tiles `game1`–`game17`). No ROMs ship; the factory may have copied them on separately |
+| The Flash (`.swf`) path inside `emulator.app` (`open_flash`, `flash_*`, 13 `emu_flash_key_*` settings) | Likely unused | `config.txt` comments out `app_support_ext_emulator_flash="swf"`, so no `.swf` file is sent to the emulator; `flash.app` plays them instead |
+| Settings `emu_hide_emulator`, `app_support_ext_emulator_classic`, `app_support_ext_emulator_3d` | Confirmed absent from `config.txt` | the app reads them, so they keep their built-in defaults. "3d" hints at a planned 3D game category |
+| Per-console key files `key_md.txt`, `key_ps.txt` and the rest (7 files) | Likely unread | `emu_path_mode = 0` (the config comment says "0: all formats share one key file, 1: each format uses its own"), so only `key_all.txt` is read. All eight files are identical anyway |
+| Engine commands 10 and 19, and the shared default case 3, 11, 15, 16 | Likely unused | nothing in `emulator.app` sends them |
+
 ### `1234.txt`: Confirmed unreferenced
 
 A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files

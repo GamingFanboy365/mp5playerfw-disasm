@@ -432,8 +432,6 @@ syscall	name	source
 0x000700a7	sem_trywait	table libc_sys.ko 0xc3c05e78
 0x000700a8	sem_timedwait	table libc_sys.ko 0xc3c05cf8
 0x000700a9	sem_post	table libc_sys.ko 0xc3c05c2c
-0x00080001	fusion_set_effect	stub name, 3 vote(s)
-0x00080002	mmm_mr_close	stub name, 2 vote(s)
 0x00090001	sqlite3_close	stub name, 1 vote(s)
 0x00090002	sqlite3_exec	stub name, 1 vote(s)
 0x00090003	sqlite3_prepare	stub name, 1 vote(s)

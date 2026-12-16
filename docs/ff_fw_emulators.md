@@ -5,7 +5,8 @@ at a time. `emulator.app` loads it with `dlopen` and it registers its API in sys
 slot `0x08`, which the media engines (`libmmm*.so`) also use. `libemu.so`
 (`0x50800000`) is the shared front end that all cores use. Its source folder is
 `mmm_emu/simcommon`. It handles input and output devices, a command FIFO at
-`/tmp/emulator/.emulator_fifo` and `installEmuCore`.
+`/tmp/emulator/.emulator_fifo` and `installEmuCore`. Both are described in
+[`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md).
 
 ## Cores
 
@@ -65,7 +66,8 @@ the same MAME code, so this can't tell the two apart.
 
 **Two 68000 cores, picked at run time.** Besides Musashi, the library has a second
 68000 core: Stéphane Dallongeville's **C68K**. Confirmed:
-- About 2,100 opcode functions (`0x51400068`–`0x51484598`) work through a context
+- About 2,100 opcode functions (after the core loop at `0x51400068`, up to `0x51484598`;
+  corrected: `0x51400068` itself is the loop registered in syscall slot `0x08`) work through a context
   pointer held in a global (`0x514F0B74`). The context layout is exactly C68K's
   `c68k_struc`: `D[8]` at +0, `A[8]` at +32, `flag_C` +64, `flag_V` +68,
   `flag_notZ` +72, `flag_N` +76, `flag_X` +80, `flag_I` +84, `flag_S` +88, `USP` +92,
@@ -195,7 +197,8 @@ missing file.
 
 `emulator.app` loads a core from `/mnt/disk0/libX.so`, `/mnt/sdisk/libX.so` or
 `/mnt/sdisk/libX+.so`. No `+` versions ship. It can also update a core from
-`/mnt/disk0/` when its version string (`*_SO_VERSION`) is newer.
+`/mnt/disk0/` when its version string (`*_SO_VERSION`) is newer. How the app picks,
+loads and drives a core is in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md).
 
 ## Encrypted games
 

@@ -94,6 +94,11 @@ The full format is in <code>docs/ff_fw_emulators.md</code> in the repository.
 
 The 40 game entries in the live menu point to ROM files on the user's disk, which aren't part of the firmware.
 
+==== Front end ====
+<code>emulator.app</code> (menus, file list, settings, save slots) loads the shared engine <code>libemu.so</code> and talks to it through three message queues under <code>/tmp/emulator/</code>, with about 13 numbered commands (play, continue, reset, save, sound, display mode, key map, exit, thumbnail, choose core, key file, change disc). The engine loads one core, picked by the file extension, and calls it through the 3-function table in syscall slot 8 (run, key event, control).
+
+A newer core placed in <code>/mnt/disk0/</code> is copied over the built-in one at start-up if its version number is higher. Save states are stored next to the ROM as ''name''<code>N.prg</code>. Details are in <code>docs/ff_fw_emulator_frontend.md</code>.
+
 == Boot process ==
 {| class="wikitable"
 ! Stage !! File !! Address !! Role

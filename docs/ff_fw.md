@@ -113,7 +113,8 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
 
 ### Notable contents
 
-- **Emulators** (details in [`ff_fw_emulators.md`](ff_fw_emulators.md)):
+- **Emulators** (details in [`ff_fw_emulators.md`](ff_fw_emulators.md); the app and engine
+  around the cores in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md)):
   - `libsfc.so`: SNES, Snes9x
   - `libp1.so`: PlayStation, PCSX family + P.E.Op.S.; needs `SCPH1001.BIN`
   - `libg1.so`: GBA, gpSP; needs `g1_bios.dat`
@@ -145,15 +146,20 @@ This needs `binutils-mipsel-linux-gnu`. GNU objdump gives the right `jal` target
 file). Together they're about 134 MB. `tools/label_listings.py` adds to objdump's output:
 - labels from `ff_fw_symbols.tsv`, and those names on bare `jal` targets;
 - a comment on every syscall with its number and name, for example
-  `syscall # syscall 0x00070012 execlp`. 6,527 of the 7,283 syscalls (90%) get a name.
+  `syscall # syscall 0x00070012 execlp`. 6,534 of the 7,283 syscalls (90%) get a name. A `jal` to a one-syscall
+  stub is labelled with that syscall's name too.
 
-The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (815 numbers),
+The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (813 numbers),
 built by `tools/syscall_names.py` from two sources, best first:
 - the exporting module's own API table: entry *n* points at a function whose name is
   known (the kernel's tables for MOD 1 and 2, `libc_sys.ko`'s for MOD 7);
 - the names of one-function stubs in modules that kept their symbol tables (votes).
 
-MOD `0x08` is shared by whichever plugin is loaded, so its names come from stubs only.
+MOD `0x08` is shared by whichever plugin is loaded: each emulator core puts the same
+3 functions there, and each media engine its own. Stub votes for it are ignored, and
+`tools/label_listings.py` names it per module (`emu_core_loop`, `emu_core_enqueue_key`,
+`emu_core_control` in the emulator files, `plugin_func_N` elsewhere). See
+[`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md#the-core-interface-syscall-slot-0x08).
 
 Listings with extra hand annotation:
 
@@ -167,6 +173,8 @@ Listings with extra hand annotation:
 | `syscfg.sys` (kernel) | labelled listing, 399 symbols (227 from the kernel export table at `0xC0047C58`, 56 zlib functions) |
 | `libc_sys.ko` (POSIX layer, syscall module `0x07`) | labelled listing, 173 symbols; see [`ff_fw_modules.md`](ff_fw_modules.md) |
 | `fs.ko` (FAT file system) | labelled listing, 31 symbols |
+| `emulator.app` (hidden disk) | its own symbol table and DWARF (413 functions); notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
+| `libemu.so` (emulator engine) | labelled listing, 29 symbols; notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
 | `sm.drv` (NAND driver and flash translation layer) | labelled listing, 62 symbols |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.

@@ -14935,16 +14935,16 @@ Disassembly of section .text:
 6440e0a8 <mmm_mr_cmd>:
 6440e0a8:	3c030008 	lui	v1,0x8
 6440e0ac:	34630001 	ori	v1,v1,0x1
-6440e0b0:	0000000c 	syscall	# syscall 0x00080001 fusion_set_effect
+6440e0b0:	0000000c 	syscall	# syscall 0x00080001 plugin_func_1
 
 6440e0b4 <mmm_mr_close>:
 6440e0b4:	3c030008 	lui	v1,0x8
 6440e0b8:	34630002 	ori	v1,v1,0x2
-6440e0bc:	0000000c 	syscall	# syscall 0x00080002 mmm_mr_close
+6440e0bc:	0000000c 	syscall	# syscall 0x00080002 plugin_func_2
 
 6440e0c0 <mmm_mr_open>:
 6440e0c0:	3c030008 	lui	v1,0x8
-6440e0c4:	0000000c 	syscall	# syscall 0x00080000
+6440e0c4:	0000000c 	syscall	# syscall 0x00080000 plugin_func_0
 
 6440e0c8 <mmm_ai_open>:
 6440e0c8:	3c030015 	lui	v1,0x15
