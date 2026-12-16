@@ -47162,7 +47162,7 @@ Disassembly of section .text:
 5142e028:	27bdffe0 	addiu	sp,sp,-32
 5142e02c:	27a40010 	addiu	a0,sp,16
 5142e030:	afbf0018 	sw	ra,24(sp)
-5142e034:	0c52c1f0 	jal	0x514b07c0 <syscall_0001007e>
+5142e034:	0c52c1f0 	jal	0x514b07c0 <sys_gettimeofday>
 5142e038:	00002821 	move	a1,zero
 5142e03c:	8fa70014 	lw	a3,20(sp)
 5142e040:	3c0d1062 	lui	t5,0x1062
@@ -180805,7 +180805,7 @@ Disassembly of section .text:
 514b07bc:	0000000c 	syscall	# syscall 0x00060005 fcntl
 514b07c0:	3c030001 	lui	v1,0x1
 514b07c4:	3463007e 	ori	v1,v1,0x7e
-514b07c8:	0000000c 	syscall	# syscall 0x0001007e
+514b07c8:	0000000c 	syscall	# syscall 0x0001007e sys_gettimeofday
 514b07cc:	3c030001 	lui	v1,0x1
 514b07d0:	34630028 	ori	v1,v1,0x28
 514b07d4:	0000000c 	syscall	# syscall 0x00010028 api_install

@@ -18781,12 +18781,12 @@ c0812434:	0000000c 	syscall	# syscall 0x00020008 strncmp
 c0812438 <stub_0002_0060>:
 c0812438:	3c030002 	lui	v1,0x2
 c081243c:	34630060 	ori	v1,v1,0x60
-c0812440:	0000000c 	syscall	# syscall 0x00020060
+c0812440:	0000000c 	syscall	# syscall 0x00020060 set_task_private
 
 c0812444 <stub_0002_0061>:
 c0812444:	3c030002 	lui	v1,0x2
 c0812448:	34630061 	ori	v1,v1,0x61
-c081244c:	0000000c 	syscall	# syscall 0x00020061
+c081244c:	0000000c 	syscall	# syscall 0x00020061 get_task_private
 
 c0812450 <stub_printk>:
 c0812450:	3c030002 	lui	v1,0x2

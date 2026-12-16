@@ -8249,7 +8249,7 @@ c2c07ff0:	ac850000 	sw	a1,0(a0)
 c2c07ff4:	03e00008 	jr	ra
 c2c07ff8:	00000000 	nop
 c2c07ffc:	00000000 	nop
-c2c08000:	08b026a9 	j	0xc2c09aa4 <syscall_00010074>
+c2c08000:	08b026a9 	j	0xc2c09aa4 <virt_to_phys>
 c2c08004:	00000000 	nop
 c2c08008:	3c03c2c1 	lui	v1,0xc2c1
 c2c0800c:	03e00008 	jr	ra
@@ -9956,7 +9956,7 @@ c2c09a9c:	34630073 	ori	v1,v1,0x73
 c2c09aa0:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 c2c09aa4:	3c030001 	lui	v1,0x1
 c2c09aa8:	34630074 	ori	v1,v1,0x74
-c2c09aac:	0000000c 	syscall	# syscall 0x00010074
+c2c09aac:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 c2c09ab0:	3c030002 	lui	v1,0x2
 c2c09ab4:	34630001 	ori	v1,v1,0x1
 c2c09ab8:	0000000c 	syscall	# syscall 0x00020001 os_cpu_store_sr

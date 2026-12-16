@@ -321,6 +321,16 @@ tool. Details are in [`ff_fw_boot.md`](ff_fw_boot.md#usb-debug-mode).
 **Not reachable:** run mode 11 (the kernel hangs on purpose in `mem_init`), and the `RTC_CTL0` bits 7–8
 "reboot into stub or recovery" request, which no code in the firmware sets.
 
+### Kernel leftovers: Confirmed
+
+Details are in [`ff_fw_kernel.md`](ff_fw_kernel.md).
+- `gzdopen` can never succeed, and `gzseek64` (not part of zlib 1.2.3) has no callers.
+- The host calls for `system`, RPC and number 32 are never made. The remote-disk host calls use GDB
+  File-I/O packets plus commands stock GDB doesn't have (`Ftell`, `Freaddir`, `Frpc`, `Fftruncate`).
+- The module loader's failure message after `build_module_hash` says "addr_to_module_id fail",
+  copied from the line before.
+- Several debug-dump and exit functions have no callers.
+
 ## Oddities (used, but wrong or wasteful)
 
 - `apps/tvoffset/tvoffset.desktop` is labelled **"Stopwatch"**, the same name as `watch.desktop`.

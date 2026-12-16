@@ -167,10 +167,10 @@ This needs `binutils-mipsel-linux-gnu`. GNU objdump gives the right `jal` target
 file). Together they're about 134 MB. `tools/label_listings.py` adds to objdump's output:
 - labels from `ff_fw_symbols.tsv`, and those names on bare `jal` targets;
 - a comment on every syscall with its number and name, for example
-  `syscall # syscall 0x00070012 execlp`. 7,240 of the 7,283 syscalls whose number can be read (99%) get a name. A `jal` to a one-syscall
+  `syscall # syscall 0x00070012 execlp`. 7,275 of the 7,283 syscalls whose number can be read (99.9%) get a name. A `jal` to a one-syscall
   stub is labelled with that syscall's name too.
 
-The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (1,055 numbers),
+The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (1,082 numbers),
 built by `tools/syscall_names.py` from these sources, best first:
 - the exporting module's own API table, when entry *n* points at a function named by that
   module's own symbol table or by the kernel's name table (MOD 1 and 2, the hidden-disk
@@ -247,7 +247,8 @@ The full trace, with error codes, boot keys and the standby-resume path, is in
 
 - **Base `0xC0000000`** (kseg2, mapped by the TLB). 2,945 of 3,405 `jal` targets land on function prologues.
 - Mostly built with optimisation (GCC 3.4, delay slots filled, no frame pointer), including µC/OS-II and zlib. Only some of Actions' own files are built without it (frame pointer `s8`). An earlier version of these notes said the whole kernel was unoptimised; that was wrong.
-- About **950 functions**; **364 are named (38%)**. How they were named is under [Naming the kernel](#naming-more-kernel-functions).
+- **1,047 functions** (an earlier count of about 950 missed leaf functions, functions reached only by `j`, and functions ending in a branch); **713 are named (68%)**. How they were named is under [Naming the kernel](#naming-more-kernel-functions); the second naming pass, by subsystem, is in [`ff_fw_kernel.md`](ff_fw_kernel.md).
+- The RTOS is **µC/OS-II V2.52** (`OSVersion` returns 252), with Actions' additions.
 - Contains zlib 1.2.3 (`inflate`/`deflate`), an ELF module loader (`../binfmt_elf.c`: `parse_module`, `load_elf_binary`, demand paging in `handle_page_invalid`), an archive parser (`../act_tar.c`), a VFS (`../vfs/*.c`), a malloc, and a GDB stub (`../src/gdb_stub.c`).
 - Debug prints use `printk("<lvl>-%s,%d,%s--- …", __FILE__, __LINE__, __func__)`.
   `tools/printk_names.py` reads these to name **59 functions** automatically.
@@ -271,7 +272,7 @@ The full trace, with error codes, boot keys and the standby-resume path, is in
      - `zError` indexes `z_errmsg[2 - err]`;
      - `zcalloc`/`zcfree` call `kmalloc(…, 208)`/`kfree`.
    - **Result:** 56 zlib functions.
-2. **µC/OS-II by reading the code.** This kernel's µC/OS is an older, modified version (an `OSEventTbl`-style wait list, `OSQPostByPrio`, `OSTaskCreateForLibC`). Matching against the current 2.93 release scored badly, and propagating along call order was unreliable. So each name below was confirmed by reading the function:
+2. **µC/OS-II by reading the code.** This kernel's µC/OS is V2.52 (`OSVersion` returns 252; found in the second pass), with Actions' additions (an `OSEventTbl`-style wait list, `OSQPostByPrio`, `OSTaskCreateForLibC`). Matching against the current 2.93 release scored badly, and propagating along call order was unreliable. So each name below was confirmed by reading the function:
    - `OS_EventTaskWait`, `OS_EventTaskRdy`, `OS_EventTO`, `OS_EventWaitListInit`, `OS_TCBInit`;
    - `OS_FlagBlock`, `OS_FlagTaskRdy`, `OS_FlagUnlink`;
    - `OSIntExit`, `OSTimeTick`, `OSStart`, `OSStartHighRdy`, `OSInit`;

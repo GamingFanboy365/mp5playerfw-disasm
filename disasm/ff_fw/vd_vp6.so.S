@@ -28791,7 +28791,7 @@ Disassembly of section .text:
 53c1c0fc:	0cf075d6 	jal	0x53c1d758 <sys_mem_allocate>
 53c1c100:	afb00010 	sw	s0,16(sp)
 53c1c104:	00402021 	move	a0,v0
-53c1c108:	0cf075dc 	jal	0x53c1d770 <syscall_00010074>
+53c1c108:	0cf075dc 	jal	0x53c1d770 <virt_to_phys>
 53c1c10c:	00408021 	move	s0,v0
 53c1c110:	ae220000 	sw	v0,0(s1)
 53c1c114:	8fbf0018 	lw	ra,24(sp)
@@ -28811,7 +28811,7 @@ Disassembly of section .text:
 53c1c14c:	0cf075d6 	jal	0x53c1d758 <sys_mem_allocate>
 53c1c150:	afb00010 	sw	s0,16(sp)
 53c1c154:	00402021 	move	a0,v0
-53c1c158:	0cf075dc 	jal	0x53c1d770 <syscall_00010074>
+53c1c158:	0cf075dc 	jal	0x53c1d770 <virt_to_phys>
 53c1c15c:	00408021 	move	s0,v0
 53c1c160:	ae220000 	sw	v0,0(s1)
 53c1c164:	8fbf0018 	lw	ra,24(sp)
@@ -28831,7 +28831,7 @@ Disassembly of section .text:
 53c1c19c:	0cf075d6 	jal	0x53c1d758 <sys_mem_allocate>
 53c1c1a0:	afb00010 	sw	s0,16(sp)
 53c1c1a4:	00402021 	move	a0,v0
-53c1c1a8:	0cf075dc 	jal	0x53c1d770 <syscall_00010074>
+53c1c1a8:	0cf075dc 	jal	0x53c1d770 <virt_to_phys>
 53c1c1ac:	00408021 	move	s0,v0
 53c1c1b0:	ae220000 	sw	v0,0(s1)
 53c1c1b4:	8fbf0018 	lw	ra,24(sp)
@@ -28843,7 +28843,7 @@ Disassembly of section .text:
 53c1c1cc:	00000000 	nop
 53c1c1d0:	08f075d9 	j	0x53c1d764 <sys_mem_free>
 53c1c1d4:	00000000 	nop
-53c1c1d8:	08f075dc 	j	0x53c1d770 <syscall_00010074>
+53c1c1d8:	08f075dc 	j	0x53c1d770 <virt_to_phys>
 53c1c1dc:	00000000 	nop
 53c1c1e0:	08f07500 	j	0x53c1d400
 53c1c1e4:	00000000 	nop
@@ -30231,7 +30231,7 @@ Disassembly of section .text:
 53c1d76c:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 53c1d770:	3c030001 	lui	v1,0x1
 53c1d774:	34630074 	ori	v1,v1,0x74
-53c1d778:	0000000c 	syscall	# syscall 0x00010074
+53c1d778:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 53c1d77c:	3c030001 	lui	v1,0x1
 53c1d780:	34630079 	ori	v1,v1,0x79
 53c1d784:	0000000c 	syscall	# syscall 0x00010079 get_ic_type

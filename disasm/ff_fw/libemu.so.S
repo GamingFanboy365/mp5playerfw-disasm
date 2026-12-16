@@ -937,7 +937,7 @@ Disassembly of section .text:
 50800da4:	8e62f1ec 	lw	v0,-3604(s3)
 50800da8:	27f9f1f0 	addiu	t9,ra,-3600
 50800dac:	0002c080 	sll	t8,v0,0x2
-50800db0:	0c2013e4 	jal	0x50804f90 <syscall_00010074>
+50800db0:	0c2013e4 	jal	0x50804f90 <virt_to_phys>
 50800db4:	7f19200a 	lwx	a0,t9(t8)
 50800db8:	1040003f 	beqz	v0,0x50800eb8
 50800dbc:	afa20218 	sw	v0,536(sp)
@@ -5187,7 +5187,7 @@ Disassembly of section .text:
 50804f8c:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 50804f90:	3c030001 	lui	v1,0x1
 50804f94:	34630074 	ori	v1,v1,0x74
-50804f98:	0000000c 	syscall	# syscall 0x00010074
+50804f98:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 50804f9c:	3c030001 	lui	v1,0x1
 50804fa0:	3463007a 	ori	v1,v1,0x7a
 50804fa4:	0000000c 	syscall	# syscall 0x0001007a get_sdram_cap

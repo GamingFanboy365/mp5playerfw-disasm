@@ -82441,7 +82441,7 @@ Disassembly of section .text:
 5045066c:	00009021 	move	s2,zero
 50450670:	8e280000 	lw	t0,0(s1)
 50450674:	01002021 	move	a0,t0
-50450678:	0c143160 	jal	0x5050c580 <syscall_00010074>
+50450678:	0c143160 	jal	0x5050c580 <virt_to_phys>
 5045067c:	afa80020 	sw	t0,32(sp)
 50450680:	8e230004 	lw	v1,4(s1)
 50450684:	afa20024 	sw	v0,36(sp)
@@ -82540,7 +82540,7 @@ Disassembly of section .text:
 504507f8:	0c12e3e9 	jal	0x504b8fa4
 504507fc:	00522021 	addu	a0,v0,s2
 50450800:	02402021 	move	a0,s2
-50450804:	0c143160 	jal	0x5050c580 <syscall_00010074>
+50450804:	0c143160 	jal	0x5050c580 <virt_to_phys>
 50450808:	afb20020 	sw	s2,32(sp)
 5045080c:	8e24000c 	lw	a0,12(s1)
 50450810:	8e250004 	lw	a1,4(s1)
@@ -272435,7 +272435,7 @@ Disassembly of section .text:
 50509e7c:	03e00008 	jr	ra
 50509e80:	00801021 	move	v0,a0
 50509e84:	00042600 	sll	a0,a0,0x18
-50509e88:	08143142 	j	0x5050c508 <syscall_0001007f>
+50509e88:	08143142 	j	0x5050c508 <serial_putchar>
 50509e8c:	00042603 	sra	a0,a0,0x18
 50509e90:	24020009 	li	v0,9
 50509e94:	ac820000 	sw	v0,0(a0)
@@ -275007,7 +275007,7 @@ Disassembly of section .text:
 5050c504:	0000000c 	syscall	# syscall 0x00060008 rename
 5050c508:	3c030001 	lui	v1,0x1
 5050c50c:	3463007f 	ori	v1,v1,0x7f
-5050c510:	0000000c 	syscall	# syscall 0x0001007f
+5050c510:	0000000c 	syscall	# syscall 0x0001007f serial_putchar
 
 5050c514 <OSSchedLock>:
 5050c514:	3c030001 	lui	v1,0x1
@@ -275055,7 +275055,7 @@ Disassembly of section .text:
 5050c57c:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 5050c580:	3c030001 	lui	v1,0x1
 5050c584:	34630074 	ori	v1,v1,0x74
-5050c588:	0000000c 	syscall	# syscall 0x00010074
+5050c588:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 
 5050c58c <sys_get_max_free>:
 5050c58c:	3c030001 	lui	v1,0x1

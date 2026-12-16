@@ -13017,7 +13017,7 @@ Disassembly of section .text:
 5280ca74:	0ca03de9 	jal	0x5280f7a4 <sys_mem_allocate>
 5280ca78:	afb00010 	sw	s0,16(sp)
 5280ca7c:	00402021 	move	a0,v0
-5280ca80:	0ca03def 	jal	0x5280f7bc <syscall_00010074>
+5280ca80:	0ca03def 	jal	0x5280f7bc <virt_to_phys>
 5280ca84:	00408021 	move	s0,v0
 5280ca88:	ae220000 	sw	v0,0(s1)
 5280ca8c:	8fbf0018 	lw	ra,24(sp)
@@ -13037,7 +13037,7 @@ Disassembly of section .text:
 5280cac4:	0ca03de9 	jal	0x5280f7a4 <sys_mem_allocate>
 5280cac8:	afb00010 	sw	s0,16(sp)
 5280cacc:	00402021 	move	a0,v0
-5280cad0:	0ca03def 	jal	0x5280f7bc <syscall_00010074>
+5280cad0:	0ca03def 	jal	0x5280f7bc <virt_to_phys>
 5280cad4:	00408021 	move	s0,v0
 5280cad8:	ae220000 	sw	v0,0(s1)
 5280cadc:	8fbf0018 	lw	ra,24(sp)
@@ -13057,7 +13057,7 @@ Disassembly of section .text:
 5280cb14:	0ca03de9 	jal	0x5280f7a4 <sys_mem_allocate>
 5280cb18:	afb00010 	sw	s0,16(sp)
 5280cb1c:	00402021 	move	a0,v0
-5280cb20:	0ca03def 	jal	0x5280f7bc <syscall_00010074>
+5280cb20:	0ca03def 	jal	0x5280f7bc <virt_to_phys>
 5280cb24:	00408021 	move	s0,v0
 5280cb28:	ae220000 	sw	v0,0(s1)
 5280cb2c:	8fbf0018 	lw	ra,24(sp)
@@ -13069,7 +13069,7 @@ Disassembly of section .text:
 5280cb44:	00000000 	nop
 5280cb48:	08a03dec 	j	0x5280f7b0 <sys_mem_free>
 5280cb4c:	00000000 	nop
-5280cb50:	08a03def 	j	0x5280f7bc <syscall_00010074>
+5280cb50:	08a03def 	j	0x5280f7bc <virt_to_phys>
 5280cb54:	00000000 	nop
 5280cb58:	08a035a8 	j	0x5280d6a0
 5280cb5c:	00000000 	nop
@@ -15914,7 +15914,7 @@ Disassembly of section .text:
 5280f7b8:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 5280f7bc:	3c030001 	lui	v1,0x1
 5280f7c0:	34630074 	ori	v1,v1,0x74
-5280f7c4:	0000000c 	syscall	# syscall 0x00010074
+5280f7c4:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 
 5280f7c8 <crt_run_dtors>:
 5280f7c8:	27bdffe0 	addiu	sp,sp,-32

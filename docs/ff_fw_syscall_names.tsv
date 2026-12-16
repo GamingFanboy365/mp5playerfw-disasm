@@ -40,6 +40,14 @@ syscall	name	source
 0x00010027	OSFlagQuery	table syscfg.sys 0xc00139d8
 0x00010028	api_install	table syscfg.sys 0xc0006f94
 0x00010029	api_uninstall	table syscfg.sys 0xc0007014
+0x0001002a	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x0001002b	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x0001002c	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x0001002d	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x0001002e	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x0001002f	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x00010030	api_stub_mod1	table syscfg.sys 0xc0011e40
+0x00010031	api_stub_mod1	table syscfg.sys 0xc0011e40
 0x00010032	printf	table syscfg.sys 0xc0011000
 0x00010033	serial_getc	table syscfg.sys 0xc000fe78
 0x00010034	reset_baudrate	table syscfg.sys 0xc000fc8c
@@ -105,11 +113,18 @@ syscall	name	source
 0x00010070	do_gettimeofday	table syscfg.sys 0xc00033a8
 0x00010072	sys_mem_allocate	table syscfg.sys 0xc000c8f4
 0x00010073	sys_mem_free	table syscfg.sys 0xc000cae4
+0x00010074	virt_to_phys	table syscfg.sys 0xc000cbc0
 0x00010075	sys_get_max_free	table syscfg.sys 0xc000cc18
+0x00010076	setjmp	table syscfg.sys 0xc00214e0
+0x00010077	longjmp	table syscfg.sys 0xc0021518
 0x00010078	get_ic_version	table syscfg.sys 0xc000b1e8
 0x00010079	get_ic_type	table syscfg.sys 0xc000b1f4
 0x0001007a	get_sdram_cap	table syscfg.sys 0xc000b200
+0x0001007b	show_mem_info_by_addr	table syscfg.sys 0xc000e37c
+0x0001007c	show_all_mem_info	table syscfg.sys 0xc000e3c0
 0x0001007d	system_codecheck	table syscfg.sys 0xc000a3b0
+0x0001007e	sys_gettimeofday	table syscfg.sys 0xc0003514
+0x0001007f	serial_putchar	table syscfg.sys 0xc0010104
 0x00010080	get_ddr_prio	table syscfg.sys 0xc000b240
 0x00010081	set_ddr_prio	table syscfg.sys 0xc000b26c
 0x00020000	os_cpu_save_sr	table syscfg.sys 0xc0020b6c
@@ -140,6 +155,10 @@ syscall	name	source
 0x00020019	request_act213x_dma	table syscfg.sys 0xc0003c34
 0x0002001a	free_act213x_dma	table syscfg.sys 0xc0004070
 0x0002001b	get_dma_chan	table syscfg.sys 0xc0003ba0
+0x0002001c	api_stub_mod2	table syscfg.sys 0xc000b58c
+0x0002001d	api_stub_mod2	table syscfg.sys 0xc000b58c
+0x0002001e	api_stub_mod2	table syscfg.sys 0xc000b58c
+0x0002001f	api_stub_mod2	table syscfg.sys 0xc000b58c
 0x00020020	get_sysmsg	table syscfg.sys 0xc0012500
 0x00020021	put_sysmsg	table syscfg.sys 0xc0012490
 0x00020022	flush_sysmsg	table syscfg.sys 0xc0012454
@@ -169,6 +188,7 @@ syscall	name	source
 0x0002003a	lookup_dentry	table syscfg.sys 0xc001863c
 0x0002003b	filp_open	table syscfg.sys 0xc001c5f4
 0x0002003c	filp_close	table syscfg.sys 0xc001c85c
+0x0002003d	put_filp	table syscfg.sys 0xc00199a4
 0x0002003e	kernel_sym	table syscfg.sys 0xc001f95c
 0x0002003f	init_timer	table syscfg.sys 0xc001fc88
 0x00020040	add_timer	table syscfg.sys 0xc001fcec
@@ -203,14 +223,21 @@ syscall	name	source
 0x0002005d	get_ab_ticks	table syscfg.sys 0xc0003760
 0x0002005e	set_load_from_pc	table syscfg.sys 0xc001d2b0
 0x0002005f	set_image_path_name_of_pc	table syscfg.sys 0xc001d33c
+0x00020060	set_task_private	table syscfg.sys 0xc000198c
+0x00020061	get_task_private	table syscfg.sys 0xc0001a00
 0x00020062	printk	table syscfg.sys 0xc00107f8
 0x00020065	set_uview_mode	table syscfg.sys 0xc0001c18
+0x00020066	icache_lock_range	table syscfg.sys 0xc0009b00
+0x00020067	dcache_lock_range	table syscfg.sys 0xc0009b80
 0x00020068	free_welcome_buffer	table syscfg.sys 0xc000f28c
 0x00020069	init_timer_lo	table syscfg.sys 0xc001fce4
 0x0002006a	add_timer_lo	table syscfg.sys 0xc001fcfc
 0x0002006b	mod_timer_lo	table syscfg.sys 0xc001fd40
 0x0002006c	del_timer_lo	table syscfg.sys 0xc001fdf4
 0x0002006d	del_timer_sync_lo	table syscfg.sys 0xc001fdfc
+0x0002006e	api_stub_mod2	table syscfg.sys 0xc000b58c
+0x0002006f	api_stub_mod2	table syscfg.sys 0xc000b58c
+0x00020070	api_stub_mod2	table syscfg.sys 0xc000b58c
 0x00030004	gui_get_char_dist_x	stub name, 1 vote(s)
 0x00030007	gui_exec	stub name, 1 vote(s)
 0x0003000d	gui_get_string_by_id	stub name, 1 vote(s)

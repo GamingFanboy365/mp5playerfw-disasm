@@ -137,7 +137,7 @@ Disassembly of section .text:
 4e000164:	0f80049a 	jal	0x4e001268 <sys_mem_allocate>
 4e000168:	afb00010 	sw	s0,16(sp)
 4e00016c:	00402021 	move	a0,v0
-4e000170:	0f8004a0 	jal	0x4e001280 <syscall_00010074>
+4e000170:	0f8004a0 	jal	0x4e001280 <virt_to_phys>
 4e000174:	00408021 	move	s0,v0
 4e000178:	3c040fff 	lui	a0,0xfff
 4e00017c:	3483ffff 	ori	v1,a0,0xffff
@@ -169,7 +169,7 @@ Disassembly of section .text:
 4e0001d4:	0f80049a 	jal	0x4e001268 <sys_mem_allocate>
 4e0001d8:	afb00010 	sw	s0,16(sp)
 4e0001dc:	00402021 	move	a0,v0
-4e0001e0:	0f8004a0 	jal	0x4e001280 <syscall_00010074>
+4e0001e0:	0f8004a0 	jal	0x4e001280 <virt_to_phys>
 4e0001e4:	00408021 	move	s0,v0
 4e0001e8:	3c040fff 	lui	a0,0xfff
 4e0001ec:	3483ffff 	ori	v1,a0,0xffff
@@ -219,7 +219,7 @@ Disassembly of section .text:
 4e000284:	00000000 	nop
 
 4e000288 <alc_virt_to_phys>:
-4e000288:	0b8004a0 	j	0x4e001280 <syscall_00010074>
+4e000288:	0b8004a0 	j	0x4e001280 <virt_to_phys>
 4e00028c:	00000000 	nop
 
 4e000290 <alc_get_chip_id>:
@@ -1271,7 +1271,7 @@ Disassembly of section .text:
 4e00127c:	0000000c 	syscall	# syscall 0x00010073 sys_mem_free
 4e001280:	3c030001 	lui	v1,0x1
 4e001284:	34630074 	ori	v1,v1,0x74
-4e001288:	0000000c 	syscall	# syscall 0x00010074
+4e001288:	0000000c 	syscall	# syscall 0x00010074 virt_to_phys
 4e00128c:	3c030001 	lui	v1,0x1
 4e001290:	34630078 	ori	v1,v1,0x78
 4e001294:	0000000c 	syscall	# syscall 0x00010078 get_ic_version
