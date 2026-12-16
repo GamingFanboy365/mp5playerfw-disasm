@@ -42,7 +42,7 @@ upgrade database.
 | 12 | `shutoff.bin` | MBREC and BREC |
 | 13 | `key.bin` | BREC |
 | 14 | `TEST16.BIN` (16-pixel ASCII font, [decoded below](#the-boot-font-test16bin-type-14)) | `welcome.bin`, `upg_lcd.bin` |
-| 22 | `mfp.bin` | not found yet |
+| 22 | `mfp.bin` | BREC: `brec_boot_main` calls a helper (`0xC3081F34`) that loads and runs it, then applies `mfp_cfg.bin`/`gpio_cfg.bin` (see [`ff_fw_inventory.md`](ff_fw_inventory.md)) |
 | 28 | `rr_nfin.bin` (NAND read-retry table, only added when the NAND needs it) | BREC (`load NAND_RR_INDEX`) |
 
 The boot drivers call each other through a small API table in BREC
@@ -352,10 +352,9 @@ Source for the ASCII range: [Wikibooks ASCII table](https://en.wikibooks.org/wik
 ## Not traced yet
 
 - What `shutoff.bin` modes 1–3 actually test, beyond the pin names.
-- Who loads `mfp.bin` (type 22). None of the boot drivers ask for it through the BREC
-  API.
-- Which of the debug link's modes 0–2 carries the debugger, the log and the remote
-  disk, and what the stub settings fields mean.
+- What the stub settings fields mean. (Settled since: BREC itself loads `mfp.bin`, type 22; and
+  of the debug link's modes, 0 carries the debugger, 1 the log and 2 both, with the remote disk
+  riding on the debugger's File-I/O calls. See [`ff_fw_kernel.md`](ff_fw_kernel.md#usb-debug-link).)
 - What BREC's 10 readings (step 6) measure.
 - The meaning of `afinfo`'s fields beyond the offsets used above. The `afinfo.bin` in
   the firmware is an empty (all-zero) template. The upgrade tool's `AFINFO()` script

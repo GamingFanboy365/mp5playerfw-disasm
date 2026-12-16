@@ -353,5 +353,7 @@ modules that aren't in this firmware, or that register in a different way.
   [`ff_fw_resources.md`](ff_fw_resources.md).
 - **`.res` resource files** on the hidden disk: `"RES"` magic, `u16 count`, 16-byte entries `{u32 offset, u16 length, u8 type, char name[9]}`. A picture entry is `{u16 w, u16 h, u32 zlib_len}` + zlib data: type 7 = RGB565, type 8 = RGB565 + 8-bit alpha.
 
-The hidden disk is plain FAT32 (`mtools`: `mcopy -s -i HideDsk.img ::/ out/`). The UI theme is named
+The hidden disk is plain FAT32 (`mtools`: `mcopy -s -i HideDsk.img ::/ out/`). Every file in the
+package and on the hidden disk (1,017 rows) is listed with what uses it in
+[`ff_fw_inventory.md`](ff_fw_inventory.md) and [`ff_fw_inventory.tsv`](ff_fw_inventory.tsv). The UI theme is named
 `s480272_style_1`, but the full-screen pictures are 800×480.

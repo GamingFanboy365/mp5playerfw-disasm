@@ -136,7 +136,8 @@ is `0xF800`, `/dev/dsp_ae` is `0xFC00`, `/dev/dsp_ad` is `0xFB00` and `/dev/adrm
 **Confirmed:** other programs load the drivers for some of these nodes. `usb.app` loads
 `udc.ko` and `msc.ko`, and names `amtp.ko` and `tunnel.ko`, which are not in the firmware. An earlier version of this page said `tp.ko`; the string is `amtp.ko`. `camera.app` loads `udc.ko`, `uvc.ko` and `video_in.ko`.
 `msg_serv.app` loads the USB-host drivers. Nothing on the hidden disk loads `gsensor.ko`,
-`gpu.ko`, `uview.ko`, `oem.ko` or `shutoff.ko`.
+`gpu.ko`, `uview.ko`, `oem.ko` or `shutoff.ko`. (The kernel itself loads `uview.ko`, but only in
+the debug run modes 1 and 2; see [`ff_fw_inventory.md`](ff_fw_inventory.md).)
 
 ## The test-mode hooks
 

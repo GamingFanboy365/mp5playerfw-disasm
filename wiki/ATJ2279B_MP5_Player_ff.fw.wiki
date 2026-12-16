@@ -286,10 +286,13 @@ alternative launcher programs, menu entries for missing apps (TV Recorder, G-Gam
 can't start (radio, camera, dictionary), a touch-panel driver nothing loads, and an e-book speech engine
 whose menu option never appears.
 
+All 1,017 files (224 in the package, 792 on the hidden disk and one deleted entry) have been
+classified: 727 are used, 284 are never used, and 6 are build or upgrade-tool leftovers.
+
 == References ==
 * Rockbox <code>utils/atj2137/atjboottool</code>: FWU decryption.
 * [[wikipedia:Actions Semiconductor|Actions Semiconductor]] on Wikipedia.
-* Project repository: <code>docs/ff_fw.md</code> (full notes), <code>docs/ff_fw_symbols.tsv</code>, <code>docs/ff_fw_loadmap.tsv</code>.
+* Project repository: <code>docs/ff_fw.md</code> (full notes), <code>docs/ff_fw_symbols.tsv</code>, <code>docs/ff_fw_loadmap.tsv</code>, <code>docs/ff_fw_inventory.md</code> (every file and what uses it).
 
 [[Category:Actions Semiconductor]]
 [[Category:Portable media player firmware]]

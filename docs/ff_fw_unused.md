@@ -333,13 +333,30 @@ Details are in [`ff_fw_kernel.md`](ff_fw_kernel.md).
   copied from the line before.
 - Several debug-dump and exit functions have no callers.
 
+### Every file accounted for: Confirmed
+
+[`ff_fw_inventory.md`](ff_fw_inventory.md) and [`ff_fw_inventory.tsv`](ff_fw_inventory.tsv) list all
+1,017 files (224 in the package, 792 on the hidden disk, 1 deleted entry) with what uses each one:
+727 used, 284 unused, 6 leftovers. New finds from that pass:
+
+| Item | Status | Why |
+|---|---|---|
+| `oemo.bin` | Confirmed unused | nothing names it; `oem.ko` builds the path `oem.bin` |
+| `FTBL_874.$$$` (Thai code page) | Confirmed unused | `mullang.xml` asks for `FTBL874.$$$` instead |
+| 140 of the 142 `.desktop` menu entries | Confirmed never loaded | the app lists are `"setting;"` and `GameApplications` is empty, so only `setting.desktop` (an empty template) and `lang.desktop` are read. This includes `tvoffset.desktop`, whose wrong "Stopwatch" label therefore never shows |
+| `HDSFrame.hds` (4 KB of zeros) | Likely unused | its only readers are a hidden Settings item and an `init.exe` DRM branch that needs the missing `libmdrm.so` |
+| Camera-only files: `uvc.ko`, `libmmmcr.so`, `ave_avi.so`, `ve_xvid.so`, `ie_jpg.so`, `shutter1-3.wav` | Likely unused | only `camera.app` uses them, and it is Likely unreachable |
+| `fmengine.app` | Likely unused | only `radio.app` starts it |
+| `config.spc`, `FMTool.cfg` | Confirmed leftover | data for PC tools, not read by the device or the upgrade script |
+| `games.desktop`, `tools.desktop`, `res/*` folders | Confirmed missing | named in the upgrade tables, absent from the image |
+| Hidden-disk boot sector | Confirmed odd | claims 2 GiB and an FSInfo/backup sector that aren't there |
+
 ## Oddities (used, but wrong or wasteful)
 
-- `apps/tvoffset/tvoffset.desktop` is labelled **"Stopwatch"**, the same name as `watch.desktop`.
-  `tvoffset` is the TV-out screen offset tool.
 - The aqua-bubble wallpaper is stored five times (`emulator` `PIC1`, `calculat` `PIC32`, `flash` `PIC1`,
   `watch` `PIC1`, `commonui` `PIC284`).
-- `HDSFrame.hds` (4 KB) is all zero bytes. `init.exe` refers to it at `/mnt/sdisk/HDSFrame.hds`.
+- The boot animation `anim_on.res` was replaced about 8.5 hours after every other file on the hidden
+  disk was written; the older copy survives only as a deleted directory entry (its data is overwritten).
 
 ## Not yet checked
 
