@@ -162,6 +162,34 @@ Details are in [`ff_fw_media_engines_a.md`](ff_fw_media_engines_a.md) and
 | Camera commands for smile detection, file lists, file locking and brightness | Confirmed unused | `libmmmcr.so` handles them, `camera.app` never sends them |
 | Flash player pause, continue, audio and key-map commands | Confirmed stubs | `swfdec_cmd` only handles commands 1–4 and 9; the rest return −1 |
 
+### System programs
+
+Details are in [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md).
+
+| Item | Status | Why |
+|---|---|---|
+| G-sensor and touch-panel handling in `msg_serv.app` (rotation and shake messages) | Confirmed never called | nothing polls them, and no program loads `gsensor.ko` |
+| HDMI-monitor, LCD/PM standby and backlight-drop helpers in `msg_serv.app` | Confirmed never called | no call and no address taken |
+| Battery cut-off `VOLTAGE_POWER_OFF = "LI340"` and the level settings | Confirmed ignored | `msg_serv.app` uses its built-in `LI330` instead |
+| `SLEEP_TIME` (sleep timer) | Confirmed reset | forced to 0 and saved at every boot |
+| "after insmod shutoff" message in `config.app` | Confirmed leftover | nothing loads a `shutoff.ko` |
+| Three empty source files in `msg_serv.app` (`drv_op_gsensor.c`, `test_auto_work.c`, `test_fb_to_bmp.c`) | Confirmed | named in the debug info, no code |
+
+### Codec plugins
+
+Details are in [`ff_fw_audio_plugins.md`](ff_fw_audio_plugins.md) and
+[`ff_fw_video_plugins.md`](ff_fw_video_plugins.md).
+
+| Item | Status | Why |
+|---|---|---|
+| `apWMALSL.so`, `apWMAPRO.so` | Likely never loaded | the format detector only reports "WMA", so `apWMA.so` handles all ASF audio |
+| AMR-WB playback | Confirmed broken | `apAMR.so` names an "AWB" decoder; there is no `adAWB.so` |
+| ALAC, Speex, Audible (`AA`) | Likely unsupported | the format detector knows the names, but there are no parsers or decoders |
+| VC-1 video | Likely broken | `avd_avi` and `avd_wmv` can report "vc1"; there is no `vd_vc1.so` |
+| About 178 libavcodec codecs in `vd_misc.so` (including encoders) | Confirmed mostly unreachable | its codec-ID map reaches about 10 of them |
+| Debug dumpers in `vd_xvid.so` (to `/mnt/disk0/strm.raw` and `227a.yuv`) and `id_jpg.so` | Confirmed never called | no code or data refers to them |
+| Scaler in `ipp.so` | Confirmed never called | a copy of the live one in `libmmmvp.so` |
+
 ### `1234.txt`: Confirmed unreferenced
 
 A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files

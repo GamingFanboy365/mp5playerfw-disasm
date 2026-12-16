@@ -37,7 +37,7 @@ Disassembly of section .init:
 54c00000 <.init>:
 54c00000:	27bdffe0 	addiu	sp,sp,-32
 54c00004:	afbf0014 	sw	ra,20(sp)
-54c00008:	0d30295c 	jal	0x54c0a570
+54c00008:	0d30295c 	jal	0x54c0a570 <crt_run_ctors>
 54c0000c:	00000000 	nop
 54c00010:	8fbf0014 	lw	ra,20(sp)
 54c00014:	27bd0020 	addiu	sp,sp,32
@@ -9623,6 +9623,8 @@ Disassembly of section .text:
 54c095b4:	1000ffc1 	b	0x54c094bc
 54c095b8:	92030000 	lbu	v1,0(s0)
 54c095bc:	00000000 	nop
+
+54c095c0 <id_tif_get_file_info>:
 54c095c0:	27bdffd8 	addiu	sp,sp,-40
 54c095c4:	27a60014 	addiu	a2,sp,20
 54c095c8:	afb00018 	sw	s0,24(sp)
@@ -9655,10 +9657,14 @@ Disassembly of section .text:
 54c09634:	8fb00018 	lw	s0,24(sp)
 54c09638:	03e00008 	jr	ra
 54c0963c:	27bd0028 	addiu	sp,sp,40
+
+54c09640 <id_tif_reset>:
 54c09640:	2402ffff 	li	v0,-1
 54c09644:	03e00008 	jr	ra
 54c09648:	0004100b 	movn	v0,zero,a0
 54c0964c:	00000000 	nop
+
+54c09650 <id_tif_decode>:
 54c09650:	27bdffe8 	addiu	sp,sp,-24
 54c09654:	afbf0010 	sw	ra,16(sp)
 54c09658:	8c820010 	lw	v0,16(a0)
@@ -9671,6 +9677,8 @@ Disassembly of section .text:
 54c09674:	03e00008 	jr	ra
 54c09678:	27bd0018 	addiu	sp,sp,24
 54c0967c:	00000000 	nop
+
+54c09680 <id_tif_dispose>:
 54c09680:	27bdffe0 	addiu	sp,sp,-32
 54c09684:	2402ffff 	li	v0,-1
 54c09688:	afb00010 	sw	s0,16(sp)
@@ -9747,6 +9755,8 @@ Disassembly of section .text:
 54c097a4:	2630b3cc 	addiu	s0,s1,-19508
 54c097a8:	1000ffc6 	b	0x54c096c4
 54c097ac:	8e040004 	lw	a0,4(s0)
+
+54c097b0 <id_tif_open>:
 54c097b0:	27bdffe0 	addiu	sp,sp,-32
 54c097b4:	afb10014 	sw	s1,20(sp)
 54c097b8:	00808821 	move	s1,a0
@@ -9799,12 +9809,18 @@ Disassembly of section .text:
 54c09874:	03e00008 	jr	ra
 54c09878:	27bd0020 	addiu	sp,sp,32
 54c0987c:	00000000 	nop
+
+54c09880 <get_plugin_info>:
 54c09880:	3c0254c1 	lui	v0,0x54c1
 54c09884:	03e00008 	jr	ra
 54c09888:	2442b388 	addiu	v0,v0,-19576
 54c0988c:	00000000 	nop
+
+54c09890 <id_tif_ctor_stub>:
 54c09890:	03e00008 	jr	ra
 54c09894:	00001021 	move	v0,zero
+
+54c09898 <id_tif_dtor_stub>:
 54c09898:	03e00008 	jr	ra
 54c0989c:	00001021 	move	v0,zero
 54c098a0:	03e00008 	jr	ra
@@ -9971,6 +9987,8 @@ Disassembly of section .text:
 54c09b24:	03e00008 	jr	ra
 54c09b28:	acca0000 	sw	t2,0(a2)
 54c09b2c:	00000000 	nop
+
+54c09b30 <dev_hantro_open>:
 54c09b30:	27bdffe8 	addiu	sp,sp,-24
 54c09b34:	00002021 	move	a0,zero
 54c09b38:	afb00010 	sw	s0,16(sp)
@@ -10085,6 +10103,8 @@ Disassembly of section .text:
 54c09cec:	03e00008 	jr	ra
 54c09cf0:	27bd0018 	addiu	sp,sp,24
 54c09cf4:	00000000 	nop
+
+54c09cf8 <dev_clk_enable>:
 54c09cf8:	27bdffe0 	addiu	sp,sp,-32
 54c09cfc:	afb10014 	sw	s1,20(sp)
 54c09d00:	3c1154c1 	lui	s1,0x54c1
@@ -10113,7 +10133,7 @@ Disassembly of section .text:
 54c09d5c:	8fb00010 	lw	s0,16(sp)
 54c09d60:	03e00008 	jr	ra
 54c09d64:	27bd0020 	addiu	sp,sp,32
-54c09d68:	0d3026cc 	jal	0x54c09b30
+54c09d68:	0d3026cc 	jal	0x54c09b30 <dev_hantro_open>
 54c09d6c:	00000000 	nop
 54c09d70:	0d30262c 	jal	0x54c098b0
 54c09d74:	24040007 	li	a0,7
@@ -10140,7 +10160,7 @@ Disassembly of section .text:
 54c09dc8:	3c0e54c1 	lui	t6,0x54c1
 54c09dcc:	0d302930 	jal	0x54c0a4c0 <printf>
 54c09dd0:	25c4aac4 	addiu	a0,t6,-21820
-54c09dd4:	0d3026cc 	jal	0x54c09b30
+54c09dd4:	0d3026cc 	jal	0x54c09b30 <dev_hantro_open>
 54c09dd8:	00000000 	nop
 54c09ddc:	0d30262c 	jal	0x54c098b0
 54c09de0:	24040001 	li	a0,1
@@ -10601,6 +10621,8 @@ Disassembly of section .text:
 54c0a4fc:	3c03001a 	lui	v1,0x1a
 54c0a500:	34630005 	ori	v1,v1,0x5
 54c0a504:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
+
+54c0a508 <crt_run_dtors>:
 54c0a508:	27bdffe0 	addiu	sp,sp,-32
 54c0a50c:	afbf001c 	sw	ra,28(sp)
 54c0a510:	afbe0018 	sw	s8,24(sp)
@@ -10627,6 +10649,8 @@ Disassembly of section .text:
 54c0a564:	27bd0020 	addiu	sp,sp,32
 54c0a568:	03e00008 	jr	ra
 54c0a56c:	00000000 	nop
+
+54c0a570 <crt_run_ctors>:
 54c0a570:	27bdffe0 	addiu	sp,sp,-32
 54c0a574:	afbf001c 	sw	ra,28(sp)
 54c0a578:	afbe0018 	sw	s8,24(sp)
@@ -11066,7 +11090,7 @@ Disassembly of section .fini:
 54c0ac34 <.fini>:
 54c0ac34:	27bdffe0 	addiu	sp,sp,-32
 54c0ac38:	afbf0014 	sw	ra,20(sp)
-54c0ac3c:	0d302942 	jal	0x54c0a508
+54c0ac3c:	0d302942 	jal	0x54c0a508 <crt_run_dtors>
 54c0ac40:	00000000 	nop
 54c0ac44:	8fbf0014 	lw	ra,20(sp)
 54c0ac48:	27bd0020 	addiu	sp,sp,32

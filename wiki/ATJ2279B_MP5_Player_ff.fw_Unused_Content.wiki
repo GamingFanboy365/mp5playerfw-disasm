@@ -118,6 +118,17 @@ There are also 40 <code>game1.desktop</code>–<code>game40.desktop</code> menu 
 * The camera engine supports smile detection, file lists and file locking that <code>camera.app</code> never uses.
 * The Flash player's pause, continue, audio and key-map commands are empty stubs.
 
+=== System program leftovers ===
+* <code>msg_serv.app</code> has g-sensor (rotation, shake) and touch-panel handling that is never called; nothing loads <code>gsensor.ko</code>.
+* The battery cut-off set in <code>config.txt</code> (<code>LI340</code>) is ignored; the built-in <code>LI330</code> is used.
+* The sleep timer is reset to off at every boot.
+
+=== Codec leftovers ===
+* <code>apWMALSL.so</code> and <code>apWMAPRO.so</code> are never loaded; <code>apWMA.so</code> parses all WMA files.
+* AMR-WB files name a decoder (<code>adAWB.so</code>) that doesn't exist. VC-1 video has no decoder either.
+* <code>vd_misc.so</code> holds about 178 codecs from FFmpeg's libavcodec, but only about 10 can be reached.
+* <code>vd_xvid.so</code> and <code>id_jpg.so</code> contain debug dumpers that write raw frames to the user disk; nothing calls them.
+
 === Windows Media DRM ===
 <code>init.exe</code> can load <code>libmdrm.so</code>, call <code>amtp_wmdrmpd_command</code>, and clear the DRM store <code>HDSFrame.hds</code> (which ships as 4 KB of zeros). It only does so when <code>amtp.ko</code> is present, and neither library ships.
 

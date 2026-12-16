@@ -37,7 +37,7 @@ Disassembly of section .init:
 53c00000 <.init>:
 53c00000:	27bdffe0 	addiu	sp,sp,-32
 53c00004:	afbf0014 	sw	ra,20(sp)
-53c00008:	0cf03f4a 	jal	0x53c0fd28
+53c00008:	0cf03f4a 	jal	0x53c0fd28 <crt_run_ctors>
 53c0000c:	00000000 	nop
 53c00010:	8fbf0014 	lw	ra,20(sp)
 53c00014:	27bd0020 	addiu	sp,sp,32
@@ -55,6 +55,8 @@ Disassembly of section .text:
 53c00034:	03e00008 	jr	ra
 53c00038:	ac85000c 	sw	a1,12(a0)
 53c0003c:	00000000 	nop
+
+53c00040 <vd_mpeg_decode_data>:
 53c00040:	27bdffc8 	addiu	sp,sp,-56
 53c00044:	afb7002c 	sw	s7,44(sp)
 53c00048:	afb60028 	sw	s6,40(sp)
@@ -351,6 +353,8 @@ Disassembly of section .text:
 53c004d4:	1000ff38 	b	0x53c001b8
 53c004d8:	2403ffff 	li	v1,-1
 53c004dc:	00000000 	nop
+
+53c004e0 <vd_mpeg_dispose>:
 53c004e0:	27bdffe0 	addiu	sp,sp,-32
 53c004e4:	afb10014 	sw	s1,20(sp)
 53c004e8:	afbf0018 	sw	ra,24(sp)
@@ -431,6 +435,8 @@ Disassembly of section .text:
 53c00614:	03e00008 	jr	ra
 53c00618:	27bd0020 	addiu	sp,sp,32
 53c0061c:	00000000 	nop
+
+53c00620 <vd_mpeg_open>:
 53c00620:	27bdffe0 	addiu	sp,sp,-32
 53c00624:	24040154 	li	a0,340
 53c00628:	afb20018 	sw	s2,24(sp)
@@ -12285,7 +12291,7 @@ Disassembly of section .text:
 53c0bf4c:	ad0c000c 	sw	t4,12(t0)
 53c0bf50:	1000ffeb 	b	0x53c0bf00
 53c0bf54:	ad050000 	sw	a1,0(t0)
-53c0bf58:	08f03c94 	j	0x53c0f250
+53c0bf58:	08f03c94 	j	0x53c0f250 <dev_clk_enable>
 53c0bf5c:	00002021 	move	a0,zero
 53c0bf60:	27bdffd8 	addiu	sp,sp,-40
 53c0bf64:	afb3001c 	sw	s3,28(sp)
@@ -12302,7 +12308,7 @@ Disassembly of section .text:
 53c0bf90:	248404a0 	addiu	a0,a0,1184
 53c0bf94:	14400038 	bnez	v0,0x53c0c078
 53c0bf98:	24060015 	li	a2,21
-53c0bf9c:	0cf03c94 	jal	0x53c0f250
+53c0bf9c:	0cf03c94 	jal	0x53c0f250 <dev_clk_enable>
 53c0bfa0:	00002021 	move	a0,zero
 53c0bfa4:	3c0653c1 	lui	a2,0x53c1
 53c0bfa8:	3c0353c1 	lui	v1,0x53c1
@@ -12359,7 +12365,7 @@ Disassembly of section .text:
 53c0c074:	27bd0028 	addiu	sp,sp,40
 53c0c078:	0cf03e34 	jal	0x53c0f8d0 <syscall_00160011>
 53c0c07c:	00000000 	nop
-53c0c080:	0cf03c94 	jal	0x53c0f250
+53c0c080:	0cf03c94 	jal	0x53c0f250 <dev_clk_enable>
 53c0c084:	00002021 	move	a0,zero
 53c0c088:	3c0653c1 	lui	a2,0x53c1
 53c0c08c:	3c0353c1 	lui	v1,0x53c1
@@ -14765,12 +14771,18 @@ Disassembly of section .text:
 53c0e60c:	00601021 	move	v0,v1
 53c0e610:	03e00008 	jr	ra
 53c0e614:	27bd0018 	addiu	sp,sp,24
+
+53c0e618 <get_plugin_info>:
 53c0e618:	3c0253c1 	lui	v0,0x53c1
 53c0e61c:	03e00008 	jr	ra
 53c0e620:	24421018 	addiu	v0,v0,4120
 53c0e624:	00000000 	nop
+
+53c0e628 <vd_mpeg_ctor_stub>:
 53c0e628:	03e00008 	jr	ra
 53c0e62c:	00001021 	move	v0,zero
+
+53c0e630 <vd_mpeg_dtor_stub>:
 53c0e630:	03e00008 	jr	ra
 53c0e634:	00001021 	move	v0,zero
 53c0e638:	08f03f1b 	j	0x53c0fc6c <sys_mem_allocate>
@@ -15433,6 +15445,8 @@ Disassembly of section .text:
 53c0f07c:	03e00008 	jr	ra
 53c0f080:	acca0000 	sw	t2,0(a2)
 53c0f084:	00000000 	nop
+
+53c0f088 <dev_hantro_open>:
 53c0f088:	27bdffe8 	addiu	sp,sp,-24
 53c0f08c:	00002021 	move	a0,zero
 53c0f090:	afb00010 	sw	s0,16(sp)
@@ -15547,6 +15561,8 @@ Disassembly of section .text:
 53c0f244:	03e00008 	jr	ra
 53c0f248:	27bd0018 	addiu	sp,sp,24
 53c0f24c:	00000000 	nop
+
+53c0f250 <dev_clk_enable>:
 53c0f250:	27bdffe0 	addiu	sp,sp,-32
 53c0f254:	afb10014 	sw	s1,20(sp)
 53c0f258:	3c1153c1 	lui	s1,0x53c1
@@ -15575,7 +15591,7 @@ Disassembly of section .text:
 53c0f2b4:	8fb00010 	lw	s0,16(sp)
 53c0f2b8:	03e00008 	jr	ra
 53c0f2bc:	27bd0020 	addiu	sp,sp,32
-53c0f2c0:	0cf03c22 	jal	0x53c0f088
+53c0f2c0:	0cf03c22 	jal	0x53c0f088 <dev_hantro_open>
 53c0f2c4:	00000000 	nop
 53c0f2c8:	0cf03b82 	jal	0x53c0ee08
 53c0f2cc:	24040007 	li	a0,7
@@ -15602,7 +15618,7 @@ Disassembly of section .text:
 53c0f320:	3c0e53c1 	lui	t6,0x53c1
 53c0f324:	0cf03f18 	jal	0x53c0fc60 <printf>
 53c0f328:	25c4094c 	addiu	a0,t6,2380
-53c0f32c:	0cf03c22 	jal	0x53c0f088
+53c0f32c:	0cf03c22 	jal	0x53c0f088 <dev_hantro_open>
 53c0f330:	00000000 	nop
 53c0f334:	0cf03b82 	jal	0x53c0ee08
 53c0f338:	24040001 	li	a0,1
@@ -16215,6 +16231,8 @@ Disassembly of section .text:
 53c0fcb4:	3c03001a 	lui	v1,0x1a
 53c0fcb8:	34630005 	ori	v1,v1,0x5
 53c0fcbc:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
+
+53c0fcc0 <crt_run_dtors>:
 53c0fcc0:	27bdffe0 	addiu	sp,sp,-32
 53c0fcc4:	afbf001c 	sw	ra,28(sp)
 53c0fcc8:	afbe0018 	sw	s8,24(sp)
@@ -16241,6 +16259,8 @@ Disassembly of section .text:
 53c0fd1c:	27bd0020 	addiu	sp,sp,32
 53c0fd20:	03e00008 	jr	ra
 53c0fd24:	00000000 	nop
+
+53c0fd28 <crt_run_ctors>:
 53c0fd28:	27bdffe0 	addiu	sp,sp,-32
 53c0fd2c:	afbf001c 	sw	ra,28(sp)
 53c0fd30:	afbe0018 	sw	s8,24(sp)
@@ -17116,7 +17136,7 @@ Disassembly of section .fini:
 53c10abc <.fini>:
 53c10abc:	27bdffe0 	addiu	sp,sp,-32
 53c10ac0:	afbf0014 	sw	ra,20(sp)
-53c10ac4:	0cf03f30 	jal	0x53c0fcc0
+53c10ac4:	0cf03f30 	jal	0x53c0fcc0 <crt_run_dtors>
 53c10ac8:	00000000 	nop
 53c10acc:	8fbf0014 	lw	ra,20(sp)
 53c10ad0:	27bd0020 	addiu	sp,sp,32

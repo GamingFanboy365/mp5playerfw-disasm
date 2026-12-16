@@ -37,7 +37,7 @@ Disassembly of section .init:
 54c00000 <.init>:
 54c00000:	27bdffe0 	addiu	sp,sp,-32
 54c00004:	afbf0014 	sw	ra,20(sp)
-54c00008:	0d3049ca 	jal	0x54c12728
+54c00008:	0d3049ca 	jal	0x54c12728 <crt_run_ctors>
 54c0000c:	00000000 	nop
 54c00010:	8fbf0014 	lw	ra,20(sp)
 54c00014:	27bd0020 	addiu	sp,sp,32
@@ -513,7 +513,7 @@ Disassembly of section .text:
 54c0075c:	ae060008 	sw	a2,8(s0)
 54c00760:	0d304570 	jal	0x54c115c0
 54c00764:	00000000 	nop
-54c00768:	0d30445e 	jal	0x54c11178
+54c00768:	0d30445e 	jal	0x54c11178 <dev_clk_enable>
 54c0076c:	00002021 	move	a0,zero
 54c00770:	0d3045b8 	jal	0x54c116e0
 54c00774:	00002021 	move	a0,zero
@@ -2832,6 +2832,8 @@ Disassembly of section .text:
 54c02b98:	00001021 	move	v0,zero
 54c02b9c:	03e00008 	jr	ra
 54c02ba0:	27bd0058 	addiu	sp,sp,88
+
+54c02ba4 <id_jpg_debug_dump_yuv_unused>:
 54c02ba4:	27bdff20 	addiu	sp,sp,-224
 54c02ba8:	3c0d54c2 	lui	t5,0x54c2
 54c02bac:	afb100d4 	sw	s1,212(sp)
@@ -8753,6 +8755,8 @@ Disassembly of section .text:
 54c0881c:	8fb00010 	lw	s0,16(sp)
 54c08820:	093021ea 	j	0x54c087a8
 54c08824:	27bd0018 	addiu	sp,sp,24
+
+54c08828 <id_jpg_reset>:
 54c08828:	03e00008 	jr	ra
 54c0882c:	00001021 	move	v0,zero
 54c08830:	27bdffe8 	addiu	sp,sp,-24
@@ -8870,6 +8874,8 @@ Disassembly of section .text:
 54c089f0:	24840001 	addiu	a0,a0,1
 54c089f4:	03e00008 	jr	ra
 54c089f8:	00000000 	nop
+
+54c089fc <id_jpg_decode>:
 54c089fc:	27bdffd0 	addiu	sp,sp,-48
 54c08a00:	afb00018 	sw	s0,24(sp)
 54c08a04:	00808021 	move	s0,a0
@@ -9213,6 +9219,8 @@ Disassembly of section .text:
 54c08f4c:	00601021 	move	v0,v1
 54c08f50:	03e00008 	jr	ra
 54c08f54:	27bd0030 	addiu	sp,sp,48
+
+54c08f58 <id_jpg_dispose>:
 54c08f58:	27bdffe8 	addiu	sp,sp,-24
 54c08f5c:	afb00010 	sw	s0,16(sp)
 54c08f60:	afbf0014 	sw	ra,20(sp)
@@ -9231,6 +9239,8 @@ Disassembly of section .text:
 54c08f94:	00001021 	move	v0,zero
 54c08f98:	03e00008 	jr	ra
 54c08f9c:	27bd0018 	addiu	sp,sp,24
+
+54c08fa0 <id_jpg_get_file_info>:
 54c08fa0:	27bdffd8 	addiu	sp,sp,-40
 54c08fa4:	afb1001c 	sw	s1,28(sp)
 54c08fa8:	00808821 	move	s1,a0
@@ -9449,6 +9459,8 @@ Disassembly of section .text:
 54c092fc:	8fb00018 	lw	s0,24(sp)
 54c09300:	03e00008 	jr	ra
 54c09304:	27bd0028 	addiu	sp,sp,40
+
+54c09308 <id_jpg_open>:
 54c09308:	27bdffe0 	addiu	sp,sp,-32
 54c0930c:	afb10014 	sw	s1,20(sp)
 54c09310:	00808821 	move	s1,a0
@@ -9490,6 +9502,8 @@ Disassembly of section .text:
 54c093a0:	00601021 	move	v0,v1
 54c093a4:	03e00008 	jr	ra
 54c093a8:	27bd0020 	addiu	sp,sp,32
+
+54c093ac <get_plugin_info>:
 54c093ac:	3c0254c2 	lui	v0,0x54c2
 54c093b0:	03e00008 	jr	ra
 54c093b4:	2442f6dc 	addiu	v0,v0,-2340
@@ -17259,8 +17273,12 @@ Disassembly of section .text:
 54c10d04:	00000000 	nop
 54c10d08:	03e00008 	jr	ra
 54c10d0c:	00000000 	nop
+
+54c10d10 <id_jpg_ctor_stub>:
 54c10d10:	03e00008 	jr	ra
 54c10d14:	00001021 	move	v0,zero
+
+54c10d18 <id_jpg_dtor_stub>:
 54c10d18:	03e00008 	jr	ra
 54c10d1c:	00001021 	move	v0,zero
 54c10d20:	03e00008 	jr	ra
@@ -17427,6 +17445,8 @@ Disassembly of section .text:
 54c10fa4:	03e00008 	jr	ra
 54c10fa8:	acca0000 	sw	t2,0(a2)
 54c10fac:	00000000 	nop
+
+54c10fb0 <dev_hantro_open>:
 54c10fb0:	27bdffe8 	addiu	sp,sp,-24
 54c10fb4:	00002021 	move	a0,zero
 54c10fb8:	afb00010 	sw	s0,16(sp)
@@ -17541,6 +17561,8 @@ Disassembly of section .text:
 54c1116c:	03e00008 	jr	ra
 54c11170:	27bd0018 	addiu	sp,sp,24
 54c11174:	00000000 	nop
+
+54c11178 <dev_clk_enable>:
 54c11178:	27bdffe0 	addiu	sp,sp,-32
 54c1117c:	afb10014 	sw	s1,20(sp)
 54c11180:	3c1154c2 	lui	s1,0x54c2
@@ -17569,7 +17591,7 @@ Disassembly of section .text:
 54c111dc:	8fb00010 	lw	s0,16(sp)
 54c111e0:	03e00008 	jr	ra
 54c111e4:	27bd0020 	addiu	sp,sp,32
-54c111e8:	0d3043ec 	jal	0x54c10fb0
+54c111e8:	0d3043ec 	jal	0x54c10fb0 <dev_hantro_open>
 54c111ec:	00000000 	nop
 54c111f0:	0d30434c 	jal	0x54c10d30
 54c111f4:	24040007 	li	a0,7
@@ -17596,7 +17618,7 @@ Disassembly of section .text:
 54c11248:	3c0e54c2 	lui	t6,0x54c2
 54c1124c:	0d3049a1 	jal	0x54c12684 <printf>
 54c11250:	25c4cff0 	addiu	a0,t6,-12304
-54c11254:	0d3043ec 	jal	0x54c10fb0
+54c11254:	0d3043ec 	jal	0x54c10fb0 <dev_hantro_open>
 54c11258:	00000000 	nop
 54c1125c:	0d30434c 	jal	0x54c10d30
 54c11260:	24040001 	li	a0,1
@@ -18903,6 +18925,8 @@ Disassembly of section .text:
 54c126b4:	3c03001a 	lui	v1,0x1a
 54c126b8:	34630005 	ori	v1,v1,0x5
 54c126bc:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
+
+54c126c0 <crt_run_dtors>:
 54c126c0:	27bdffe0 	addiu	sp,sp,-32
 54c126c4:	afbf001c 	sw	ra,28(sp)
 54c126c8:	afbe0018 	sw	s8,24(sp)
@@ -18929,6 +18953,8 @@ Disassembly of section .text:
 54c1271c:	27bd0020 	addiu	sp,sp,32
 54c12720:	03e00008 	jr	ra
 54c12724:	00000000 	nop
+
+54c12728 <crt_run_ctors>:
 54c12728:	27bdffe0 	addiu	sp,sp,-32
 54c1272c:	afbf001c 	sw	ra,28(sp)
 54c12730:	afbe0018 	sw	s8,24(sp)
@@ -29852,7 +29878,7 @@ Disassembly of section .fini:
 54c1d1b8 <.fini>:
 54c1d1b8:	27bdffe0 	addiu	sp,sp,-32
 54c1d1bc:	afbf0014 	sw	ra,20(sp)
-54c1d1c0:	0d3049b0 	jal	0x54c126c0
+54c1d1c0:	0d3049b0 	jal	0x54c126c0 <crt_run_dtors>
 54c1d1c4:	00000000 	nop
 54c1d1c8:	8fbf0014 	lw	ra,20(sp)
 54c1d1cc:	27bd0020 	addiu	sp,sp,32

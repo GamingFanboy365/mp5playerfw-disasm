@@ -1054,6 +1054,94 @@ address	name	kind	module	source
 0x50804948	strlen	func	libemu.so	Confirmed: counts bytes to NUL
 0x50804aa0	memcpy	func	libemu.so	Confirmed: prefetching word/byte copy
 0x50805204	simcomm_dispatch_table	data	libemu.so	Confirmed: 20-entry jump table on msg.type
+0x528000e0	avd_wmv_parse	func	avd_wmv.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "demux stream end.", "demux stream error."
+0x528003c8	avd_wmv_dispose	func	avd_wmv.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
+0x52800428	avd_wmv_open	func	avd_wmv.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "Get file info error", prints audio/video type, total time, size
+0x528007d0	avd_wmv_ex_ops	func	avd_wmv.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); returns 0 (does nothing)
+0x528007d8	avd_wmv_seek	func	avd_wmv.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "Seek now!!! time request = %d"
+0x52800d80	avd_ogm_open	func	avd_ogm.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "unable to create oggz", "unable to create ogmbuf"
+0x528012e8	avd_ogm_parse	func	avd_ogm.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "file end"
+0x528013b8	avd_ogm_dispose	func	avd_ogm.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
+0x52801410	avd_ogm_ex_ops	func	avd_ogm.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); "parser_ex_ops:"
+0x52802150	avd_flv_ex_ops	func	avd_flv.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); returns 0 (does nothing)
+0x52802158	avd_flv_seek	func	avd_flv.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "==== FLV DEMUXER : after seek a:%d, v:%d"
+0x528021d0	avd_flv_parse	func	avd_flv.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); 8-byte function that tail-jumps to the packet reader 0x528017c8
+0x528021f0	avd_flv_open	func	avd_flv.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "==== OPEN avd_flv COMPILED ON Rev.1134===="
+0x52802358	avd_flv_dispose	func	avd_flv.so	Confirmed: info struct slot +20, called from demuxer_close; slot +20 of the info struct
+0x528027e8	avd_avi_open	func	avd_avi.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; refers to the codec name strings (mpeg, WMASTD, AAC, AC3, ...) it reports
+0x52803fa0	avd_avi_parse	func	avd_avi.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "warning chunk is 0", "frame not I %d", "stream not support"
+0x52804070	get_plugin_info	func	avd_flv.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x52804080	avd_flv_ctor_stub	func	avd_flv.so	Confirmed: .ctors entry; empty (returns 0)
+0x52804088	avd_flv_dtor_stub	func	avd_flv.so	Confirmed: .dtors entry; empty (returns 0)
+0x52804890	avd_avi_dispose	func	avd_avi.so	Confirmed: info struct slot +20, called from demuxer_close; "dispose ok"
+0x528048f8	avd_avi_ex_ops	func	avd_avi.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); "set track:%d"
+0x52804c44	crt_run_dtors	func	avd_flv.so	Confirmed: called from .fini; walks the .dtors list
+0x52804cac	crt_run_ctors	func	avd_flv.so	Confirmed: called from .init; walks the .ctors list
+0x5280609c	avd_flv_plugin_info	data	avd_flv.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "flv", then open, parse, seek, dispose, ex_ops
+0x528064e0	avd_mpg_parse	func	avd_mpg.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "MPEG2 demuxer: Program stream ends at ISO_END_CODE!!!"
+0x528067c8	avd_mp4_parse	func	avd_mp4.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "stream err", "end of file", "frame not I %d"
+0x528069c0	avd_mpg_dispose	func	avd_mpg.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
+0x52806aa8	avd_mpg_seek	func	avd_mpg.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "Invalid e_time in mpg_seek!", "Seek result:e_time=..."
+0x52806e90	avd_mp4_open	func	avd_mp4.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "media_info is NULL err", "file info err"
+0x528072c0	avd_mkv_ex_ops	func	avd_mkv.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); slot 6 of the info struct
+0x52807410	avd_mkv_seek	func	avd_mkv.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); slot 4 of the info struct
+0x52807450	avd_mp4_seek	func	avd_mp4.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "warning seek time is < zero", "warning seek fail"
+0x528074c8	avd_mkv_parse	func	avd_mkv.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); slot 3 of the info struct
+0x52807508	avd_mp4_dispose	func	avd_mp4.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
+0x52807528	avd_mp4_ex_ops	func	avd_mp4.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); "parser_ex_ops."
+0x52807848	avd_mpg_ex_ops	func	avd_mpg.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); "MPEG2 Demuxer: fseek failed!"
+0x528078d0	get_plugin_info	func	avd_wmv.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x528078e0	avd_wmv_ctor_stub	func	avd_wmv.so	Confirmed: .ctors entry; empty (returns 0)
+0x528078e8	avd_wmv_dtor_stub	func	avd_wmv.so	Confirmed: .dtors entry; empty (returns 0)
+0x52807960	avd_mpg_open	func	avd_mpg.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "mpg_demux_open memory allocate failed!"
+0x528079b0	avd_avi_seek	func	avd_avi.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "avi seek t: %d", "no index can not seek,start again"
+0x52807b00	get_plugin_info	func	avd_mpg.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x52807b10	avd_mpg_ctor_stub	func	avd_mpg.so	Confirmed: .ctors entry; empty (returns 0)
+0x52807b18	avd_mpg_dtor_stub	func	avd_mpg.so	Confirmed: .dtors entry; empty (returns 0)
+0x52807ee8	avd_mkv_dispose	func	avd_mkv.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
+0x52807f68	avd_mkv_open	func	avd_mkv.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; slot +8 of the info struct; allocates the instance and calls the parser set-up
+0x52808070	get_plugin_info	func	avd_mkv.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x52808080	avd_mkv_ctor_stub	func	avd_mkv.so	Confirmed: .ctors entry; empty (returns 0)
+0x52808088	avd_mkv_dtor_stub	func	avd_mkv.so	Confirmed: .dtors entry; empty (returns 0)
+0x528084c4	crt_run_dtors	func	avd_wmv.so	Confirmed: called from .fini; walks the .dtors list
+0x5280852c	crt_run_ctors	func	avd_wmv.so	Confirmed: called from .init; walks the .ctors list
+0x52808550	get_plugin_info	func	avd_avi.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x52808560	avd_avi_ctor_stub	func	avd_avi.so	Confirmed: .ctors entry; empty (returns 0)
+0x52808568	avd_avi_dtor_stub	func	avd_avi.so	Confirmed: .dtors entry; empty (returns 0)
+0x52808d18	crt_run_dtors	func	avd_mpg.so	Confirmed: called from .fini; walks the .dtors list
+0x52808d80	crt_run_ctors	func	avd_mpg.so	Confirmed: called from .init; walks the .ctors list
+0x52809018	avd_wmv_plugin_info	data	avd_wmv.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "wmv", then open, parse, seek, dispose, ex_ops
+0x528099c8	get_plugin_info	func	avd_mp4.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x528099d8	avd_mp4_ctor_stub	func	avd_mp4.so	Confirmed: .ctors entry; empty (returns 0)
+0x528099e0	avd_mp4_dtor_stub	func	avd_mp4.so	Confirmed: .dtors entry; empty (returns 0)
+0x5280a018	avd_mpg_plugin_info	data	avd_mpg.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "mpg", then open, parse, seek, dispose, ex_ops
+0x5280aa68	crt_run_dtors	func	avd_avi.so	Confirmed: called from .fini; walks the .dtors list
+0x5280aaac	crt_run_dtors	func	avd_mkv.so	Confirmed: called from .fini; walks the .dtors list
+0x5280aad0	crt_run_ctors	func	avd_avi.so	Confirmed: called from .init; walks the .ctors list
+0x5280ab14	crt_run_ctors	func	avd_mkv.so	Confirmed: called from .init; walks the .ctors list
+0x5280b294	crt_run_dtors	func	avd_mp4.so	Confirmed: called from .fini; walks the .dtors list
+0x5280b2fc	crt_run_ctors	func	avd_mp4.so	Confirmed: called from .init; walks the .ctors list
+0x5280c018	avd_avi_plugin_info	data	avd_avi.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "avi", then open, parse, seek, dispose, ex_ops
+0x5280c01c	avd_mkv_plugin_info	data	avd_mkv.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "mkv", then open, parse, seek, dispose, ex_ops
+0x5280c620	avd_ogm_seek	func	avd_ogm.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "seeked to granulepos val %x", "no key frame"
+0x5280ca30	get_plugin_info	func	avd_ogm.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x5280ca40	avd_ogm_ctor_stub	func	avd_ogm.so	Confirmed: .ctors entry; empty (returns 0)
+0x5280ca48	avd_ogm_dtor_stub	func	avd_ogm.so	Confirmed: .dtors entry; empty (returns 0)
+0x5280d018	avd_mp4_plugin_info	data	avd_mp4.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "mp4", then open, parse, seek, dispose, ex_ops
+0x5280f7c8	crt_run_dtors	func	avd_ogm.so	Confirmed: called from .fini; walks the .dtors list
+0x5280f830	crt_run_ctors	func	avd_ogm.so	Confirmed: called from .init; walks the .ctors list
+0x52811018	avd_ogm_plugin_info	data	avd_ogm.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "ogm", then open, parse, seek, dispose, ex_ops
+0x52812dc8	avd_rm_seek	func	avd_rm.so	Confirmed: info struct slot +16, called for demuxer command 0 (seek); "please input time4seek structure"
+0x52813d80	avd_rm_parse	func	avd_rm.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "please open rm_parser lib first", "ao_buf or vo_buf is NULL"
+0x5281415c	avd_rm_dispose	func	avd_rm.so	Confirmed: info struct slot +20, called from demuxer_close; "rm parser dispose start"
+0x52814408	avd_rm_open	func	avd_rm.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "%s param 1 input is NULL", "rm parser open success" (rm_plugin.c)
+0x528149f4	avd_rm_ex_ops	func	avd_rm.so	Confirmed: info struct slot +24, extra operations (sub-command 0 = SET_TRACK, Likely); slot 6 of the info struct
+0x52817f28	get_plugin_info	func	avd_rm.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp demuxer_cmd dlsyms it
+0x52817f38	avd_rm_ctor_stub	func	avd_rm.so	Confirmed: .ctors entry; empty (returns 0)
+0x52817f40	avd_rm_dtor_stub	func	avd_rm.so	Confirmed: .dtors entry; empty (returns 0)
+0x52819c40	crt_run_dtors	func	avd_rm.so	Confirmed: called from .fini; walks the .dtors list
+0x52819ca8	crt_run_ctors	func	avd_rm.so	Confirmed: called from .init; walks the .ctors list
+0x5281c03c	avd_rm_plugin_info	data	avd_rm.so	Confirmed: demux_plugin_t returned by get_plugin_info: char file_extension[8] = "rm", then open, parse, seek, dispose, ex_ops
 0x53000020	ad_dispose	func	adAIFF.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
 0x530000b0	ad_open	func	adAIFF.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
 0x530000c8	ad_open	func	adMPC.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
@@ -1491,6 +1579,264 @@ address	name	kind	module	source
 0x538165a0	crt_run_dtors	func	aeWMA.so	Confirmed: called from .fini; walks the .dtors list
 0x53816608	crt_run_ctors	func	aeWMA.so	Confirmed: called from .init; walks the .ctors list
 0x5382de40	ae_plugin_info	data	aeWMA.so	Confirmed: returned by get_plugin_info; char name[8]="WMA" then 5 function pointers (open, get_info, get_header, encode_frame, dispose)
+0x53c00020	vd_mpeg_ex_ops	func	vd_mpeg.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c00040	vd_mpeg_decode_data	func	vd_mpeg.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "empty packet,but file not end" (decoder_plugin.c)
+0x53c000b8	vd_mjpg_decode_data	func	vd_mjpg.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "block_len == %d!", "TIME_OUT:"
+0x53c001e0	vd_misc_ex_ops	func	vd_misc.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c004e0	vd_mpeg_dispose	func	vd_mpeg.so	Confirmed: info struct dispose: slot +16; releases the decoder; slot +16 of the info struct
+0x53c00620	vd_mpeg_open	func	vd_mpeg.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; slot +8 of the info struct
+0x53c009c4	vd_mjpg_dispose	func	vd_mjpg.so	Confirmed: info struct dispose: slot +16; releases the decoder; "MJPG dispose sucess:"
+0x53c009f8	vd_mjpg_open	func	vd_mjpg.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "MJPG open version 20110302:", "MJPG open sucess:"
+0x53c00a54	vd_mjpg_ex_ops	func	vd_mjpg.so	Confirmed: info struct ex_ops: slot +20; extra operations; "MJPG ex ops closed:"
+0x53c00c40	vd_misc_decode_data	func	vd_misc.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "decoder exception!", "decoder data para NULL"; hands the packet to libavcodec
+0x53c00cd0	vd_misc_dispose	func	vd_misc.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls two clean-up routines
+0x53c00d08	vd_misc_open	func	vd_misc.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; prints "==== OPEN %s PLUGIN COMPILED ON Rev.137====", "fb_port null"; calls the fourcc lookup
+0x53c01044	vd_misc_open_codec_by_fourcc	func	vd_misc.so	Confirmed: lower-cases the 4-byte fourcc, maps cram/iv32 to "unsupported", mp41/mpg4/mp42/mp43/cvid/3iv2/svq3/svq1/svqi/vp31/cyuv/iyuv to libavcodec codec ids; "vd_misc : unsopported fourcc %s", "codec not found", "could not open codec"
+0x53c026b0	vd_flv1_ex_ops	func	vd_flv1.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c027a8	vd_flv1_decode_data	func	vd_flv1.so	Confirmed: info struct decode_data: slot +12; decodes one packet; slot +12 of the info struct
+0x53c02838	vd_flv1_dispose	func	vd_flv1.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls two clean-up routines
+0x53c02870	vd_flv1_open	func	vd_flv1.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "OPEN %s PLUGIN COMPILED ON Rev.61"
+0x53c02950	get_plugin_info	func	vd_flv1.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c02960	vd_flv1_ctor_stub	func	vd_flv1.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c02968	vd_flv1_dtor_stub	func	vd_flv1.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c033c0	dev_hantro_open	func	vd_flv1.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c03588	dev_clk_enable	func	vd_flv1.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c03fb4	crt_run_dtors	func	vd_flv1.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0401c	crt_run_ctors	func	vd_flv1.so	Confirmed: called from .init; walks the .ctors list
+0x53c057b8	vd_h264_decode_data	func	vd_h264.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "not video packet", "block_len == %d!"
+0x53c05cf0	vd_h264_dispose	func	vd_h264.so	Confirmed: info struct dispose: slot +16; releases the decoder; "h264_dispose OK!"
+0x53c05e00	vd_h264_ex_ops	func	vd_h264.so	Confirmed: info struct ex_ops: slot +20; extra operations; cmd 4 stores the argument at handle+32; other commands do nothing
+0x53c05e20	vd_h264_open	func	vd_h264.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "h264 open ver 1123", "h264*plugin-init-ok"
+0x53c05eb0	get_plugin_info	func	vd_mjpg.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c05ec0	vd_mjpg_ctor_stub	func	vd_mjpg.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c05ec8	vd_mjpg_dtor_stub	func	vd_mjpg.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c05fe8	vd_h263_ex_ops	func	vd_h263.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c060d8	vd_h263_decode_data	func	vd_h263.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "decoder data para NULL", "empty packet!"
+0x53c061b0	vd_h263_dispose	func	vd_h263.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls two clean-up routines
+0x53c061e8	vd_h263_open	func	vd_h263.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "OPEN %s PLUGIN COMPILED ON rev.65"
+0x53c062f0	get_plugin_info	func	vd_h263.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c06300	vd_h263_ctor_stub	func	vd_h263.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c06308	vd_h263_dtor_stub	func	vd_h263.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c06920	dev_hantro_open	func	vd_mjpg.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c06ae8	dev_clk_enable	func	vd_mjpg.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c06d60	dev_hantro_open	func	vd_h263.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c06f28	dev_clk_enable	func	vd_h263.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c07560	crt_run_dtors	func	vd_mjpg.so	Confirmed: called from .fini; walks the .dtors list
+0x53c075c8	crt_run_ctors	func	vd_mjpg.so	Confirmed: called from .init; walks the .ctors list
+0x53c07758	vd_msm4_ex_ops	func	vd_msm4.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c07860	vd_msm4_decode_data	func	vd_msm4.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "decoder data para NULL"
+0x53c07900	vd_msm4_dispose	func	vd_msm4.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls two clean-up routines
+0x53c07938	vd_msm4_open	func	vd_msm4.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "MSM4 decoder : ic info (%d,%d)", "COMPILED ON Rev.135 mode=%d"
+0x53c07ab0	get_plugin_info	func	vd_msm4.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c07ac0	vd_msm4_ctor_stub	func	vd_msm4.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c07ac8	vd_msm4_dtor_stub	func	vd_msm4.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c07be8	vd_msm4_get_ic_type	func	vd_msm4.so	Confirmed: libalc call 11 (chip type); returns 5003 if the low byte is 3, else 5009
+0x53c07c20	vd_msm4_get_ic_rev	func	vd_msm4.so	Likely: libalc call 11 shifted right by 8 (chip revision); printed as the second "ic info" value
+0x53c08018	vd_flv1_plugin_info	data	vd_flv1.so	Confirmed: videodec_plugin_t: char extension[8] = "flv1" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c08018	vd_mjpg_plugin_info	data	vd_mjpg.so	Confirmed: videodec_plugin_t: char extension[8] = "mjpg" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c082c0	crt_run_dtors	func	vd_h263.so	Confirmed: called from .fini; walks the .dtors list
+0x53c08328	crt_run_ctors	func	vd_h263.so	Confirmed: called from .init; walks the .ctors list
+0x53c08520	dev_hantro_open	func	vd_msm4.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c086e8	dev_clk_enable	func	vd_msm4.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c09048	vd_wmv9_decode_data	func	vd_wmv9.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "header_type wrong"
+0x53c09114	crt_run_dtors	func	vd_msm4.so	Confirmed: called from .fini; walks the .dtors list
+0x53c09130	vd_wmv9_ex_ops	func	vd_wmv9.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c0917c	crt_run_ctors	func	vd_msm4.so	Confirmed: called from .init; walks the .ctors list
+0x53c09180	vd_wmv9_open	func	vd_wmv9.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "malloc wmv_decoder error!"
+0x53c09210	vd_wmv9_dispose	func	vd_wmv9.so	Confirmed: info struct dispose: slot +16; releases the decoder; "wmv dispose" (wmv_plugin.c)
+0x53c093e0	get_plugin_info	func	vd_wmv9.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c093f0	vd_wmv9_ctor_stub	func	vd_wmv9.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c093f8	vd_wmv9_dtor_stub	func	vd_wmv9.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c09e50	dev_hantro_open	func	vd_wmv9.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c0a018	dev_clk_enable	func	vd_wmv9.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c0a770	vd_vp3t_decode_data	func	vd_vp3t.so	Confirmed: info struct decode_data: slot +12; decodes one packet; refers to theora_plugin.c
+0x53c0a998	vd_vp3t_open	func	vd_vp3t.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; slot +8 of the info struct
+0x53c0aa94	crt_run_dtors	func	vd_wmv9.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0aafc	crt_run_ctors	func	vd_wmv9.so	Confirmed: called from .init; walks the .ctors list
+0x53c0ab48	vd_vp3t_dispose	func	vd_vp3t.so	Confirmed: info struct dispose: slot +16; releases the decoder; "====memory free===="
+0x53c0ab88	vd_vp3t_ex_ops	func	vd_vp3t.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c0ab90	get_plugin_info	func	vd_vp3t.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c0aba0	vd_vp3t_ctor_stub	func	vd_vp3t.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c0aba8	vd_vp3t_dtor_stub	func	vd_vp3t.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c0b080	vd_rv34_ex_ops	func	vd_rv34.so	Confirmed: info struct ex_ops: slot +20; extra operations; "ex_ops : NORMAL_PLAY!" (cmd 2), "ex_ops : DISCARD_FRAMES!" (cmd 3)
+0x53c0b220	vd_rv34_decode_data	func	vd_rv34.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "decoder data para NULL"
+0x53c0b2d0	vd_rv34_dispose	func	vd_rv34.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls two clean-up routines
+0x53c0b308	vd_rv34_open	func	vd_rv34.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "unknow ic type,default GL5009", "COMPILED ON Rev.343 vlc=%d"
+0x53c0b400	vd_rvg2_ex_ops	func	vd_rvg2.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c0b408	vd_rvg2_decode_data	func	vd_rvg2.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "rvdec_decode_data:handle is NULL,please open rvg2 lib first"
+0x53c0b430	get_plugin_info	func	vd_rv34.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c0b440	vd_rv34_ctor_stub	func	vd_rv34.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c0b448	vd_rv34_dtor_stub	func	vd_rv34.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c0b600	dev_hantro_open	func	vd_vp3t.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c0b730	vd_rvg2_dispose	func	vd_rvg2.so	Confirmed: info struct dispose: slot +16; releases the decoder; "rvdec_dispose:handle is NULL,..."
+0x53c0b790	vd_rvg2_open	func	vd_rvg2.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "----rvg2 open", "rvdec_open:param2 or param3 is NULL"
+0x53c0b7c8	dev_clk_enable	func	vd_vp3t.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); no caller anywhere in the module: linked-in helper, the plugin decodes in software
+0x53c0ba28	vd_h263_plugin_info	data	vd_h263.so	Confirmed: videodec_plugin_t: char extension[8] = "h263" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c0bea0	dev_hantro_open	func	vd_rv34.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c0c068	dev_clk_enable	func	vd_rv34.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c0c298	crt_run_dtors	func	vd_vp3t.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0c300	crt_run_ctors	func	vd_vp3t.so	Confirmed: called from .init; walks the .ctors list
+0x53c0ca94	crt_run_dtors	func	vd_rv34.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0cafc	crt_run_ctors	func	vd_rv34.so	Confirmed: called from .init; walks the .ctors list
+0x53c0d018	vd_vp3t_plugin_info	data	vd_vp3t.so	Confirmed: videodec_plugin_t: char extension[8] = "vp3t" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c0de60	vd_xvid_debug_dump_stream_unused	func	vd_xvid.so	Confirmed: opens "/mnt/disk0/strm.raw" for writing ("open vop_strm writing file failed!"); no reference anywhere (debug leftover)
+0x53c0dee0	vd_xvid_debug_hex_dump_unused	func	vd_xvid.so	Confirmed: prints "av_hex_dump addr:0x%08x, len: 0x%08x" and the bytes; no reference anywhere (debug leftover)
+0x53c0e040	vd_xvid_debug_dump_yuv_unused	func	vd_xvid.so	Confirmed: opens "/mnt/disk0/227a.yuv" for appending ("open /mnt/disk0/out.yuv failed!", mp4decapi.c); no reference anywhere (debug leftover)
+0x53c0e618	get_plugin_info	func	vd_mpeg.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c0e628	vd_mpeg_ctor_stub	func	vd_mpeg.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c0e630	vd_mpeg_dtor_stub	func	vd_mpeg.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c0e778	get_plugin_info	func	vd_rvg2.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c0e788	vd_rvg2_ctor_stub	func	vd_rvg2.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c0e790	vd_rvg2_dtor_stub	func	vd_rvg2.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c0f088	dev_hantro_open	func	vd_mpeg.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c0f1e8	dev_hantro_open	func	vd_rvg2.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c0f250	dev_clk_enable	func	vd_mpeg.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c0f3b0	dev_clk_enable	func	vd_rvg2.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); no caller anywhere in the module: linked-in helper, the plugin decodes in software
+0x53c0f430	vd_wmv9_plugin_info	data	vd_wmv9.so	Confirmed: videodec_plugin_t: char extension[8] = "wmv9" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c0fcc0	crt_run_dtors	func	vd_mpeg.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0fd28	crt_run_ctors	func	vd_mpeg.so	Confirmed: called from .init; walks the .ctors list
+0x53c0fe2c	crt_run_dtors	func	vd_rvg2.so	Confirmed: called from .fini; walks the .dtors list
+0x53c0fe94	crt_run_ctors	func	vd_rvg2.so	Confirmed: called from .init; walks the .ctors list
+0x53c104d0	vd_msm4_plugin_info	data	vd_msm4.so	Confirmed: videodec_plugin_t: char extension[8] = "msm4" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c104ec	vd_msm4_mode	data	vd_msm4.so	Confirmed: decoder mode flag; 1 only for chip 5005 with revision >= 67 (skips the Hantro open); the chip helper only returns 5003/5009, so it is always 0 (Hantro path)
+0x53c10c88	vd_xvid_decode_data	func	vd_xvid.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "xvid block_len(0x%08x) < 0!"
+0x53c10ec8	vd_xvid_dispose	func	vd_xvid.so	Confirmed: info struct dispose: slot +16; releases the decoder; calls the decoder release routine, then frees memory
+0x53c10f00	vd_xvid_open	func	vd_xvid.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "fb_port null" (xvid_decoder_plugin.c)
+0x53c10ff8	vd_xvid_ex_ops	func	vd_xvid.so	Confirmed: info struct ex_ops: slot +20; extra operations; "xviddec_ex_ops cmd(DISCARD_FRAMES, %d)"
+0x53c11018	vd_mpeg_plugin_info	data	vd_mpeg.so	Confirmed: videodec_plugin_t: char extension[8] = "mpeg" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c11098	get_plugin_info	func	vd_xvid.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c110a8	vd_xvid_ctor_stub	func	vd_xvid.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c110b0	vd_xvid_dtor_stub	func	vd_xvid.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c11124	avcodec_version	func	vd_misc.so	Likely: returns 0x332c00 (libavcodec 51.44.0); first of two adjacent identical functions, as avcodec_version and avcodec_build sit in libavcodec utils.c
+0x53c11130	avcodec_build	func	vd_misc.so	Likely: returns the same 0x332c00 (LIBAVCODEC_BUILD = LIBAVCODEC_VERSION_INT in that era)
+0x53c11b08	dev_hantro_open	func	vd_xvid.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c11cd0	dev_clk_enable	func	vd_xvid.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c12dd4	crt_run_dtors	func	vd_xvid.so	Confirmed: called from .fini; walks the .dtors list
+0x53c12e3c	crt_run_ctors	func	vd_xvid.so	Confirmed: called from .init; walks the .ctors list
+0x53c13338	get_plugin_info	func	vd_h264.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c13348	vd_h264_ctor_stub	func	vd_h264.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c13350	vd_h264_dtor_stub	func	vd_h264.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c13da8	dev_hantro_open	func	vd_h264.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c13f70	dev_clk_enable	func	vd_h264.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); called from the decoder start-up path, so this plugin drives the Hantro hardware
+0x53c144ec	vd_rvg2_plugin_info	data	vd_rvg2.so	Confirmed: videodec_plugin_t: char extension[8] = "rvg2" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c149e0	crt_run_dtors	func	vd_h264.so	Confirmed: called from .fini; walks the .dtors list
+0x53c14a48	crt_run_ctors	func	vd_h264.so	Confirmed: called from .init; walks the .ctors list
+0x53c160a8	vd_xvid_plugin_info	data	vd_xvid.so	Confirmed: videodec_plugin_t: char extension[8] = "xvid" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c16270	vd_wmv8_ex_ops	func	vd_wmv8.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c16278	vd_wmv8_decode_data	func	vd_wmv8.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "Discard 1 frame after reset!", "header_type wrong"
+0x53c164c8	vd_wmv8_dispose	func	vd_wmv8.so	Confirmed: info struct dispose: slot +16; releases the decoder; "wmv78 decoder dispose"
+0x53c16520	vd_wmv8_open	func	vd_wmv8.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; "OPEN %s 1100-PLUGIN COMPILED ON %s %s" with "Aug 22 2011"
+0x53c166d8	get_plugin_info	func	vd_wmv8.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c166e8	vd_wmv8_ctor_stub	func	vd_wmv8.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c166f0	vd_wmv8_dtor_stub	func	vd_wmv8.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c17148	dev_hantro_open	func	vd_wmv8.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c17310	dev_clk_enable	func	vd_wmv8.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); no caller anywhere in the module: linked-in helper, the plugin decodes in software
+0x53c1732c	vd_rv34_plugin_info	data	vd_rv34.so	Confirmed: videodec_plugin_t: char extension[8] = "rv34" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c17da0	crt_run_dtors	func	vd_wmv8.so	Confirmed: called from .fini; walks the .dtors list
+0x53c17e08	crt_run_ctors	func	vd_wmv8.so	Confirmed: called from .init; walks the .ctors list
+0x53c1bc70	vd_vp6_decode_data	func	vd_vp6.so	Confirmed: info struct decode_data: slot +12; decodes one packet; "header_type wrong"
+0x53c1be38	vd_vp6_ex_ops	func	vd_vp6.so	Confirmed: info struct ex_ops: slot +20; extra operations; returns 0 (does nothing)
+0x53c1be68	vd_vp6_open	func	vd_vp6.so	Confirmed: info struct open: slot +8; takes the init parameters and the frame-buffer port; slot +8 of the info struct
+0x53c1bf18	vd_vp6_dispose	func	vd_vp6.so	Confirmed: info struct dispose: slot +16; releases the decoder; "vp6 dispose" (vp6_plugin.c)
+0x53c1c0b8	get_plugin_info	func	vd_vp6.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53c1c0c8	vd_vp6_ctor_stub	func	vd_vp6.so	Confirmed: .ctors entry; empty (returns 0)
+0x53c1c0d0	vd_vp6_dtor_stub	func	vd_vp6.so	Confirmed: .dtors entry; empty (returns 0)
+0x53c1c108	vd_h264_plugin_info	data	vd_h264.so	Confirmed: videodec_plugin_t: char extension[8] = "h264" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c1cb28	dev_hantro_open	func	vd_vp6.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53c1ccf0	dev_clk_enable	func	vd_vp6.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); no caller anywhere in the module: linked-in helper, the plugin decodes in software
+0x53c1d7a0	crt_run_dtors	func	vd_vp6.so	Confirmed: called from .fini; walks the .dtors list
+0x53c1d808	crt_run_ctors	func	vd_vp6.so	Confirmed: called from .init; walks the .ctors list
+0x53c200dc	vd_wmv8_plugin_info	data	vd_wmv8.so	Confirmed: videodec_plugin_t: char extension[8] = "wmv8" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53c2036c	vd_vp6_plugin_info	data	vd_vp6.so	Confirmed: videodec_plugin_t: char extension[8] = "vp6" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops.
+0x53ce37a0	get_plugin_info	func	vd_misc.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmvp video_decoder_cmd dlsyms it
+0x53ce37b0	vd_misc_ctor_stub	func	vd_misc.so	Confirmed: .ctors entry; empty (returns 0)
+0x53ce37b8	vd_misc_dtor_stub	func	vd_misc.so	Confirmed: .dtors entry; empty (returns 0)
+0x53ce4210	dev_hantro_open	func	vd_misc.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" ("open hantro dev error") and sends an ioctl
+0x53ce43d8	dev_clk_enable	func	vd_misc.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables a block (HANTRO/VE/AE), sets SRAMI_CTL ("no such dev to enable", "dev_srami_config_HANTRO"); no caller anywhere in the module: linked-in helper, the plugin decodes in software
+0x53cea0d8	crt_run_dtors	func	vd_misc.so	Confirmed: called from .fini; walks the .dtors list
+0x53cea140	crt_run_ctors	func	vd_misc.so	Confirmed: called from .init; walks the .ctors list
+0x53d58020	vd_misc_plugin_info	data	vd_misc.so	Confirmed: videodec_plugin_t: char extension[8] = "misc" (the engine strcmps it with the codec name), then open, decode_data, dispose, ex_ops. The struct is followed by libavcodec AVCodec records (first "mdec").
+0x53d58038	vd_misc_avcodec_list	data	vd_misc.so	Confirmed: start of about 178 libavcodec AVCodec records in .data ({name, type, id, priv_data_size, init, encode, close, decode, ...}); first is "mdec", then mpegvideo, mpeg2video, mpeg1video, ...
+0x54800020	ipp_module_init	func	ipp.so	Confirmed: .ctors entry (ipp_entry.c); dlopens libalc.so and api_install(26, 0x54812018) = syscall MOD 0x1b
+0x54800098	ipp_module_exit	func	ipp.so	Confirmed: .dtors entry; api_uninstall and dlclose
+0x54807518	ipp_colorspace_convert	func	ipp.so	Likely: called for cmd 7 (MMM_ID_COLORSPACE); uses lookup tables and "dither malloc err:"; same code at libmmmvp 0x4e80eb10
+0x54808788	ipp_image_scaler	func	ipp.so	Likely: called for cmd 5 (ZOOM) and by the rotate path ("imageScaler in rotation fail:"); same code at libmmmvp 0x4e80fd80
+0x5480b038	ipp_move	func	ipp.so	Likely: called for cmd 6 (MMM_ID_MOVE); same code at libmmmvp 0x4e812630
+0x5480b5f0	ipp_open	func	ipp.so	Confirmed: API entry 0 = syscall 0x001b0000 (id_ipp_open); allocates a 100-byte handle, "ipp open fail:"
+0x5480b640	ipp_cmd	func	ipp.so	Confirmed: API entry 1 = syscall 0x001b0001 (id_ipp_cmd); cmd 0-7 via table 0x548110a0 = mmm_ipp_cmd_t from photo.app DWARF (UP_DOWN, LEFT_RIGHT, LEFT90, RIGHT90, R180, ZOOM, MOVE, COLORSPACE); "Mirror para err:"; same code as libmmmvp ipp_process_unused
+0x5480d6b8	ipp_close	func	ipp.so	Confirmed: API entry 2 = syscall 0x001b0002 (id_ipp_close); frees the handle with libalc call 0x160001 (Likely free)
+0x5480e6d0	ipp_video_scaler_unused	func	ipp.so	Confirmed: no reference anywhere in ipp.so; "scaler param err"; 38 of its first 40 instructions match libmmmvp video_scaler (0x4e815cc8)
+0x5480ec48	crt_run_dtors	func	ipp.so	Confirmed: called from .fini; walks the .dtors list
+0x5480ecb0	crt_run_ctors	func	ipp.so	Confirmed: called from .init; walks the .ctors list
+0x548110a0	ipp_cmd_jump_table	data	ipp.so	Confirmed: 8-entry jump table for ipp_cmd: 0,1 mirror; 2,3,4 rotate; 5 zoom; 6 move; 7 colorspace
+0x54812018	ipp_api_table	data	ipp.so	Confirmed: 3-entry API table {open, cmd, close} installed in slot MOD 0x1b; apps call it through id_ipp_open/id_ipp_cmd/id_ipp_close
+0x54c00390	id_bmp_get_file_info	func	id_bmp.so	Confirmed: info slot +12; libmmmid calls it with the input and the GET_FILE_INFO result buffer
+0x54c00450	id_bmp_reset	func	id_bmp.so	Likely: decoder-object slot 0; libmmmid calls it when its restart flag (offset 1032) is set; -1 gives error 7004; here it only returns -1 for a NULL object, else 0
+0x54c00460	id_bmp_decode	func	id_bmp.so	Confirmed: decoder-object slot 1; libmmmid calls it with the output image descriptor
+0x54c004c0	id_bmp_dispose	func	id_bmp.so	Confirmed: decoder-object slot 3; called from mmm_id_close
+0x54c00538	id_bmp_open	func	id_bmp.so	Confirmed: info slot +8; libmmmid calls it before decoding with the input-ops table; allocates the decoder object and fills its method slots
+0x54c00608	get_plugin_info	func	id_bmp.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmid id_load_plugin dlsyms it
+0x54c02778	id_bmp_ctor_stub	func	id_bmp.so	Confirmed: .ctors entry; empty (returns 0)
+0x54c02780	id_bmp_dtor_stub	func	id_bmp.so	Confirmed: .dtors entry; empty (returns 0)
+0x54c02a18	dev_hantro_open	func	id_bmp.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" and sends an ioctl
+0x54c02b28	id_png_get_file_info	func	id_png.so	Confirmed: info slot +12; libmmmid calls it with the input and the GET_FILE_INFO result buffer
+0x54c02b50	id_png_reset	func	id_png.so	Likely: decoder-object slot 0; libmmmid calls it when its restart flag (offset 1032) is set; -1 gives error 7004
+0x54c02b80	id_png_set_option	func	id_png.so	Likely: decoder-object slot 2; only png fills it; libmmmid calls it (obj, 0, &param) only for type "png" when the camera.app flag from cmd 0x9D is set
+0x54c02ba4	id_jpg_debug_dump_yuv_unused	func	id_jpg.so	Confirmed: builds "/mnt/disk0/jpg0%d.yuvsemi420" and "jpguv.yuvsemi420" file names; no reference anywhere (debug leftover)
+0x54c02be0	dev_clk_enable	func	id_bmp.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables HANTRO/VE/AE blocks; no caller anywhere in the module: unused helper, decoding is software
+0x54c02be0	id_png_decode	func	id_png.so	Confirmed: decoder-object slot 1; libmmmid calls it with the output image descriptor
+0x54c02c80	id_png_dispose	func	id_png.so	Confirmed: decoder-object slot 3; called from mmm_id_close
+0x54c02cb0	id_gif_reset	func	id_gif.so	Likely: decoder-object slot 0; libmmmid calls it when its restart flag (offset 1032) is set; -1 gives error 7004
+0x54c02cd8	id_gif_decode	func	id_gif.so	Confirmed: decoder-object slot 1; libmmmid calls it with the output image descriptor
+0x54c02d50	id_png_open	func	id_png.so	Confirmed: info slot +8; libmmmid calls it before decoding with the input-ops table; allocates the decoder object and fills its method slots
+0x54c02df8	get_plugin_info	func	id_png.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmid id_load_plugin dlsyms it
+0x54c03038	id_gif_dispose	func	id_gif.so	Confirmed: decoder-object slot 3; called from mmm_id_close
+0x54c030f8	id_gif_open	func	id_gif.so	Confirmed: info slot +8; libmmmid calls it before decoding with the input-ops table; allocates the decoder object and fills its method slots
+0x54c032a0	id_gif_get_file_info	func	id_gif.so	Confirmed: info slot +12; libmmmid calls it with the input and the GET_FILE_INFO result buffer
+0x54c032ac	crt_run_dtors	func	id_bmp.so	Confirmed: called from .fini; walks the .dtors list
+0x54c03314	crt_run_ctors	func	id_bmp.so	Confirmed: called from .init; walks the .ctors list
+0x54c03560	get_plugin_info	func	id_gif.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmid id_load_plugin dlsyms it
+0x54c03570	id_gif_ctor_stub	func	id_gif.so	Confirmed: .ctors entry; empty (returns 0)
+0x54c03578	id_gif_dtor_stub	func	id_gif.so	Confirmed: .dtors entry; empty (returns 0)
+0x54c03810	dev_hantro_open	func	id_gif.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" and sends an ioctl
+0x54c039d8	dev_clk_enable	func	id_gif.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables HANTRO/VE/AE blocks; no caller anywhere in the module: unused helper, decoding is software
+0x54c04018	id_bmp_plugin_info	data	id_bmp.so	Confirmed: image plugin info {int 4 (meaning Unknown), char *type = "bmp", open, get_file_info}
+0x54c043d0	crt_run_dtors	func	id_gif.so	Confirmed: called from .fini; walks the .dtors list
+0x54c04438	crt_run_ctors	func	id_gif.so	Confirmed: called from .init; walks the .ctors list
+0x54c05038	id_gif_plugin_info	data	id_gif.so	Confirmed: image plugin info {int 4 (meaning Unknown), char *type = "gif", open, get_file_info}
+0x54c08618	id_png_ctor_stub	func	id_png.so	Confirmed: .ctors entry; empty (returns 0)
+0x54c08620	id_png_dtor_stub	func	id_png.so	Confirmed: .dtors entry; empty (returns 0)
+0x54c08828	id_jpg_reset	func	id_jpg.so	Likely: decoder-object slot 0; libmmmid calls it when its restart flag (offset 1032) is set; -1 gives error 7004; here it just returns 0
+0x54c088b8	dev_hantro_open	func	id_png.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" and sends an ioctl
+0x54c089fc	id_jpg_decode	func	id_jpg.so	Confirmed: decoder-object slot 1; libmmmid calls it with the output image descriptor
+0x54c08a80	dev_clk_enable	func	id_png.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables HANTRO/VE/AE blocks; no caller anywhere in the module: unused helper, decoding is software
+0x54c08f58	id_jpg_dispose	func	id_jpg.so	Confirmed: decoder-object slot 3; called from mmm_id_close
+0x54c08fa0	id_jpg_get_file_info	func	id_jpg.so	Confirmed: info slot +12; libmmmid calls it with the input and the GET_FILE_INFO result buffer
+0x54c092e8	crt_run_dtors	func	id_png.so	Confirmed: called from .fini; walks the .dtors list
+0x54c09308	id_jpg_open	func	id_jpg.so	Confirmed: info slot +8; libmmmid calls it before decoding with the input-ops table; allocates the decoder object and fills its method slots
+0x54c09350	crt_run_ctors	func	id_png.so	Confirmed: called from .init; walks the .ctors list
+0x54c093ac	get_plugin_info	func	id_jpg.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmid id_load_plugin dlsyms it
+0x54c095c0	id_tif_get_file_info	func	id_tif.so	Confirmed: info slot +12; libmmmid calls it with the input and the GET_FILE_INFO result buffer
+0x54c09640	id_tif_reset	func	id_tif.so	Likely: decoder-object slot 0; libmmmid calls it when its restart flag (offset 1032) is set; -1 gives error 7004; here it only returns -1 for a NULL object, else 0
+0x54c09650	id_tif_decode	func	id_tif.so	Confirmed: decoder-object slot 1; libmmmid calls it with the output image descriptor
+0x54c09680	id_tif_dispose	func	id_tif.so	Confirmed: decoder-object slot 3; called from mmm_id_close
+0x54c097b0	id_tif_open	func	id_tif.so	Confirmed: info slot +8; libmmmid calls it before decoding with the input-ops table; allocates the decoder object and fills its method slots
+0x54c09880	get_plugin_info	func	id_tif.so	Confirmed: the only .dlsym export ("get_plugin_info"); returns the plugin info struct; libmmmid id_load_plugin dlsyms it
+0x54c09890	id_tif_ctor_stub	func	id_tif.so	Confirmed: .ctors entry; empty (returns 0)
+0x54c09898	id_tif_dtor_stub	func	id_tif.so	Confirmed: .dtors entry; empty (returns 0)
+0x54c09b30	dev_hantro_open	func	id_tif.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" and sends an ioctl
+0x54c09cf8	dev_clk_enable	func	id_tif.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables HANTRO/VE/AE blocks; no caller anywhere in the module: unused helper, decoding is software
+0x54c0a508	crt_run_dtors	func	id_tif.so	Confirmed: called from .fini; walks the .dtors list
+0x54c0a570	crt_run_ctors	func	id_tif.so	Confirmed: called from .init; walks the .ctors list
+0x54c0b018	id_png_plugin_info	data	id_png.so	Confirmed: image plugin info {int 4 (meaning Unknown), char *type = "png", open, get_file_info}
+0x54c0b388	id_tif_plugin_info	data	id_tif.so	Confirmed: image plugin info {int 4 (meaning Unknown), char *type = "tif", open, get_file_info}
+0x54c10d10	id_jpg_ctor_stub	func	id_jpg.so	Confirmed: .ctors entry; empty (returns 0)
+0x54c10d18	id_jpg_dtor_stub	func	id_jpg.so	Confirmed: .dtors entry; empty (returns 0)
+0x54c10fb0	dev_hantro_open	func	id_jpg.so	Likely: same helper as libmmmcr.so dev_hantro_open (strings match); opens "/dev/hantro" and sends an ioctl
+0x54c11178	dev_clk_enable	func	id_jpg.so	Likely: same helper as libmmmcr.so dev_clk_enable (strings match); enables HANTRO/VE/AE blocks; reached from the decode path, so JPEG decoding uses the Hantro hardware
+0x54c126c0	crt_run_dtors	func	id_jpg.so	Confirmed: called from .fini; walks the .dtors list
+0x54c12728	crt_run_ctors	func	id_jpg.so	Confirmed: called from .init; walks the .ctors list
+0x54c1f6dc	id_jpg_plugin_info	data	id_jpg.so	Confirmed: image plugin info {int 4 (meaning Unknown), char *type = "jpg", open, get_file_info}
 0x7900013c	parse_decimal	func	init.exe	Likely: leaf; subtracts '0' per digit; used by set_default_date_time
 0x790001a0	reset_drm_time	func	init.exe	Likely: opens /dev/rtc, sets DRM_TIME_OFF, RTC_GET/SET_DRM_DATE_TIME messages; called after "reset drm time now"
 0x790002fc	set_default_date_time	func	init.exe	Confirmed: own __func__ string; reads TIME and DATE from config, "date format error"

@@ -131,10 +131,14 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
   (`libmmm*.so`) are described in [`ff_fw_media_engines_a.md`](ff_fw_media_engines_a.md)
   (music player, video player, recorder, image decoder) and
   [`ff_fw_media_engines_b.md`](ff_fw_media_engines_b.md) (camera, two unused engines,
-  Flash player).
+  Flash player). The codec plugins themselves are in
+  [`ff_fw_audio_plugins.md`](ff_fw_audio_plugins.md) (MP3 via mpglib, Helix AAC, 3GPP AMR
+  and others) and [`ff_fw_video_plugins.md`](ff_fw_video_plugins.md) (Hantro hardware
+  decoders, libavcodec 51.44 in `vd_misc.so`, libtheora 1.1).
 - **System programs:** `init.exe` ([`ff_fw_init.md`](ff_fw_init.md)) starts
   `manager.app` ([`ff_fw_manager.md`](ff_fw_manager.md)), which starts `config.app` and
-  then the launcher ([`ff_fw_launcher.md`](ff_fw_launcher.md)).
+  then the launcher ([`ff_fw_launcher.md`](ff_fw_launcher.md)). `config.app` and the
+  message server `msg_serv.app` are in [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md).
 - **Apps** (`APM_ADD_DIR`): music, video, photo, ebook, radio, recorder, camera,
   browser, calculator, calendar, dictionary, emulator, launcher and others, installed into `\apps` on the hidden disk.
 

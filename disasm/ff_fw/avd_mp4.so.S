@@ -39,7 +39,7 @@ Disassembly of section .init:
 52800000 <.init>:
 52800000:	27bdffe0 	addiu	sp,sp,-32
 52800004:	afbf0014 	sw	ra,20(sp)
-52800008:	0ca02cbf 	jal	0x5280b2fc
+52800008:	0ca02cbf 	jal	0x5280b2fc <crt_run_ctors>
 5280000c:	00000000 	nop
 52800010:	8fbf0014 	lw	ra,20(sp)
 52800014:	27bd0020 	addiu	sp,sp,32
@@ -6683,6 +6683,8 @@ Disassembly of section .text:
 528067bc:	03e00008 	jr	ra
 528067c0:	24020001 	li	v0,1
 528067c4:	00000000 	nop
+
+528067c8 <avd_mp4_parse>:
 528067c8:	27bdff60 	addiu	sp,sp,-160
 528067cc:	24030001 	li	v1,1
 528067d0:	afb30084 	sw	s3,132(sp)
@@ -7117,6 +7119,8 @@ Disassembly of section .text:
 52806e84:	1000ffa0 	b	0x52806d08
 52806e88:	02028021 	addu	s0,s0,v0
 52806e8c:	00000000 	nop
+
+52806e90 <avd_mp4_open>:
 52806e90:	27bdfed0 	addiu	sp,sp,-304
 52806e94:	afb3011c 	sw	s3,284(sp)
 52806e98:	00809821 	move	s3,a0
@@ -7328,7 +7332,7 @@ Disassembly of section .text:
 528071d0:	8fa40108 	lw	a0,264(sp)
 528071d4:	02402821 	move	a1,s2
 528071d8:	02003021 	move	a2,s0
-528071dc:	0ca019f2 	jal	0x528067c8
+528071dc:	0ca019f2 	jal	0x528067c8 <avd_mp4_parse>
 528071e0:	afa000d4 	sw	zero,212(sp)
 528071e4:	8fa500d4 	lw	a1,212(sp)
 528071e8:	14a0008e 	bnez	a1,0x52807424
@@ -7485,6 +7489,8 @@ Disassembly of section .text:
 52807444:	8fa400d0 	lw	a0,208(sp)
 52807448:	1000ff41 	b	0x52807150
 5280744c:	ae200330 	sw	zero,816(s1)
+
+52807450 <avd_mp4_seek>:
 52807450:	27bdffd8 	addiu	sp,sp,-40
 52807454:	24a70008 	addiu	a3,a1,8
 52807458:	afb1001c 	sw	s1,28(sp)
@@ -7531,6 +7537,8 @@ Disassembly of section .text:
 528074fc:	00000000 	nop
 52807500:	1000fff3 	b	0x528074d0
 52807504:	2402ffff 	li	v0,-1
+
+52807508 <avd_mp4_dispose>:
 52807508:	27bdffe8 	addiu	sp,sp,-24
 5280750c:	afbf0010 	sw	ra,16(sp)
 52807510:	0ca00cb4 	jal	0x528032d0
@@ -7539,6 +7547,8 @@ Disassembly of section .text:
 5280751c:	00001021 	move	v0,zero
 52807520:	03e00008 	jr	ra
 52807524:	27bd0018 	addiu	sp,sp,24
+
+52807528 <avd_mp4_ex_ops>:
 52807528:	27bdffe8 	addiu	sp,sp,-24
 5280752c:	3c045281 	lui	a0,0x5281
 52807530:	afbf0010 	sw	ra,16(sp)
@@ -9883,12 +9893,18 @@ Disassembly of section .text:
 528099bc:	03e00008 	jr	ra
 528099c0:	00a01021 	move	v0,a1
 528099c4:	00000000 	nop
+
+528099c8 <get_plugin_info>:
 528099c8:	3c025281 	lui	v0,0x5281
 528099cc:	03e00008 	jr	ra
 528099d0:	2442d018 	addiu	v0,v0,-12264
 528099d4:	00000000 	nop
+
+528099d8 <avd_mp4_ctor_stub>:
 528099d8:	03e00008 	jr	ra
 528099dc:	00001021 	move	v0,zero
+
+528099e0 <avd_mp4_dtor_stub>:
 528099e0:	03e00008 	jr	ra
 528099e4:	00001021 	move	v0,zero
 528099e8:	08a02c9c 	j	0x5280b270 <sys_mem_allocate>
@@ -11470,6 +11486,8 @@ Disassembly of section .text:
 5280b288:	3c030001 	lui	v1,0x1
 5280b28c:	34630074 	ori	v1,v1,0x74
 5280b290:	0000000c 	syscall	# syscall 0x00010074
+
+5280b294 <crt_run_dtors>:
 5280b294:	27bdffe0 	addiu	sp,sp,-32
 5280b298:	afbf001c 	sw	ra,28(sp)
 5280b29c:	afbe0018 	sw	s8,24(sp)
@@ -11496,6 +11514,8 @@ Disassembly of section .text:
 5280b2f0:	27bd0020 	addiu	sp,sp,32
 5280b2f4:	03e00008 	jr	ra
 5280b2f8:	00000000 	nop
+
+5280b2fc <crt_run_ctors>:
 5280b2fc:	27bdffe0 	addiu	sp,sp,-32
 5280b300:	afbf001c 	sw	ra,28(sp)
 5280b304:	afbe0018 	sw	s8,24(sp)
@@ -12975,7 +12995,7 @@ Disassembly of section .fini:
 5280c9fc <.fini>:
 5280c9fc:	27bdffe0 	addiu	sp,sp,-32
 5280ca00:	afbf0014 	sw	ra,20(sp)
-5280ca04:	0ca02ca5 	jal	0x5280b294
+5280ca04:	0ca02ca5 	jal	0x5280b294 <crt_run_dtors>
 5280ca08:	00000000 	nop
 5280ca0c:	8fbf0014 	lw	ra,20(sp)
 5280ca10:	27bd0020 	addiu	sp,sp,32

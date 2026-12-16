@@ -74,7 +74,7 @@ After the kernel, <code>init.exe</code> runs:
 # starts <code>manager.app</code>, which starts the launcher.
 It also has an unused Windows Media DRM start-up path. Details are in <code>docs/ff_fw_init.md</code>.
 
-<code>manager.app</code> starts, stops and switches every app by message. It stops the background music or radio engine before a program that needs the sound hardware, and runs a 20-second watchdog. Its first app is <code>config.app</code>, which loads the drivers and then starts the message server, the power-on animation and the launcher (<code>docs/ff_fw_manager.md</code>).
+<code>manager.app</code> starts, stops and switches every app by message. It stops the background music or radio engine before a program that needs the sound hardware, and runs a 20-second watchdog. Its first app is <code>config.app</code>, which loads the drivers and then starts the message server, the power-on animation and the launcher (<code>docs/ff_fw_manager.md</code>). The message server <code>msg_serv.app</code> watches the keys, battery, USB, memory card and alarm, and runs the backlight, auto-off and sleep timers (<code>docs/ff_fw_config_msgserv.md</code>).
 
 === Media engines ===
 Apps don't decode media themselves. They load an engine library and send it numbered commands:
@@ -96,6 +96,11 @@ Apps don't decode media themselves. They load an engine library and send it numb
 | <code>libmmmdc.so</code>, <code>libmmmdv.so</code> || nothing || older camera engines, never loaded
 |}
 Details are in <code>docs/ff_fw_media_engines_a.md</code> and <code>docs/ff_fw_media_engines_b.md</code>.
+
+Each engine loads codec plugins by name. Every plugin exports one function, <code>get_plugin_info</code>, which returns a table of entry points.
+* '''Audio:''' MP3 uses mpglib (from LAME), AAC the Helix decoder, AMR the 3GPP reference code. WMA, RealAudio and the rest are proprietary or unidentified.
+* '''Video:''' H.264, MPEG-1/2, MPEG-4, RealVideo, WMV9 and MJPEG run on the Hantro hardware decoder. VP6, WMV8, Theora (libtheora 1.1) and a large copy of FFmpeg's libavcodec 51.44 (<code>vd_misc.so</code>) run in software.
+Details are in <code>docs/ff_fw_audio_plugins.md</code> and <code>docs/ff_fw_video_plugins.md</code>.
 
 === Emulators ===
 Each emulator core is a shared library that registers in syscall slot 8 when loaded:

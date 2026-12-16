@@ -37,7 +37,7 @@ Disassembly of section .init:
 53c00000 <.init>:
 53c00000:	27bdffe0 	addiu	sp,sp,-32
 53c00004:	afbf0014 	sw	ra,20(sp)
-53c00008:	0cf07602 	jal	0x53c1d808
+53c00008:	0cf07602 	jal	0x53c1d808 <crt_run_ctors>
 53c0000c:	00000000 	nop
 53c00010:	8fbf0014 	lw	ra,20(sp)
 53c00014:	27bd0020 	addiu	sp,sp,32
@@ -28483,6 +28483,8 @@ Disassembly of section .text:
 53c1bc64:	27bd0028 	addiu	sp,sp,40
 53c1bc68:	03e00008 	jr	ra
 53c1bc6c:	00000000 	nop
+
+53c1bc70 <vd_vp6_decode_data>:
 53c1bc70:	27bdffc8 	addiu	sp,sp,-56
 53c1bc74:	afbf0034 	sw	ra,52(sp)
 53c1bc78:	afbe0030 	sw	s8,48(sp)
@@ -28597,6 +28599,8 @@ Disassembly of section .text:
 53c1be2c:	27bd0038 	addiu	sp,sp,56
 53c1be30:	03e00008 	jr	ra
 53c1be34:	00000000 	nop
+
+53c1be38 <vd_vp6_ex_ops>:
 53c1be38:	27bdfff8 	addiu	sp,sp,-8
 53c1be3c:	afbe0000 	sw	s8,0(sp)
 53c1be40:	03a0f021 	move	s8,sp
@@ -28609,6 +28613,8 @@ Disassembly of section .text:
 53c1be5c:	27bd0008 	addiu	sp,sp,8
 53c1be60:	03e00008 	jr	ra
 53c1be64:	00000000 	nop
+
+53c1be68 <vd_vp6_open>:
 53c1be68:	27bdffd8 	addiu	sp,sp,-40
 53c1be6c:	afbf0024 	sw	ra,36(sp)
 53c1be70:	afbe0020 	sw	s8,32(sp)
@@ -28653,6 +28659,8 @@ Disassembly of section .text:
 53c1bf0c:	27bd0028 	addiu	sp,sp,40
 53c1bf10:	03e00008 	jr	ra
 53c1bf14:	00000000 	nop
+
+53c1bf18 <vd_vp6_dispose>:
 53c1bf18:	27bdffe0 	addiu	sp,sp,-32
 53c1bf1c:	afbf001c 	sw	ra,28(sp)
 53c1bf20:	afbe0018 	sw	s8,24(sp)
@@ -28757,12 +28765,18 @@ Disassembly of section .text:
 53c1c0ac:	27bd0018 	addiu	sp,sp,24
 53c1c0b0:	03e00008 	jr	ra
 53c1c0b4:	00000000 	nop
+
+53c1c0b8 <get_plugin_info>:
 53c1c0b8:	3c0253c2 	lui	v0,0x53c2
 53c1c0bc:	03e00008 	jr	ra
 53c1c0c0:	2442036c 	addiu	v0,v0,876
 53c1c0c4:	00000000 	nop
+
+53c1c0c8 <vd_vp6_ctor_stub>:
 53c1c0c8:	03e00008 	jr	ra
 53c1c0cc:	00001021 	move	v0,zero
+
+53c1c0d0 <vd_vp6_dtor_stub>:
 53c1c0d0:	03e00008 	jr	ra
 53c1c0d4:	00001021 	move	v0,zero
 53c1c0d8:	08f075d6 	j	0x53c1d758 <sys_mem_allocate>
@@ -29425,6 +29439,8 @@ Disassembly of section .text:
 53c1cb1c:	03e00008 	jr	ra
 53c1cb20:	acca0000 	sw	t2,0(a2)
 53c1cb24:	00000000 	nop
+
+53c1cb28 <dev_hantro_open>:
 53c1cb28:	27bdffe8 	addiu	sp,sp,-24
 53c1cb2c:	00002021 	move	a0,zero
 53c1cb30:	afb00010 	sw	s0,16(sp)
@@ -29539,6 +29555,8 @@ Disassembly of section .text:
 53c1cce4:	03e00008 	jr	ra
 53c1cce8:	27bd0018 	addiu	sp,sp,24
 53c1ccec:	00000000 	nop
+
+53c1ccf0 <dev_clk_enable>:
 53c1ccf0:	27bdffe0 	addiu	sp,sp,-32
 53c1ccf4:	afb10014 	sw	s1,20(sp)
 53c1ccf8:	3c1153c2 	lui	s1,0x53c2
@@ -29567,7 +29585,7 @@ Disassembly of section .text:
 53c1cd54:	8fb00010 	lw	s0,16(sp)
 53c1cd58:	03e00008 	jr	ra
 53c1cd5c:	27bd0020 	addiu	sp,sp,32
-53c1cd60:	0cf072ca 	jal	0x53c1cb28
+53c1cd60:	0cf072ca 	jal	0x53c1cb28 <dev_hantro_open>
 53c1cd64:	00000000 	nop
 53c1cd68:	0cf0722a 	jal	0x53c1c8a8
 53c1cd6c:	24040007 	li	a0,7
@@ -29594,7 +29612,7 @@ Disassembly of section .text:
 53c1cdc0:	3c0e53c2 	lui	t6,0x53c2
 53c1cdc4:	0cf075d3 	jal	0x53c1d74c <printf>
 53c1cdc8:	25c4fa84 	addiu	a0,t6,-1404
-53c1cdcc:	0cf072ca 	jal	0x53c1cb28
+53c1cdcc:	0cf072ca 	jal	0x53c1cb28 <dev_hantro_open>
 53c1cdd0:	00000000 	nop
 53c1cdd4:	0cf0722a 	jal	0x53c1c8a8
 53c1cdd8:	24040001 	li	a0,1
@@ -30223,6 +30241,8 @@ Disassembly of section .text:
 53c1d794:	3c03001a 	lui	v1,0x1a
 53c1d798:	34630005 	ori	v1,v1,0x5
 53c1d79c:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
+
+53c1d7a0 <crt_run_dtors>:
 53c1d7a0:	27bdffe0 	addiu	sp,sp,-32
 53c1d7a4:	afbf001c 	sw	ra,28(sp)
 53c1d7a8:	afbe0018 	sw	s8,24(sp)
@@ -30249,6 +30269,8 @@ Disassembly of section .text:
 53c1d7fc:	27bd0020 	addiu	sp,sp,32
 53c1d800:	03e00008 	jr	ra
 53c1d804:	00000000 	nop
+
+53c1d808 <crt_run_ctors>:
 53c1d808:	27bdffe0 	addiu	sp,sp,-32
 53c1d80c:	afbf001c 	sw	ra,28(sp)
 53c1d810:	afbe0018 	sw	s8,24(sp)
@@ -32554,7 +32576,7 @@ Disassembly of section .fini:
 53c1fbf4 <.fini>:
 53c1fbf4:	27bdffe0 	addiu	sp,sp,-32
 53c1fbf8:	afbf0014 	sw	ra,20(sp)
-53c1fbfc:	0cf075e8 	jal	0x53c1d7a0
+53c1fbfc:	0cf075e8 	jal	0x53c1d7a0 <crt_run_dtors>
 53c1fc00:	00000000 	nop
 53c1fc04:	8fbf0014 	lw	ra,20(sp)
 53c1fc08:	27bd0020 	addiu	sp,sp,32
