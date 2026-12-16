@@ -56,7 +56,7 @@ MediaWiki-format articles, ready to paste into a wiki, are in [`wiki/`](wiki/):
 | [`ATJ2279B_MP5_Player_ff.fw.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw.wiki) | ATJ2279B MP5 Player (ff.fw) |
 | [`ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki) | ATJ2279B MP5 Player (ff.fw)/Unused Content |
 
-They use plain MediaWiki markup only. The 16 images they link are in `wiki/` next to the pages, named as the `[[File:]]` links expect. Links between the pages use the `.wiki` file names so they work on GitHub; change them to page titles on a real MediaWiki.
+They use plain MediaWiki markup only. The 17 images they link are in `wiki/` next to the pages, named as the `[[File:]]` links expect. Links between the pages use the `.wiki` file names so they work on GitHub; change them to page titles on a real MediaWiki.
 
 ## Tools
 
