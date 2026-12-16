@@ -27,7 +27,9 @@ How sure each line is:
 | `libsg3.so` (798 KB) | CPS2 arcade | **NJEMU** (CPS2PSP). Likely | `rominfo.cps2`; built-in zlib 1.2.3 deflate and unzip 0.15. Sets include `ssf2` variants, `vsav`, `vsav2` | unclear |
 
 `libmmmfp.so` is the flash-game player. It's based on **swfdec** (it has functions such
-as `swfdec_lossless_decompress` and `swfdec_rotate_screen`), which is LGPL. It holds the same game-encryption magic
+as `swfdec_lossless_decompress` and `swfdec_rotate_screen`), which is LGPL. Its source-file
+names match swfdec **0.9.x** (0.9.2 or a later snapshot); details in
+[`ff_fw_media_engines_b.md`](ff_fw_media_engines_b.md). It holds the same game-encryption magic
 as the cores (see below).
 
 The arcade sets are counted [below](#arcade-sets-libsg1-3so).
@@ -203,8 +205,12 @@ loads and drives a core is in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_fron
 ## Encrypted games
 
 Every core (`libsfc`, `libp1`, `libg1`, `libgb1`, `libf1`, `libm1`, `libsg1-3`) and
-`libmmmfp.so` contain the same check: `GameCheckAndDecryptInit` and the message
-"HeaderLen is too large". `libgb1.so` still has its symbols, which name the source
+`libmmmfp.so` contain the same check, with the same 16-byte magic as the firmware file.
+The log strings differ (corrected: an earlier version of this page said all of them had
+both):
+- **Most cores:** `GameCheckAndDecryptInit` and "HeaderLen is too large".
+- **`libp1.so`:** "HeaderLen is wrong HeaderLen=%d" instead.
+- **`libmmmfp.so`:** neither string. `libgb1.so` still has its symbols, which name the source
 files: `GameDecrypt.c`, `GetCRCNumber.c`, `ABC_05.c`, `ABC_08.c` and `ABC_23.c`. The
 functions inside them were given scrambled names (`XYZ_0nn`). The struct layouts below
 come from its DWARF. All of this is reimplemented in `tools/emu_keyfile.py`.

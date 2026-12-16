@@ -83,6 +83,472 @@ address	name	kind	module	source
 0x4e816ce8	crt_run_dtors	func	libmmmvp.so	Confirmed: called from .fini; walks the .dtors list
 0x4e816d50	crt_run_ctors	func	libmmmvp.so	Confirmed: called from .init; walks the .ctors list (which holds the module constructor)
 0x4e81c018	mmm_vp_api_table	data	libmmmvp.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x08
+0x4ec00020	m_malloc	func	libmmmcr.so	Likely: allocator: sys_mem_allocate or malloc by memory type ("mem con type error!"); "m_malloc vi_dev_t error!" names it
+0x4ec00020	m_malloc	func	libmmmdv.so	Likely: "mem con type error!"; same role as libmmmcr m_malloc
+0x4ec00138	m_free	func	libmmmcr.so	Likely: pairs with m_malloc: sys_mem_free or free ("free :%x")
+0x4ec00144	m_free	func	libmmmdv.so	Likely: "free :%x"; pairs with m_malloc
+0x4ec00870	printf_performance	func	libmmmdv.so	Confirmed: own __func__ string "printf_performance"
+0x4ec0095c	video_capture_thread	func	libmmmdv.so	Likely: ave_capture.c; "get data err!", "sensor time:%d"
+0x4ec00c90	video_capture_cmd	func	libmmmdv.so	Likely: ave_capture.c; "diplay on!", "diplay off!", "res %d width,height:%d,%d"
+0x4ec01718	printf_performance	func	libmmmcr.so	Confirmed: own __func__ string "printf_performance" ("%s,al stats:", capture/encode frame counters)
+0x4ec01804	video_capture_get_sensor_info	func	libmmmcr.so	Likely: ave_capture.c; three vi_cmd calls (1030, 1031, ...) filling capture state
+0x4ec018b0	video_capture_thread	func	libmmmcr.so	Likely: ave_capture.c; thread entry passed to mmm_thread_create by video_capture_open; loops getting sensor frames ("get data err!", "sensor time:%d")
+0x4ec01c44	video_capture_close	func	libmmmdv.so	Likely: ave_capture.c; prints the final al stats
+0x4ec01c7c	video_capture_cmd	func	libmmmcr.so	Likely: ave_capture.c; command switch ("diplay on!", "diplay off!", "cmd is not support!")
+0x4ec01ebc	video_capture_open	func	libmmmdv.so	Likely: ave_capture.c; "open video capture fail"
+0x4ec02470	clock_open	func	libmmmdv.so	Likely: "clock open error"; four method pointers
+0x4ec02560	storage_open	func	libmmmdv.so	Likely: same code as libmmmcr.so storage_open at 0x4ec04438 (instruction sequence identical apart from addresses)
+0x4ec025b0	storage_close	func	libmmmdv.so	Likely: same code as libmmmcr.so storage_close at 0x4ec04488 (instruction sequence identical apart from addresses)
+0x4ec0264c	flash_dev_open	func	libmmmdv.so	Likely: same code as libmmmcr.so flash_dev_open at 0x4ec04524 (instruction sequence identical apart from addresses)
+0x4ec0267c	get_free_space	func	libmmmdv.so	Likely: same code as libmmmcr.so get_free_space at 0x4ec04554 (instruction sequence identical apart from addresses)
+0x4ec02708	file_exists	func	libmmmdv.so	Likely: same code as libmmmcr.so file_exists at 0x4ec045e0 (instruction sequence identical apart from addresses)
+0x4ec027a4	dir_exists	func	libmmmdv.so	Likely: same code as libmmmcr.so dir_exists at 0x4ec0467c (instruction sequence identical apart from addresses)
+0x4ec02848	str_tolower	func	libmmmdv.so	Likely: same code as libmmmcr.so str_tolower at 0x4ec04720 (instruction sequence identical apart from addresses)
+0x4ec028d8	plugin_load_lib	func	libmmmdv.so	Likely: same code as libmmmcr.so plugin_load_lib at 0x4ec047b0 (instruction sequence identical apart from addresses)
+0x4ec02a4c	mmm_gettimeofday	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_gettimeofday at 0x4ec04b90 (instruction sequence identical apart from addresses)
+0x4ec02a8c	mmm_thread_create	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_thread_create at 0x4ec04bd0 (instruction sequence identical apart from addresses)
+0x4ec02bf8	mmm_thread_set_prio	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_thread_set_prio at 0x4ec04d3c (instruction sequence identical apart from addresses)
+0x4ec02c60	mmm_task_exit	func	libmmmdv.so	Likely: pthread_exit wrapper (ave_sys.c)
+0x4ec02c98	mmm_task_dispose	func	libmmmdv.so	Likely: pthread_join ("Error: task dispose error: %d!")
+0x4ec02d14	mmm_msleep	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_msleep at 0x4ec04e78 (instruction sequence identical apart from addresses)
+0x4ec02dc4	mmm_cond_init	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_cond_init at 0x4ec04f28 (instruction sequence identical apart from addresses)
+0x4ec02e44	mmm_cond_wait	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_cond_wait at 0x4ec04fa8 (instruction sequence identical apart from addresses)
+0x4ec02ec8	mmm_cond_signal	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_cond_signal at 0x4ec0502c (instruction sequence identical apart from addresses)
+0x4ec02f44	mmm_cond_delete	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_cond_delete at 0x4ec050a8 (instruction sequence identical apart from addresses)
+0x4ec02fc0	mmm_sem_init	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_sem_init at 0x4ec05124 (instruction sequence identical apart from addresses)
+0x4ec03048	mmm_sem_wait	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_sem_wait at 0x4ec051ac (instruction sequence identical apart from addresses)
+0x4ec030c4	mmm_sem_post	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_sem_post at 0x4ec05228 (instruction sequence identical apart from addresses)
+0x4ec03140	mmm_sem_delete	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_sem_delete at 0x4ec052a4 (instruction sequence identical apart from addresses)
+0x4ec031bc	mmm_lib_suffix	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_lib_suffix at 0x4ec05320 (instruction sequence identical apart from addresses)
+0x4ec031e4	mmm_dlopen	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_dlopen at 0x4ec05348 (instruction sequence identical apart from addresses)
+0x4ec03264	mmm_dlsym	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_dlsym at 0x4ec053c8 (instruction sequence identical apart from addresses)
+0x4ec032e8	mmm_dlclose	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_dlclose at 0x4ec0544c (instruction sequence identical apart from addresses)
+0x4ec03348	mmm_get_time	func	libmmmdv.so	Likely: ave_sys.c gettimeofday helper
+0x4ec033bc	mmm_timer_start	func	libmmmdv.so	Likely: ave_sys.c gettimeofday into a saved struct
+0x4ec03430	mmm_timer_elapsed_ms	func	libmmmdv.so	Likely: ave_sys.c elapsed milliseconds
+0x4ec03580	mmm_timer_elapsed_ms2	func	libmmmdv.so	Likely: ave_sys.c second elapsed-ms copy
+0x4ec036f8	mmm_mutex_init	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_mutex_init at 0x4ec0585c (instruction sequence identical apart from addresses)
+0x4ec03778	mmm_mutex_lock	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_mutex_lock at 0x4ec058dc (instruction sequence identical apart from addresses)
+0x4ec037f4	mmm_mutex_unlock	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_mutex_unlock at 0x4ec05958 (instruction sequence identical apart from addresses)
+0x4ec03870	mmm_mutex_delete	func	libmmmdv.so	Likely: same code as libmmmcr.so mmm_mutex_delete at 0x4ec059d4 (instruction sequence identical apart from addresses)
+0x4ec0388c	video_capture_close	func	libmmmcr.so	Likely: ave_capture.c; joins the capture thread, prints final al stats, frees buffers
+0x4ec038ec	vi_res_to_size	func	libmmmdv.so	Likely: same code as libmmmcr.so vi_res_to_size at 0x4ec05a50 (instruction sequence identical apart from addresses)
+0x4ec03bb8	video_capture_open	func	libmmmcr.so	Likely: ave_capture.c; "open video capture fail"; creates video_capture_thread
+0x4ec04328	clock_open	func	libmmmcr.so	Likely: "clock open error"; allocates an object and fills six method pointers (4ec03ef0..4ec04280)
+0x4ec04438	storage_open	func	libmmmcr.so	Likely: thin wrapper around the storageio open helper
+0x4ec04488	storage_close	func	libmmmcr.so	Likely: thin wrapper around the disk-manager close
+0x4ec04524	flash_dev_open	func	libmmmcr.so	Likely: wrapper around the /dev/flashu opener
+0x4ec04554	get_free_space	func	libmmmcr.so	Likely: "get free space err!"; statfs-based helper in storageio.c
+0x4ec045e0	file_exists	func	libmmmcr.so	Likely: stat() on a built path
+0x4ec0467c	dir_exists	func	libmmmcr.so	Likely: opendir()/closedir() on a built path
+0x4ec04720	str_tolower	func	libmmmcr.so	Likely: in-place A-Z to a-z loop
+0x4ec047b0	plugin_load_lib	func	libmmmcr.so	Likely: ave_plugin.c; builds "ave_"/"ve_"/"ie_" + name + ".so" and dlopens it ("error load lib:%s,%d")
+0x4ec04924	plugin_open	func	libmmmcr.so	Likely: ave_plugin.c; loads a plugin and dlsyms "get_plugin_info" ("error load plugin:%s,%d")
+0x4ec04a04	vi_copy_frame	func	libmmmdv.so	Likely: same code as libmmmcr.so vi_copy_frame at 0x4ec06ec8 (instruction sequence identical apart from addresses)
+0x4ec04b90	mmm_gettimeofday	func	libmmmcr.so	Likely: ave_sys.c; only calls do_gettimeofday
+0x4ec04bd0	mmm_thread_create	func	libmmmcr.so	Likely: ave_sys.c; pthread_attr_* + pthread_create ("Creat Thread error %s,%d")
+0x4ec04d3c	mmm_thread_set_prio	func	libmmmcr.so	Likely: ave_sys.c; pthread_setschedprio wrapper
+0x4ec04da4	mmm_task_exit	func	libmmmcr.so	Confirmed: own name in log string "mmm_task_exit "; pthread_exit
+0x4ec04dec	mmm_task_dispose	func	libmmmcr.so	Confirmed: own name in log string "mmm_task_dispose "; pthread_join
+0x4ec04e78	mmm_msleep	func	libmmmcr.so	Likely: ave_sys.c; nanosleep wrapper
+0x4ec04f28	mmm_cond_init	func	libmmmcr.so	Likely: ave_sys.c; pthread_cond_init ("Error:Create init error")
+0x4ec04f38	vi_cmd	func	libmmmdv.so	Likely: ave_vi.c sensor ioctls ("frate:%d", "set image format other %d", "vi res:%x,%x,%x")
+0x4ec04fa8	mmm_cond_wait	func	libmmmcr.so	Likely: ave_sys.c; pthread_cond_wait ("Error:condition wait error")
+0x4ec0502c	mmm_cond_signal	func	libmmmcr.so	Likely: ave_sys.c; pthread_cond_signal ("Error:condition signal error")
+0x4ec050a8	mmm_cond_delete	func	libmmmcr.so	Likely: ave_sys.c; pthread_cond_destroy ("Error:condition delete error")
+0x4ec05124	mmm_sem_init	func	libmmmcr.so	Likely: ave_sys.c; sem_init ("Error:sem init error")
+0x4ec051ac	mmm_sem_wait	func	libmmmcr.so	Likely: ave_sys.c; sem_wait ("Error:sem wait error")
+0x4ec05228	mmm_sem_post	func	libmmmcr.so	Likely: ave_sys.c; sem_post ("Error:sem post error")
+0x4ec052a4	mmm_sem_delete	func	libmmmcr.so	Likely: ave_sys.c; sem_destroy ("Error:sem delete error")
+0x4ec05320	mmm_lib_suffix	func	libmmmcr.so	Likely: returns the string ".so"
+0x4ec05348	mmm_dlopen	func	libmmmcr.so	Likely: ave_sys.c; dlopen + dlerror
+0x4ec053c8	mmm_dlsym	func	libmmmcr.so	Likely: ave_sys.c; dlsym + dlerror
+0x4ec0544c	mmm_dlclose	func	libmmmcr.so	Likely: ave_sys.c; dlclose
+0x4ec054ac	mmm_get_time	func	libmmmcr.so	Likely: ave_sys.c; gettimeofday into caller's struct ("Error: get sys time error")
+0x4ec05520	mmm_timer_start	func	libmmmcr.so	Likely: ave_sys.c; gettimeofday into a saved struct
+0x4ec05594	mmm_timer_elapsed_ms	func	libmmmcr.so	Likely: ave_sys.c; gettimeofday, subtracts the saved time, returns milliseconds
+0x4ec056e4	mmm_timer_elapsed_ms2	func	libmmmcr.so	Likely: ave_sys.c; same computation as mmm_timer_elapsed_ms (second copy)
+0x4ec0585c	mmm_mutex_init	func	libmmmcr.so	Likely: ave_sys.c; pthread_mutex_init ("Error:mutex init error")
+0x4ec058dc	mmm_mutex_lock	func	libmmmcr.so	Likely: ave_sys.c; pthread_mutex_lock ("Error:mutex lock error")
+0x4ec05904	vi_get_frame	func	libmmmdv.so	Likely: SENSOR_IOGET_CYCLE_FRAME ioctl ("too long get time!")
+0x4ec05958	mmm_mutex_unlock	func	libmmmcr.so	Likely: ave_sys.c; pthread_mutex_unlock ("Error:mutex unlock error")
+0x4ec059d4	mmm_mutex_delete	func	libmmmcr.so	Likely: ave_sys.c; pthread_mutex_destroy ("Error:mutex delete error")
+0x4ec05a50	vi_res_to_size	func	libmmmcr.so	Likely: ave_vi.c; jump table on a resolution constant writing width/height pairs
+0x4ec05f0c	vi_close	func	libmmmdv.so	Likely: close(fd) + m_free
+0x4ec06014	vi_open	func	libmmmdv.so	Likely: opens /dev/video_in ("m_malloc vi_dev_t error!")
+0x4ec0628c	vo_update	func	libmmmdv.so	Likely: same code as libmmmcr.so vo_update at 0x4ec08ec4 (instruction sequence identical apart from addresses)
+0x4ec06540	vi_res_to_bitmap	func	libmmmcr.so	Likely: ave_vi.c; jump table turning a resolution constant into a single bit
+0x4ec0658c	vo_set_buffer	func	libmmmdv.so	Likely: same code as libmmmcr.so vo_set_buffer at 0x4ec091c4 (instruction sequence identical apart from addresses)
+0x4ec0666c	vo_close	func	libmmmdv.so	Likely: same code as libmmmcr.so vo_close at 0x4ec092a4 (instruction sequence identical apart from addresses)
+0x4ec066e0	vo_open	func	libmmmdv.so	Likely: same code as libmmmcr.so vo_open at 0x4ec09318 (instruction sequence identical apart from addresses)
+0x4ec06cb8	vo_zoom_init	func	libmmmdv.so	Likely: "fail malloc zoom buf"
+0x4ec06ec8	vi_copy_frame	func	libmmmcr.so	Likely: ave_vi.c; plane-by-plane memcpy of a YUV frame
+0x4ec073fc	vi_cmd	func	libmmmcr.so	Likely: ave_vi.c; sub-command switch issuing sensor ioctls ("set image format other %d", "vi res:%x,%x,%x")
+0x4ec08300	dv_entry_init	func	libmmmdv.so	Likely: same code as libmmmcr.so dv_entry_init at 0x4ec09408 (instruction sequence identical apart from addresses)
+0x4ec083a8	dv_entry_exit	func	libmmmdv.so	Likely: same code as libmmmcr.so dv_entry_exit at 0x4ec094b0 (instruction sequence identical apart from addresses)
+0x4ec08408	muxer_format_type	func	libmmmdv.so	Likely: muxer_engine.c; compares "avi"/"xvid"/"mp3"
+0x4ec084d8	vi_get_frame	func	libmmmcr.so	Likely: ave_vi.c; SENSOR_IOGET_CYCLE_FRAME ioctl ("too long get time!")
+0x4ec08560	muxer_plugin_open	func	libmmmdv.so	Likely: muxer_engine.c; get_plugin_info of the container plugin
+0x4ec08794	muxer_thread	func	libmmmdv.so	Likely: muxer_engine.c; "start ai_end %d, vi_end %d", "-------------mux end"
+0x4ec08a60	vi_close	func	libmmmcr.so	Likely: ave_vi.c; close(fd) and m_free
+0x4ec08b68	vi_open	func	libmmmcr.so	Likely: ave_vi.c; opens /dev/video_in, reads resolution, pixel and frame-rate bitmaps ("m_malloc vi_dev_t error!")
+0x4ec08ec4	vo_update	func	libmmmcr.so	Likely: ave_vo.c; framebuffer ioctls, "stop updata video!"
+0x4ec091c4	vo_set_buffer	func	libmmmcr.so	Likely: ave_vo.c; framebuffer ioctl (" buf is null!")
+0x4ec092a4	vo_close	func	libmmmcr.so	Likely: ave_vo.c; close + m_free
+0x4ec09318	vo_open	func	libmmmcr.so	Likely: ave_vo.c; opens /dev/fb ("open fb error")
+0x4ec09408	dv_entry_init	func	libmmmcr.so	Likely: dv_entry.c; .ctors entry: dlopen("libalc.so") then api_install(0x4ec3f338) into the MOD 0x08 slot
+0x4ec094b0	dv_entry_exit	func	libmmmcr.so	Likely: .dtors entry: api_uninstall + dlclose
+0x4ec094fc	muxer_cmd	func	libmmmdv.so	Likely: muxer_engine.c; "muxer init====="
+0x4ec09510	face_engine_thread	func	libmmmcr.so	Likely: face_engine.c; thread entry created by face_engine_open
+0x4ec0975c	face_engine_enable	func	libmmmcr.so	Likely: face_engine.c; "enable face detection!"
+0x4ec0990c	muxer_close	func	libmmmdv.so	Likely: "muxer time:%d"
+0x4ec09a1c	muxer_open	func	libmmmdv.so	Likely: same code as libmmmcr.so muxer_open at 0x4ec12aa0 (instruction sequence identical apart from addresses)
+0x4ec0a1e4	face_engine_close	func	libmmmcr.so	Likely: face_engine.c; joins the face thread, frees state
+0x4ec0a314	face_engine_open	func	libmmmcr.so	Likely: face_engine.c; "open video face_engine fail"
+0x4ec0a490	cr_file_set_protected	func	libmmmcr.so	Likely: "protected file %s"; open/fcntl/close on a recorded file
+0x4ec0a594	cr_file_get_protected	func	libmmmcr.so	Likely: "get protected file %s"; open/fcntl/close
+0x4ec0a5ec	fifo_add	func	libmmmdv.so	Likely: "Aadd:%d,%d,free_space:%d"
+0x4ec0a808	cr_cfg_read	func	libmmmcr.so	Likely: "fileread errr"; fread wrapper for the loop-recording index file
+0x4ec0aac8	cr_cfg_write	func	libmmmcr.so	Likely: "filewrite errr"; fwrite wrapper
+0x4ec0acb8	fifo_sub	func	libmmmdv.so	Likely: "ASub:%d,%d,free_space:%d"
+0x4ec0ace0	cr_cfg_open	func	libmmmcr.so	Likely: "file open err %s"; fopen, measures size, reads it
+0x4ec0afdc	cr_cfg_close	func	libmmmcr.so	Likely: "file close"; fwrite + fclose
+0x4ec0b158	cr_make_filename	func	libmmmcr.so	Likely: RTC ioctl then sprintf "%02d%02d%02d.avi" ("new name %s")
+0x4ec0b32c	cr_free_space	func	libmmmcr.so	Likely: "not enough space", "remove %s,%s,%x,%x": deletes the oldest unlocked recording
+0x4ec0b4b8	fifo_insert	func	libmmmdv.so	Likely: " bigger size errrrr"
+0x4ec0b990	fifo_destroy	func	libmmmdv.so	Likely: mutex/cond delete + m_free
+0x4ec0bc2c	fifo_create	func	libmmmdv.so	Likely: "port mblock_head_add:%x" ... "video throld:%d"; fills the FIFO method table
+0x4ec0c3b4	queue4_create	func	libmmmdv.so	Likely: same code as libmmmcr.so queue4_create at 0x4ec15da0 (instruction sequence identical apart from addresses)
+0x4ec0c73c	queue8_destroy	func	libmmmdv.so	Likely: m_free of the 8-method queue
+0x4ec0c7e0	queue8_create	func	libmmmdv.so	Likely: "fifo handle is NULL!"; 8 method pointers
+0x4ec0c900	ve_plugin_open	func	libmmmdv.so	Likely: ve_engine.c; loads ve_xvid.so via get_plugin_info
+0x4ec0cc28	ve_thread	func	libmmmdv.so	Likely: ve_engine.c; "video encoder performance:"
+0x4ec0cf20	cr_set_filepath	func	libmmmcr.so	Likely: "set filepath %s,%s", "config_ss", "many set filepath in cr mode!"
+0x4ec0d194	ve_cmd	func	libmmmdv.so	Likely: ve_engine.c; numeric sub-commands (259, 260, 279, 283, 284 ...)
+0x4ec0dbe8	ve_close	func	libmmmdv.so	Likely: "video_encoder_close!", "dispose ve!"
+0x4ec0ddfc	ve_open	func	libmmmdv.so	Likely: ve_engine.c init sequence, called from mmm_dv_open
+0x4ec0e24c	vrec_check_format	func	libmmmdv.so	Likely: "No audio and video data requested!"
+0x4ec0e394	vrec_audio_open	func	libmmmdv.so	Likely: vrec_engine.c; sets priority, opens the audio encoder
+0x4ec0e4f8	cr_filelist_dispose	func	libmmmcr.so	Likely: "filelist finished start", "dispose file closed!"
+0x4ec0e7cc	vrec_set_bitrate	func	libmmmdv.so	Likely: "video_recorder->avg_bitrate_default:%d,%d,%d"
+0x4ec0ece0	vrec_audio_init	func	libmmmdv.so	Likely: "audioenc_init.extension:%s", "audioenc_init.enc_audio.bitrate:%d" ...
+0x4ec0f098	cr_filelist_create	func	libmmmcr.so	Likely: "file list malloc failed", opens /dev/rtc, "max file count %d,%d"; fills a 13-entry method table
+0x4ec0f0bc	vrec_pause	func	libmmmdv.so	Likely: same code as libmmmcr.so vrec_pause at 0x4ec19d60 (instruction sequence identical apart from addresses)
+0x4ec0f178	vrec_resume	func	libmmmdv.so	Likely: same code as libmmmcr.so vrec_resume at 0x4ec19e98 (instruction sequence identical apart from addresses)
+0x4ec0f31c	vrec_stop_engines	func	libmmmdv.so	Likely: same code as libmmmcr.so vrec_stop_engines at 0x4ec1a03c (instruction sequence identical apart from addresses)
+0x4ec0f414	vrec_record_start	func	libmmmdv.so	Likely: calls vrec_set_bitrate, vrec_audio_init, ve_cmd and muxer_cmd
+0x4ec0f4ac	exif_time_string	func	libmmmcr.so	Likely: ie_info.c area; "AP time:", "%d:%d:%d"
+0x4ec0f720	vrec_get_disk_info	func	libmmmdv.so	Likely: free-space arithmetic, same constants as libmmmcr vrec_get_disk_info
+0x4ec0f9b0	exif_info_init	func	libmmmcr.so	Likely: ie_info.c; builds EXIF make/model strings ("Actions", "213x")
+0x4ec0fcb0	vrec_record_loop	func	libmmmdv.so	Likely: "====now recorded size is going to maxfile size!=====", "dv muxer err!%x", "_%d" file suffix
+0x4ec0ff94	exif_info_free	func	libmmmcr.so	Likely: ie_info.c; free()s
+0x4ec10374	vrec_thread	func	libmmmdv.so	Likely: switch on 0x04D51000/1001/100A/100B/100D/2000/2001 plus internal codes 1-5
+0x4ec10748	muxer_format_type	func	libmmmcr.so	Likely: muxer_engine.c; compares "avi"/"xvid"/"mjpg"/"mp3"/"wav"
+0x4ec108d8	muxer_plugin_open	func	libmmmcr.so	Likely: muxer_engine.c; loads the container plugin (ave_avi.so) and its get_plugin_info
+0x4ec10d4c	muxer_thread	func	libmmmcr.so	Likely: muxer_engine.c; "first frame is not a I frame!!!", "-------------mux end"
+0x4ec10e3c	mmm_dv_close	func	libmmmdv.so	Likely: MOD 0x08 API table 0x4ec1a218 slot 2 (" null handle ")
+0x4ec11190	mmm_dv_cmd	func	libmmmdv.so	Likely: API table slot 1; 0x04D5xxxx command switch. No app stub names it; follows the mmm_<engine>_cmd pattern
+0x4ec1234c	muxer_cmd	func	libmmmcr.so	Likely: muxer_engine.c; "muxer init=====%x"
+0x4ec126d0	mmm_dv_open	func	libmmmdv.so	Likely: API table slot 0; opens /dev/misc, ve_open, muxer, audio
+0x4ec12980	muxer_close	func	libmmmcr.so	Likely: muxer_engine.c; "muxer time:%d", joins thread, dlclose
+0x4ec12aa0	muxer_open	func	libmmmcr.so	Likely: muxer_engine.c; "muxer_engine:%x"; creates muxer_thread
+0x4ec12ef8	storageio_tell	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_tell at 0x4ec36518 (instruction sequence identical apart from addresses)
+0x4ec1315c	storageio_read	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_read at 0x4ec3677c (instruction sequence identical apart from addresses)
+0x4ec13460	storageio_write	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_write at 0x4ec36a80 (instruction sequence identical apart from addresses)
+0x4ec135b8	storageio_seek	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_seek at 0x4ec36bd8 (instruction sequence identical apart from addresses)
+0x4ec13ab0	storageio_decrypt_init	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_decrypt_init at 0x4ec370d0 (instruction sequence identical apart from addresses)
+0x4ec13bd0	storageio_fclose	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_fclose at 0x4ec371f0 (instruction sequence identical apart from addresses)
+0x4ec13c68	storageio_get_length	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_get_length at 0x4ec37288 (instruction sequence identical apart from addresses)
+0x4ec13d9c	fifo_add	func	libmmmcr.so	Likely: "Aadd:%d,%d,free_space:%d" (method of the FIFO object)
+0x4ec13da0	storageio_open	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_open at 0x4ec373c0 (instruction sequence identical apart from addresses)
+0x4ec13f98	storageio_close	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_close at 0x4ec375b8 (instruction sequence identical apart from addresses)
+0x4ec14038	storageio_get_free_space	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_get_free_space at 0x4ec37658 (instruction sequence identical apart from addresses)
+0x4ec140f0	storageio_flash_open	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_flash_open at 0x4ec37710 (instruction sequence identical apart from addresses)
+0x4ec14168	storageio_open_file	func	libmmmdv.so	Likely: same code as libmmmcr.so storageio_open_file at 0x4ec37788 (instruction sequence identical apart from addresses)
+0x4ec141d0	stream_disk_read	func	libmmmdv.so	Likely: same code as libmmmcr.so stream_disk_read at 0x4ec377f0 (instruction sequence identical apart from addresses)
+0x4ec14270	stream_disk_write	func	libmmmdv.so	Likely: same code as libmmmcr.so stream_disk_write at 0x4ec37890 (instruction sequence identical apart from addresses)
+0x4ec142d0	stream_disk_seek	func	libmmmdv.so	Likely: same code as libmmmcr.so stream_disk_seek at 0x4ec378f0 (instruction sequence identical apart from addresses)
+0x4ec143e4	fifo_sub	func	libmmmcr.so	Likely: "ASub:%d,%d,free_space:%d" (method of the FIFO object)
+0x4ec14410	disk_manager_close	func	libmmmdv.so	Likely: same code as libmmmcr.so disk_manager_close at 0x4ec37a30 (instruction sequence identical apart from addresses)
+0x4ec14448	disk_manager_open	func	libmmmdv.so	Likely: same code as libmmmcr.so disk_manager_open at 0x4ec37a68 (instruction sequence identical apart from addresses)
+0x4ec14550	audio_encoder_thread	func	libmmmdv.so	Likely: same code as libmmmcr.so audio_encoder_thread at 0x4ec37b70 (instruction sequence identical apart from addresses)
+0x4ec14a40	audio_encoder_cmd	func	libmmmdv.so	Likely: same code as libmmmcr.so audio_encoder_cmd at 0x4ec38060 (instruction sequence identical apart from addresses)
+0x4ec14be4	fifo_insert	func	libmmmcr.so	Likely: " bigger size errrrr", "insert %d"
+0x4ec14e14	fifo_resize	func	libmmmcr.so	Likely: "resize err"
+0x4ec15228	audio_encoder_close	func	libmmmdv.so	Likely: same code as libmmmcr.so audio_encoder_close at 0x4ec38848 (instruction sequence identical apart from addresses)
+0x4ec15330	fifo_destroy	func	libmmmcr.so	Likely: deletes the FIFO's mutex and conds, m_free
+0x4ec153c8	audio_encoder_open	func	libmmmdv.so	Likely: same code as libmmmcr.so audio_encoder_open at 0x4ec389e8 (instruction sequence identical apart from addresses)
+0x4ec155fc	fifo_create	func	libmmmcr.so	Likely: allocates the FIFO object and fills its 21 method pointers (4ec13208..4ec153e0)
+0x4ec15610	mmm_ai_open	func	libmmmdv.so	Confirmed: syscall stub for 0x00150000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec15618	mmm_ai_cmd	func	libmmmdv.so	Confirmed: syscall stub for 0x00150001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec15624	mmm_ai_data	func	libmmmdv.so	Likely: syscall stub for 0x00150002; slot between mmm_ai_cmd (1) and mmm_ai_close (3) in camera.app stubs; caller logs "mmm_ai_data error"
+0x4ec15630	mmm_ai_close	func	libmmmdv.so	Confirmed: syscall stub for 0x00150003 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1563c	mmm_ao_open	func	libmmmdv.so	Confirmed: syscall stub for 0x00150004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec15648	mmm_ao_cmd	func	libmmmdv.so	Confirmed: syscall stub for 0x00150005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec15654	mmm_ao_data	func	libmmmdv.so	Confirmed: syscall stub for 0x00150006 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec15660	mmm_ao_close	func	libmmmdv.so	Confirmed: syscall stub for 0x00150007 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1566c	alc_dummy_0c	func	libmmmdv.so	Likely: syscall stub for 0x0016000c into libalc.so (MOD 0x16); slot 12: returns 0
+0x4ec15678	alc_memcpy	func	libmmmdv.so	Likely: syscall stub for 0x0016000d into libalc.so (MOD 0x16); slot 13: prefetching memcpy
+0x4ec15684	alc_memset	func	libmmmdv.so	Likely: syscall stub for 0x0016000e into libalc.so (MOD 0x16); slot 14: memset
+0x4ec15690	alc_msleep	func	libmmmdv.so	Likely: syscall stub for 0x00160010 into libalc.so (MOD 0x16); slot 16: milliseconds to nanosleep
+0x4ec1569c	alc_printf	func	libmmmdv.so	Likely: syscall stub for 0x00160011 into libalc.so (MOD 0x16); slot 17: vsnprintf into a 1 KB buffer then printf
+0x4ec156a8	alc_free	func	libmmmdv.so	Likely: syscall stub for 0x00160001 into libalc.so (MOD 0x16); slot 1: sys_mem_free, else free
+0x4ec156b4	alc_phys_malloc_t18	func	libmmmdv.so	Likely: syscall stub for 0x00160002 into libalc.so (MOD 0x16); slot 2: sys_mem_allocate(type 18) and physical address via syscall 0x00010074
+0x4ec156c0	alc_phys_free_t18	func	libmmmdv.so	Likely: syscall stub for 0x00160003 into libalc.so (MOD 0x16); slot 3: sys_mem_free
+0x4ec156cc	alc_phys_malloc_t10	func	libmmmdv.so	Likely: syscall stub for 0x00160004 into libalc.so (MOD 0x16); slot 4: sys_mem_allocate(type 10) and physical address
+0x4ec156d8	alc_phys_free_t10	func	libmmmdv.so	Likely: syscall stub for 0x00160005 into libalc.so (MOD 0x16); slot 5: sys_mem_free
+0x4ec156e4	alc_phys_malloc_t6	func	libmmmdv.so	Likely: syscall stub for 0x00160006 into libalc.so (MOD 0x16); slot 6: sys_mem_allocate(type 6), address masked to 0x0fffffff
+0x4ec156f0	alc_phys_free_t6	func	libmmmdv.so	Likely: syscall stub for 0x00160007 into libalc.so (MOD 0x16); slot 7: sys_mem_free
+0x4ec156fc	alc_malloc	func	libmmmdv.so	Likely: syscall stub for 0x00160000 into libalc.so (MOD 0x16); libalc.so table 0x4e002018 slot 0: malloc rounded to 4 bytes, falls back to sys_mem_allocate
+0x4ec15704	alc_dummy_09	func	libmmmdv.so	Likely: syscall stub for 0x00160009 into libalc.so (MOD 0x16); slot 9: returns 0
+0x4ec15710	alc_dummy_0a	func	libmmmdv.so	Likely: syscall stub for 0x0016000a into libalc.so (MOD 0x16); slot 10: returns 0 (64-bit)
+0x4ec15730	dev_addr_map	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_addr_map at 0x4ec38d50 (instruction sequence identical apart from addresses)
+0x4ec159b0	dev_hantro_open	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_hantro_open at 0x4ec38fd0 (instruction sequence identical apart from addresses)
+0x4ec15a58	dev_hantro_close	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_hantro_close at 0x4ec39078 (instruction sequence identical apart from addresses)
+0x4ec15ad0	dev_reset	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_reset at 0x4ec390f0 (instruction sequence identical apart from addresses)
+0x4ec15b78	dev_clk_enable	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_clk_enable at 0x4ec39198 (instruction sequence identical apart from addresses)
+0x4ec15d54	queue4_destroy	func	libmmmcr.so	Likely: m_free of the 4-method queue object
+0x4ec15d88	dev_clk_disable	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_clk_disable at 0x4ec393a8 (instruction sequence identical apart from addresses)
+0x4ec15da0	queue4_create	func	libmmmcr.so	Likely: "fifo handle is NULL!"; 4 method pointers
+0x4ec160e0	dev_mapper_getAddr	func	libmmmdv.so	Likely: same code as libmmmcr.so dev_mapper_getAddr at 0x4ec39700 (instruction sequence identical apart from addresses)
+0x4ec16194	queue11_destroy	func	libmmmcr.so	Likely: m_free of the 11-method queue object
+0x4ec161e0	snprintf	func	libmmmdv.so	Likely: same code as libmmmcr.so snprintf at 0x4ec39800 (instruction sequence identical apart from addresses)
+0x4ec16204	vsnprintf	func	libmmmdv.so	Likely: same code as libmmmcr.so vsnprintf at 0x4ec39824 (instruction sequence identical apart from addresses)
+0x4ec162e8	queue11_create	func	libmmmcr.so	Likely: "fifo handle is NULL!"; 11 method pointers
+0x4ec16438	ve_plugin_open	func	libmmmcr.so	Likely: ve_engine.c; loads the video-encoder plugin (ve_xvid.so) via get_plugin_info ("video format :%s")
+0x4ec16560	vsnprintf_core	func	libmmmdv.so	Likely: same code as libmmmcr.so vsnprintf_core at 0x4ec39b80 (instruction sequence identical apart from addresses)
+0x4ec169e0	ve_thread	func	libmmmcr.so	Likely: ve_engine.c; "video encoder performance:", "inst,cycles:%lx,%lx"
+0x4ec16ca0	strcat	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strcat at 0x4ec3a2c0 (instruction sequence identical apart from addresses)
+0x4ec16cec	strcmp	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strcmp at 0x4ec3a30c (instruction sequence identical apart from addresses)
+0x4ec16d18	strcpy	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strcpy at 0x4ec3a338 (instruction sequence identical apart from addresses)
+0x4ec16d44	strlen	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strlen at 0x4ec3a364 (instruction sequence identical apart from addresses)
+0x4ec16d64	strncat	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strncat at 0x4ec3a384 (instruction sequence identical apart from addresses)
+0x4ec16dc4	strncpy	func	libmmmdv.so	Confirmed: same code as libmmmcr.so strncpy at 0x4ec3a3e4 (instruction sequence identical apart from addresses)
+0x4ec16ea0	memcpy	func	libmmmdv.so	Confirmed: same code as libmmmcr.so memcpy at 0x4ec3a460 (instruction sequence identical apart from addresses)
+0x4ec170a0	memset	func	libmmmdv.so	Confirmed: same code as libmmmcr.so memset at 0x4ec3a660 (instruction sequence identical apart from addresses)
+0x4ec170b0	ve_cmd	func	libmmmcr.so	Likely: ve_engine.c; numeric sub-commands (259 contrast, 260 white balance, 261 effect, 262 exposure, 279 zoom, 283/284 start/stop capture ...) forwarded from mmm_cam_cmd
+0x4ec171c0	__divdi3	func	libmmmdv.so	Likely: same code as libmmmcr.so __divdi3 at 0x4ec3a780 (instruction sequence identical apart from addresses)
+0x4ec1785c	sem_init	func	libmmmdv.so	Confirmed: syscall stub for 0x000700a3 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17868	sem_destroy	func	libmmmdv.so	Confirmed: syscall stub for 0x000700a4 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17874	sem_wait	func	libmmmdv.so	Confirmed: syscall stub for 0x000700a6 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17880	sem_post	func	libmmmdv.so	Confirmed: syscall stub for 0x000700a9 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1788c	pthread_cond_init	func	libmmmdv.so	Confirmed: syscall stub for 0x00070040 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17898	pthread_cond_destroy	func	libmmmdv.so	Confirmed: syscall stub for 0x00070041 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178a4	pthread_cond_wait	func	libmmmdv.so	Confirmed: syscall stub for 0x00070042 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178b0	pthread_cond_signal	func	libmmmdv.so	Confirmed: syscall stub for 0x00070044 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178bc	pthread_mutex_init	func	libmmmdv.so	Confirmed: syscall stub for 0x00070050 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178c8	pthread_mutex_destroy	func	libmmmdv.so	Confirmed: syscall stub for 0x00070051 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178d4	pthread_mutex_lock	func	libmmmdv.so	Confirmed: syscall stub for 0x00070052 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178e0	pthread_mutex_unlock	func	libmmmdv.so	Confirmed: syscall stub for 0x00070054 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178ec	pthread_getschedparam	func	libmmmdv.so	Confirmed: syscall stub for 0x0007005d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec178f8	pthread_setschedprio	func	libmmmdv.so	Confirmed: syscall stub for 0x0007005f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17904	pthread_create	func	libmmmdv.so	Confirmed: syscall stub for 0x00070060 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17910	pthread_exit	func	libmmmdv.so	Confirmed: syscall stub for 0x00070061 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1791c	libc_sys_api_63	func	libmmmdv.so	Confirmed: syscall stub for 0x00070063 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17928	pthread_join	func	libmmmdv.so	Confirmed: syscall stub for 0x00070064 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17934	pthread_attr_init	func	libmmmdv.so	Confirmed: syscall stub for 0x00070070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17940	pthread_attr_destroy	func	libmmmdv.so	Confirmed: syscall stub for 0x00070071 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1794c	pthread_attr_setinheritsched	func	libmmmdv.so	Confirmed: syscall stub for 0x00070072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17958	pthread_attr_setdetachstate	func	libmmmdv.so	Confirmed: syscall stub for 0x00070074 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17964	pthread_attr_setscope	func	libmmmdv.so	Confirmed: syscall stub for 0x00070078 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17970	pthread_attr_setschedpolicy	func	libmmmdv.so	Confirmed: syscall stub for 0x0007007a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec1797c	pthread_attr_setschedparam	func	libmmmdv.so	Confirmed: syscall stub for 0x0007007c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17988	pthread_attr_getschedparam	func	libmmmdv.so	Confirmed: syscall stub for 0x0007007d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17994	nanosleep	func	libmmmdv.so	Confirmed: syscall stub for 0x00070087 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179a0	libc_sys_api_90	func	libmmmdv.so	Confirmed: syscall stub for 0x00070090 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179ac	libc_sys_api_91	func	libmmmdv.so	Confirmed: syscall stub for 0x00070091 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179b8	close	func	libmmmdv.so	Confirmed: syscall stub for 0x00060001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179c4	stat	func	libmmmdv.so	Confirmed: syscall stub for 0x00060012 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179d0	fopen	func	libmmmdv.so	Confirmed: syscall stub for 0x00060014 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179dc	fclose	func	libmmmdv.so	Confirmed: syscall stub for 0x00060015 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179e8	fread	func	libmmmdv.so	Confirmed: syscall stub for 0x00060019 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec179f4	fwrite	func	libmmmdv.so	Confirmed: syscall stub for 0x0006001a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a00	fileno	func	libmmmdv.so	Confirmed: syscall stub for 0x0006001f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a0c	fseek	func	libmmmdv.so	Confirmed: syscall stub for 0x00060020 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a18	setbuf	func	libmmmdv.so	Confirmed: syscall stub for 0x00060024 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a24	opendir	func	libmmmdv.so	Confirmed: syscall stub for 0x0006002a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a30	closedir	func	libmmmdv.so	Confirmed: syscall stub for 0x00060030 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a3c	statfs	func	libmmmdv.so	Confirmed: syscall stub for 0x00060033 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a48	fcntl	func	libmmmdv.so	Confirmed: syscall stub for 0x00060005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a54	ioctl	func	libmmmdv.so	Confirmed: syscall stub for 0x0006003f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a78	open	func	libmmmdv.so	Confirmed: syscall stub for 0x00060000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a80	api_install	func	libmmmdv.so	Confirmed: syscall stub for 0x00010028 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a8c	api_uninstall	func	libmmmdv.so	Confirmed: syscall stub for 0x00010029 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17a98	printf	func	libmmmdv.so	Confirmed: syscall stub for 0x00010032 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17aa4	dlopen	func	libmmmdv.so	Confirmed: syscall stub for 0x0001006c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17ab0	dlclose	func	libmmmdv.so	Confirmed: syscall stub for 0x0001006d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17abc	dlsym	func	libmmmdv.so	Confirmed: syscall stub for 0x0001006e (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17ac8	dlerror	func	libmmmdv.so	Confirmed: syscall stub for 0x0001006f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17ad4	do_gettimeofday	func	libmmmdv.so	Confirmed: syscall stub for 0x00010070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17ae0	get_ic_type	func	libmmmdv.so	Confirmed: syscall stub for 0x00010079 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17aec	enable_module_clk	func	libmmmdv.so	Confirmed: syscall stub for 0x001a0004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17af8	disable_module_clk	func	libmmmdv.so	Confirmed: syscall stub for 0x001a0005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec17b04	__do_global_dtors	func	libmmmdv.so	Likely: called from .fini
+0x4ec17b6c	__do_global_ctors	func	libmmmdv.so	Likely: called from .init
+0x4ec17fc8	ve_close	func	libmmmcr.so	Likely: ve_engine.c; "video_encoder_close!", "dispose ve!"
+0x4ec1821c	ve_open	func	libmmmcr.so	Likely: ve_engine.c; long init sequence; called from mmm_cam_open
+0x4ec1880c	vrec_check_format	func	libmmmcr.so	Likely: vrec_engine.c; "fmt %s,%s", "No audio and video data requested!"
+0x4ec189ec	vrec_audio_open	func	libmmmcr.so	Likely: vrec_engine.c; sets priority and calls audio_encoder_open
+0x4ec18e80	vrec_snapshot	func	libmmmcr.so	Likely: vrec_engine.c; "ERROR: not enough space to snapshot!", loads the ie_jpg plugin, "image encodeing status err!"
+0x4ec199e4	vrec_start_engines	func	libmmmcr.so	Likely: vrec_engine.c; starts audio encoder, muxer and video encoder ("audio wav")
+0x4ec19d60	vrec_pause	func	libmmmcr.so	Likely: sends pause to audio encoder and ve (worker command 0x04D4100B)
+0x4ec19e98	vrec_resume	func	libmmmcr.so	Likely: sends resume to audio encoder and ve (worker command 0x04D4100C)
+0x4ec1a03c	vrec_stop_engines	func	libmmmcr.so	Likely: "======ae cmd stop===", "======ve cmd stop start===", "======mux cmd stoped==="
+0x4ec1a134	vrec_record_start	func	libmmmcr.so	Likely: "not enough space freed"; looks up kernel symbol rb_dma_irq_wait_enable
+0x4ec1a650	vrec_get_disk_info	func	libmmmcr.so	Likely: handler of 0x04D42003 (camera_get_disk_info); free-space arithmetic
+0x4ec1ac34	vrec_record_loop	func	libmmmcr.so	Likely: "====now recorded size is going to maxfile size!=====", "all file is locked!", "need to stop now!"
+0x4ec1b978	vrec_thread	func	libmmmcr.so	Likely: thread created by mmm_cam_open; switch on 0x04D41000/1001/1009-100C/1015/2000/2001 plus internal codes 1-6
+0x4ec1cd74	mmm_cam_close	func	libmmmcr.so	Confirmed: MOD 0x08 API table 0x4ec3f338 slot 2; camera.app stub mmm_cam_close = syscall 0x00080002
+0x4ec1d204	mmm_cam_cmd	func	libmmmcr.so	Confirmed: MOD 0x08 API table slot 1; camera.app stub mmm_cam_cmd = 0x00080001; 0x04D4xxxx command switch
+0x4ec1fdc4	mmm_cam_open	func	libmmmcr.so	Confirmed: MOD 0x08 API table slot 0; camera.app stub mmm_cam_open = 0x00080000; opens /dev/misc, ve_open, muxer, fifos
+0x4ec20980	face_det_open	func	libmmmcr.so	Likely: face library: allocates, loads the "shyp_n.xml" classifier
+0x4ec20c08	face_det_close	func	libmmmcr.so	Likely: face library: frees what face_det_open allocated
+0x4ec20d60	face_det_process	func	libmmmcr.so	Likely: face library: "eye mask!%d"; runs detection and mask overlay
+0x4ec21f8c	face_mem_alloc	func	libmmmcr.so	Likely: face library: sys_mem_allocate wrapper
+0x4ec21fe8	face_mem_free	func	libmmmcr.so	Likely: face library: sys_mem_free wrapper
+0x4ec22420	face_eye_locate	func	libmmmcr.so	Likely: face library: "ine %d,eyel %d,eyer %d,dw %d,dh %d"
+0x4ec277d0	face_load_classifier	func	libmmmcr.so	Likely: face library: allocates work buffers and copies the built-in classifier table (76-byte records from .data 0x4ec52bd4); the name "shyp_n.xml" is passed but no file is opened
+0x4ec299e8	face_copy_classifier	func	libmmmcr.so	Likely: face library: memcpy loop of 76-byte records from .data 0x4ec52bd4
+0x4ec33500	face_feature_dispatch	func	libmmmcr.so	Likely: face library: switch over ~35 feature kernels, "undefined type!"
+0x4ec34240	ve_hw_wait	func	libmmmcr.so	Likely: "ve wait err!"
+0x4ec34d38	ve_hw_open	func	libmmmcr.so	Likely: "dev_mapper_open fail", "DEV VE motione detect enable", "dev_mapper_getAddr fail"
+0x4ec35008	ve_hw_close	func	libmmmcr.so	Likely: "ex ve close b4 %x", "ex ve close"
+0x4ec35130	ve_hw_set_quant	func	libmmmcr.so	Likely: "not support tq cfg23!,%d"
+0x4ec35230	ve_hw_ctrl	func	libmmmcr.so	Likely: "--------ve ctrl %x", "lager resolution,not support!", "Too lager slice size"
+0x4ec35448	ve_hw_encode_setup	func	libmmmcr.so	Likely: "ve set now"
+0x4ec358e0	ve_hw_encode	func	libmmmcr.so	Likely: "pEnc is NULL"
+0x4ec35aa8	ve_hw_open_mha	func	libmmmcr.so	Likely: "open mha handle error!"
+0x4ec36518	storageio_tell	func	libmmmcr.so	Likely: storageio.c method; calls the libc_fs position call 0x00060048
+0x4ec3677c	storageio_read	func	libmmmcr.so	Likely: storageio.c method; fread plus optional decryptBuf
+0x4ec36a80	storageio_write	func	libmmmcr.so	Likely: "%s: write fail, size = %d, count = %d" (storageio.c)
+0x4ec36bd8	storageio_seek	func	libmmmcr.so	Likely: "%s: seek fail, whence = %d, offset = 0x%x%08x" (storageio.c)
+0x4ec370d0	storageio_decrypt_init	func	libmmmcr.so	Likely: dlopen("decrypt.so"), dlsym("decryptBuf"); installs the read/write/seek/tell methods
+0x4ec371f0	storageio_fclose	func	libmmmcr.so	Likely: fwrite flush + fclose
+0x4ec37288	storageio_get_length	func	libmmmcr.so	Likely: seek to end / tell via libc_fs 0x00060047/0x00060048
+0x4ec373c0	storageio_open	func	libmmmcr.so	Likely: " open %s, flag: %d", "%s: file %s open read err", "%s: file empty"
+0x4ec375b8	storageio_close	func	libmmmcr.so	Likely: fclose, alc_free, dlclose(decrypt.so)
+0x4ec37658	storageio_get_free_space	func	libmmmcr.so	Likely: "%s: statfs error"
+0x4ec37710	storageio_flash_open	func	libmmmcr.so	Likely: opens /dev/flashu ("%s: open flash device error")
+0x4ec37788	storageio_open_file	func	libmmmcr.so	Likely: storageio_open then storageio_get_length
+0x4ec377f0	stream_disk_read	func	libmmmcr.so	Likely: "%s: disk_read err" (stream_input_io.c)
+0x4ec37890	stream_disk_write	func	libmmmcr.so	Likely: "%s: disk_write err" (stream_input_io.c)
+0x4ec378f0	stream_disk_seek	func	libmmmcr.so	Likely: "%s: disk_seek err" (stream_input_io.c)
+0x4ec37a30	disk_manager_close	func	libmmmcr.so	Likely: stream_input_io.c; storageio_close + alc_free
+0x4ec37a68	disk_manager_open	func	libmmmcr.so	Likely: "%s: disk manager open error" (stream_input_io.c); installs disk_read/write/seek
+0x4ec37b70	audio_encoder_thread	func	libmmmcr.so	Likely: audio_encoder.c; mmm_ai_data reads, "libmmmmr write failed "
+0x4ec38060	audio_encoder_cmd	func	libmmmcr.so	Likely: audio_encoder.c; "AE_CMD_INIT in", "AE_CMD_START in", "AE_CMD_STOP in", "AE_CMD_PAUSE in", "AE_CMD_RESUME in", "AE_CMD_RESET in", "AE_SET_DIGTAL_MONITOR in"
+0x4ec38848	audio_encoder_close	func	libmmmcr.so	Likely: audio_encoder.c; pthread_join, mmm_ai_close, mmm_ao_close, dlclose
+0x4ec389e8	audio_encoder_open	func	libmmmcr.so	Likely: audio_encoder.c; mmm_ai_open, mmm_ao_open, creates audio_encoder_thread
+0x4ec38c30	mmm_ai_open	func	libmmmcr.so	Confirmed: syscall stub for 0x00150000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c38	mmm_ai_cmd	func	libmmmcr.so	Confirmed: syscall stub for 0x00150001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c44	mmm_ai_data	func	libmmmcr.so	Likely: syscall stub for 0x00150002; slot between mmm_ai_cmd (1) and mmm_ai_close (3) in camera.app stubs; caller logs "mmm_ai_data error"
+0x4ec38c50	mmm_ai_close	func	libmmmcr.so	Confirmed: syscall stub for 0x00150003 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c5c	mmm_ao_open	func	libmmmcr.so	Confirmed: syscall stub for 0x00150004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c68	mmm_ao_cmd	func	libmmmcr.so	Confirmed: syscall stub for 0x00150005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c74	mmm_ao_data	func	libmmmcr.so	Confirmed: syscall stub for 0x00150006 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c80	mmm_ao_close	func	libmmmcr.so	Confirmed: syscall stub for 0x00150007 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec38c8c	alc_dummy_0c	func	libmmmcr.so	Likely: syscall stub for 0x0016000c into libalc.so (MOD 0x16); slot 12: returns 0
+0x4ec38c98	alc_memcpy	func	libmmmcr.so	Likely: syscall stub for 0x0016000d into libalc.so (MOD 0x16); slot 13: prefetching memcpy
+0x4ec38ca4	alc_memset	func	libmmmcr.so	Likely: syscall stub for 0x0016000e into libalc.so (MOD 0x16); slot 14: memset
+0x4ec38cb0	alc_msleep	func	libmmmcr.so	Likely: syscall stub for 0x00160010 into libalc.so (MOD 0x16); slot 16: milliseconds to nanosleep
+0x4ec38cbc	alc_printf	func	libmmmcr.so	Likely: syscall stub for 0x00160011 into libalc.so (MOD 0x16); slot 17: vsnprintf into a 1 KB buffer then printf
+0x4ec38cc8	alc_free	func	libmmmcr.so	Likely: syscall stub for 0x00160001 into libalc.so (MOD 0x16); slot 1: sys_mem_free, else free
+0x4ec38cd4	alc_phys_malloc_t18	func	libmmmcr.so	Likely: syscall stub for 0x00160002 into libalc.so (MOD 0x16); slot 2: sys_mem_allocate(type 18) and physical address via syscall 0x00010074
+0x4ec38ce0	alc_phys_free_t18	func	libmmmcr.so	Likely: syscall stub for 0x00160003 into libalc.so (MOD 0x16); slot 3: sys_mem_free
+0x4ec38cec	alc_phys_malloc_t10	func	libmmmcr.so	Likely: syscall stub for 0x00160004 into libalc.so (MOD 0x16); slot 4: sys_mem_allocate(type 10) and physical address
+0x4ec38cf8	alc_phys_free_t10	func	libmmmcr.so	Likely: syscall stub for 0x00160005 into libalc.so (MOD 0x16); slot 5: sys_mem_free
+0x4ec38d04	alc_phys_malloc_t6	func	libmmmcr.so	Likely: syscall stub for 0x00160006 into libalc.so (MOD 0x16); slot 6: sys_mem_allocate(type 6), address masked to 0x0fffffff
+0x4ec38d10	alc_phys_free_t6	func	libmmmcr.so	Likely: syscall stub for 0x00160007 into libalc.so (MOD 0x16); slot 7: sys_mem_free
+0x4ec38d1c	alc_malloc	func	libmmmcr.so	Likely: syscall stub for 0x00160000 into libalc.so (MOD 0x16); libalc.so table 0x4e002018 slot 0: malloc rounded to 4 bytes, falls back to sys_mem_allocate
+0x4ec38d24	alc_dummy_09	func	libmmmcr.so	Likely: syscall stub for 0x00160009 into libalc.so (MOD 0x16); slot 9: returns 0
+0x4ec38d30	alc_dummy_0a	func	libmmmcr.so	Likely: syscall stub for 0x0016000a into libalc.so (MOD 0x16); slot 10: returns 0 (64-bit)
+0x4ec38d50	dev_addr_map	func	libmmmcr.so	Likely: "==== DEV_ADDR : map address 0x%x failed!"
+0x4ec38fd0	dev_hantro_open	func	libmmmcr.so	Likely: opens /dev/hantro ("open hantro dev error")
+0x4ec39078	dev_hantro_close	func	libmmmcr.so	Likely: ioctl + close
+0x4ec390f0	dev_reset	func	libmmmcr.so	Likely: "== DEV_ADDR : reset hantro", "no such dev to reset"
+0x4ec39198	dev_clk_enable	func	libmmmcr.so	Likely: "enable VE", "enable AE", SRAMI_CTL config; the error "pls use dev_clk_enable(xx) first" names it
+0x4ec393a8	dev_clk_disable	func	libmmmcr.so	Likely: "disable VE", "disable AE", disable_module_clk
+0x4ec395e0	dev_mapper_open	func	libmmmcr.so	Confirmed: "== dev mapper is already open"; caller prints "dev_mapper_open fail"
+0x4ec396b8	dev_mapper_close	func	libmmmcr.so	Likely: "== dev mapper is already closed"
+0x4ec39700	dev_mapper_getAddr	func	libmmmcr.so	Confirmed: "pls use dev_clk_enable(xx) first"; caller prints "dev_mapper_getAddr fail"
+0x4ec39800	snprintf	func	libmmmcr.so	Likely: varargs wrapper of vsnprintf (buf, size, fmt, ...)
+0x4ec39824	vsnprintf	func	libmmmcr.so	Likely: bounds the buffer then calls the formatter
+0x4ec39b80	vsnprintf_core	func	libmmmcr.so	Likely: printf formatter: digit tables "0123456789abcdef..." and "<NULL>"
+0x4ec3a2c0	strcat	func	libmmmcr.so	Confirmed: byte loop: find NUL in dst, append src
+0x4ec3a30c	strcmp	func	libmmmcr.so	Confirmed: byte compare loop
+0x4ec3a338	strcpy	func	libmmmcr.so	Confirmed: byte copy loop to NUL
+0x4ec3a364	strlen	func	libmmmcr.so	Confirmed: counts bytes to NUL
+0x4ec3a384	strncat	func	libmmmcr.so	Confirmed: bounded append, NUL-terminates
+0x4ec3a3e4	strncpy	func	libmmmcr.so	Confirmed: bounded copy, pads with NUL
+0x4ec3a438	abs	func	libmmmcr.so	Confirmed: negu / movz
+0x4ec3a460	memcpy	func	libmmmcr.so	Confirmed: prefetching word/byte copy
+0x4ec3a660	memset	func	libmmmcr.so	Confirmed: byte replicated with ins, word stores
+0x4ec3a780	__divdi3	func	libmmmcr.so	Likely: libgcc-style signed 64-bit division (used by storageio_seek)
+0x4ec3ae1c	sem_init	func	libmmmcr.so	Confirmed: syscall stub for 0x000700a3 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae28	sem_destroy	func	libmmmcr.so	Confirmed: syscall stub for 0x000700a4 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae34	sem_wait	func	libmmmcr.so	Confirmed: syscall stub for 0x000700a6 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae40	sem_post	func	libmmmcr.so	Confirmed: syscall stub for 0x000700a9 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae4c	pthread_cond_init	func	libmmmcr.so	Confirmed: syscall stub for 0x00070040 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae58	pthread_cond_destroy	func	libmmmcr.so	Confirmed: syscall stub for 0x00070041 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae64	pthread_cond_wait	func	libmmmcr.so	Confirmed: syscall stub for 0x00070042 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae70	pthread_cond_signal	func	libmmmcr.so	Confirmed: syscall stub for 0x00070044 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae7c	pthread_mutex_init	func	libmmmcr.so	Confirmed: syscall stub for 0x00070050 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae88	pthread_mutex_destroy	func	libmmmcr.so	Confirmed: syscall stub for 0x00070051 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3ae94	pthread_mutex_lock	func	libmmmcr.so	Confirmed: syscall stub for 0x00070052 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aea0	pthread_mutex_unlock	func	libmmmcr.so	Confirmed: syscall stub for 0x00070054 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aeac	pthread_getschedparam	func	libmmmcr.so	Confirmed: syscall stub for 0x0007005d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aeb8	pthread_setschedprio	func	libmmmcr.so	Confirmed: syscall stub for 0x0007005f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aec4	pthread_create	func	libmmmcr.so	Confirmed: syscall stub for 0x00070060 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aed0	pthread_exit	func	libmmmcr.so	Confirmed: syscall stub for 0x00070061 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aedc	libc_sys_api_63	func	libmmmcr.so	Confirmed: syscall stub for 0x00070063 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aee8	pthread_join	func	libmmmcr.so	Confirmed: syscall stub for 0x00070064 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aef4	pthread_attr_init	func	libmmmcr.so	Confirmed: syscall stub for 0x00070070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af00	pthread_attr_destroy	func	libmmmcr.so	Confirmed: syscall stub for 0x00070071 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af0c	pthread_attr_setinheritsched	func	libmmmcr.so	Confirmed: syscall stub for 0x00070072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af18	pthread_attr_setdetachstate	func	libmmmcr.so	Confirmed: syscall stub for 0x00070074 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af24	pthread_attr_setscope	func	libmmmcr.so	Confirmed: syscall stub for 0x00070078 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af30	pthread_attr_setschedpolicy	func	libmmmcr.so	Confirmed: syscall stub for 0x0007007a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af3c	pthread_attr_setschedparam	func	libmmmcr.so	Confirmed: syscall stub for 0x0007007c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af48	pthread_attr_getschedparam	func	libmmmcr.so	Confirmed: syscall stub for 0x0007007d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af54	nanosleep	func	libmmmcr.so	Confirmed: syscall stub for 0x00070087 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af60	libc_sys_api_90	func	libmmmcr.so	Confirmed: syscall stub for 0x00070090 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af6c	libc_sys_api_91	func	libmmmcr.so	Confirmed: syscall stub for 0x00070091 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af78	close	func	libmmmcr.so	Confirmed: syscall stub for 0x00060001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af84	stat	func	libmmmcr.so	Confirmed: syscall stub for 0x00060012 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af90	fopen	func	libmmmcr.so	Confirmed: syscall stub for 0x00060014 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3af9c	fclose	func	libmmmcr.so	Confirmed: syscall stub for 0x00060015 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afa8	fread	func	libmmmcr.so	Confirmed: syscall stub for 0x00060019 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afb4	fwrite	func	libmmmcr.so	Confirmed: syscall stub for 0x0006001a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afc0	fileno	func	libmmmcr.so	Confirmed: syscall stub for 0x0006001f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afcc	fseek	func	libmmmcr.so	Confirmed: syscall stub for 0x00060020 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afd8	ftell	func	libmmmcr.so	Confirmed: syscall stub for 0x00060022 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3afe4	setbuf	func	libmmmcr.so	Confirmed: syscall stub for 0x00060024 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3aff0	opendir	func	libmmmcr.so	Confirmed: syscall stub for 0x0006002a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3affc	closedir	func	libmmmcr.so	Confirmed: syscall stub for 0x00060030 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b008	statfs	func	libmmmcr.so	Confirmed: syscall stub for 0x00060033 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b014	fcntl	func	libmmmcr.so	Confirmed: syscall stub for 0x00060005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b020	ioctl	func	libmmmcr.so	Confirmed: syscall stub for 0x0006003f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b044	remove	func	libmmmcr.so	Confirmed: syscall stub for 0x00060007 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b050	open	func	libmmmcr.so	Confirmed: syscall stub for 0x00060000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b058	api_install	func	libmmmcr.so	Confirmed: syscall stub for 0x00010028 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b064	api_uninstall	func	libmmmcr.so	Confirmed: syscall stub for 0x00010029 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b070	printf	func	libmmmcr.so	Confirmed: syscall stub for 0x00010032 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b07c	malloc	func	libmmmcr.so	Confirmed: syscall stub for 0x0001003a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b088	free	func	libmmmcr.so	Confirmed: syscall stub for 0x0001003b (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b094	os_mem_query	func	libmmmcr.so	Confirmed: syscall stub for 0x0001003f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0a0	dlopen	func	libmmmcr.so	Confirmed: syscall stub for 0x0001006c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0ac	dlclose	func	libmmmcr.so	Confirmed: syscall stub for 0x0001006d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0b8	dlsym	func	libmmmcr.so	Confirmed: syscall stub for 0x0001006e (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0c4	dlerror	func	libmmmcr.so	Confirmed: syscall stub for 0x0001006f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0d0	do_gettimeofday	func	libmmmcr.so	Confirmed: syscall stub for 0x00010070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0dc	sys_mem_allocate	func	libmmmcr.so	Confirmed: syscall stub for 0x00010072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0e8	sys_mem_free	func	libmmmcr.so	Confirmed: syscall stub for 0x00010073 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b0f4	get_ic_type	func	libmmmcr.so	Confirmed: syscall stub for 0x00010079 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b100	kernel_sym	func	libmmmcr.so	Confirmed: syscall stub for 0x0002003e (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b10c	enable_module_clk	func	libmmmcr.so	Confirmed: syscall stub for 0x001a0004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b118	disable_module_clk	func	libmmmcr.so	Confirmed: syscall stub for 0x001a0005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4ec3b124	__do_global_dtors	func	libmmmcr.so	Likely: called from .fini; walks .dtors
+0x4ec3b18c	__do_global_ctors	func	libmmmcr.so	Likely: called from .init; walks .ctors
 0x4f000020	id_input_read	func	libmmmid.so	Likely: com_api.c input layer; copies from the memory buffer or calls fread on the file
 0x4f0000e8	id_input_seek	func	libmmmid.so	Confirmed: com_api.c; SEEK_SET/CUR/END over memory buffer, file or embedded album picture; prints "seek err"
 0x4f000230	id_input_tell	func	libmmmid.so	Likely: returns the buffer position, or ftell minus the album-picture offset
@@ -117,6 +583,159 @@ address	name	kind	module	source
 0x4f009594	mmm_id_cmd_table	data	libmmmid.so	Confirmed: 13-entry jump table for commands 0x91-0x9D
 0x4f00a018	mmm_id_api_table	data	libmmmid.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x18
 0x4f00a024	id_type_names	data	libmmmid.so	Confirmed: 6 pointers to "jpg", "bmp", "gif", "tif", "png", "ipp"
+0x4f400020	m_malloc	func	libmmmdc.so	Likely: "mem con type error!"; picks alc_malloc or a libalc physical-memory allocator by type (same role as libmmmcr m_malloc)
+0x4f400144	m_free	func	libmmmdc.so	Likely: frees through the matching libalc call; pairs with m_malloc
+0x4f400e04	video_capture_cmd	func	libmmmdc.so	Likely: ave_capture.c; "diplay on!", "diplay off!", "cmd is not support!"
+0x4f401abc	video_capture_close	func	libmmmdc.so	Likely: ave_capture.c; joins the thread, frees buffers
+0x4f401cc8	video_capture_open	func	libmmmdc.so	Likely: ave_capture.c; "preview res is %x", "open video capture fail"
+0x4f40207c	storage_open	func	libmmmdc.so	Likely: same code as libmmmcr.so storage_open at 0x4ec04438 (instruction sequence identical apart from addresses)
+0x4f4020cc	storage_close	func	libmmmdc.so	Likely: same code as libmmmcr.so storage_close at 0x4ec04488 (instruction sequence identical apart from addresses)
+0x4f402168	flash_dev_open	func	libmmmdc.so	Likely: same code as libmmmcr.so flash_dev_open at 0x4ec04524 (instruction sequence identical apart from addresses)
+0x4f402198	get_free_space	func	libmmmdc.so	Likely: same code as libmmmcr.so get_free_space at 0x4ec04554 (instruction sequence identical apart from addresses)
+0x4f402224	file_exists	func	libmmmdc.so	Likely: same code as libmmmcr.so file_exists at 0x4ec045e0 (instruction sequence identical apart from addresses)
+0x4f4022c0	dir_exists	func	libmmmdc.so	Likely: same code as libmmmcr.so dir_exists at 0x4ec0467c (instruction sequence identical apart from addresses)
+0x4f402364	str_tolower	func	libmmmdc.so	Likely: same code as libmmmcr.so str_tolower at 0x4ec04720 (instruction sequence identical apart from addresses)
+0x4f4023f4	plugin_load_lib	func	libmmmdc.so	Likely: same code as libmmmcr.so plugin_load_lib at 0x4ec047b0 (instruction sequence identical apart from addresses)
+0x4f402568	mmm_gettimeofday	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_gettimeofday at 0x4ec04b90 (instruction sequence identical apart from addresses)
+0x4f4025a8	mmm_thread_create	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_thread_create at 0x4ec04bd0 (instruction sequence identical apart from addresses)
+0x4f402714	mmm_thread_set_prio	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_thread_set_prio at 0x4ec04d3c (instruction sequence identical apart from addresses)
+0x4f40277c	mmm_task_exit	func	libmmmdc.so	Likely: pthread_exit wrapper; same place in ave_sys.c as libmmmcr mmm_task_exit
+0x4f4027b4	mmm_task_dispose	func	libmmmdc.so	Likely: pthread_join ("Error: task dispose error: %d!")
+0x4f402830	mmm_msleep	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_msleep at 0x4ec04e78 (instruction sequence identical apart from addresses)
+0x4f4028e0	mmm_cond_init	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_cond_init at 0x4ec04f28 (instruction sequence identical apart from addresses)
+0x4f402960	mmm_cond_wait	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_cond_wait at 0x4ec04fa8 (instruction sequence identical apart from addresses)
+0x4f4029e4	mmm_cond_signal	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_cond_signal at 0x4ec0502c (instruction sequence identical apart from addresses)
+0x4f402a60	mmm_cond_delete	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_cond_delete at 0x4ec050a8 (instruction sequence identical apart from addresses)
+0x4f402adc	mmm_sem_init	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_sem_init at 0x4ec05124 (instruction sequence identical apart from addresses)
+0x4f402b64	mmm_sem_wait	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_sem_wait at 0x4ec051ac (instruction sequence identical apart from addresses)
+0x4f402be0	mmm_sem_post	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_sem_post at 0x4ec05228 (instruction sequence identical apart from addresses)
+0x4f402c5c	mmm_sem_delete	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_sem_delete at 0x4ec052a4 (instruction sequence identical apart from addresses)
+0x4f402cd8	mmm_lib_suffix	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_lib_suffix at 0x4ec05320 (instruction sequence identical apart from addresses)
+0x4f402d00	mmm_dlopen	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_dlopen at 0x4ec05348 (instruction sequence identical apart from addresses)
+0x4f402d80	mmm_dlsym	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_dlsym at 0x4ec053c8 (instruction sequence identical apart from addresses)
+0x4f402e04	mmm_dlclose	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_dlclose at 0x4ec0544c (instruction sequence identical apart from addresses)
+0x4f402e64	mmm_get_time	func	libmmmdc.so	Likely: ave_sys.c; first of four gettimeofday helpers, same order as libmmmcr
+0x4f402ed8	mmm_timer_start	func	libmmmdc.so	Likely: ave_sys.c; gettimeofday into a saved struct
+0x4f402f4c	mmm_timer_elapsed_ms	func	libmmmdc.so	Likely: ave_sys.c; elapsed milliseconds
+0x4f40309c	mmm_timer_elapsed_ms2	func	libmmmdc.so	Likely: ave_sys.c; second elapsed-ms copy
+0x4f403214	mmm_mutex_init	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_mutex_init at 0x4ec0585c (instruction sequence identical apart from addresses)
+0x4f403294	mmm_mutex_lock	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_mutex_lock at 0x4ec058dc (instruction sequence identical apart from addresses)
+0x4f403310	mmm_mutex_unlock	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_mutex_unlock at 0x4ec05958 (instruction sequence identical apart from addresses)
+0x4f40338c	mmm_mutex_delete	func	libmmmdc.so	Likely: same code as libmmmcr.so mmm_mutex_delete at 0x4ec059d4 (instruction sequence identical apart from addresses)
+0x4f403408	vi_res_to_size	func	libmmmdc.so	Likely: same code as libmmmcr.so vi_res_to_size at 0x4ec05a50 (instruction sequence identical apart from addresses)
+0x4f403ef8	vi_res_to_bitmap	func	libmmmdc.so	Likely: same code as libmmmcr.so vi_res_to_bitmap at 0x4ec06540 (instruction sequence identical apart from addresses)
+0x4f404880	vi_copy_frame	func	libmmmdc.so	Likely: same code as libmmmcr.so vi_copy_frame at 0x4ec06ec8 (instruction sequence identical apart from addresses)
+0x4f404db4	vi_cmd	func	libmmmdc.so	Likely: ave_vi.c sensor ioctls ("============ap  res:%x", "final is res:%x,%x")
+0x4f405698	vi_get_frame	func	libmmmdc.so	Likely: SENSOR_IOGET_CYCLE_FRAME ioctl ("sensor time out !!!!")
+0x4f405c58	vi_close	func	libmmmdc.so	Likely: close(fd) + m_free
+0x4f405d14	vi_open	func	libmmmdc.so	Likely: opens /dev/video_in ("m_malloc vi_dev_t error!")
+0x4f406008	vo_update	func	libmmmdc.so	Likely: ave_vo.c framebuffer ioctls ("stop updata video!")
+0x4f40631c	vo_close	func	libmmmdc.so	Likely: close + m_free
+0x4f4063a0	vo_open	func	libmmmdc.so	Likely: same code as libmmmcr.so vo_open at 0x4ec09318 (instruction sequence identical apart from addresses)
+0x4f406978	vo_zoom_init	func	libmmmdc.so	Likely: "fail malloc zoom buf"
+0x4f4083cc	dc_entry_init	func	libmmmdc.so	Likely: same code as libmmmcr.so dv_entry_init at 0x4ec09408 (instruction sequence identical apart from addresses)
+0x4f408474	dc_entry_exit	func	libmmmdc.so	Likely: same code as libmmmcr.so dv_entry_exit at 0x4ec094b0 (instruction sequence identical apart from addresses)
+0x4f4084f8	exif_time_string	func	libmmmdc.so	Likely: same code as libmmmcr.so exif_time_string at 0x4ec0f4ac (instruction sequence identical apart from addresses)
+0x4f4089fc	exif_info_init	func	libmmmdc.so	Likely: image_encoder.c; builds EXIF make/model ("Actions", "213x")
+0x4f408fe0	exif_info_free	func	libmmmdc.so	Likely: same code as libmmmcr.so exif_info_free at 0x4ec0ff94 (instruction sequence identical apart from addresses)
+0x4f409690	ie_plugin_open	func	libmmmdc.so	Likely: loads the image-encoder plugin (ie_jpg.so) and dlsyms "get_plugin_info"
+0x4f40988c	dc_print_use_time	func	libmmmdc.so	Likely: "use time:%d   (elaspe:%d)"
+0x4f4098e4	dc_snapshot_thread	func	libmmmdc.so	Likely: image_encoder.c; "ERROR : You have not set file path/name!", "photo data on", "encodeing err!"
+0x4f409dd8	mmm_dc_cmd	func	libmmmdc.so	Likely: MOD 0x08 API table 0x4f40f218 slot 1; 0x04D4xxxx command switch. No app stub names it; name follows the mmm_<engine>_cmd pattern of the other engines
+0x4f40b028	mmm_dc_close	func	libmmmdc.so	Likely: API table slot 2; joins threads, closes /dev/misc, frees
+0x4f40b314	mmm_dc_open	func	libmmmdc.so	Likely: API table slot 0; "ERROR : open image taker error!", "ERROR : sensor open error!", "ERROR : open framebuffer error!"
+0x4f40b758	storageio_tell	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_tell at 0x4ec36518 (instruction sequence identical apart from addresses)
+0x4f40b9bc	storageio_read	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_read at 0x4ec3677c (instruction sequence identical apart from addresses)
+0x4f40bcc0	storageio_write	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_write at 0x4ec36a80 (instruction sequence identical apart from addresses)
+0x4f40be18	storageio_seek	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_seek at 0x4ec36bd8 (instruction sequence identical apart from addresses)
+0x4f40c310	storageio_decrypt_init	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_decrypt_init at 0x4ec370d0 (instruction sequence identical apart from addresses)
+0x4f40c430	storageio_fclose	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_fclose at 0x4ec371f0 (instruction sequence identical apart from addresses)
+0x4f40c4c8	storageio_get_length	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_get_length at 0x4ec37288 (instruction sequence identical apart from addresses)
+0x4f40c600	storageio_open	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_open at 0x4ec373c0 (instruction sequence identical apart from addresses)
+0x4f40c7f8	storageio_close	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_close at 0x4ec375b8 (instruction sequence identical apart from addresses)
+0x4f40c898	storageio_get_free_space	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_get_free_space at 0x4ec37658 (instruction sequence identical apart from addresses)
+0x4f40c950	storageio_flash_open	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_flash_open at 0x4ec37710 (instruction sequence identical apart from addresses)
+0x4f40c9c8	storageio_open_file	func	libmmmdc.so	Likely: same code as libmmmcr.so storageio_open_file at 0x4ec37788 (instruction sequence identical apart from addresses)
+0x4f40ca30	stream_disk_read	func	libmmmdc.so	Likely: same code as libmmmcr.so stream_disk_read at 0x4ec377f0 (instruction sequence identical apart from addresses)
+0x4f40cad0	stream_disk_write	func	libmmmdc.so	Likely: same code as libmmmcr.so stream_disk_write at 0x4ec37890 (instruction sequence identical apart from addresses)
+0x4f40cb30	stream_disk_seek	func	libmmmdc.so	Likely: same code as libmmmcr.so stream_disk_seek at 0x4ec378f0 (instruction sequence identical apart from addresses)
+0x4f40cc70	disk_manager_close	func	libmmmdc.so	Likely: same code as libmmmcr.so disk_manager_close at 0x4ec37a30 (instruction sequence identical apart from addresses)
+0x4f40cca8	disk_manager_open	func	libmmmdc.so	Likely: same code as libmmmcr.so disk_manager_open at 0x4ec37a68 (instruction sequence identical apart from addresses)
+0x4f40cdb0	alc_dummy_0c	func	libmmmdc.so	Likely: syscall stub for 0x0016000c into libalc.so (MOD 0x16); slot 12: returns 0
+0x4f40cdbc	alc_memcpy	func	libmmmdc.so	Likely: syscall stub for 0x0016000d into libalc.so (MOD 0x16); slot 13: prefetching memcpy
+0x4f40cdc8	alc_memset	func	libmmmdc.so	Likely: syscall stub for 0x0016000e into libalc.so (MOD 0x16); slot 14: memset
+0x4f40cdd4	alc_printf	func	libmmmdc.so	Likely: syscall stub for 0x00160011 into libalc.so (MOD 0x16); slot 17: vsnprintf into a 1 KB buffer then printf
+0x4f40cde0	alc_free	func	libmmmdc.so	Likely: syscall stub for 0x00160001 into libalc.so (MOD 0x16); slot 1: sys_mem_free, else free
+0x4f40cdec	alc_phys_malloc_t18	func	libmmmdc.so	Likely: syscall stub for 0x00160002 into libalc.so (MOD 0x16); slot 2: sys_mem_allocate(type 18) and physical address via syscall 0x00010074
+0x4f40cdf8	alc_phys_free_t18	func	libmmmdc.so	Likely: syscall stub for 0x00160003 into libalc.so (MOD 0x16); slot 3: sys_mem_free
+0x4f40ce04	alc_phys_malloc_t10	func	libmmmdc.so	Likely: syscall stub for 0x00160004 into libalc.so (MOD 0x16); slot 4: sys_mem_allocate(type 10) and physical address
+0x4f40ce10	alc_phys_free_t10	func	libmmmdc.so	Likely: syscall stub for 0x00160005 into libalc.so (MOD 0x16); slot 5: sys_mem_free
+0x4f40ce1c	alc_phys_malloc_t6	func	libmmmdc.so	Likely: syscall stub for 0x00160006 into libalc.so (MOD 0x16); slot 6: sys_mem_allocate(type 6), address masked to 0x0fffffff
+0x4f40ce28	alc_phys_free_t6	func	libmmmdc.so	Likely: syscall stub for 0x00160007 into libalc.so (MOD 0x16); slot 7: sys_mem_free
+0x4f40ce34	alc_malloc	func	libmmmdc.so	Likely: syscall stub for 0x00160000 into libalc.so (MOD 0x16); libalc.so table 0x4e002018 slot 0: malloc rounded to 4 bytes, falls back to sys_mem_allocate
+0x4f40ce3c	alc_dummy_09	func	libmmmdc.so	Likely: syscall stub for 0x00160009 into libalc.so (MOD 0x16); slot 9: returns 0
+0x4f40ce48	alc_dummy_0a	func	libmmmdc.so	Likely: syscall stub for 0x0016000a into libalc.so (MOD 0x16); slot 10: returns 0 (64-bit)
+0x4f40ce54	strcat	func	libmmmdc.so	Confirmed: same code as libmmmcr.so strcat at 0x4ec3a2c0 (instruction sequence identical apart from addresses)
+0x4f40cea0	strcmp	func	libmmmdc.so	Confirmed: same code as libmmmcr.so strcmp at 0x4ec3a30c (instruction sequence identical apart from addresses)
+0x4f40cecc	strcpy	func	libmmmdc.so	Confirmed: same code as libmmmcr.so strcpy at 0x4ec3a338 (instruction sequence identical apart from addresses)
+0x4f40cef8	strlen	func	libmmmdc.so	Confirmed: same code as libmmmcr.so strlen at 0x4ec3a364 (instruction sequence identical apart from addresses)
+0x4f40cf18	strncat	func	libmmmdc.so	Confirmed: same code as libmmmcr.so strncat at 0x4ec3a384 (instruction sequence identical apart from addresses)
+0x4f40cfe0	memcpy	func	libmmmdc.so	Confirmed: same code as libmmmcr.so memcpy at 0x4ec3a460 (instruction sequence identical apart from addresses)
+0x4f40d1e0	memset	func	libmmmdc.so	Confirmed: same code as libmmmcr.so memset at 0x4ec3a660 (instruction sequence identical apart from addresses)
+0x4f40d300	__divdi3	func	libmmmdc.so	Likely: same code as libmmmcr.so __divdi3 at 0x4ec3a780 (instruction sequence identical apart from addresses)
+0x4f40d99c	sem_init	func	libmmmdc.so	Confirmed: syscall stub for 0x000700a3 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9a8	sem_destroy	func	libmmmdc.so	Confirmed: syscall stub for 0x000700a4 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9b4	sem_wait	func	libmmmdc.so	Confirmed: syscall stub for 0x000700a6 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9c0	sem_post	func	libmmmdc.so	Confirmed: syscall stub for 0x000700a9 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9cc	pthread_cond_init	func	libmmmdc.so	Confirmed: syscall stub for 0x00070040 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9d8	pthread_cond_destroy	func	libmmmdc.so	Confirmed: syscall stub for 0x00070041 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9e4	pthread_cond_wait	func	libmmmdc.so	Confirmed: syscall stub for 0x00070042 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9f0	pthread_cond_signal	func	libmmmdc.so	Confirmed: syscall stub for 0x00070044 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40d9fc	pthread_mutex_init	func	libmmmdc.so	Confirmed: syscall stub for 0x00070050 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da08	pthread_mutex_destroy	func	libmmmdc.so	Confirmed: syscall stub for 0x00070051 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da14	pthread_mutex_lock	func	libmmmdc.so	Confirmed: syscall stub for 0x00070052 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da20	pthread_mutex_unlock	func	libmmmdc.so	Confirmed: syscall stub for 0x00070054 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da2c	pthread_setschedprio	func	libmmmdc.so	Confirmed: syscall stub for 0x0007005f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da38	pthread_create	func	libmmmdc.so	Confirmed: syscall stub for 0x00070060 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da44	pthread_exit	func	libmmmdc.so	Confirmed: syscall stub for 0x00070061 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da50	pthread_join	func	libmmmdc.so	Confirmed: syscall stub for 0x00070064 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da5c	pthread_attr_init	func	libmmmdc.so	Confirmed: syscall stub for 0x00070070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da68	pthread_attr_destroy	func	libmmmdc.so	Confirmed: syscall stub for 0x00070071 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da74	pthread_attr_setinheritsched	func	libmmmdc.so	Confirmed: syscall stub for 0x00070072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da80	pthread_attr_setdetachstate	func	libmmmdc.so	Confirmed: syscall stub for 0x00070074 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da8c	pthread_attr_setscope	func	libmmmdc.so	Confirmed: syscall stub for 0x00070078 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40da98	pthread_attr_setschedpolicy	func	libmmmdc.so	Confirmed: syscall stub for 0x0007007a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40daa4	pthread_attr_setschedparam	func	libmmmdc.so	Confirmed: syscall stub for 0x0007007c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dab0	pthread_attr_getschedparam	func	libmmmdc.so	Confirmed: syscall stub for 0x0007007d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dabc	nanosleep	func	libmmmdc.so	Confirmed: syscall stub for 0x00070087 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dac8	libc_sys_api_90	func	libmmmdc.so	Confirmed: syscall stub for 0x00070090 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dad4	close	func	libmmmdc.so	Confirmed: syscall stub for 0x00060001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dae0	stat	func	libmmmdc.so	Confirmed: syscall stub for 0x00060012 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40daec	fopen	func	libmmmdc.so	Confirmed: syscall stub for 0x00060014 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40daf8	fclose	func	libmmmdc.so	Confirmed: syscall stub for 0x00060015 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db04	fread	func	libmmmdc.so	Confirmed: syscall stub for 0x00060019 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db10	fwrite	func	libmmmdc.so	Confirmed: syscall stub for 0x0006001a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db1c	fileno	func	libmmmdc.so	Confirmed: syscall stub for 0x0006001f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db28	fseek	func	libmmmdc.so	Confirmed: syscall stub for 0x00060020 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db34	setbuf	func	libmmmdc.so	Confirmed: syscall stub for 0x00060024 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db40	opendir	func	libmmmdc.so	Confirmed: syscall stub for 0x0006002a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db4c	closedir	func	libmmmdc.so	Confirmed: syscall stub for 0x00060030 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db58	statfs	func	libmmmdc.so	Confirmed: syscall stub for 0x00060033 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db64	fcntl	func	libmmmdc.so	Confirmed: syscall stub for 0x00060005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db70	ioctl	func	libmmmdc.so	Confirmed: syscall stub for 0x0006003f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db94	open	func	libmmmdc.so	Confirmed: syscall stub for 0x00060000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40db9c	api_install	func	libmmmdc.so	Confirmed: syscall stub for 0x00010028 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dba8	api_uninstall	func	libmmmdc.so	Confirmed: syscall stub for 0x00010029 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbb4	printf	func	libmmmdc.so	Confirmed: syscall stub for 0x00010032 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbc0	malloc	func	libmmmdc.so	Confirmed: syscall stub for 0x0001003a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbcc	free	func	libmmmdc.so	Confirmed: syscall stub for 0x0001003b (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbd8	dlopen	func	libmmmdc.so	Confirmed: syscall stub for 0x0001006c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbe4	dlclose	func	libmmmdc.so	Confirmed: syscall stub for 0x0001006d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbf0	dlsym	func	libmmmdc.so	Confirmed: syscall stub for 0x0001006e (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dbfc	dlerror	func	libmmmdc.so	Confirmed: syscall stub for 0x0001006f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dc08	do_gettimeofday	func	libmmmdc.so	Confirmed: syscall stub for 0x00010070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x4f40dc14	__do_global_dtors	func	libmmmdc.so	Likely: called from .fini
+0x4f40dc7c	__do_global_ctors	func	libmmmdc.so	Likely: called from .init
 0x4f800020	audio_decoder_decode_frame	func	libmmmmp.so	Confirmed: audio_decoder.c; calls the decoder plugin and mmm_ao_data, prints "frame_decode error, ret = %d." and "last chunk detected"
 0x4f800280	audio_decoder_reset_state	func	libmmmmp.so	Likely: clears three state words of the audio decoder object
 0x4f800290	audio_decoder_thread	func	libmmmmp.so	Confirmed: audio_decoder.c thread body ("prio = %d", "cmd = %#X.", "ready to terminate."); started by audio_decoder_open
@@ -238,6 +857,131 @@ address	name	kind	module	source
 0x4fc04440	mmm_mr_cmd_table	data	libmmmmr.so	Confirmed: 35-entry jump table for commands 0x4d4d5201-0x4d4d5223
 0x4fc044cc	mmm_mr_format_table	data	libmmmmr.so	Confirmed: 5-entry jump table on mmm_mr_audio_param_t.encode_mode in SET_AUDIO_PARAM (MP3/WMA/WAV/AAC variants)
 0x4fc05018	mmm_mr_api_table	data	libmmmmr.so	Confirmed: 3-entry API table {open, cmd, close} registered in syscall slot MOD 0x08
+0x50400020	fp_ctor_stub	func	libmmmfp.so	Likely: only .ctors entry; returns 0
+0x50400028	fp_dtor_stub	func	libmmmfp.so	Likely: only .dtors entry; returns 0
+0x50400030	swfdec_heap_space_setup	func	libmmmfp.so	Likely: "sdram cap: %d MB, max available space", "heap start for swfdec: 0x%x, size: 0x%x"; get_sdram_cap, sys_get_max_free, sys_mem_allocate; partner of swfdec_heap_space_free
+0x50400138	swfdec_heap_space_free	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_heap_space_free" ("swfdec heap freed: %x")
+0x50400298	fp_fb_check	func	libmmmfp.so	Likely: "WARNING: failed to open fb device!"
+0x504003c0	fp_fb_update	func	libmmmfp.so	Likely: swfdec_sys_supports.c; "WARNING: failed to update frame buffer"
+0x504004e4	swfdec_rotate_screen	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_rotate_screen"; opens /dev/fb and /dev/tp
+0x50400640	fp_mem_alloc_t10	func	libmmmfp.so	Likely: tail call sys_mem_allocate(size, 10)
+0x50400648	fp_mem_alloc_t6	func	libmmmfp.so	Likely: tail call sys_mem_allocate(size, 6)
+0x50400650	fp_mem_free	func	libmmmfp.so	Likely: tail call sys_mem_free
+0x50400658	fp_fb_close	func	libmmmfp.so	Likely: framebuffer ioctl + close
+0x50400710	fp_set_display_mode	func	libmmmfp.so	Likely: "fb_info.w:%d fb_info.h:%d (%d %d)"; framebuffer scaling; called by swfdec_cmd 9 (FP_SET_VIDEO) and PLAY
+0x50400ac0	fp_fb_open	func	libmmmfp.so	Likely: opens /dev/fb then fp_set_display_mode
+0x50400b28	swfdec_id_check	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_id_check"; insmod /mnt/sdisk/oem.ko, kernel_sym("get_oem_feature") request 0x1001; returns -1000 with "flash 8 version file check unsupported"
+0x50400c28	fp_print_mem_left	func	libmmmfp.so	Likely: "SWFDEC: sys memory left: %d"
+0x50400cc0	fp_event_queue_init	func	libmmmfp.so	Likely: memset of the 268-byte event ring at 0x50578efc
+0x50400cf8	swfdec_push_event	func	libmmmfp.so	Confirmed: exported in .dlsym/.dlstr as "swfdec_push_event"; copies a 16-byte event into a 16-slot ring
+0x50400d80	fp_event_pop	func	libmmmfp.so	Likely: takes the oldest event from the ring; merges repeated type-4 events (no prologue; reached via 0x50400e60)
+0x50400e60	fp_event_pop_cb	func	libmmmfp.so	Likely: tail call to fp_event_pop; its address is stored by swfdec_open
+0x50400e68	swfdec_open	func	libmmmfp.so	Confirmed: exported in .dlsym/.dlstr as "swfdec_open"
+0x50400ef0	swfdec_close	func	libmmmfp.so	Confirmed: exported in .dlsym/.dlstr as "swfdec_close"
+0x50400f38	fp_play_thread	func	libmmmfp.so	Likely: thread started by PLAY; "WARNING: Invalid URL?"; runs the player loop and frame updates
+0x50401100	fp_has_player	func	libmmmfp.so	Likely: returns handle->player != NULL
+0x50401110	fp_get_status	func	libmmmfp.so	Likely: maps the internal state to the app status; used by swfdec_cmd 4
+0x50401188	swfdec_cmd	func	libmmmfp.so	Confirmed: exported in .dlsym/.dlstr as "swfdec_cmd"; 10-entry jump table at 0x5050c708 ("cmd: PLAY", "cmd: SET_FILE", "cmd: STOP")
+0x50401600	fp_audio_thread_start	func	libmmmfp.so	Likely: pthread_create of fp_audio_thread
+0x504016d0	fp_audio_thread_stop	func	libmmmfp.so	Likely: pthread_join
+0x50401758	fp_audio_thread	func	libmmmfp.so	Likely: pulls audio from the player into the swfdec_ao buffer
+0x50401d40	fp_set_stage	func	libmmmfp.so	Likely: "stage rectangle: %d, %d, %d, %d"
+0x504022d0	fp_context_abort	func	libmmmfp.so	Likely: "flash context abort: %s"
+0x50402340	fp_oom_check	func	libmmmfp.so	Likely: "WARNING: memory cost by as objects: %dMB", "ERROR: OOM, 0x%x, 0x%x"
+0x50402450	fp_out_of_memory	func	libmmmfp.so	Likely: "Out of memory"; calls fp_oom_check and fp_context_abort
+0x50419700	swfdec_img_cache_space_setup	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_img_cache_space_setup" (swfdec_image_cache.c)
+0x5041f310	swfdec_lossless_decompress	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_lossless_decompress" ("pixel format error: %s")
+0x504505e8	fp_jpeg_decode_hw	func	libmmmfp.so	Likely: "hantro decode too much data", "jpeg decoder hantro error"; calls JpegDecInit
+0x50452d30	swfdec_img_allocator_init	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_img_allocator_init" (swfdec_mem_allocator.c)
+0x50453288	swfdec_slab2_init	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_slab2_init" (swfdec_image_allocator_internal.c)
+0x504534c8	swfdec_chunk_free2	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_chunk_free2"
+0x504535b8	fp_swf_decrypt_buffer	func	libmmmfp.so	Likely: calls GameCheckAndDecryptInit and GameDecrypt; "WARNING: encrypted data was corrupted!"
+0x504536d8	fp_swf_read_header_size	func	libmmmfp.so	Likely: reads the file start, decrypts it if needed, returns width/height to swfdec_cmd before fp_set_display_mode
+0x50453b88	swfdec_ao_request_audio_buffer	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_request_audio_buffer"
+0x50454148	swfdec_ao_open	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_open"
+0x50454278	swfdec_ao_close	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_close"
+0x504542b0	swfdec_ao_stop	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_stop"
+0x504542e0	swfdec_ao_clear	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_clear"
+0x50454320	swfdec_ao_start	func	libmmmfp.so	Confirmed: own __func__ string "swfdec_ao_start"
+0x5046da60	jpeg_decode_argb_soft	func	libmmmfp.so	Confirmed: own __func__ string "jpeg_decode_argb_soft" ("%s: out of memory")
+0x5046e860	fp_hantro_wait	func	libmmmfp.so	Likely: "query hantro timeout or dead", "timeout, decode interrupt not coming!"
+0x5046e998	JpegDecInit	func	libmmmfp.so	Likely: "JpegDecInit# ERROR: DWL Init failed" (Hantro-style decoder API name)
+0x50475050	swfdec_audio_buffer_clear	func	libmmmfp.so	Confirmed: own __func__ string (swfdec_audio_buffer.c)
+0x504750d0	swfdec_audio_buffer_lock	func	libmmmfp.so	Confirmed: own __func__ string (swfdec_audio_buffer.c)
+0x50475110	swfdec_audio_buffer_unlock	func	libmmmfp.so	Confirmed: own __func__ string (swfdec_audio_buffer.c)
+0x50475310	swfdec_audio_buffer_unlocked_pop	func	libmmmfp.so	Confirmed: own __func__ string (swfdec_audio_buffer.c)
+0x504756c0	swfdec_audio_buffer_unlocked_fade_out	func	libmmmfp.so	Confirmed: own __func__ string (swfdec_audio_buffer.c)
+0x5050ad10	GameCheckAndDecryptInit	func	libmmmfp.so	Likely: compares the 16-byte magic 11 22 .. ff 75 at 0x5055b6ec; size and call pattern match libgb1.so GameCheckAndDecryptInit
+0x5050b148	GameDecrypt	func	libmmmfp.so	Likely: 0x70 bytes, same size and callee pattern as libgb1.so GameDecrypt (0x6c)
+0x5050b1b8	GetCRCNumber	func	libmmmfp.so	Likely: called twice by GameCheckAndDecryptInit; size matches libgb1.so GetCRCNumber
+0x5050b340	mmm_ao_open	func	libmmmfp.so	Confirmed: syscall stub for 0x00150004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050b34c	mmm_ao_cmd	func	libmmmfp.so	Confirmed: syscall stub for 0x00150005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050b358	mmm_ao_data	func	libmmmfp.so	Confirmed: syscall stub for 0x00150006 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050b364	mmm_ao_close	func	libmmmfp.so	Confirmed: syscall stub for 0x00150007 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050b370	alc_printf	func	libmmmfp.so	Likely: syscall stub for 0x00160011 into libalc.so (MOD 0x16); slot 17: vsnprintf into a 1 KB buffer then printf
+0x5050b37c	alc_free	func	libmmmfp.so	Likely: syscall stub for 0x00160001 into libalc.so (MOD 0x16); slot 1: sys_mem_free, else free
+0x5050b388	alc_phys_malloc_t10	func	libmmmfp.so	Likely: syscall stub for 0x00160004 into libalc.so (MOD 0x16); slot 4: sys_mem_allocate(type 10) and physical address
+0x5050b394	alc_phys_free_t10	func	libmmmfp.so	Likely: syscall stub for 0x00160005 into libalc.so (MOD 0x16); slot 5: sys_mem_free
+0x5050b3a0	alc_phys_malloc_t6	func	libmmmfp.so	Likely: syscall stub for 0x00160006 into libalc.so (MOD 0x16); slot 6: sys_mem_allocate(type 6), address masked to 0x0fffffff
+0x5050b3ac	alc_phys_free_t6	func	libmmmfp.so	Likely: syscall stub for 0x00160007 into libalc.so (MOD 0x16); slot 7: sys_mem_free
+0x5050b3b8	alc_malloc	func	libmmmfp.so	Likely: syscall stub for 0x00160000 into libalc.so (MOD 0x16); libalc.so table 0x4e002018 slot 0: malloc rounded to 4 bytes, falls back to sys_mem_allocate
+0x5050b3c0	alc_dummy_09	func	libmmmfp.so	Likely: syscall stub for 0x00160009 into libalc.so (MOD 0x16); slot 9: returns 0
+0x5050b3cc	alc_get_chip_id	func	libmmmfp.so	Likely: syscall stub for 0x0016000b into libalc.so (MOD 0x16); slot 11: get_ic_type | get_ic_version<<8
+0x5050c344	sem_close	func	libmmmfp.so	Confirmed: syscall stub for 0x000700a1 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c350	sem_wait	func	libmmmfp.so	Confirmed: syscall stub for 0x000700a6 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c35c	sem_post	func	libmmmfp.so	Confirmed: syscall stub for 0x000700a9 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c368	libc_sys_api_16	func	libmmmfp.so	Confirmed: syscall stub for 0x00070016 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c374	pthread_mutex_init	func	libmmmfp.so	Confirmed: syscall stub for 0x00070050 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c380	pthread_mutex_destroy	func	libmmmfp.so	Confirmed: syscall stub for 0x00070051 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c38c	pthread_mutex_lock	func	libmmmfp.so	Confirmed: syscall stub for 0x00070052 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c398	pthread_mutex_unlock	func	libmmmfp.so	Confirmed: syscall stub for 0x00070054 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3a4	pthread_create	func	libmmmfp.so	Confirmed: syscall stub for 0x00070060 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3b0	pthread_exit	func	libmmmfp.so	Confirmed: syscall stub for 0x00070061 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3bc	pthread_join	func	libmmmfp.so	Confirmed: syscall stub for 0x00070064 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3c8	pthread_attr_init	func	libmmmfp.so	Confirmed: syscall stub for 0x00070070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3d4	pthread_attr_destroy	func	libmmmfp.so	Confirmed: syscall stub for 0x00070071 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3e0	pthread_attr_setinheritsched	func	libmmmfp.so	Confirmed: syscall stub for 0x00070072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3ec	pthread_attr_getschedpolicy	func	libmmmfp.so	Confirmed: syscall stub for 0x0007007b (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c3f8	pthread_attr_setschedparam	func	libmmmfp.so	Confirmed: syscall stub for 0x0007007c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c404	pthread_attr_getschedparam	func	libmmmfp.so	Confirmed: syscall stub for 0x0007007d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c410	usleep	func	libmmmfp.so	Confirmed: syscall stub for 0x00070084 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c41c	atexit	func	libmmmfp.so	Confirmed: syscall stub for 0x00070089 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c428	sem_open	func	libmmmfp.so	Confirmed: syscall stub for 0x000700a0 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c434	mkdir	func	libmmmfp.so	Confirmed: syscall stub for 0x0006000f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c440	rmdir	func	libmmmfp.so	Confirmed: syscall stub for 0x00060010 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c44c	close	func	libmmmfp.so	Confirmed: syscall stub for 0x00060001 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c458	fopen	func	libmmmfp.so	Confirmed: syscall stub for 0x00060014 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c464	fclose	func	libmmmfp.so	Confirmed: syscall stub for 0x00060015 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c470	fread	func	libmmmfp.so	Confirmed: syscall stub for 0x00060019 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c47c	fwrite	func	libmmmfp.so	Confirmed: syscall stub for 0x0006001a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c488	read	func	libmmmfp.so	Confirmed: syscall stub for 0x00060002 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c494	fseek	func	libmmmfp.so	Confirmed: syscall stub for 0x00060020 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4a0	ftell	func	libmmmfp.so	Confirmed: syscall stub for 0x00060022 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4ac	write	func	libmmmfp.so	Confirmed: syscall stub for 0x00060003 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4b8	lseek	func	libmmmfp.so	Confirmed: syscall stub for 0x00060004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4c4	fcntl	func	libmmmfp.so	Confirmed: syscall stub for 0x00060005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4d0	ioctl	func	libmmmfp.so	Confirmed: syscall stub for 0x0006003f (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4e8	remove	func	libmmmfp.so	Confirmed: syscall stub for 0x00060007 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4f4	open	func	libmmmfp.so	Confirmed: syscall stub for 0x00060000 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c4fc	rename	func	libmmmfp.so	Confirmed: syscall stub for 0x00060008 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c514	OSSchedLock	func	libmmmfp.so	Confirmed: syscall stub for 0x00010002 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c520	OSSchedUnlock	func	libmmmfp.so	Confirmed: syscall stub for 0x00010003 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c52c	insmod	func	libmmmfp.so	Confirmed: syscall stub for 0x0001006a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c538	rmmod	func	libmmmfp.so	Confirmed: syscall stub for 0x0001006b (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c544	dlopen	func	libmmmfp.so	Confirmed: syscall stub for 0x0001006c (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c550	dlclose	func	libmmmfp.so	Confirmed: syscall stub for 0x0001006d (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c55c	do_gettimeofday	func	libmmmfp.so	Confirmed: syscall stub for 0x00010070 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c568	sys_mem_allocate	func	libmmmfp.so	Confirmed: syscall stub for 0x00010072 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c574	sys_mem_free	func	libmmmfp.so	Confirmed: syscall stub for 0x00010073 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c58c	sys_get_max_free	func	libmmmfp.so	Confirmed: syscall stub for 0x00010075 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c598	get_ic_type	func	libmmmfp.so	Confirmed: syscall stub for 0x00010079 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5a4	get_sdram_cap	func	libmmmfp.so	Confirmed: syscall stub for 0x0001007a (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5b0	r4k_dma_cache_wback_inv	func	libmmmfp.so	Confirmed: syscall stub for 0x00020014 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5bc	kernel_sym	func	libmmmfp.so	Confirmed: syscall stub for 0x0002003e (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5c8	enable_module_clk	func	libmmmfp.so	Confirmed: syscall stub for 0x001a0004 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5d4	disable_module_clk	func	libmmmfp.so	Confirmed: syscall stub for 0x001a0005 (lui v1/ori v1/syscall); name from docs/ff_fw_syscall_names.tsv
+0x5050c5f8	__do_global_dtors	func	libmmmfp.so	Likely: called from .fini
+0x5050c660	__do_global_ctors	func	libmmmfp.so	Likely: called from .init
 0x50800020	get_oem_feature	func	libemu.so	Confirmed: own __func__ string; loads /mnt/sdisk/oem.ko
 0x50800140	emu_load_secret_key	func	libemu.so	Likely: command 17 handler; reads a key file (fopen/fread) and passes it to the core with emu_core_control
 0x50800330	input_init	func	libemu.so	Confirmed: own __func__ string (simcommon/hw/input_device.c); opens /dev/key

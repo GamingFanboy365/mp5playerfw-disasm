@@ -147,6 +147,21 @@ See [`ff_fw_init.md`](ff_fw_init.md#the-drm--mtp-path).
 `launcher.app` starts `.desktop` entries of `Type=Dict` with `dict.app playing …`, but only
 the unused `launcher.ui1` menu set has such entries.
 
+### Media engines
+
+Details are in [`ff_fw_media_engines_a.md`](ff_fw_media_engines_a.md) and
+[`ff_fw_media_engines_b.md`](ff_fw_media_engines_b.md).
+
+| Item | Status | Why |
+|---|---|---|
+| `libmmmdc.so` (older photo engine) and `libmmmdv.so` (older video-recording engine) | Confirmed never loaded | no app or other file names them; `camera.app` uses `libmmmcr.so` for both |
+| AAC recording in `libmmmmr.so` | Confirmed broken | the engine maps format 4 to `aeAAC.so`, which doesn't ship; `recorder.app` only offers WAV, MP3 and WMA |
+| `id_ipp.so` image plugin | Confirmed missing | `libmmmid.so` lists an "ipp" type next to jpg/bmp/gif/tif/png |
+| Image-transform code in `libmmmvp.so` (about 25 KB) and `libmmmid.so` (about 29 KB of code and 32 KB of tables) | Confirmed never called | linked in, no callers |
+| Music commands `GET_ELAPSED`, `SET_FFB_DELAY`, `SET_FILE_RANGE`; `SET_FFB_PLAY_TIME` only prints "not available" | Confirmed | no app sends the first three; `m_engine.app` still sends the last |
+| Camera commands for smile detection, file lists, file locking and brightness | Confirmed unused | `libmmmcr.so` handles them, `camera.app` never sends them |
+| Flash player pause, continue, audio and key-map commands | Confirmed stubs | `swfdec_cmd` only handles commands 1–4 and 9; the rest return −1 |
+
 ### `1234.txt`: Confirmed unreferenced
 
 A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files

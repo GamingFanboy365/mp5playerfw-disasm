@@ -74,6 +74,29 @@ After the kernel, <code>init.exe</code> runs:
 # starts <code>manager.app</code>, which starts the launcher.
 It also has an unused Windows Media DRM start-up path. Details are in <code>docs/ff_fw_init.md</code>.
 
+<code>manager.app</code> starts, stops and switches every app by message. It stops the background music or radio engine before a program that needs the sound hardware, and runs a 20-second watchdog. Its first app is <code>config.app</code>, which loads the drivers and then starts the message server, the power-on animation and the launcher (<code>docs/ff_fw_manager.md</code>).
+
+=== Media engines ===
+Apps don't decode media themselves. They load an engine library and send it numbered commands:
+{| class="wikitable"
+! Engine !! Used by !! Job
+|-
+| <code>libmmmmp.so</code> || <code>m_engine.app</code> (background music), <code>dict.app</code> || music playback through <code>ap*.so</code> parsers and <code>ad*.so</code> decoders
+|-
+| <code>libmmmvp.so</code> || <code>video.app</code> || video playback through <code>avd_*.so</code> demuxers and <code>vd_*.so</code> decoders
+|-
+| <code>libmmmmr.so</code> || <code>recorder.app</code>, <code>radio.app</code> || audio recording to WAV, MP3 or WMA
+|-
+| <code>libmmmid.so</code> || photo, music (album art), animations, camera || still-image decoding through <code>id_*.so</code> plugins
+|-
+| <code>libmmmcr.so</code> || <code>camera.app</code> || photos and loop video recording (dash-cam style), with face detection
+|-
+| <code>libmmmfp.so</code> || <code>flash.app</code> || Flash (SWF) player built on swfdec 0.9.x
+|-
+| <code>libmmmdc.so</code>, <code>libmmmdv.so</code> || nothing || older camera engines, never loaded
+|}
+Details are in <code>docs/ff_fw_media_engines_a.md</code> and <code>docs/ff_fw_media_engines_b.md</code>.
+
 === Emulators ===
 Each emulator core is a shared library that registers in syscall slot 8 when loaded:
 {| class="wikitable"

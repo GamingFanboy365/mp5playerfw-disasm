@@ -127,7 +127,14 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
   maps. The BIOS files are copyrighted and are never committed.
 - **Media:** audio decoders `ad*.so`, players `ap*.so`, encoders `ae*.so`, video
   demuxers `avd_*.so`, video decoders `vd_*.so` (H.264, RV, WMV, VP6, XviD), and the
-  Hantro hardware video decoder driver `hantro.ko`.
+  Hantro hardware video decoder driver `hantro.ko`. The engines that drive them
+  (`libmmm*.so`) are described in [`ff_fw_media_engines_a.md`](ff_fw_media_engines_a.md)
+  (music player, video player, recorder, image decoder) and
+  [`ff_fw_media_engines_b.md`](ff_fw_media_engines_b.md) (camera, two unused engines,
+  Flash player).
+- **System programs:** `init.exe` ([`ff_fw_init.md`](ff_fw_init.md)) starts
+  `manager.app` ([`ff_fw_manager.md`](ff_fw_manager.md)), which starts `config.app` and
+  then the launcher ([`ff_fw_launcher.md`](ff_fw_launcher.md)).
 - **Apps** (`APM_ADD_DIR`): music, video, photo, ebook, radio, recorder, camera,
   browser, calculator, calendar, dictionary, emulator, launcher and others, installed into `\apps` on the hidden disk.
 
@@ -173,6 +180,9 @@ Listings with extra hand annotation:
 | `syscfg.sys` (kernel) | labelled listing, 399 symbols (227 from the kernel export table at `0xC0047C58`, 56 zlib functions) |
 | `libc_sys.ko` (POSIX layer, syscall module `0x07`) | labelled listing, 173 symbols; see [`ff_fw_modules.md`](ff_fw_modules.md) |
 | `fs.ko` (FAT file system) | labelled listing, 31 symbols |
+| `libmmmmp`, `libmmmvp`, `libmmmmr`, `libmmmid` (media engines) | labelled listings, 239 symbols; see [`ff_fw_media_engines_a.md`](ff_fw_media_engines_a.md) |
+| `libmmmcr`, `libmmmdc`, `libmmmdv`, `libmmmfp` (media engines) | labelled listings, 744 symbols; see [`ff_fw_media_engines_b.md`](ff_fw_media_engines_b.md) |
+| `manager.app` (hidden disk) | own symbol table and DWARF; see [`ff_fw_manager.md`](ff_fw_manager.md) |
 | `init.exe` (first user program) | labelled listing, 8 symbols; notes in [`ff_fw_init.md`](ff_fw_init.md) |
 | `launcher.app`, `desktop.so` (hidden disk) | own symbol tables and DWARF; notes in [`ff_fw_launcher.md`](ff_fw_launcher.md) |
 | `emulator.app` (hidden disk) | its own symbol table and DWARF (413 functions); notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |

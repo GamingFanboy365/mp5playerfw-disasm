@@ -110,6 +110,14 @@ None of these files or folders are in the firmware: the hidden disk holds only <
 
 There are also 40 <code>game1.desktop</code>–<code>game40.desktop</code> menu entries, 23 more games than the tiles have (such as <code>18_Tekken_Advance.gba</code> and <code>kf2k3pcb.zip</code>). <code>config.txt</code> leaves <code>GameApplications</code> empty, so none of them are loaded. The flash-game folder <code>/mnt/diska/res/flash/</code> is missing too.
 
+=== Media engine leftovers ===
+* <code>libmmmdc.so</code> and <code>libmmmdv.so</code>, two older camera engines, ship but nothing loads them.
+* The recorder engine maps one format to <code>aeAAC.so</code>, which doesn't exist; the recorder app only offers WAV, MP3 and WMA.
+* The image decoder lists an "ipp" plugin type with no <code>id_ipp.so</code>.
+* The video player and image decoder each carry a never-called image-transform library (about 25 KB and 29 KB of code).
+* The camera engine supports smile detection, file lists and file locking that <code>camera.app</code> never uses.
+* The Flash player's pause, continue, audio and key-map commands are empty stubs.
+
 === Windows Media DRM ===
 <code>init.exe</code> can load <code>libmdrm.so</code>, call <code>amtp_wmdrmpd_command</code>, and clear the DRM store <code>HDSFrame.hds</code> (which ships as 4 KB of zeros). It only does so when <code>amtp.ko</code> is present, and neither library ships.
 
