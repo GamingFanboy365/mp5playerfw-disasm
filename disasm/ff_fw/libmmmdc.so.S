@@ -11902,7 +11902,7 @@ Disassembly of section .text:
 4f40b770:	0fd03392 	jal	0x4f40ce48 <alc_dummy_0a>
 4f40b774:	afb00010 	sw	s0,16(sp)
 4f40b778:	8e440040 	lw	a0,64(s2)
-4f40b77c:	0fd036e2 	jal	0x4f40db88 <syscall_00060048>
+4f40b77c:	0fd036e2 	jal	0x4f40db88 <ftell64>
 4f40b780:	00409821 	move	s3,v0
 4f40b784:	8e4f0024 	lw	t7,36(s2)
 4f40b788:	8e4a0048 	lw	t2,72(s2)
@@ -11953,7 +11953,7 @@ Disassembly of section .text:
 4f40b83c:	03e00008 	jr	ra
 4f40b840:	27bd0030 	addiu	sp,sp,48
 4f40b844:	00000000 	nop
-4f40b848:	0fd036e2 	jal	0x4f40db88 <syscall_00060048>
+4f40b848:	0fd036e2 	jal	0x4f40db88 <ftell64>
 4f40b84c:	8c840040 	lw	a0,64(a0)
 4f40b850:	00609821 	move	s3,v1
 4f40b854:	8e03004c 	lw	v1,76(s0)
@@ -12012,7 +12012,7 @@ Disassembly of section .text:
 4f40b928:	8e040040 	lw	a0,64(s0)
 4f40b92c:	02403021 	move	a2,s2
 4f40b930:	02603821 	move	a3,s3
-4f40b934:	0fd036df 	jal	0x4f40db7c <syscall_00060047>
+4f40b934:	0fd036df 	jal	0x4f40db7c <fseek64>
 4f40b938:	afa00010 	sw	zero,16(sp)
 4f40b93c:	1000ffcc 	b	0x4f40b870
 4f40b940:	8e040018 	lw	a0,24(s0)
@@ -12197,7 +12197,7 @@ Disassembly of section .text:
 4f40bc04:	71103002 	mul	a2,t0,s0
 4f40bc08:	1840ffe2 	blez	v0,0x4f40bb94
 4f40bc0c:	00408021 	move	s0,v0
-4f40bc10:	0fd036e2 	jal	0x4f40db88 <syscall_00060048>
+4f40bc10:	0fd036e2 	jal	0x4f40db88 <ftell64>
 4f40bc14:	8e640040 	lw	a0,64(s3)
 4f40bc18:	00602821 	move	a1,v1
 4f40bc1c:	8e630054 	lw	v1,84(s3)
@@ -12420,7 +12420,7 @@ Disassembly of section .text:
 4f40bf70:	01cd8021 	addu	s0,t6,t5
 4f40bf74:	02003821 	move	a3,s0
 4f40bf78:	024a8023 	subu	s0,s2,t2
-4f40bf7c:	0fd036df 	jal	0x4f40db7c <syscall_00060047>
+4f40bf7c:	0fd036df 	jal	0x4f40db7c <fseek64>
 4f40bf80:	00000000 	nop
 4f40bf84:	ae820038 	sw	v0,56(s4)
 4f40bf88:	0fd02dfc 	jal	0x4f40b7f0
@@ -12553,7 +12553,7 @@ Disassembly of section .text:
 4f40c184:	ae850024 	sw	a1,36(s4)
 4f40c188:	02c03021 	move	a2,s6
 4f40c18c:	02e03821 	move	a3,s7
-4f40c190:	0fd036df 	jal	0x4f40db7c <syscall_00060047>
+4f40c190:	0fd036df 	jal	0x4f40db7c <fseek64>
 4f40c194:	afb50010 	sw	s5,16(sp)
 4f40c198:	1000ff48 	b	0x4f40bebc
 4f40c19c:	00001021 	move	v0,zero
@@ -12637,7 +12637,7 @@ Disassembly of section .text:
 4f40c2d4:	00d1482b 	sltu	t1,a2,s1
 4f40c2d8:	00e5f821 	addu	ra,a3,a1
 4f40c2dc:	03e93821 	addu	a3,ra,t1
-4f40c2e0:	0fd036df 	jal	0x4f40db7c <syscall_00060047>
+4f40c2e0:	0fd036df 	jal	0x4f40db7c <fseek64>
 4f40c2e4:	afa00010 	sw	zero,16(sp)
 4f40c2e8:	ae820038 	sw	v0,56(s4)
 4f40c2ec:	0fd02dfc 	jal	0x4f40b7f0
@@ -12813,9 +12813,9 @@ Disassembly of section .text:
 4f40c57c:	00000000 	nop
 4f40c580:	8e040040 	lw	a0,64(s0)
 4f40c584:	24050002 	li	a1,2
-4f40c588:	0fd036df 	jal	0x4f40db7c <syscall_00060047>
+4f40c588:	0fd036df 	jal	0x4f40db7c <fseek64>
 4f40c58c:	afa50010 	sw	a1,16(sp)
-4f40c590:	0fd036e2 	jal	0x4f40db88 <syscall_00060048>
+4f40c590:	0fd036e2 	jal	0x4f40db88 <ftell64>
 4f40c594:	8e040040 	lw	a0,64(s0)
 4f40c598:	ae020030 	sw	v0,48(s0)
 4f40c59c:	1000ffd4 	b	0x4f40c4f0
@@ -13359,71 +13359,71 @@ Disassembly of section .text:
 4f40cdb0 <alc_dummy_0c>:
 4f40cdb0:	3c030016 	lui	v1,0x16
 4f40cdb4:	3463000c 	ori	v1,v1,0xc
-4f40cdb8:	0000000c 	syscall	# syscall 0x0016000c
+4f40cdb8:	0000000c 	syscall	# syscall 0x0016000c alc_dummy_0c
 
 4f40cdbc <alc_memcpy>:
 4f40cdbc:	3c030016 	lui	v1,0x16
 4f40cdc0:	3463000d 	ori	v1,v1,0xd
-4f40cdc4:	0000000c 	syscall	# syscall 0x0016000d
+4f40cdc4:	0000000c 	syscall	# syscall 0x0016000d alc_memcpy
 
 4f40cdc8 <alc_memset>:
 4f40cdc8:	3c030016 	lui	v1,0x16
 4f40cdcc:	3463000e 	ori	v1,v1,0xe
-4f40cdd0:	0000000c 	syscall	# syscall 0x0016000e
+4f40cdd0:	0000000c 	syscall	# syscall 0x0016000e alc_memset
 
 4f40cdd4 <alc_printf>:
 4f40cdd4:	3c030016 	lui	v1,0x16
 4f40cdd8:	34630011 	ori	v1,v1,0x11
-4f40cddc:	0000000c 	syscall	# syscall 0x00160011
+4f40cddc:	0000000c 	syscall	# syscall 0x00160011 alc_printf
 
 4f40cde0 <alc_free>:
 4f40cde0:	3c030016 	lui	v1,0x16
 4f40cde4:	34630001 	ori	v1,v1,0x1
-4f40cde8:	0000000c 	syscall	# syscall 0x00160001
+4f40cde8:	0000000c 	syscall	# syscall 0x00160001 alc_free
 
 4f40cdec <alc_phys_malloc_t18>:
 4f40cdec:	3c030016 	lui	v1,0x16
 4f40cdf0:	34630002 	ori	v1,v1,0x2
-4f40cdf4:	0000000c 	syscall	# syscall 0x00160002
+4f40cdf4:	0000000c 	syscall	# syscall 0x00160002 alc_phys_malloc_t18
 
 4f40cdf8 <alc_phys_free_t18>:
 4f40cdf8:	3c030016 	lui	v1,0x16
 4f40cdfc:	34630003 	ori	v1,v1,0x3
-4f40ce00:	0000000c 	syscall	# syscall 0x00160003
+4f40ce00:	0000000c 	syscall	# syscall 0x00160003 alc_phys_free_t18
 
 4f40ce04 <alc_phys_malloc_t10>:
 4f40ce04:	3c030016 	lui	v1,0x16
 4f40ce08:	34630004 	ori	v1,v1,0x4
-4f40ce0c:	0000000c 	syscall	# syscall 0x00160004
+4f40ce0c:	0000000c 	syscall	# syscall 0x00160004 alc_phys_malloc_t10
 
 4f40ce10 <alc_phys_free_t10>:
 4f40ce10:	3c030016 	lui	v1,0x16
 4f40ce14:	34630005 	ori	v1,v1,0x5
-4f40ce18:	0000000c 	syscall	# syscall 0x00160005
+4f40ce18:	0000000c 	syscall	# syscall 0x00160005 alc_phys_free_t10
 
 4f40ce1c <alc_phys_malloc_t6>:
 4f40ce1c:	3c030016 	lui	v1,0x16
 4f40ce20:	34630006 	ori	v1,v1,0x6
-4f40ce24:	0000000c 	syscall	# syscall 0x00160006
+4f40ce24:	0000000c 	syscall	# syscall 0x00160006 alc_phys_malloc_t6
 
 4f40ce28 <alc_phys_free_t6>:
 4f40ce28:	3c030016 	lui	v1,0x16
 4f40ce2c:	34630007 	ori	v1,v1,0x7
-4f40ce30:	0000000c 	syscall	# syscall 0x00160007
+4f40ce30:	0000000c 	syscall	# syscall 0x00160007 alc_phys_free_t6
 
 4f40ce34 <alc_malloc>:
 4f40ce34:	3c030016 	lui	v1,0x16
-4f40ce38:	0000000c 	syscall	# syscall 0x00160000
+4f40ce38:	0000000c 	syscall	# syscall 0x00160000 alc_malloc
 
 4f40ce3c <alc_dummy_09>:
 4f40ce3c:	3c030016 	lui	v1,0x16
 4f40ce40:	34630009 	ori	v1,v1,0x9
-4f40ce44:	0000000c 	syscall	# syscall 0x00160009
+4f40ce44:	0000000c 	syscall	# syscall 0x00160009 alc_dummy_09
 
 4f40ce48 <alc_dummy_0a>:
 4f40ce48:	3c030016 	lui	v1,0x16
 4f40ce4c:	3463000a 	ori	v1,v1,0xa
-4f40ce50:	0000000c 	syscall	# syscall 0x0016000a
+4f40ce50:	0000000c 	syscall	# syscall 0x0016000a alc_dummy_0a
 
 4f40ce54 <strcat>:
 4f40ce54:	2c870001 	sltiu	a3,a0,1
@@ -14364,10 +14364,10 @@ Disassembly of section .text:
 4f40db78:	0000000c 	syscall	# syscall 0x0006003f ioctl
 4f40db7c:	3c030006 	lui	v1,0x6
 4f40db80:	34630047 	ori	v1,v1,0x47
-4f40db84:	0000000c 	syscall	# syscall 0x00060047
+4f40db84:	0000000c 	syscall	# syscall 0x00060047 fseek64
 4f40db88:	3c030006 	lui	v1,0x6
 4f40db8c:	34630048 	ori	v1,v1,0x48
-4f40db90:	0000000c 	syscall	# syscall 0x00060048
+4f40db90:	0000000c 	syscall	# syscall 0x00060048 ftell64
 
 4f40db94 <open>:
 4f40db94:	3c030006 	lui	v1,0x6

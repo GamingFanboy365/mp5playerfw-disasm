@@ -26261,7 +26261,7 @@ Disassembly of section .text:
 67817648 <getpid>:
 67817648:	3c030007 	lui	v1,0x7
 6781764c:	34630016 	ori	v1,v1,0x16
-67817650:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+67817650:	0000000c 	syscall	# syscall 0x00070016 getpid
 
 67817654 <__kernel_set_envp>:
 67817654:	3c030007 	lui	v1,0x7
@@ -26271,17 +26271,17 @@ Disassembly of section .text:
 67817660 <__kernel_get_process_struct>:
 67817660:	3c030007 	lui	v1,0x7
 67817664:	34630006 	ori	v1,v1,0x6
-67817668:	0000000c 	syscall	# syscall 0x00070006 libc_sys_api_06
+67817668:	0000000c 	syscall	# syscall 0x00070006 __kernel_get_process_struct
 
 6781766c <__errno>:
 6781766c:	3c030007 	lui	v1,0x7
 67817670:	34630024 	ori	v1,v1,0x24
-67817674:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+67817674:	0000000c 	syscall	# syscall 0x00070024 __errno
 
 67817678 <__current_pid>:
 67817678:	3c030007 	lui	v1,0x7
 6781767c:	34630025 	ori	v1,v1,0x25
-67817680:	0000000c 	syscall	# syscall 0x00070025 libc_sys_api_25
+67817680:	0000000c 	syscall	# syscall 0x00070025 __current_pid
 
 67817684 <__kernel_insert_sub_to_parent>:
 67817684:	3c030007 	lui	v1,0x7
@@ -26306,7 +26306,7 @@ Disassembly of section .text:
 678176b4 <pthread_self>:
 678176b4:	3c030007 	lui	v1,0x7
 678176b8:	34630063 	ori	v1,v1,0x63
-678176bc:	0000000c 	syscall	# syscall 0x00070063 libc_sys_api_63
+678176bc:	0000000c 	syscall	# syscall 0x00070063 pthread_self
 
 678176c0 <pthread_join>:
 678176c0:	3c030007 	lui	v1,0x7
@@ -26356,7 +26356,7 @@ Disassembly of section .text:
 6781772c <_kernel_change_thread_pid>:
 6781772c:	3c030007 	lui	v1,0x7
 67817730:	3463000e 	ori	v1,v1,0xe
-67817734:	0000000c 	syscall	# syscall 0x0007000e libc_sys_api_0e
+67817734:	0000000c 	syscall	# syscall 0x0007000e _kernel_change_thread_pid
 
 67817738 <usleep>:
 67817738:	3c030007 	lui	v1,0x7

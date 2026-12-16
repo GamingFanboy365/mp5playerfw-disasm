@@ -56,6 +56,8 @@ c7c00054:	aca00014 	sw	zero,20(a1)
 c7c00058:	aca00010 	sw	zero,16(a1)
 c7c0005c:	03e00008 	jr	ra
 c7c00060:	aca00018 	sw	zero,24(a1)
+
+c7c00064 <usb_deregister>:
 c7c00064:	27bdffd8 	addiu	sp,sp,-40
 c7c00068:	afb10014 	sw	s1,20(sp)
 c7c0006c:	afbf0020 	sw	ra,32(sp)
@@ -273,6 +275,8 @@ c7c003b8:	aca40010 	sw	a0,16(a1)
 c7c003bc:	00001821 	move	v1,zero
 c7c003c0:	03e00008 	jr	ra
 c7c003c4:	00601021 	move	v0,v1
+
+c7c003c8 <usb_register>:
 c7c003c8:	27bdffb0 	addiu	sp,sp,-80
 c7c003cc:	afb60040 	sw	s6,64(sp)
 c7c003d0:	afbf004c 	sw	ra,76(sp)
@@ -868,7 +872,7 @@ c7c00d04:	02602021 	move	a0,s3
 c7c00d08:	ae0c001c 	sw	t4,28(s0)
 c7c00d0c:	0df00289 	jal	0xc7c00a24
 c7c00d10:	02002821 	move	a1,s0
-c7c00d14:	0df00e3a 	jal	0xc7c038e8
+c7c00d14:	0df00e3a 	jal	0xc7c038e8 <usb_free_urb>
 c7c00d18:	02002021 	move	a0,s0
 c7c00d1c:	1000ffd0 	b	0xc7c00c60
 c7c00d20:	8e48000c 	lw	t0,12(s2)
@@ -881,6 +885,8 @@ c7c00d38:	8fb10014 	lw	s1,20(sp)
 c7c00d3c:	8fb00010 	lw	s0,16(sp)
 c7c00d40:	03200008 	jr	t9
 c7c00d44:	27bd0028 	addiu	sp,sp,40
+
+c7c00d48 <usb_hcd_giveback_urb>:
 c7c00d48:	27bdffe8 	addiu	sp,sp,-24
 c7c00d4c:	afb00010 	sw	s0,16(sp)
 c7c00d50:	00a02021 	move	a0,a1
@@ -918,6 +924,8 @@ c7c00dcc:	8fb10014 	lw	s1,20(sp)
 c7c00dd0:	8fb00010 	lw	s0,16(sp)
 c7c00dd4:	09f014c7 	j	0xc7c0531c <os_cpu_store_sr>
 c7c00dd8:	27bd0020 	addiu	sp,sp,32
+
+c7c00ddc <usb_create_hcd>:
 c7c00ddc:	27bdffe0 	addiu	sp,sp,-32
 c7c00de0:	afb10014 	sw	s1,20(sp)
 c7c00de4:	afb00010 	sw	s0,16(sp)
@@ -961,6 +969,8 @@ c7c00e78:	27bd0020 	addiu	sp,sp,32
 c7c00e7c:	3c0cc7c0 	lui	t4,0xc7c0
 c7c00e80:	1000fff7 	b	0xc7c00e60
 c7c00e84:	258357d4 	addiu	v1,t4,22484
+
+c7c00e88 <usb_add_hcd>:
 c7c00e88:	27bdffd8 	addiu	sp,sp,-40
 c7c00e8c:	afb1001c 	sw	s1,28(sp)
 c7c00e90:	afbf0020 	sw	ra,32(sp)
@@ -982,7 +992,7 @@ c7c00ecc:	24a55408 	addiu	a1,a1,21512
 c7c00ed0:	24e75778 	addiu	a3,a3,22392
 c7c00ed4:	04400027 	bltz	v0,0xc7c00f74
 c7c00ed8:	240601b2 	li	a2,434
-c7c00edc:	0df01492 	jal	0xc7c05248
+c7c00edc:	0df01492 	jal	0xc7c05248 <ucore_port_thread_start>
 c7c00ee0:	02202021 	move	a0,s1
 c7c00ee4:	3c06c7c0 	lui	a2,0xc7c0
 c7c00ee8:	3c08c7c0 	lui	t0,0xc7c0
@@ -1036,6 +1046,8 @@ c7c00fa4:	8fb1001c 	lw	s1,28(sp)
 c7c00fa8:	8fb00018 	lw	s0,24(sp)
 c7c00fac:	03e00008 	jr	ra
 c7c00fb0:	27bd0028 	addiu	sp,sp,40
+
+c7c00fb4 <usb_remove_hcd>:
 c7c00fb4:	27bdffe8 	addiu	sp,sp,-24
 c7c00fb8:	afb00010 	sw	s0,16(sp)
 c7c00fbc:	afbf0014 	sw	ra,20(sp)
@@ -1055,6 +1067,8 @@ c7c00ff0:	8fbf0014 	lw	ra,20(sp)
 c7c00ff4:	8fb00010 	lw	s0,16(sp)
 c7c00ff8:	09f014d0 	j	0xc7c05340 <kfree>
 c7c00ffc:	27bd0018 	addiu	sp,sp,24
+
+c7c01000 <usb_calc_bus_time>:
 c7c01000:	27bdffe8 	addiu	sp,sp,-24
 c7c01004:	24020002 	li	v0,2
 c7c01008:	afbf0010 	sw	ra,16(sp)
@@ -1225,7 +1239,7 @@ c7c01298:	1000ffd1 	b	0xc7c011e0
 c7c0129c:	35621491 	ori	v0,t3,0x1491
 c7c012a0:	09f014b8 	j	0xc7c052e0 <OSSemPost>
 c7c012a4:	8c840048 	lw	a0,72(a0)
-c7c012a8:	09f00ec0 	j	0xc7c03b00
+c7c012a8:	09f00ec0 	j	0xc7c03b00 <usb_unlink_urb>
 c7c012ac:	00000000 	nop
 c7c012b0:	27bdffc8 	addiu	sp,sp,-56
 c7c012b4:	afb20028 	sw	s2,40(sp)
@@ -1246,7 +1260,7 @@ c7c012ec:	ae420048 	sw	v0,72(s2)
 c7c012f0:	35260010 	ori	a2,t1,0x10
 c7c012f4:	ae460020 	sw	a2,32(s2)
 c7c012f8:	ae400030 	sw	zero,48(s2)
-c7c012fc:	0df00e40 	jal	0xc7c03900
+c7c012fc:	0df00e40 	jal	0xc7c03900 <usb_submit_urb>
 c7c01300:	02402021 	move	a0,s2
 c7c01304:	14400021 	bnez	v0,0xc7c0138c
 c7c01308:	00408021 	move	s0,v0
@@ -1289,7 +1303,7 @@ c7c01398:	ae860000 	sw	a2,0(s4)
 c7c0139c:	00002821 	move	a1,zero
 c7c013a0:	0df014b2 	jal	0xc7c052c8 <OSSemDel>
 c7c013a4:	27a60018 	addiu	a2,sp,24
-c7c013a8:	0df00e3a 	jal	0xc7c038e8
+c7c013a8:	0df00e3a 	jal	0xc7c038e8 <usb_free_urb>
 c7c013ac:	02402021 	move	a0,s2
 c7c013b0:	02001021 	move	v0,s0
 c7c013b4:	8fbf0034 	lw	ra,52(sp)
@@ -1327,6 +1341,8 @@ c7c01430:	0df014be 	jal	0xc7c052f8 <printf>
 c7c01434:	2410fff4 	li	s0,-12
 c7c01438:	1000ffdb 	b	0xc7c013a8
 c7c0143c:	00000000 	nop
+
+c7c01440 <usb_control_msg>:
 c7c01440:	27bdffd0 	addiu	sp,sp,-48
 c7c01444:	97a90040 	lhu	t1,64(sp)
 c7c01448:	97aa0044 	lhu	t2,68(sp)
@@ -1348,7 +1364,7 @@ c7c01484:	a3a30013 	sb	v1,19(sp)
 c7c01488:	a3a20017 	sb	v0,23(sp)
 c7c0148c:	a3a90012 	sb	t1,18(sp)
 c7c01490:	a3aa0014 	sb	t2,20(sp)
-c7c01494:	0df00e1a 	jal	0xc7c03868
+c7c01494:	0df00e1a 	jal	0xc7c03868 <usb_alloc_urb>
 c7c01498:	a3b00016 	sb	s0,22(sp)
 c7c0149c:	00402021 	move	a0,v0
 c7c014a0:	8fa50050 	lw	a1,80(sp)
@@ -1394,7 +1410,7 @@ c7c0153c:	8fb10040 	lw	s1,64(sp)
 c7c01540:	8fb00044 	lw	s0,68(sp)
 c7c01544:	04e0001b 	bltz	a3,0xc7c015b4
 c7c01548:	2402ffea 	li	v0,-22
-c7c0154c:	0df00e1a 	jal	0xc7c03868
+c7c0154c:	0df00e1a 	jal	0xc7c03868 <usb_alloc_urb>
 c7c01550:	00000000 	nop
 c7c01554:	00401821 	move	v1,v0
 c7c01558:	00402021 	move	a0,v0
@@ -1473,7 +1489,7 @@ c7c01678:	afb10010 	sw	s1,16(sp)
 c7c0167c:	afa00014 	sw	zero,20(sp)
 c7c01680:	afb30018 	sw	s3,24(sp)
 c7c01684:	afb4001c 	sw	s4,28(sp)
-c7c01688:	0df00510 	jal	0xc7c01440
+c7c01688:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c0168c:	afb70020 	sw	s7,32(sp)
 c7c01690:	00562826 	xor	a1,v0,s6
 c7c01694:	2ca80001 	sltiu	t0,a1,1
@@ -1545,7 +1561,7 @@ c7c01798:	afb20010 	sw	s2,16(sp)
 c7c0179c:	afb30014 	sw	s3,20(sp)
 c7c017a0:	afa20018 	sw	v0,24(sp)
 c7c017a4:	afb4001c 	sw	s4,28(sp)
-c7c017a8:	0df00510 	jal	0xc7c01440
+c7c017a8:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c017ac:	afb60020 	sw	s6,32(sp)
 c7c017b0:	00554026 	xor	t0,v0,s5
 c7c017b4:	0008202b 	sltu	a0,zero,t0
@@ -1663,6 +1679,8 @@ c7c01970:	afa80010 	sw	t0,16(sp)
 c7c01974:	00402021 	move	a0,v0
 c7c01978:	1000ffb6 	b	0xc7c01854
 c7c0197c:	afa20018 	sw	v0,24(sp)
+
+c7c01980 <usb_string>:
 c7c01980:	27bdffc8 	addiu	sp,sp,-56
 c7c01984:	afb5002c 	sw	s5,44(sp)
 c7c01988:	afb40028 	sw	s4,40(sp)
@@ -1874,7 +1892,7 @@ c7c01cbc:	afaa001c 	sw	t2,28(sp)
 c7c01cc0:	afa80020 	sw	t0,32(sp)
 c7c01cc4:	afb10014 	sw	s1,20(sp)
 c7c01cc8:	afa00010 	sw	zero,16(sp)
-c7c01ccc:	0df00510 	jal	0xc7c01440
+c7c01ccc:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c01cd0:	afb20018 	sw	s2,24(sp)
 c7c01cd4:	96460000 	lhu	a2,0(s2)
 c7c01cd8:	00409821 	move	s3,v0
@@ -1917,7 +1935,7 @@ c7c01d68:	afa90014 	sw	t1,20(sp)
 c7c01d6c:	afa80020 	sw	t0,32(sp)
 c7c01d70:	afa00010 	sw	zero,16(sp)
 c7c01d74:	afa00018 	sw	zero,24(sp)
-c7c01d78:	0df00510 	jal	0xc7c01440
+c7c01d78:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c01d7c:	afa0001c 	sw	zero,28(sp)
 c7c01d80:	24060014 	li	a2,20
 c7c01d84:	24070010 	li	a3,16
@@ -2164,7 +2182,7 @@ c7c02144:	afad0010 	sw	t5,16(sp)
 c7c02148:	afac0014 	sw	t4,20(sp)
 c7c0214c:	afab0020 	sw	t3,32(sp)
 c7c02150:	afa00018 	sw	zero,24(sp)
-c7c02154:	0df00510 	jal	0xc7c01440
+c7c02154:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c02158:	afa0001c 	sw	zero,28(sp)
 c7c0215c:	240affe0 	li	t2,-32
 c7c02160:	104a0032 	beq	v0,t2,0xc7c0222c
@@ -2277,7 +2295,7 @@ c7c02308:	afaa0010 	sw	t2,16(sp)
 c7c0230c:	afa90020 	sw	t1,32(sp)
 c7c02310:	afa00014 	sw	zero,20(sp)
 c7c02314:	afa00018 	sw	zero,24(sp)
-c7c02318:	0df00510 	jal	0xc7c01440
+c7c02318:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c0231c:	afa0001c 	sw	zero,28(sp)
 c7c02320:	04400039 	bltz	v0,0xc7c02408
 c7c02324:	00408021 	move	s0,v0
@@ -2333,7 +2351,7 @@ c7c023e8:	afaa0010 	sw	t2,16(sp)
 c7c023ec:	afa90020 	sw	t1,32(sp)
 c7c023f0:	afa00014 	sw	zero,20(sp)
 c7c023f4:	afa00018 	sw	zero,24(sp)
-c7c023f8:	0df00510 	jal	0xc7c01440
+c7c023f8:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c023fc:	afa0001c 	sw	zero,28(sp)
 c7c02400:	0441ffc9 	bgez	v0,0xc7c02328
 c7c02404:	00408021 	move	s0,v0
@@ -2433,7 +2451,7 @@ c7c02578:	afa80010 	sw	t0,16(sp)
 c7c0257c:	afa30020 	sw	v1,32(sp)
 c7c02580:	afa00014 	sw	zero,20(sp)
 c7c02584:	afa00018 	sw	zero,24(sp)
-c7c02588:	0df00510 	jal	0xc7c01440
+c7c02588:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c0258c:	afa0001c 	sw	zero,28(sp)
 c7c02590:	04400075 	bltz	v0,0xc7c02768
 c7c02594:	00409021 	move	s2,v0
@@ -2512,7 +2530,7 @@ c7c026b4:	02802021 	move	a0,s4
 c7c026b8:	01a03021 	move	a2,t5
 c7c026bc:	11a0ffec 	beqz	t5,0xc7c02670
 c7c026c0:	24070100 	li	a3,256
-c7c026c4:	0df00660 	jal	0xc7c01980
+c7c026c4:	0df00660 	jal	0xc7c01980 <usb_string>
 c7c026c8:	90650008 	lbu	a1,8(v1)
 c7c026cc:	5620ffeb 	bnezl	s1,0xc7c0267c
 c7c026d0:	8e530010 	lw	s3,16(s2)
@@ -2590,7 +2608,7 @@ c7c027ec:	aec2000c 	sw	v0,12(s6)
 c7c027f0:	92c50006 	lbu	a1,6(s6)
 c7c027f4:	00403021 	move	a2,v0
 c7c027f8:	02802021 	move	a0,s4
-c7c027fc:	0df00660 	jal	0xc7c01980
+c7c027fc:	0df00660 	jal	0xc7c01980 <usb_string>
 c7c02800:	24070100 	li	a3,256
 c7c02804:	1000ff96 	b	0xc7c02660
 c7c02808:	00000000 	nop
@@ -3641,6 +3659,8 @@ c7c03858:	0df014be 	jal	0xc7c052f8 <printf>
 c7c0385c:	240601cf 	li	a2,463
 c7c03860:	1000fdea 	b	0xc7c0300c
 c7c03864:	2402ffea 	li	v0,-22
+
+c7c03868 <usb_alloc_urb>:
 c7c03868:	00041100 	sll	v0,a0,0x4
 c7c0386c:	27bdffe8 	addiu	sp,sp,-24
 c7c03870:	24440050 	addiu	a0,v0,80
@@ -3673,12 +3693,16 @@ c7c038d8:	8fb00010 	lw	s0,16(sp)
 c7c038dc:	00001021 	move	v0,zero
 c7c038e0:	03e00008 	jr	ra
 c7c038e4:	27bd0018 	addiu	sp,sp,24
+
+c7c038e8 <usb_free_urb>:
 c7c038e8:	10800003 	beqz	a0,0xc7c038f8
 c7c038ec:	00000000 	nop
 c7c038f0:	09f014d0 	j	0xc7c05340 <kfree>
 c7c038f4:	00000000 	nop
 c7c038f8:	03e00008 	jr	ra
 c7c038fc:	00000000 	nop
+
+c7c03900 <usb_submit_urb>:
 c7c03900:	10800061 	beqz	a0,0xc7c03a88
 c7c03904:	2403ffea 	li	v1,-22
 c7c03908:	8c820000 	lw	v0,0(a0)
@@ -3807,6 +3831,8 @@ c7c03af0:	1180ffe5 	beqz	t4,0xc7c03a88
 c7c03af4:	2403ffea 	li	v1,-22
 c7c03af8:	1000ffde 	b	0xc7c03a74
 c7c03afc:	24030080 	li	v1,128
+
+c7c03b00 <usb_unlink_urb>:
 c7c03b00:	1080000d 	beqz	a0,0xc7c03b38
 c7c03b04:	2402ffea 	li	v0,-22
 c7c03b08:	8c830014 	lw	v1,20(a0)
@@ -4400,7 +4426,7 @@ c7c04434:	afbe0010 	sw	s8,16(sp)
 c7c04438:	afa00014 	sw	zero,20(sp)
 c7c0443c:	afa20018 	sw	v0,24(sp)
 c7c04440:	afb5001c 	sw	s5,28(sp)
-c7c04444:	0df00510 	jal	0xc7c01440
+c7c04444:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c04448:	afb90020 	sw	t9,32(sp)
 c7c0444c:	92040007 	lbu	a0,7(s0)
 c7c04450:	24180010 	li	t8,16
@@ -4680,7 +4706,7 @@ c7c04894:	24b25554 	addiu	s2,a1,21844
 c7c04898:	afa00014 	sw	zero,20(sp)
 c7c0489c:	afa00018 	sw	zero,24(sp)
 c7c048a0:	afa0001c 	sw	zero,28(sp)
-c7c048a4:	0df00510 	jal	0xc7c01440
+c7c048a4:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c048a8:	afb60020 	sw	s6,32(sp)
 c7c048ac:	00408821 	move	s1,v0
 c7c048b0:	02602021 	move	a0,s3
@@ -4725,6 +4751,8 @@ c7c04948:	2411ffed 	li	s1,-19
 c7c0494c:	3c03c7c0 	lui	v1,0xc7c0
 c7c04950:	1000fe76 	b	0xc7c0432c
 c7c04954:	24b25554 	addiu	s2,a1,21844
+
+c7c04958 <usb_reset_device>:
 c7c04958:	27bdffc8 	addiu	sp,sp,-56
 c7c0495c:	afb1002c 	sw	s1,44(sp)
 c7c04960:	afbf0034 	sw	ra,52(sp)
@@ -4763,7 +4791,7 @@ c7c049e0:	afae0010 	sw	t6,16(sp)
 c7c049e4:	afad0020 	sw	t5,32(sp)
 c7c049e8:	afa00014 	sw	zero,20(sp)
 c7c049ec:	afa00018 	sw	zero,24(sp)
-c7c049f0:	0df00510 	jal	0xc7c01440
+c7c049f0:	0df00510 	jal	0xc7c01440 <usb_control_msg>
 c7c049f4:	afa0001c 	sw	zero,28(sp)
 c7c049f8:	04400032 	bltz	v0,0xc7c04ac4
 c7c049fc:	02202021 	move	a0,s1
@@ -4943,6 +4971,8 @@ c7c04cb0:	24e76088 	addiu	a3,a3,24712
 c7c04cb4:	24060424 	li	a2,1060
 c7c04cb8:	1000ffec 	b	0xc7c04c6c
 c7c04cbc:	afa20010 	sw	v0,16(sp)
+
+c7c04cc0 <usb_poll_port_event>:
 c7c04cc0:	3c02c7c0 	lui	v0,0xc7c0
 c7c04cc4:	09f014b8 	j	0xc7c052e0 <OSSemPost>
 c7c04cc8:	8c447124 	lw	a0,28964(v0)
@@ -5297,6 +5327,8 @@ c7c05238:	5520ffe5 	bnezl	t1,0xc7c051d0
 c7c0523c:	8e240050 	lw	a0,80(s1)
 c7c05240:	1000fef3 	b	0xc7c04e10
 c7c05244:	8e93001c 	lw	s3,28(s4)
+
+c7c05248 <ucore_port_thread_start>:
 c7c05248:	24080002 	li	t0,2
 c7c0524c:	24070001 	li	a3,1
 c7c05250:	a0870019 	sb	a3,25(a0)

@@ -674,7 +674,7 @@ Disassembly of section .text:
 4f000960:	02002021 	move	a0,s0
 4f000964:	3c044f01 	lui	a0,0x4f01
 4f000968:	02002821 	move	a1,s0
-4f00096c:	0fc0071c 	jal	0x4f001c70 <syscall_00160009>
+4f00096c:	0fc0071c 	jal	0x4f001c70 <alc_dummy_09>
 4f000970:	248496e4 	addiu	a0,a0,-26908
 4f000974:	02002021 	move	a0,s0
 4f000978:	0fc02503 	jal	0x4f00940c <dlopen>
@@ -1033,7 +1033,7 @@ Disassembly of section .text:
 4f000ef4:	00000000 	nop
 4f000ef8:	1000ff90 	b	0x4f000d3c
 4f000efc:	ae130444 	sw	s3,1092(s0)
-4f000f00:	0fc00716 	jal	0x4f001c58 <syscall_00160010>
+4f000f00:	0fc00716 	jal	0x4f001c58 <alc_msleep>
 4f000f04:	2404000a 	li	a0,10
 4f000f08:	1000ff62 	b	0x4f000c94
 4f000f0c:	8e040420 	lw	a0,1056(s0)
@@ -1375,7 +1375,7 @@ Disassembly of section .text:
 4f00144c:	26040004 	addiu	a0,s0,4
 4f001450:	1000fe90 	b	0x4f000e94
 4f001454:	8e04041c 	lw	a0,1052(s0)
-4f001458:	0fc00716 	jal	0x4f001c58 <syscall_00160010>
+4f001458:	0fc00716 	jal	0x4f001c58 <alc_msleep>
 4f00145c:	00c42023 	subu	a0,a2,a0
 4f001460:	1000ff1a 	b	0x4f0010cc
 4f001464:	ae510000 	sw	s1,0(s2)
@@ -1688,7 +1688,7 @@ Disassembly of section .text:
 4f001920:	00808021 	move	s0,a0
 4f001924:	3c044f01 	lui	a0,0x4f01
 4f001928:	afbf0014 	sw	ra,20(sp)
-4f00192c:	0fc0071c 	jal	0x4f001c70 <syscall_00160009>
+4f00192c:	0fc0071c 	jal	0x4f001c70 <alc_dummy_09>
 4f001930:	24849840 	addiu	a0,a0,-26560
 4f001934:	12000024 	beqz	s0,0x4f0019c8
 4f001938:	24030001 	li	v1,1
@@ -1725,7 +1725,7 @@ Disassembly of section .text:
 4f0019b4:	0fc001ea 	jal	0x4f0007a8 <id_mem_free>
 4f0019b8:	02002021 	move	a0,s0
 4f0019bc:	3c094f01 	lui	t1,0x4f01
-4f0019c0:	0fc0071c 	jal	0x4f001c70 <syscall_00160009>
+4f0019c0:	0fc0071c 	jal	0x4f001c70 <alc_dummy_09>
 4f0019c4:	25249850 	addiu	a0,t1,-26544
 4f0019c8:	8fbf0014 	lw	ra,20(sp)
 4f0019cc:	8fb00010 	lw	s0,16(sp)
@@ -1750,7 +1750,7 @@ Disassembly of section .text:
 4f001a10:	24849860 	addiu	a0,a0,-26528
 4f001a14:	afbf0050 	sw	ra,80(sp)
 4f001a18:	afb1004c 	sw	s1,76(sp)
-4f001a1c:	0fc0071c 	jal	0x4f001c70 <syscall_00160009>
+4f001a1c:	0fc0071c 	jal	0x4f001c70 <alc_dummy_09>
 4f001a20:	afb00048 	sw	s0,72(sp)
 4f001a24:	24040d4c 	li	a0,3404
 4f001a28:	0fc02512 	jal	0x4f009448 <sys_mem_allocate>
@@ -1787,7 +1787,7 @@ Disassembly of section .text:
 4f001aa4:	27a5003c 	addiu	a1,sp,60
 4f001aa8:	0fc024e5 	jal	0x4f009394 <pthread_attr_getschedparam>
 4f001aac:	27a40010 	addiu	a0,sp,16
-4f001ab0:	0fc024e8 	jal	0x4f0093a0 <libc_sys_api_91>
+4f001ab0:	0fc024e8 	jal	0x4f0093a0 <sched_get_priority_max>
 4f001ab4:	24040002 	li	a0,2
 4f001ab8:	244cfffb 	addiu	t4,v0,-5
 4f001abc:	27a40010 	addiu	a0,sp,16
@@ -1810,7 +1810,7 @@ Disassembly of section .text:
 4f001b00:	3c0f4f01 	lui	t7,0x4f01
 4f001b04:	25e49878 	addiu	a0,t7,-26504
 4f001b08:	2405fffc 	li	a1,-4
-4f001b0c:	0fc00719 	jal	0x4f001c64 <syscall_00160011>
+4f001b0c:	0fc00719 	jal	0x4f001c64 <alc_printf>
 4f001b10:	24060001 	li	a2,1
 4f001b14:	3c0e4f01 	lui	t6,0x4f01
 4f001b18:	25d09730 	addiu	s0,t6,-26832
@@ -1855,7 +1855,7 @@ Disassembly of section .text:
 4f001bb4:	1000ffe7 	b	0x4f001b54
 4f001bb8:	8e230414 	lw	v1,1044(s1)
 4f001bbc:	00000000 	nop
-4f001bc0:	0fc024cd 	jal	0x4f009334 <libc_sys_api_63>
+4f001bc0:	0fc024cd 	jal	0x4f009334 <pthread_self>
 4f001bc4:	27a40038 	addiu	a0,sp,56
 4f001bc8:	8fa40038 	lw	a0,56(sp)
 4f001bcc:	27a50040 	addiu	a1,sp,64
@@ -1865,7 +1865,7 @@ Disassembly of section .text:
 4f001bdc:	3c194f01 	lui	t9,0x4f01
 4f001be0:	3c184f01 	lui	t8,0x4f01
 4f001be4:	272498f8 	addiu	a0,t9,-26376
-4f001be8:	0fc0071c 	jal	0x4f001c70 <syscall_00160009>
+4f001be8:	0fc0071c 	jal	0x4f001c70 <alc_dummy_09>
 4f001bec:	27059730 	addiu	a1,t8,-26832
 4f001bf0:	02201021 	move	v0,s1
 4f001bf4:	8fbf0050 	lw	ra,80(sp)
@@ -1895,13 +1895,13 @@ Disassembly of section .text:
 4f001c54:	8fbf0050 	lw	ra,80(sp)
 4f001c58:	3c030016 	lui	v1,0x16
 4f001c5c:	34630010 	ori	v1,v1,0x10
-4f001c60:	0000000c 	syscall	# syscall 0x00160010
+4f001c60:	0000000c 	syscall	# syscall 0x00160010 alc_msleep
 4f001c64:	3c030016 	lui	v1,0x16
 4f001c68:	34630011 	ori	v1,v1,0x11
-4f001c6c:	0000000c 	syscall	# syscall 0x00160011
+4f001c6c:	0000000c 	syscall	# syscall 0x00160011 alc_printf
 4f001c70:	3c030016 	lui	v1,0x16
 4f001c74:	34630009 	ori	v1,v1,0x9
-4f001c78:	0000000c 	syscall	# syscall 0x00160009
+4f001c78:	0000000c 	syscall	# syscall 0x00160009 alc_dummy_09
 4f001c7c:	00000000 	nop
 4f001c80:	27bdff48 	addiu	sp,sp,-184
 4f001c84:	afb500a4 	sw	s5,164(sp)
@@ -9514,7 +9514,7 @@ Disassembly of section .text:
 4f009330:	0000000c 	syscall	# syscall 0x00070061 pthread_exit
 4f009334:	3c030007 	lui	v1,0x7
 4f009338:	34630063 	ori	v1,v1,0x63
-4f00933c:	0000000c 	syscall	# syscall 0x00070063 libc_sys_api_63
+4f00933c:	0000000c 	syscall	# syscall 0x00070063 pthread_self
 4f009340:	3c030007 	lui	v1,0x7
 4f009344:	34630064 	ori	v1,v1,0x64
 4f009348:	0000000c 	syscall	# syscall 0x00070064 pthread_join
@@ -9541,7 +9541,7 @@ Disassembly of section .text:
 4f00939c:	0000000c 	syscall	# syscall 0x0007007d pthread_attr_getschedparam
 4f0093a0:	3c030007 	lui	v1,0x7
 4f0093a4:	34630091 	ori	v1,v1,0x91
-4f0093a8:	0000000c 	syscall	# syscall 0x00070091 libc_sys_api_91
+4f0093a8:	0000000c 	syscall	# syscall 0x00070091 sched_get_priority_max
 4f0093ac:	3c030006 	lui	v1,0x6
 4f0093b0:	34630014 	ori	v1,v1,0x14
 4f0093b4:	0000000c 	syscall	# syscall 0x00060014 fopen

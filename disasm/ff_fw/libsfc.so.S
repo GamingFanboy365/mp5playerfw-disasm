@@ -2545,6 +2545,8 @@ Disassembly of section .text:
 5140270c:	03e00008 	jr	ra
 51402710:	27bd0020 	addiu	sp,sp,32
 51402714:	00000000 	nop
+
+51402718 <S9xReset>:
 51402718:	27bdffe8 	addiu	sp,sp,-24
 5140271c:	3c04514b 	lui	a0,0x514b
 51402720:	3c05514b 	lui	a1,0x514b
@@ -47713,7 +47715,7 @@ Disassembly of section .text:
 5142e8cc:	8fb000a8 	lw	s0,168(sp)
 5142e8d0:	03e00008 	jr	ra
 5142e8d4:	27bd00d0 	addiu	sp,sp,208
-5142e8d8:	0c52c19f 	jal	0x514b067c <libc_sys_api_24>
+5142e8d8:	0c52c19f 	jal	0x514b067c <__errno>
 5142e8dc:	00000000 	nop
 5142e8e0:	0c52b889 	jal	0x514ae224
 5142e8e4:	8c440000 	lw	a0,0(v0)
@@ -47725,6 +47727,8 @@ Disassembly of section .text:
 5142e8fc:	1000ffea 	b	0x5142e8a8
 5142e900:	2402ffff 	li	v0,-1
 5142e904:	00000000 	nop
+
+5142e908 <sfc_read_game_cfg>:
 5142e908:	27bdff48 	addiu	sp,sp,-184
 5142e90c:	3c03514b 	lui	v1,0x514b
 5142e910:	3c09514b 	lui	t1,0x514b
@@ -47855,6 +47859,8 @@ Disassembly of section .text:
 5142eb04:	03e00008 	jr	ra
 5142eb08:	27bd00b8 	addiu	sp,sp,184
 5142eb0c:	00000000 	nop
+
+5142eb10 <sfc_read_game_txt>:
 5142eb10:	27bdff50 	addiu	sp,sp,-176
 5142eb14:	24030001 	li	v1,1
 5142eb18:	afb10094 	sw	s1,148(sp)
@@ -67983,7 +67989,7 @@ Disassembly of section .text:
 51442584:	02c02021 	move	a0,s6
 51442588:	0c510690 	jal	0x51441a40
 5144258c:	00002021 	move	a0,zero
-51442590:	0c5009c6 	jal	0x51402718
+51442590:	0c5009c6 	jal	0x51402718 <S9xReset>
 51442594:	00000000 	nop
 51442598:	8fbf012c 	lw	ra,300(sp)
 5144259c:	8fb60128 	lw	s6,296(sp)
@@ -68905,7 +68911,7 @@ Disassembly of section .text:
 514433ec:	8fc408a8 	lw	a0,2216(s8)
 514433f0:	1000fe4b 	b	0x51442d20
 514433f4:	ac80e110 	sw	zero,-7920(a0)
-514433f8:	0c5009c6 	jal	0x51402718
+514433f8:	0c5009c6 	jal	0x51402718 <S9xReset>
 514433fc:	00000000 	nop
 51443400:	8fdd0894 	lw	sp,2196(s8)
 51443404:	03c0e821 	move	sp,s8
@@ -75155,6 +75161,8 @@ Disassembly of section .text:
 51449594:	1000ffe4 	b	0x51449528
 51449598:	3c0d514b 	lui	t5,0x514b
 5144959c:	00000000 	nop
+
+514495a0 <InitSoundThread>:
 514495a0:	27bdffe0 	addiu	sp,sp,-32
 514495a4:	3c19514c 	lui	t9,0x514c
 514495a8:	afb20018 	sw	s2,24(sp)
@@ -75483,7 +75491,7 @@ Disassembly of section .text:
 51449ab4:	24060800 	li	a2,2048
 51449ab8:	0c512658 	jal	0x51449960
 51449abc:	00000000 	nop
-51449ac0:	0c512568 	jal	0x514495a0
+51449ac0:	0c512568 	jal	0x514495a0 <InitSoundThread>
 51449ac4:	00000000 	nop
 51449ac8:	3c02514c 	lui	v0,0x514c
 51449acc:	24030002 	li	v1,2
@@ -75963,6 +75971,8 @@ Disassembly of section .text:
 5144a234:	00000000 	nop
 5144a238:	03e00008 	jr	ra
 5144a23c:	24020001 	li	v0,1
+
+5144a240 <init_snes_rom>:
 5144a240:	27bdffd8 	addiu	sp,sp,-40
 5144a244:	00002821 	move	a1,zero
 5144a248:	afb00010 	sw	s0,16(sp)
@@ -76127,7 +76137,7 @@ Disassembly of section .text:
 5144a4c4:	ad800000 	sw	zero,0(t4)
 5144a4c8:	0c512658 	jal	0x51449960
 5144a4cc:	00000000 	nop
-5144a4d0:	0c512568 	jal	0x514495a0
+5144a4d0:	0c512568 	jal	0x514495a0 <InitSoundThread>
 5144a4d4:	00000000 	nop
 5144a4d8:	3c0b514c 	lui	t3,0x514c
 5144a4dc:	8d6ae14c 	lw	t2,-7860(t3)
@@ -104241,6 +104251,8 @@ Disassembly of section .text:
 51465c0c:	24adff80 	addiu	t5,a1,-128
 51465c10:	1000ff21 	b	0x51465898
 51465c14:	31a200ff 	andi	v0,t5,0xff
+
+51465c18 <sfc_core_init>:
 51465c18:	27bdffe8 	addiu	sp,sp,-24
 51465c1c:	3c05514c 	lui	a1,0x514c
 51465c20:	24a58fec 	addiu	a1,a1,-28692
@@ -104251,6 +104263,8 @@ Disassembly of section .text:
 51465c34:	00001021 	move	v0,zero
 51465c38:	03e00008 	jr	ra
 51465c3c:	27bd0018 	addiu	sp,sp,24
+
+51465c40 <sfc_core_exit>:
 51465c40:	27bdffe8 	addiu	sp,sp,-24
 51465c44:	afbf0010 	sw	ra,16(sp)
 51465c48:	0c52c1f6 	jal	0x514b07d8 <api_uninstall>
@@ -104259,6 +104273,8 @@ Disassembly of section .text:
 51465c54:	00001021 	move	v0,zero
 51465c58:	03e00008 	jr	ra
 51465c5c:	27bd0018 	addiu	sp,sp,24
+
+51465c60 <sfc_Emu_Init>:
 51465c60:	27bdffd0 	addiu	sp,sp,-48
 51465c64:	afb30024 	sw	s3,36(sp)
 51465c68:	afb20020 	sw	s2,32(sp)
@@ -104272,7 +104288,7 @@ Disassembly of section .text:
 51465c88:	26257408 	addiu	a1,s1,29704
 51465c8c:	2646e284 	addiu	a2,s2,-7548
 51465c90:	afbf0028 	sw	ra,40(sp)
-51465c94:	0c50bac4 	jal	0x5142eb10
+51465c94:	0c50bac4 	jal	0x5142eb10 <sfc_read_game_txt>
 51465c98:	2667e288 	addiu	a3,s3,-7544
 51465c9c:	8e6ce288 	lw	t4,-7544(s3)
 51465ca0:	3c0d514b 	lui	t5,0x514b
@@ -104317,6 +104333,8 @@ Disassembly of section .text:
 51465d3c:	03e00008 	jr	ra
 51465d40:	27bd0030 	addiu	sp,sp,48
 51465d44:	00000000 	nop
+
+51465d48 <sfcReset>:
 51465d48:	27bdffe8 	addiu	sp,sp,-24
 51465d4c:	3c04514b 	lui	a0,0x514b
 51465d50:	3c05514b 	lui	a1,0x514b
@@ -104326,9 +104344,11 @@ Disassembly of section .text:
 51465d60:	0c52c1f9 	jal	0x514b07e4 <printf>
 51465d64:	2406005b 	li	a2,91
 51465d68:	8fbf0010 	lw	ra,16(sp)
-51465d6c:	085009c6 	j	0x51402718
+51465d6c:	085009c6 	j	0x51402718 <S9xReset>
 51465d70:	27bd0018 	addiu	sp,sp,24
 51465d74:	00000000 	nop
+
+51465d78 <sfcLoadRom>:
 51465d78:	27bdffe8 	addiu	sp,sp,-24
 51465d7c:	3c025155 	lui	v0,0x5155
 51465d80:	afb00010 	sw	s0,16(sp)
@@ -104342,7 +104362,7 @@ Disassembly of section .text:
 51465da0:	02002021 	move	a0,s0
 51465da4:	0c52b87e 	jal	0x514ae1f8
 51465da8:	00402821 	move	a1,v0
-51465dac:	0c519f5a 	jal	0x51467d68
+51465dac:	0c519f5a 	jal	0x51467d68 <sfc_sound_open>
 51465db0:	00000000 	nop
 51465db4:	10400006 	beqz	v0,0x51465dd0
 51465db8:	24030001 	li	v1,1
@@ -104351,7 +104371,7 @@ Disassembly of section .text:
 51465dc4:	00601021 	move	v0,v1
 51465dc8:	03e00008 	jr	ra
 51465dcc:	27bd0018 	addiu	sp,sp,24
-51465dd0:	0c512890 	jal	0x5144a240
+51465dd0:	0c512890 	jal	0x5144a240 <init_snes_rom>
 51465dd4:	00000000 	nop
 51465dd8:	3c06514b 	lui	a2,0x514b
 51465ddc:	3c03514b 	lui	v1,0x514b
@@ -104383,6 +104403,8 @@ Disassembly of section .text:
 51465e44:	1000ffed 	b	0x51465dfc
 51465e48:	24030001 	li	v1,1
 51465e4c:	00000000 	nop
+
+51465e50 <sfcCoreExit>:
 51465e50:	27bdffe8 	addiu	sp,sp,-24
 51465e54:	3c08514b 	lui	t0,0x514b
 51465e58:	3c04514b 	lui	a0,0x514b
@@ -104457,6 +104479,8 @@ Disassembly of section .text:
 51465f6c:	03e00008 	jr	ra
 51465f70:	27bd0020 	addiu	sp,sp,32
 51465f74:	00000000 	nop
+
+51465f78 <sfc_SaveState>:
 51465f78:	27bdfbe0 	addiu	sp,sp,-1056
 51465f7c:	3c07514b 	lui	a3,0x514b
 51465f80:	afb00418 	sw	s0,1048(sp)
@@ -104493,6 +104517,8 @@ Disassembly of section .text:
 51465ffc:	03e00008 	jr	ra
 51466000:	27bd0420 	addiu	sp,sp,1056
 51466004:	00000000 	nop
+
+51466008 <sfc_LoadState>:
 51466008:	27bdfbd8 	addiu	sp,sp,-1064
 5146600c:	3c07514b 	lui	a3,0x514b
 51466010:	afb00418 	sw	s0,1048(sp)
@@ -104518,7 +104544,7 @@ Disassembly of section .text:
 51466060:	ae22a4fc 	sw	v0,-23300(s1)
 51466064:	0c519ce0 	jal	0x51467380
 51466068:	2410ffff 	li	s0,-1
-5146606c:	0c512568 	jal	0x514495a0
+5146606c:	0c512568 	jal	0x514495a0 <InitSoundThread>
 51466070:	0002800b 	movn	s0,zero,v0
 51466074:	3c04514b 	lui	a0,0x514b
 51466078:	3c05514b 	lui	a1,0x514b
@@ -104537,6 +104563,8 @@ Disassembly of section .text:
 514660ac:	00000000 	nop
 514660b0:	0851a040 	j	0x51468100
 514660b4:	2c840001 	sltiu	a0,a0,1
+
+514660b8 <sfc_GetAudioEnable>:
 514660b8:	27bdffe8 	addiu	sp,sp,-24
 514660bc:	3c04514b 	lui	a0,0x514b
 514660c0:	3c05514b 	lui	a1,0x514b
@@ -104596,7 +104624,7 @@ Disassembly of section .text:
 51466198:	26257408 	addiu	a1,s1,29704
 5146619c:	2646e284 	addiu	a2,s2,-7548
 514661a0:	afbf0028 	sw	ra,40(sp)
-514661a4:	0c50bac4 	jal	0x5142eb10
+514661a4:	0c50bac4 	jal	0x5142eb10 <sfc_read_game_txt>
 514661a8:	2667e288 	addiu	a3,s3,-7544
 514661ac:	8e05740c 	lw	a1,29708(s0)
 514661b0:	8e267408 	lw	a2,29704(s1)
@@ -104627,6 +104655,8 @@ Disassembly of section .text:
 51466214:	ac620004 	sw	v0,4(v1)
 51466218:	03e00008 	jr	ra
 5146621c:	aca4b6dc 	sw	a0,-18724(a1)
+
+51466220 <sfc_frameskip_tick>:
 51466220:	27bdffe8 	addiu	sp,sp,-24
 51466224:	afb00010 	sw	s0,16(sp)
 51466228:	3c105152 	lui	s0,0x5152
@@ -104701,6 +104731,8 @@ Disassembly of section .text:
 5146633c:	03e00008 	jr	ra
 51466340:	aca0a0e8 	sw	zero,-24344(a1)
 51466344:	00000000 	nop
+
+51466348 <sfc_core_loop>:
 51466348:	27bdffe8 	addiu	sp,sp,-24
 5146634c:	afbf0010 	sw	ra,16(sp)
 51466350:	0c50b842 	jal	0x5142e108
@@ -104713,6 +104745,8 @@ Disassembly of section .text:
 5146636c:	08500e62 	j	0x51403988
 51466370:	a0828476 	sb	v0,-31626(a0)
 51466374:	00000000 	nop
+
+51466378 <sfc_enqueue_key>:
 51466378:	3c02514c 	lui	v0,0x514c
 5146637c:	8c43e1c0 	lw	v1,-7744(v0)
 51466380:	10600005 	beqz	v1,0x51466398
@@ -104807,6 +104841,8 @@ Disassembly of section .text:
 514664e4:	00001021 	move	v0,zero
 514664e8:	03e00008 	jr	ra
 514664ec:	27bd0018 	addiu	sp,sp,24
+
+514664f0 <sfc_control>:
 514664f0:	27bdffe0 	addiu	sp,sp,-32
 514664f4:	2c820017 	sltiu	v0,a0,23
 514664f8:	afb10014 	sw	s1,20(sp)
@@ -104883,7 +104919,7 @@ Disassembly of section .text:
 51466614:	00000000 	nop
 51466618:	1000ffd0 	b	0x5146655c
 5146661c:	02201021 	move	v0,s1
-51466620:	0c51982e 	jal	0x514660b8
+51466620:	0c51982e 	jal	0x514660b8 <sfc_GetAudioEnable>
 51466624:	00000000 	nop
 51466628:	1000ffcb 	b	0x51466558
 5146662c:	ae020000 	sw	v0,0(s0)
@@ -104891,7 +104927,7 @@ Disassembly of section .text:
 51466634:	8e040000 	lw	a0,0(s0)
 51466638:	1000ffc8 	b	0x5146655c
 5146663c:	02201021 	move	v0,s1
-51466640:	0c519802 	jal	0x51466008
+51466640:	0c519802 	jal	0x51466008 <sfc_LoadState>
 51466644:	8e040000 	lw	a0,0(s0)
 51466648:	00408821 	move	s1,v0
 5146664c:	00000000 	nop
@@ -104901,7 +104937,7 @@ Disassembly of section .text:
 5146665c:	8fb00010 	lw	s0,16(sp)
 51466660:	03e00008 	jr	ra
 51466664:	27bd0020 	addiu	sp,sp,32
-51466668:	0c5197de 	jal	0x51465f78
+51466668:	0c5197de 	jal	0x51465f78 <sfc_SaveState>
 5146666c:	8e040000 	lw	a0,0(s0)
 51466670:	1000fff7 	b	0x51466650
 51466674:	00408821 	move	s1,v0
@@ -104909,19 +104945,19 @@ Disassembly of section .text:
 5146667c:	00000000 	nop
 51466680:	1000fff3 	b	0x51466650
 51466684:	00408821 	move	s1,v0
-51466688:	0c519794 	jal	0x51465e50
+51466688:	0c519794 	jal	0x51465e50 <sfcCoreExit>
 5146668c:	00000000 	nop
 51466690:	1000ffb2 	b	0x5146655c
 51466694:	02201021 	move	v0,s1
-51466698:	0c51975e 	jal	0x51465d78
+51466698:	0c51975e 	jal	0x51465d78 <sfcLoadRom>
 5146669c:	02002021 	move	a0,s0
 514666a0:	1000ffeb 	b	0x51466650
 514666a4:	00408821 	move	s1,v0
-514666a8:	0c519752 	jal	0x51465d48
+514666a8:	0c519752 	jal	0x51465d48 <sfcReset>
 514666ac:	00000000 	nop
 514666b0:	1000ffaa 	b	0x5146655c
 514666b4:	02201021 	move	v0,s1
-514666b8:	0c519718 	jal	0x51465c60
+514666b8:	0c519718 	jal	0x51465c60 <sfc_Emu_Init>
 514666bc:	00000000 	nop
 514666c0:	1000ffe3 	b	0x51466650
 514666c4:	00408821 	move	s1,v0
@@ -105403,7 +105439,7 @@ Disassembly of section .text:
 51466e34:	24b6cdc0 	addiu	s6,a1,-12864
 51466e38:	3c105152 	lui	s0,0x5152
 51466e3c:	8ed20014 	lw	s2,20(s6)
-51466e40:	0c5009c6 	jal	0x51402718
+51466e40:	0c5009c6 	jal	0x51402718 <S9xReset>
 51466e44:	8e11a580 	lw	s1,-23168(s0)
 51466e48:	0c51a2e6 	jal	0x51468b98
 51466e4c:	24040001 	li	a0,1
@@ -106260,7 +106296,7 @@ Disassembly of section .text:
 51467b98:	03e00008 	jr	ra
 51467b9c:	27bd0028 	addiu	sp,sp,40
 51467ba0:	02002821 	move	a1,s0
-51467ba4:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467ba4:	0c52c1db 	jal	0x514b076c <fputc>
 51467ba8:	9064d8d4 	lbu	a0,-10028(v1)
 51467bac:	1040fff2 	beqz	v0,0x51467b78
 51467bb0:	02002021 	move	a0,s0
@@ -106271,38 +106307,38 @@ Disassembly of section .text:
 51467bc4:	3c12514c 	lui	s2,0x514c
 51467bc8:	02002821 	move	a1,s0
 51467bcc:	8e46df44 	lw	a2,-8380(s2)
-51467bd0:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467bd0:	0c52c1db 	jal	0x514b076c <fputc>
 51467bd4:	90c40006 	lbu	a0,6(a2)
 51467bd8:	1040ffe7 	beqz	v0,0x51467b78
 51467bdc:	8e48df44 	lw	t0,-8380(s2)
 51467be0:	02002821 	move	a1,s0
 51467be4:	95070006 	lhu	a3,6(t0)
-51467be8:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467be8:	0c52c1db 	jal	0x514b076c <fputc>
 51467bec:	00072202 	srl	a0,a3,0x8
 51467bf0:	1040ffe1 	beqz	v0,0x51467b78
 51467bf4:	8e49df44 	lw	t1,-8380(s2)
 51467bf8:	02002821 	move	a1,s0
-51467bfc:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467bfc:	0c52c1db 	jal	0x514b076c <fputc>
 51467c00:	91240002 	lbu	a0,2(t1)
 51467c04:	1040ffdc 	beqz	v0,0x51467b78
 51467c08:	8e4adf44 	lw	t2,-8380(s2)
 51467c0c:	02002821 	move	a1,s0
-51467c10:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467c10:	0c52c1db 	jal	0x514b076c <fputc>
 51467c14:	91440004 	lbu	a0,4(t2)
 51467c18:	1040ffd7 	beqz	v0,0x51467b78
 51467c1c:	8e4bdf44 	lw	t3,-8380(s2)
 51467c20:	02002821 	move	a1,s0
-51467c24:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467c24:	0c52c1db 	jal	0x514b076c <fputc>
 51467c28:	91640003 	lbu	a0,3(t3)
 51467c2c:	1040ffd2 	beqz	v0,0x51467b78
 51467c30:	8e4cdf44 	lw	t4,-8380(s2)
 51467c34:	02002821 	move	a1,s0
-51467c38:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467c38:	0c52c1db 	jal	0x514b076c <fputc>
 51467c3c:	91840000 	lbu	a0,0(t4)
 51467c40:	1040ffcd 	beqz	v0,0x51467b78
 51467c44:	8e4ddf44 	lw	t5,-8380(s2)
 51467c48:	02002821 	move	a1,s0
-51467c4c:	0c52c1db 	jal	0x514b076c <syscall_0006001c>
+51467c4c:	0c52c1db 	jal	0x514b076c <fputc>
 51467c50:	91a40005 	lbu	a0,5(t5)
 51467c54:	1040ffc8 	beqz	v0,0x51467b78
 51467c58:	02002021 	move	a0,s0
@@ -106373,6 +106409,8 @@ Disassembly of section .text:
 51467d5c:	0852b0d1 	j	0x514ac344 <mmm_ao_cmd>
 51467d60:	27bd0020 	addiu	sp,sp,32
 51467d64:	00000000 	nop
+
+51467d68 <sfc_sound_open>:
 51467d68:	27bdffd0 	addiu	sp,sp,-48
 51467d6c:	3c05514b 	lui	a1,0x514b
 51467d70:	24a44e18 	addiu	a0,a1,19992
@@ -106616,13 +106654,13 @@ Disassembly of section .text:
 51468128:	afbf002c 	sw	ra,44(sp)
 5146812c:	afb20028 	sw	s2,40(sp)
 51468130:	afb10024 	sw	s1,36(sp)
-51468134:	0c52c1a8 	jal	0x514b06a0 <libc_sys_api_63>
+51468134:	0c52c1a8 	jal	0x514b06a0 <pthread_self>
 51468138:	afb00020 	sw	s0,32(sp)
 5146813c:	8fa50010 	lw	a1,16(sp)
 51468140:	3c02514b 	lui	v0,0x514b
 51468144:	0c52c1f9 	jal	0x514b07e4 <printf>
 51468148:	24444fcc 	addiu	a0,v0,20428
-5146814c:	0c52c1a8 	jal	0x514b06a0 <libc_sys_api_63>
+5146814c:	0c52c1a8 	jal	0x514b06a0 <pthread_self>
 51468150:	27a40014 	addiu	a0,sp,20
 51468154:	8fa40014 	lw	a0,20(sp)
 51468158:	27a50018 	addiu	a1,sp,24
@@ -106645,7 +106683,7 @@ Disassembly of section .text:
 5146819c:	00000000 	nop
 514681a0:	0c5124a6 	jal	0x51449298
 514681a4:	00000000 	nop
-514681a8:	0c52b0da 	jal	0x514ac368 <syscall_00160010>
+514681a8:	0c52b0da 	jal	0x514ac368 <alc_msleep>
 514681ac:	24040014 	li	a0,20
 514681b0:	8e43a4f4 	lw	v1,-23308(s2)
 514681b4:	1471fff7 	bne	v1,s1,0x51468194
@@ -106687,7 +106725,7 @@ Disassembly of section .text:
 51468244:	24050001 	li	a1,1
 51468248:	0c52c1b7 	jal	0x514b06dc <pthread_attr_setdetachstate>
 5146824c:	27a40010 	addiu	a0,sp,16
-51468250:	0c52c1c9 	jal	0x514b0724 <libc_sys_api_91>
+51468250:	0c52c1c9 	jal	0x514b0724 <sched_get_priority_max>
 51468254:	24040002 	li	a0,2
 51468258:	27a40010 	addiu	a0,sp,16
 5146825c:	27a50038 	addiu	a1,sp,56
@@ -176369,6 +176407,8 @@ Disassembly of section .text:
 514ac30c:	00000000 	nop
 514ac310:	08525664 	j	0x51495990
 514ac314:	00000000 	nop
+
+514ac318 <get_plugin_info>:
 514ac318:	3c02514c 	lui	v0,0x514c
 514ac31c:	03e00008 	jr	ra
 514ac320:	2442e32c 	addiu	v0,v0,-7380
@@ -176391,7 +176431,7 @@ Disassembly of section .text:
 514ac364:	0000000c 	syscall	# syscall 0x00150007 mmm_ao_close
 514ac368:	3c030016 	lui	v1,0x16
 514ac36c:	34630010 	ori	v1,v1,0x10
-514ac370:	0000000c 	syscall	# syscall 0x00160010
+514ac370:	0000000c 	syscall	# syscall 0x00160010 alc_msleep
 514ac374:	00000000 	nop
 514ac378:	27bdffd8 	addiu	sp,sp,-40
 514ac37c:	3c096666 	lui	t1,0x6666
@@ -178748,7 +178788,7 @@ Disassembly of section .text:
 514ae838:	24020058 	li	v0,88
 514ae83c:	1000ffe4 	b	0x514ae7d0
 514ae840:	24020078 	li	v0,120
-514ae844:	0c52c19f 	jal	0x514b067c <libc_sys_api_24>
+514ae844:	0c52c19f 	jal	0x514b067c <__errno>
 514ae848:	00000000 	nop
 514ae84c:	2404ffff 	li	a0,-1
 514ae850:	240e0022 	li	t6,34
@@ -178861,7 +178901,7 @@ Disassembly of section .text:
 514ae9fc:	00091023 	negu	v0,t1
 514aea00:	11600009 	beqz	t3,0x514aea28
 514aea04:	0130100a 	movz	v0,t1,s0
-514aea08:	0c52c19f 	jal	0x514b067c <libc_sys_api_24>
+514aea08:	0c52c19f 	jal	0x514b067c <__errno>
 514aea0c:	00000000 	nop
 514aea10:	24080022 	li	t0,34
 514aea14:	ac480000 	sw	t0,0(v0)
@@ -180684,7 +180724,7 @@ Disassembly of section .text:
 514b0678:	aca90014 	sw	t1,20(a1)
 514b067c:	3c030007 	lui	v1,0x7
 514b0680:	34630024 	ori	v1,v1,0x24
-514b0684:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+514b0684:	0000000c 	syscall	# syscall 0x00070024 __errno
 514b0688:	3c030007 	lui	v1,0x7
 514b068c:	3463005d 	ori	v1,v1,0x5d
 514b0690:	0000000c 	syscall	# syscall 0x0007005d pthread_getschedparam
@@ -180693,7 +180733,7 @@ Disassembly of section .text:
 514b069c:	0000000c 	syscall	# syscall 0x00070060 pthread_create
 514b06a0:	3c030007 	lui	v1,0x7
 514b06a4:	34630063 	ori	v1,v1,0x63
-514b06a8:	0000000c 	syscall	# syscall 0x00070063 libc_sys_api_63
+514b06a8:	0000000c 	syscall	# syscall 0x00070063 pthread_self
 514b06ac:	3c030007 	lui	v1,0x7
 514b06b0:	34630064 	ori	v1,v1,0x64
 514b06b4:	0000000c 	syscall	# syscall 0x00070064 pthread_join
@@ -180726,7 +180766,7 @@ Disassembly of section .text:
 514b0720:	0000000c 	syscall	# syscall 0x00070084 usleep
 514b0724:	3c030007 	lui	v1,0x7
 514b0728:	34630091 	ori	v1,v1,0x91
-514b072c:	0000000c 	syscall	# syscall 0x00070091 libc_sys_api_91
+514b072c:	0000000c 	syscall	# syscall 0x00070091 sched_get_priority_max
 514b0730:	3c030006 	lui	v1,0x6
 514b0734:	34630014 	ori	v1,v1,0x14
 514b0738:	0000000c 	syscall	# syscall 0x00060014 fopen
@@ -180744,7 +180784,7 @@ Disassembly of section .text:
 514b0768:	0000000c 	syscall	# syscall 0x0006001a fwrite
 514b076c:	3c030006 	lui	v1,0x6
 514b0770:	3463001c 	ori	v1,v1,0x1c
-514b0774:	0000000c 	syscall	# syscall 0x0006001c
+514b0774:	0000000c 	syscall	# syscall 0x0006001c fputc
 514b0778:	3c030006 	lui	v1,0x6
 514b077c:	3463001e 	ori	v1,v1,0x1e
 514b0780:	0000000c 	syscall	# syscall 0x0006001e fgets
@@ -183354,6 +183394,8 @@ Disassembly of section .text:
 514b3030:	5144c71c 	beql	t2,a0,0x514a4ca4
 514b3034:	5144c6a0 	beql	t2,a0,0x514a4ab8
 514b3038:	5144c778 	beql	t2,a0,0x514a4e1c
+
+514b303c <sfc_control_table>:
 514b303c:	514666b8 	beql	t2,a2,0x514ccb20
 514b3040:	514666a8 	beql	t2,a2,0x514ccae4
 514b3044:	51466698 	beql	t2,a2,0x514ccaa8

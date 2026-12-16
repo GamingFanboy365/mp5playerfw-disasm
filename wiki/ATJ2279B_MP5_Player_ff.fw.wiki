@@ -109,7 +109,7 @@ Each emulator core is a shared library that registers in syscall slot 8 when loa
 |-
 | <code>libsfc.so</code> || Super NES / Super Famicom || Snes9x (1.43-era port)
 |-
-| <code>libp1.so</code> || PlayStation (needs <code>SCPH1001.BIN</code>) || PCSX family, with the P.E.Op.S. sound driver
+| <code>libp1.so</code> || PlayStation (needs <code>SCPH1001.BIN</code>) || PCSX-df (about 2008), with the P.E.Op.S. sound driver
 |-
 | <code>libg1.so</code> || Game Boy Advance (needs <code>g1_bios.dat</code>) || gpSP
 |-
@@ -128,10 +128,12 @@ Each emulator core is a shared library that registers in syscall slot 8 when loa
 The flash-game player <code>libmmmfp.so</code> is based on swfdec.
 
 ==== Encrypted games ====
-Every core can load encrypted ROMs. These have a 128-byte header that starts with the same 16-byte signature as the firmware file.
-* The ROM is encrypted with RC4.
-* Part of the header is encrypted with RC4 too.
-* The header is protected by a simple XOR-fold checksum.
+Every core can load encrypted ROMs. These end with a 128-byte block that starts with the same 16-byte signature as the firmware file. The cores read it from the last 128 bytes of the file.
+* The ROM is encrypted with RC4. In the GBA core, only the first 8 KB or less is encrypted.
+* Part of the 128-byte block is encrypted with RC4 too.
+* The block is protected by a simple XOR-fold checksum.
+* In the GBA core, file version 0x78 takes its key from the device's <code>oem.ko</code> instead of a key file, so such games only run on one device.
+* The PlayStation and arcade cores only run if <code>oem.ko</code> allows them.
 * Some header versions also need a 64-byte key file. The <code>key_*.txt</code> files (one per system, all identical) are these key files, not button maps.
 The full format is in <code>docs/ff_fw_emulators.md</code> in the repository.
 
@@ -226,8 +228,46 @@ puts the address in EPC and returns into it. Modules publish their own tables wi
 |-
 | 0x09 || <code>sqlite.so</code>
 |-
+| 0x0A, 0x0B, 0x0C || <code>mnavi.so</code> (file selector), <code>playlist.so</code> (media library), <code>mlang.so</code> (code pages)
+|-
+| 0x0D, 0x12, 0x13, 0x17 || hidden-disk app framework: <code>style.so</code>, <code>applib.so</code>, <code>commonui.so</code>, <code>fusion.so</code>
+|-
+| 0x11 || <code>apconfig.so</code> (settings)
+|-
+| 0x15, 0x16 || <code>libsound.so</code>, <code>libalc.so</code>
+|-
+| 0x18, 0x1B || <code>libmmmid.so</code> (image decoder), <code>ipp.so</code>
+|-
 | 0x1A || <code>mfp.ko</code> (pin multiplexing)
 |}
+1,055 system-call numbers have names, and 99% of the calls in the program listings are labelled with one.
+
+== Drivers ==
+{| class="wikitable"
+! Area !! Drivers !! Notes
+|-
+| USB || <code>umonitor</code>, <code>udc</code>, <code>msc</code>, <code>uvc</code>, <code>ucore</code>, <code>uhc</code>, <code>usb_stor</code> || U-disk (USB ID 10D6:1101), webcam (640×480 YUY2) and USB host for flash drives. Switching to upgrade mode writes a marker to the NAND and restarts through the watchdog.
+|-
+| Display || <code>fb</code>, <code>lcd</code>, <code>tvout</code>, <code>hdmi</code> || 800×480 panel at about 58 Hz; composite, 720p component and HDMI output
+|-
+| Sound and radio || <code>sndrv</code>, <code>snd_cfg</code>, <code>fm</code> || FM tuner is an RDA5807M
+|-
+| Power || <code>pm</code>, <code>charge</code> || 14 memory-clock levels (60–216 MHz); battery read as about 3.39 V (0%) to 4.19 V (100%)
+|-
+| Fonts || <code>fft</code> || FreeType 2.3.5 running in the kernel
+|-
+| Other || <code>card</code>, <code>rtc</code>, <code>alarm</code>, <code>watchdog</code>, <code>mfp</code>, <code>oem</code> || <code>oem.ko</code> decrypts code from <code>oem.bin</code>, runs it and wipes the copy from memory
+|-
+| Never loaded || <code>tp</code>, <code>gsensor</code>, <code>gpu</code>, <code>shutoff</code> || touch panel (GSL1680), tilt sensor (MMA8452Q)
+|}
+
+== Apps ==
+Every app on the hidden disk kept its symbol table and debug information. They share a framework of four libraries
+(<code>applib</code>, <code>commonui</code>, <code>style</code>, <code>fusion</code>) that handles messages, timers, menus, dialogs, layouts and screen transitions.
+* '''Music and radio''' keep playing in the background: <code>music.app</code> and <code>radio.app</code> hand playback to separate engine programs (<code>m_engine.app</code>, <code>fmengine.app</code>) and leave them running when you exit.
+* '''Media library:''' one SQLite 3.5.9 database, <code>actplaylist.db</code>, built by <code>pl_gener.app</code>.
+* '''E-book reader:''' text and JAR books; detects UTF-8 and UTF-16 and otherwise uses a chosen code page.
+* '''Firmware upgrade from USB:''' the USB app renames <code>us227c.upg</code> to <code>fwimage.upg</code>, sets a flag and restarts.
 
 == Graphics formats ==
 * '''Raw pictures''' (<code>boot_pic.bin</code>, <code>lock_pic.bin</code>…): 32-byte header (checksum, width, height, bytes per pixel, length), then RGB565.
@@ -241,8 +281,9 @@ puts the address in EPC and returns into it. Modules publish their own tables wi
 ''Main article: [[ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki|ATJ2279B MP5 Player (ff.fw)/Unused Content]]''
 
 The firmware still contains Actions' stock 480×272 "Welcome" and "Goodbye" animations, five
-alternative launcher programs, menu entries for missing apps (TV Recorder, G-Game), and a test font in
-the boot area.
+alternative launcher programs, menu entries for missing apps (TV Recorder, G-Game), apps the home screen
+can't start (radio, camera, dictionary), a touch-panel driver nothing loads, and an e-book speech engine
+whose menu option never appears.
 
 == References ==
 * Rockbox <code>utils/atj2137/atjboottool</code>: FWU decryption.

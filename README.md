@@ -9,9 +9,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 81%** `████████████████░░░░`
+**Overall: 90%** `██████████████████░░`
 
-The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (119). Unweighted, the average would be 93%.
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (119). Unweighted, the average would be 96%.
 
 | Step | Weight | % | Status |
 |---|---|---|---|
@@ -24,9 +24,9 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Identify the SoC model and CPU architecture | 1 | 100% | ✅ Done: ATJ2279B, MIPS32r2 little-endian |
 | Map module load addresses | 1 | 100% | ✅ Done: fixed-address ELFs, see notes |
 | Work out the call ABI between modules | 2 | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
-| Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels and 93% of syscalls named |
-| Hand-annotate the ELF modules (beyond automatic labels) | 15 | 47% | ⏳ 82 of 174 done (`libc_sys.ko`, `fs.ko`, `emulator.app`, `libemu.so`, `launcher.app`, `desktop.so`, `init.exe`, `manager.app`, `config.app`, `msg_serv.app`, the 8 `libmmm*.so` media engines, 36 audio and 28 video/image plugin modules); the emulator cores are identified but not annotated |
-| Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
+| Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels and 99% of syscalls named (1,055 syscall names) |
+| Hand-annotate the ELF modules (beyond automatic labels) | 15 | 100% | ✅ First pass done for all 174: system programs, media engines, plugins, 35 kernel drivers ([I/O](docs/ff_fw_drivers_io.md), [display/power/input](docs/ff_fw_drivers_av.md)), [system libraries](docs/ff_fw_syslibs.md), [emulator cores](docs/ff_fw_emulator_cores.md) and every hidden-disk app ([media](docs/ff_fw_apps_media.md), [tools](docs/ff_fw_apps_tools.md), [small apps and launchers](docs/ff_fw_apps_small.md)). Big stripped modules (GUI, SQLite, FreeType, emulator cores) are mapped by structure and API, not function by function |
+| Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 20 IDs (including the hidden-disk app framework's 0x0d, 0x12, 0x13, 0x17): `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv`; no exporter found for 0x04, 0x05, 0x0e–0x10, 0x14 and 0x19 |
 | Find load addresses of the raw boot binaries | 2 | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
 | Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
 | Decode `storage.bin` (boot-time NAND driver and FTL) | 4 | 100% | ✅ Done: [`docs/ff_fw_storage.md`](docs/ff_fw_storage.md) (24 commands, 107 labels; chip tables are in the upgrade files) |
@@ -36,14 +36,14 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
 | Decode picture formats (raw pictures and `.res`) | 3 | 100% | ✅ Done: `tools/actions_pic.py` |
-| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~60% | ⏳ In progress: FAT32, 23 `.res` files decoded |
-| List unused and leftover content | 5 | ~50% | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
+| Map the hidden disk `HideDsk.img` (apps, UI resources) | 5 | ~75% | ⏳ In progress: FAT32, 23 `.res` files decoded, every app and library documented; `.sty` layouts and `.str` strings only partly decoded |
+| List unused and leftover content | 5 | ~70% | ✅ Covers every module: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages; unused pictures and strings not yet checked |
 | Identify the emulator cores | 5 | 100% | ✅ Done: [`docs/ff_fw_emulators.md`](docs/ff_fw_emulators.md). All 9 cores identified; the Mega Drive core is the vendor's own emulator built on Musashi 3.3, C68K, CZ80, MAME `fm.c` and `sn76496.c` |
 | Annotate the emulator front end (`emulator.app`, `libemu.so`) | 4 | 100% | ✅ Done: [`docs/ff_fw_emulator_frontend.md`](docs/ff_fw_emulator_frontend.md) (engine commands, core loading and updates, launch arguments, the slot-8 core interface; 17 built-in game shortcuts with no ROMs shipped) |
 | Annotate the launcher and `init.exe` | 4 | 100% | ✅ Done: [`docs/ff_fw_launcher.md`](docs/ff_fw_launcher.md) (3-page home screen, what each of the 30 tiles starts) and [`docs/ff_fw_init.md`](docs/ff_fw_init.md) (start-up sequence up to `manager.app`, unused DRM path) |
 | Annotate `manager.app` and the media engines | 6 | 100% | ✅ Done: [`docs/ff_fw_manager.md`](docs/ff_fw_manager.md) (app start/stop messages, music/radio exclusion, watchdogs), [`docs/ff_fw_media_engines_a.md`](docs/ff_fw_media_engines_a.md) and [`docs/ff_fw_media_engines_b.md`](docs/ff_fw_media_engines_b.md) (8 engines, 983 symbols; Flash player is swfdec 0.9.x; two engines never loaded) |
 | Annotate `config.app`, `msg_serv.app` and the codec plugins | 8 | 100% | ✅ Done: [`docs/ff_fw_config_msgserv.md`](docs/ff_fw_config_msgserv.md) (drivers, boot/power-off stages, message server), [`docs/ff_fw_audio_plugins.md`](docs/ff_fw_audio_plugins.md) and [`docs/ff_fw_video_plugins.md`](docs/ff_fw_video_plugins.md) (62 plugins + `libalc`, `libsound`, `ipp`; 826 symbols) |
-| Decode the encrypted-game scheme and key files | 3 | ~90% | ✅ Done: RC4 with header checksums; `tools/emu_keyfile.py` (key files tested, game headers untested) |
+| Decode the encrypted-game scheme and key files | 3 | ~90% | ✅ Done: RC4 with a checksummed 128-byte trailer at the end of the game file; `tools/emu_keyfile.py` (key files tested, game trailers untested) |
 | Count the arcade sets | 2 | 100% | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
 | Decode the boot font (`TEST16.BIN`) | 2 | 100% | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |
 
@@ -73,7 +73,7 @@ They use plain MediaWiki markup only. The 17 images they link are in `wiki/` nex
 | `tools/printk_names.py` | Name functions from `printk(file, line, __func__)` calls |
 | `tools/syscall_map.py` | Map syscall module IDs to the module that registers them |
 | `tools/actions_pic.py` | Decode raw pictures and `.res` resource files to PNG |
-| `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game headers |
+| `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game trailers |
 | `tools/arcade_sets.py` | List the arcade sets in `libsg1-3.so` from their built-in ROM database |
 | `tools/boot_font.py` | Dump and render the `TEST16.BIN` boot font (glyph sheet, sample text) |
 

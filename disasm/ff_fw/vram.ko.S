@@ -157,6 +157,8 @@ c14001e0:	8fbe0018 	lw	s8,24(sp)
 c14001e4:	27bd0020 	addiu	sp,sp,32
 c14001e8:	03e00008 	jr	ra
 c14001ec:	00000000 	nop
+
+c14001f0 <get_fwinfo>:
 c14001f0:	27bdffc0 	addiu	sp,sp,-64
 c14001f4:	afbf003c 	sw	ra,60(sp)
 c14001f8:	afbe0038 	sw	s8,56(sp)
@@ -199,7 +201,7 @@ c1400288:	24020009 	li	v0,9
 c140028c:	afc20024 	sw	v0,36(s8)
 c1400290:	27c20018 	addiu	v0,s8,24
 c1400294:	00402021 	move	a0,v0
-c1400298:	0c50092b 	jal	0xc14024ac
+c1400298:	0c50092b 	jal	0xc14024ac <vram_read>
 c140029c:	00000000 	nop
 c14002a0:	afc20010 	sw	v0,16(s8)
 c14002a4:	8fc20010 	lw	v0,16(s8)
@@ -211,6 +213,8 @@ c14002b8:	8fbe0038 	lw	s8,56(sp)
 c14002bc:	27bd0040 	addiu	sp,sp,64
 c14002c0:	03e00008 	jr	ra
 c14002c4:	00000000 	nop
+
+c14002c8 <set_fwinfo>:
 c14002c8:	27bdffc0 	addiu	sp,sp,-64
 c14002cc:	afbf003c 	sw	ra,60(sp)
 c14002d0:	afbe0038 	sw	s8,56(sp)
@@ -265,7 +269,7 @@ c1400390:	24020009 	li	v0,9
 c1400394:	afc20024 	sw	v0,36(s8)
 c1400398:	27c20018 	addiu	v0,s8,24
 c140039c:	00402021 	move	a0,v0
-c14003a0:	0c50092b 	jal	0xc14024ac
+c14003a0:	0c50092b 	jal	0xc14024ac <vram_read>
 c14003a4:	00000000 	nop
 c14003a8:	afc20010 	sw	v0,16(s8)
 c14003ac:	8fc30030 	lw	v1,48(s8)
@@ -286,7 +290,7 @@ c14003e4:	8fc20030 	lw	v0,48(s8)
 c14003e8:	ac4301fc 	sw	v1,508(v0)
 c14003ec:	27c20018 	addiu	v0,s8,24
 c14003f0:	00402021 	move	a0,v0
-c14003f4:	0c500907 	jal	0xc140241c
+c14003f4:	0c500907 	jal	0xc140241c <vram_write>
 c14003f8:	00000000 	nop
 c14003fc:	afc20010 	sw	v0,16(s8)
 c1400400:	8fc40030 	lw	a0,48(s8)
@@ -1672,6 +1676,8 @@ c140198c:	8fbe0000 	lw	s8,0(sp)
 c1401990:	27bd0008 	addiu	sp,sp,8
 c1401994:	03e00008 	jr	ra
 c1401998:	00000000 	nop
+
+c140199c <vram_write_chunk>:
 c140199c:	27bdffb8 	addiu	sp,sp,-72
 c14019a0:	afbf0044 	sw	ra,68(sp)
 c14019a4:	afbe0040 	sw	s8,64(sp)
@@ -1788,6 +1794,8 @@ c1401b5c:	8fbe0040 	lw	s8,64(sp)
 c1401b60:	27bd0048 	addiu	sp,sp,72
 c1401b64:	03e00008 	jr	ra
 c1401b68:	00000000 	nop
+
+c1401b6c <vram_ioctl_read>:
 c1401b6c:	27bdffb8 	addiu	sp,sp,-72
 c1401b70:	afbf0044 	sw	ra,68(sp)
 c1401b74:	afbe0040 	sw	s8,64(sp)
@@ -2130,6 +2138,8 @@ c14020b4:	8fbe0000 	lw	s8,0(sp)
 c14020b8:	27bd0008 	addiu	sp,sp,8
 c14020bc:	03e00008 	jr	ra
 c14020c0:	00000000 	nop
+
+c14020c4 <vram_ioctl_write>:
 c14020c4:	27bdffe8 	addiu	sp,sp,-24
 c14020c8:	afbf0014 	sw	ra,20(sp)
 c14020cc:	afbe0010 	sw	s8,16(sp)
@@ -2138,7 +2148,7 @@ c14020d4:	afc40018 	sw	a0,24(s8)
 c14020d8:	afc5001c 	sw	a1,28(s8)
 c14020dc:	8fc40018 	lw	a0,24(s8)
 c14020e0:	8fc5001c 	lw	a1,28(s8)
-c14020e4:	0c500667 	jal	0xc140199c
+c14020e4:	0c500667 	jal	0xc140199c <vram_write_chunk>
 c14020e8:	00000000 	nop
 c14020ec:	00001021 	move	v0,zero
 c14020f0:	03c0e821 	move	sp,s8
@@ -2219,6 +2229,8 @@ c1402218:	8fbe0020 	lw	s8,32(sp)
 c140221c:	27bd0028 	addiu	sp,sp,40
 c1402220:	03e00008 	jr	ra
 c1402224:	00000000 	nop
+
+c1402228 <vram_open>:
 c1402228:	27bdffe0 	addiu	sp,sp,-32
 c140222c:	afbf001c 	sw	ra,28(sp)
 c1402230:	afbe0018 	sw	s8,24(sp)
@@ -2257,6 +2269,8 @@ c14022b0:	8fbe0018 	lw	s8,24(sp)
 c14022b4:	27bd0020 	addiu	sp,sp,32
 c14022b8:	03e00008 	jr	ra
 c14022bc:	00000000 	nop
+
+c14022c0 <vram_release>:
 c14022c0:	27bdffe0 	addiu	sp,sp,-32
 c14022c4:	afbf001c 	sw	ra,28(sp)
 c14022c8:	afbe0018 	sw	s8,24(sp)
@@ -2289,6 +2303,8 @@ c1402330:	8fbe0018 	lw	s8,24(sp)
 c1402334:	27bd0020 	addiu	sp,sp,32
 c1402338:	03e00008 	jr	ra
 c140233c:	00000000 	nop
+
+c1402340 <vram_ioctl>:
 c1402340:	27bdffe0 	addiu	sp,sp,-32
 c1402344:	afbf001c 	sw	ra,28(sp)
 c1402348:	afbe0018 	sw	s8,24(sp)
@@ -2319,13 +2335,13 @@ c14023a8:	10000015 	b	0xc1402400
 c14023ac:	00000000 	nop
 c14023b0:	8fc4002c 	lw	a0,44(s8)
 c14023b4:	8fc50024 	lw	a1,36(s8)
-c14023b8:	0c5006db 	jal	0xc1401b6c
+c14023b8:	0c5006db 	jal	0xc1401b6c <vram_ioctl_read>
 c14023bc:	00000000 	nop
 c14023c0:	1000000f 	b	0xc1402400
 c14023c4:	00000000 	nop
 c14023c8:	8fc4002c 	lw	a0,44(s8)
 c14023cc:	8fc50024 	lw	a1,36(s8)
-c14023d0:	0c500831 	jal	0xc14020c4
+c14023d0:	0c500831 	jal	0xc14020c4 <vram_ioctl_write>
 c14023d4:	00000000 	nop
 c14023d8:	10000009 	b	0xc1402400
 c14023dc:	00000000 	nop
@@ -2344,6 +2360,8 @@ c140240c:	8fbe0018 	lw	s8,24(sp)
 c1402410:	27bd0020 	addiu	sp,sp,32
 c1402414:	03e00008 	jr	ra
 c1402418:	00000000 	nop
+
+c140241c <vram_write>:
 c140241c:	27bdff90 	addiu	sp,sp,-112
 c1402420:	afbf006c 	sw	ra,108(sp)
 c1402424:	afbe0068 	sw	s8,104(sp)
@@ -2359,7 +2377,7 @@ c1402448:	27c20060 	addiu	v0,s8,96
 c140244c:	afc20048 	sw	v0,72(s8)
 c1402450:	8fc40070 	lw	a0,112(s8)
 c1402454:	27c50010 	addiu	a1,s8,16
-c1402458:	0c500831 	jal	0xc14020c4
+c1402458:	0c500831 	jal	0xc14020c4 <vram_ioctl_write>
 c140245c:	00000000 	nop
 c1402460:	afc2005c 	sw	v0,92(s8)
 c1402464:	8fc20060 	lw	v0,96(s8)
@@ -2380,6 +2398,8 @@ c140249c:	8fbe0068 	lw	s8,104(sp)
 c14024a0:	27bd0070 	addiu	sp,sp,112
 c14024a4:	03e00008 	jr	ra
 c14024a8:	00000000 	nop
+
+c14024ac <vram_read>:
 c14024ac:	27bdff90 	addiu	sp,sp,-112
 c14024b0:	afbf006c 	sw	ra,108(sp)
 c14024b4:	afbe0068 	sw	s8,104(sp)
@@ -2395,7 +2415,7 @@ c14024d8:	27c20060 	addiu	v0,s8,96
 c14024dc:	afc20048 	sw	v0,72(s8)
 c14024e0:	8fc40070 	lw	a0,112(s8)
 c14024e4:	27c50010 	addiu	a1,s8,16
-c14024e8:	0c5006db 	jal	0xc1401b6c
+c14024e8:	0c5006db 	jal	0xc1401b6c <vram_ioctl_read>
 c14024ec:	00000000 	nop
 c14024f0:	afc2005c 	sw	v0,92(s8)
 c14024f4:	8fc20060 	lw	v0,96(s8)

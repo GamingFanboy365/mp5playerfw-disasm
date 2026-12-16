@@ -116,7 +116,7 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
 - **Emulators** (details in [`ff_fw_emulators.md`](ff_fw_emulators.md); the app and engine
   around the cores in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md)):
   - `libsfc.so`: SNES, Snes9x
-  - `libp1.so`: PlayStation, PCSX family + P.E.Op.S.; needs `SCPH1001.BIN`
+  - `libp1.so`: PlayStation, PCSX-df + P.E.Op.S.; needs `SCPH1001.BIN`
   - `libg1.so`: GBA, gpSP; needs `g1_bios.dat`
   - `libgb1.so`: GB/GBC, gnuboy
   - `libf1.so`: NES, FakeNES
@@ -139,8 +139,18 @@ How the kernel dispatches these is covered under [Kernel](#kernel-syscfgsys) bel
   `manager.app` ([`ff_fw_manager.md`](ff_fw_manager.md)), which starts `config.app` and
   then the launcher ([`ff_fw_launcher.md`](ff_fw_launcher.md)). `config.app` and the
   message server `msg_serv.app` are in [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md).
+- **Kernel drivers:** USB (device, host, U-disk, webcam), SD card, pins and clocks, RTC,
+  alarm and watchdog in [`ff_fw_drivers_io.md`](ff_fw_drivers_io.md); display, TV/HDMI out,
+  sound, power, battery, keys, FM radio, camera sensor, touch panel, tilt sensor and the
+  FreeType 2.3.5 font engine in [`ff_fw_drivers_av.md`](ff_fw_drivers_av.md).
+- **System libraries:** the POSIX file layer, GUI, settings store, file selector, code
+  pages, media library (SQLite 3.5.9), encoders and the hidden-disk app framework
+  (`applib`, `commonui`, `style`, `fusion`) in [`ff_fw_syslibs.md`](ff_fw_syslibs.md).
 - **Apps** (`APM_ADD_DIR`): music, video, photo, ebook, radio, recorder, camera,
   browser, calculator, calendar, dictionary, emulator, launcher and others, installed into `\apps` on the hidden disk.
+  Media apps are in [`ff_fw_apps_media.md`](ff_fw_apps_media.md); e-book, browser,
+  settings, USB, dictionary and Flash in [`ff_fw_apps_tools.md`](ff_fw_apps_tools.md);
+  the small apps, boot animations and spare launchers in [`ff_fw_apps_small.md`](ff_fw_apps_small.md).
 
 ## Disassembly
 
@@ -157,14 +167,17 @@ This needs `binutils-mipsel-linux-gnu`. GNU objdump gives the right `jal` target
 file). Together they're about 134 MB. `tools/label_listings.py` adds to objdump's output:
 - labels from `ff_fw_symbols.tsv`, and those names on bare `jal` targets;
 - a comment on every syscall with its number and name, for example
-  `syscall # syscall 0x00070012 execlp`. 6,748 of the 7,283 syscalls (93%) get a name. A `jal` to a one-syscall
+  `syscall # syscall 0x00070012 execlp`. 7,240 of the 7,283 syscalls whose number can be read (99%) get a name. A `jal` to a one-syscall
   stub is labelled with that syscall's name too.
 
-The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (826 numbers),
-built by `tools/syscall_names.py` from two sources, best first:
-- the exporting module's own API table: entry *n* points at a function whose name is
-  known (the kernel's tables for MOD 1 and 2, `libc_sys.ko`'s for MOD 7);
-- the names of one-function stubs in modules that kept their symbol tables (votes).
+The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (1,055 numbers),
+built by `tools/syscall_names.py` from these sources, best first:
+- the exporting module's own API table, when entry *n* points at a function named by that
+  module's own symbol table or by the kernel's name table (MOD 1 and 2, the hidden-disk
+  libraries' MOD `0x0d`, `0x12`, `0x13`, `0x17`);
+- the names of one-function stubs in modules that kept their symbol tables (votes);
+- the API table again, when the function's name is one we inferred in
+  `ff_fw_symbols.tsv` (marked "our name"). A real stub name beats our guess.
 
 MOD `0x08` is shared by whichever plugin is loaded: each emulator core puts the same
 3 functions there, and each media engine its own. Stub votes for it are ignored, and
@@ -192,6 +205,13 @@ Listings with extra hand annotation:
 | `emulator.app` (hidden disk) | its own symbol table and DWARF (413 functions); notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
 | `libemu.so` (emulator engine) | labelled listing, 29 symbols; notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
 | `sm.drv` (NAND driver and flash translation layer) | labelled listing, 62 symbols |
+| `config.app`, `msg_serv.app` (hidden disk) | own symbol tables and DWARF; see [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md) |
+| audio plugins `ad*`, `ap*`, `ae*`, `libalc`, `libsound` | labelled listings, 480 symbols; see [`ff_fw_audio_plugins.md`](ff_fw_audio_plugins.md) |
+| video plugins `avd_*`, `vd_*`, `id_*`, `ipp` | labelled listings, 346 symbols; see [`ff_fw_video_plugins.md`](ff_fw_video_plugins.md) |
+| 16 kernel drivers: USB, card, pins, clock, alarm, watchdog and others | labelled listings, 177 symbols (`rtc.ko` keeps its own); see [`ff_fw_drivers_io.md`](ff_fw_drivers_io.md) |
+| 19 kernel drivers: display, sound, power, battery, keys, sensors, FreeType | labelled listings, 252 symbols (8 keep their own); see [`ff_fw_drivers_av.md`](ff_fw_drivers_av.md) |
+| 16 firmware libraries and 4 hidden-disk libraries | labelled listings, 340 symbols (hidden-disk ones keep their own); see [`ff_fw_syslibs.md`](ff_fw_syslibs.md) |
+| 28 hidden-disk apps (including 6 spare launchers) | own symbol tables and DWARF; see [`ff_fw_apps_media.md`](ff_fw_apps_media.md), [`ff_fw_apps_tools.md`](ff_fw_apps_tools.md), [`ff_fw_apps_small.md`](ff_fw_apps_small.md) |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
 
@@ -308,15 +328,19 @@ syscall_handler:                         # 0xC0020BD0
 | 0x0a | `mnavi.so` |
 | 0x0b | `playlist.so` |
 | 0x0c | `mlang.so` |
+| 0x0d | `style.so` (hidden disk, [notes](ff_fw_syslibs.md)) |
 | 0x11 | `apconfig.so` |
+| 0x12 | `applib.so` (hidden disk) |
+| 0x13 | `commonui.so` (hidden disk) |
 | 0x15 | `libsound.so` |
 | 0x16 | `libalc.so` |
 | 0x18 | `libmmmid.so` |
+| 0x17 | `fusion.so` (hidden disk) |
 | 0x1a | `mfp.ko` |
 | 0x1b | `ipp.so` |
 
-The callers of MOD 0x04, 0x05, 0x0d–0x10, 0x12–0x14, 0x17 and 0x19 are not known yet. They may be
-modules that register in a different way.
+Who registers MOD 0x04, 0x05, 0x0e–0x10, 0x14 and 0x19 is not known yet. They may be
+modules that aren't in this firmware, or that register in a different way.
 
 ## Graphics
 

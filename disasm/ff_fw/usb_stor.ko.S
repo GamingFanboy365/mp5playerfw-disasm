@@ -1807,6 +1807,8 @@ c7801bd0:	8fbf0014 	lw	ra,20(sp)
 c7801bd4:	8fb00010 	lw	s0,16(sp)
 c7801bd8:	09e005cc 	j	0xc7801730
 c7801bdc:	27bd0018 	addiu	sp,sp,24
+
+c7801be0 <usb_stor_init>:
 c7801be0:	27bdffe8 	addiu	sp,sp,-24
 c7801be4:	afbf0014 	sw	ra,20(sp)
 c7801be8:	0de00f59 	jal	0xc7803d64
@@ -1836,6 +1838,8 @@ c7801c44:	8fbf0014 	lw	ra,20(sp)
 c7801c48:	8fb00010 	lw	s0,16(sp)
 c7801c4c:	03e00008 	jr	ra
 c7801c50:	27bd0018 	addiu	sp,sp,24
+
+c7801c54 <usb_stor_exit>:
 c7801c54:	3c05c780 	lui	a1,0xc780
 c7801c58:	27bdffe8 	addiu	sp,sp,-24
 c7801c5c:	afbf0010 	sw	ra,16(sp)

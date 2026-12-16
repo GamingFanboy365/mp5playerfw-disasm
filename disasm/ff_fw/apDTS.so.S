@@ -775,7 +775,7 @@ Disassembly of section .text:
 53400b54:	00001021 	move	v0,zero
 
 53400b58 <ap_dispose>:
-53400b58:	08d0037d 	j	0x53400df4 <syscall_00160001>
+53400b58:	08d0037d 	j	0x53400df4 <alc_free>
 53400b5c:	00000000 	nop
 
 53400b60 <ap_open>:
@@ -792,7 +792,7 @@ Disassembly of section .text:
 53400b88:	24060034 	li	a2,52
 53400b8c:	12000005 	beqz	s0,0x53400ba4
 53400b90:	00001021 	move	v0,zero
-53400b94:	0cd0037a 	jal	0x53400de8 <syscall_0016000e>
+53400b94:	0cd0037a 	jal	0x53400de8 <alc_memset>
 53400b98:	00000000 	nop
 53400b9c:	ae110000 	sw	s1,0(s0)
 53400ba0:	02001021 	move	v0,s0
@@ -949,12 +949,12 @@ Disassembly of section .text:
 53400de4:	00001021 	move	v0,zero
 53400de8:	3c030016 	lui	v1,0x16
 53400dec:	3463000e 	ori	v1,v1,0xe
-53400df0:	0000000c 	syscall	# syscall 0x0016000e
+53400df0:	0000000c 	syscall	# syscall 0x0016000e alc_memset
 53400df4:	3c030016 	lui	v1,0x16
 53400df8:	34630001 	ori	v1,v1,0x1
-53400dfc:	0000000c 	syscall	# syscall 0x00160001
+53400dfc:	0000000c 	syscall	# syscall 0x00160001 alc_free
 53400e00:	3c030016 	lui	v1,0x16
-53400e04:	0000000c 	syscall	# syscall 0x00160000
+53400e04:	0000000c 	syscall	# syscall 0x00160000 alc_malloc
 53400e08:	90a20000 	lbu	v0,0(a1)
 53400e0c:	00801821 	move	v1,a0
 53400e10:	10000004 	b	0x53400e24

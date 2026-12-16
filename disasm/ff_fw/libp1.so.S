@@ -653,8 +653,12 @@ Disassembly of section .text:
 51400974:	00000000 	nop
 51400978:	1000fff8 	b	0x5140095c
 5140097c:	2402ffff 	li	v0,-1
+
+51400980 <OpenPlugins>:
 51400980:	08500218 	j	0x51400860
 51400984:	00000000 	nop
+
+51400988 <ClosePlugins>:
 51400988:	3c035148 	lui	v1,0x5148
 5140098c:	27bdffe8 	addiu	sp,sp,-24
 51400990:	8c625dac 	lw	v0,23980(v1)
@@ -1870,7 +1874,7 @@ Disassembly of section .text:
 51401c78:	8faa0104 	lw	t2,260(sp)
 51401c7c:	8e045f40 	lw	a0,24384(s0)
 51401c80:	022a3023 	subu	a2,s1,t2
-51401c84:	0c51b1dc 	jal	0x5146c770
+51401c84:	0c51b1dc 	jal	0x5146c770 <zipfs_init>
 51401c88:	00003821 	move	a3,zero
 51401c8c:	3c095148 	lui	t1,0x5148
 51401c90:	1440001f 	bnez	v0,0x51401d10
@@ -3108,7 +3112,7 @@ Disassembly of section .text:
 51402fd0:	35ed0002 	ori	t5,t7,0x2
 51402fd4:	35cc0002 	ori	t4,t6,0x2
 51402fd8:	a20d0006 	sb	t5,6(s0)
-51402fdc:	0c50a18e 	jal	0x51428638
+51402fdc:	0c50a18e 	jal	0x51428638 <CheckCdrom>
 51402fe0:	a20c0948 	sb	t4,2376(s0)
 51402fe4:	1000fdaf 	b	0x514026a4
 51402fe8:	92110005 	lbu	s1,5(s0)
@@ -3759,7 +3763,7 @@ Disassembly of section .text:
 514039fc:	35ed0002 	ori	t5,t7,0x2
 51403a00:	35cc0002 	ori	t4,t6,0x2
 51403a04:	a20d0006 	sb	t5,6(s0)
-51403a08:	0c50a18e 	jal	0x51428638
+51403a08:	0c50a18e 	jal	0x51428638 <CheckCdrom>
 51403a0c:	a20c0948 	sb	t4,2376(s0)
 51403a10:	1000fdae 	b	0x514030cc
 51403a14:	92130005 	lbu	s3,5(s0)
@@ -40723,6 +40727,8 @@ Disassembly of section .text:
 51427b8c:	a2980000 	sb	t8,0(s4)
 51427b90:	1000ffb7 	b	0x51427a70
 51427b94:	a2800001 	sb	zero,1(s4)
+
+51427b98 <LoadCdrom>:
 51427b98:	27bdee70 	addiu	sp,sp,-4496
 51427b9c:	3c025159 	lui	v0,0x5159
 51427ba0:	afbf1188 	sw	ra,4488(sp)
@@ -41403,6 +41409,8 @@ Disassembly of section .text:
 5142862c:	00601021 	move	v0,v1
 51428630:	03e00008 	jr	ra
 51428634:	27bd1138 	addiu	sp,sp,4408
+
+51428638 <CheckCdrom>:
 51428638:	27bdeec0 	addiu	sp,sp,-4416
 5142863c:	24030002 	li	v1,2
 51428640:	afb21120 	sw	s2,4384(sp)
@@ -42743,6 +42751,8 @@ Disassembly of section .text:
 51429b1c:	2413ffff 	li	s3,-1
 51429b20:	1000ffe1 	b	0x51429aa8
 51429b24:	00002021 	move	a0,zero
+
+51429b28 <SaveState>:
 51429b28:	27bdffd8 	addiu	sp,sp,-40
 51429b2c:	3c055147 	lui	a1,0x5147
 51429b30:	24a57714 	addiu	a1,a1,30484
@@ -42939,6 +42949,8 @@ Disassembly of section .text:
 51429e2c:	02202021 	move	a0,s1
 51429e30:	1000ffee 	b	0x51429dec
 51429e34:	2402ffff 	li	v0,-1
+
+51429e38 <LoadState>:
 51429e38:	27bdff38 	addiu	sp,sp,-200
 51429e3c:	3c055147 	lui	a1,0x5147
 51429e40:	24a57710 	addiu	a1,a1,30480
@@ -52484,9 +52496,9 @@ Disassembly of section .text:
 51433350:	afbf0010 	sw	ra,16(sp)
 51433354:	0c51cada 	jal	0x51472b68 <printf>
 51433358:	24c49060 	addiu	a0,a2,-28576
-5143335c:	0c50a18e 	jal	0x51428638
+5143335c:	0c50a18e 	jal	0x51428638 <CheckCdrom>
 51433360:	00000000 	nop
-51433364:	0c509ee6 	jal	0x51427b98
+51433364:	0c509ee6 	jal	0x51427b98 <LoadCdrom>
 51433368:	00000000 	nop
 5143336c:	3c025150 	lui	v0,0x5150
 51433370:	2443564c 	addiu	v1,v0,22092
@@ -53653,6 +53665,8 @@ Disassembly of section .text:
 51434594:	03e00008 	jr	ra
 51434598:	27bd0020 	addiu	sp,sp,32
 5143459c:	00000000 	nop
+
+514345a0 <psx_load_plugins>:
 514345a0:	27bdffe8 	addiu	sp,sp,-24
 514345a4:	afb00010 	sw	s0,16(sp)
 514345a8:	afbf0014 	sw	ra,20(sp)
@@ -53685,7 +53699,9 @@ Disassembly of section .text:
 51434614:	00000000 	nop
 51434618:	03e00008 	jr	ra
 5143461c:	00000000 	nop
-51434620:	0850e0bc 	j	0x514382f0
+
+51434620 <SysReset>:
+51434620:	0850e0bc 	j	0x514382f0 <psxReset>
 51434624:	00000000 	nop
 51434628:	27bdffe8 	addiu	sp,sp,-24
 5143462c:	afbf0010 	sw	ra,16(sp)
@@ -53725,6 +53741,8 @@ Disassembly of section .text:
 514346b4:	00000000 	nop
 514346b8:	03e00008 	jr	ra
 514346bc:	00000000 	nop
+
+514346c0 <psx_core_init>:
 514346c0:	27bdffe8 	addiu	sp,sp,-24
 514346c4:	3c055148 	lui	a1,0x5148
 514346c8:	24a55120 	addiu	a1,a1,20768
@@ -53735,6 +53753,8 @@ Disassembly of section .text:
 514346dc:	00001021 	move	v0,zero
 514346e0:	03e00008 	jr	ra
 514346e4:	27bd0018 	addiu	sp,sp,24
+
+514346e8 <psx_oem_check>:
 514346e8:	27bdff68 	addiu	sp,sp,-152
 514346ec:	3c075148 	lui	a3,0x5148
 514346f0:	24e49104 	addiu	a0,a3,-28412
@@ -53773,6 +53793,8 @@ Disassembly of section .text:
 51434774:	03e00008 	jr	ra
 51434778:	27bd0098 	addiu	sp,sp,152
 5143477c:	00000000 	nop
+
+51434780 <psx_ic_check>:
 51434780:	27bdffe8 	addiu	sp,sp,-24
 51434784:	afbf0014 	sw	ra,20(sp)
 51434788:	0c51cb01 	jal	0x51472c04 <get_ic_type>
@@ -53799,13 +53821,15 @@ Disassembly of section .text:
 514347dc:	27bd0018 	addiu	sp,sp,24
 514347e0:	03e00008 	jr	ra
 514347e4:	ac405114 	sw	zero,20756(v0)
+
+514347e8 <psx_Emu_Init>:
 514347e8:	27bdffe8 	addiu	sp,sp,-24
 514347ec:	afbf0014 	sw	ra,20(sp)
-514347f0:	0c50d1ba 	jal	0x514346e8
+514347f0:	0c50d1ba 	jal	0x514346e8 <psx_oem_check>
 514347f4:	afb00010 	sw	s0,16(sp)
 514347f8:	1440004e 	bnez	v0,0x51434934
 514347fc:	3c045148 	lui	a0,0x5148
-51434800:	0c50d1e0 	jal	0x51434780
+51434800:	0c50d1e0 	jal	0x51434780 <psx_ic_check>
 51434804:	00000000 	nop
 51434808:	3c025148 	lui	v0,0x5148
 5143480c:	24449154 	addiu	a0,v0,-28332
@@ -53869,11 +53893,11 @@ Disassembly of section .text:
 514348f4:	26056acc 	addiu	a1,s0,27340
 514348f8:	0c51bb7a 	jal	0x5146ede8
 514348fc:	270490d4 	addiu	a0,t8,-28460
-51434900:	0c500008 	jal	0x51400020
+51434900:	0c500008 	jal	0x51400020 <psx_default_config>
 51434904:	2410ffff 	li	s0,-1
 51434908:	1050002c 	beq	v0,s0,0x514349bc
 5143490c:	3c0d5148 	lui	t5,0x5148
-51434910:	0c50d168 	jal	0x514345a0
+51434910:	0c50d168 	jal	0x514345a0 <psx_load_plugins>
 51434914:	00000000 	nop
 51434918:	00027027 	nor	t6,zero,v0
 5143491c:	000e800b 	movn	s0,zero,t6
@@ -53921,12 +53945,16 @@ Disassembly of section .text:
 514349c4:	1000ffe1 	b	0x5143494c
 514349c8:	2402ffff 	li	v0,-1
 514349cc:	00000000 	nop
+
+514349d0 <psx_core_loop>:
 514349d0:	3c025149 	lui	v0,0x5149
 514349d4:	3c035148 	lui	v1,0x5148
 514349d8:	a440db32 	sh	zero,-9422(v0)
 514349dc:	085093e9 	j	0x51424fa4
 514349e0:	ac605e6c 	sw	zero,24172(v1)
 514349e4:	00000000 	nop
+
+514349e8 <psx_core_exit>:
 514349e8:	27bdffe8 	addiu	sp,sp,-24
 514349ec:	afbf0010 	sw	ra,16(sp)
 514349f0:	0c51cad7 	jal	0x51472b5c <api_uninstall>
@@ -53935,6 +53963,8 @@ Disassembly of section .text:
 514349fc:	00001021 	move	v0,zero
 51434a00:	03e00008 	jr	ra
 51434a04:	27bd0018 	addiu	sp,sp,24
+
+51434a08 <psxLoadRom>:
 51434a08:	27bdffe8 	addiu	sp,sp,-24
 51434a0c:	3c035148 	lui	v1,0x5148
 51434a10:	3c025149 	lui	v0,0x5149
@@ -53944,22 +53974,22 @@ Disassembly of section .text:
 51434a20:	afb00010 	sw	s0,16(sp)
 51434a24:	0c51bb7a 	jal	0x5146ede8
 51434a28:	ac40e7e8 	sw	zero,-6168(v0)
-51434a2c:	0c500260 	jal	0x51400980
+51434a2c:	0c500260 	jal	0x51400980 <OpenPlugins>
 51434a30:	2410ffff 	li	s0,-1
 51434a34:	3c045148 	lui	a0,0x5148
 51434a38:	10500018 	beq	v0,s0,0x51434a9c
 51434a3c:	248491d0 	addiu	a0,a0,-28208
-51434a40:	0c50d188 	jal	0x51434620
+51434a40:	0c50d188 	jal	0x51434620 <SysReset>
 51434a44:	00000000 	nop
 51434a48:	3c055148 	lui	a1,0x5148
 51434a4c:	10500013 	beq	v0,s0,0x51434a9c
 51434a50:	24a49200 	addiu	a0,a1,-28160
-51434a54:	0c50a18e 	jal	0x51428638
+51434a54:	0c50a18e 	jal	0x51428638 <CheckCdrom>
 51434a58:	00000000 	nop
 51434a5c:	3c065148 	lui	a2,0x5148
 51434a60:	1050000e 	beq	v0,s0,0x51434a9c
 51434a64:	24c49210 	addiu	a0,a2,-28144
-51434a68:	0c509ee6 	jal	0x51427b98
+51434a68:	0c509ee6 	jal	0x51427b98 <LoadCdrom>
 51434a6c:	00000000 	nop
 51434a70:	3c075148 	lui	a3,0x5148
 51434a74:	10500009 	beq	v0,s0,0x51434a9c
@@ -53981,7 +54011,7 @@ Disassembly of section .text:
 51434ab4:	27bd0018 	addiu	sp,sp,24
 51434ab8:	27bdffe8 	addiu	sp,sp,-24
 51434abc:	afbf0010 	sw	ra,16(sp)
-51434ac0:	0c500262 	jal	0x51400988
+51434ac0:	0c500262 	jal	0x51400988 <ClosePlugins>
 51434ac4:	00000000 	nop
 51434ac8:	3c025149 	lui	v0,0x5149
 51434acc:	3c035149 	lui	v1,0x5149
@@ -53991,6 +54021,8 @@ Disassembly of section .text:
 51434adc:	00001021 	move	v0,zero
 51434ae0:	03e00008 	jr	ra
 51434ae4:	ac60e7e8 	sw	zero,-6168(v1)
+
+51434ae8 <psx_Emu_Exit>:
 51434ae8:	27bdffe8 	addiu	sp,sp,-24
 51434aec:	afb00010 	sw	s0,16(sp)
 51434af0:	afbf0014 	sw	ra,20(sp)
@@ -54067,6 +54099,8 @@ Disassembly of section .text:
 51434c0c:	27bd0018 	addiu	sp,sp,24
 51434c10:	03e00008 	jr	ra
 51434c14:	00001021 	move	v0,zero
+
+51434c18 <psx_SaveState>:
 51434c18:	27bdffe0 	addiu	sp,sp,-32
 51434c1c:	3c035147 	lui	v1,0x5147
 51434c20:	24656dc0 	addiu	a1,v1,28096
@@ -54086,7 +54120,7 @@ Disassembly of section .text:
 51434c58:	02002821 	move	a1,s0
 51434c5c:	0c50d14e 	jal	0x51434538
 51434c60:	27a60010 	addiu	a2,sp,16
-51434c64:	0c50a6ca 	jal	0x51429b28
+51434c64:	0c50a6ca 	jal	0x51429b28 <SaveState>
 51434c68:	02002021 	move	a0,s0
 51434c6c:	02002021 	move	a0,s0
 51434c70:	14400007 	bnez	v0,0x51434c90
@@ -54113,6 +54147,8 @@ Disassembly of section .text:
 51434cc4:	1000fff8 	b	0x51434ca8
 51434cc8:	24030001 	li	v1,1
 51434ccc:	00000000 	nop
+
+51434cd0 <psx_LoadState>:
 51434cd0:	27bdffd8 	addiu	sp,sp,-40
 51434cd4:	3c075147 	lui	a3,0x5147
 51434cd8:	24e56dc0 	addiu	a1,a3,28096
@@ -54136,7 +54172,7 @@ Disassembly of section .text:
 51434d20:	27a60010 	addiu	a2,sp,16
 51434d24:	0c50d14e 	jal	0x51434538
 51434d28:	24843344 	addiu	a0,a0,13124
-51434d2c:	0c50a78e 	jal	0x51429e38
+51434d2c:	0c50a78e 	jal	0x51429e38 <LoadState>
 51434d30:	02002021 	move	a0,s0
 51434d34:	ae205e1c 	sw	zero,24092(s1)
 51434d38:	8fbf0020 	lw	ra,32(sp)
@@ -54241,6 +54277,8 @@ Disassembly of section .text:
 51434ec4:	03e00008 	jr	ra
 51434ec8:	ac445d34 	sw	a0,23860(v0)
 51434ecc:	00000000 	nop
+
+51434ed0 <psx_enqueue_key>:
 51434ed0:	3c025148 	lui	v0,0x5148
 51434ed4:	8c435ea4 	lw	v1,24228(v0)
 51434ed8:	10600005 	beqz	v1,0x51434ef0
@@ -54295,6 +54333,8 @@ Disassembly of section .text:
 51434f9c:	a0e85c83 	sb	t0,23683(a3)
 51434fa0:	03e00008 	jr	ra
 51434fa4:	00000000 	nop
+
+51434fa8 <psx_control>:
 51434fa8:	27bdffe0 	addiu	sp,sp,-32
 51434fac:	2c820018 	sltiu	v0,a0,24
 51434fb0:	afb10014 	sw	s1,20(sp)
@@ -54309,7 +54349,7 @@ Disassembly of section .text:
 51434fd4:	7ca4180a 	lwx	v1,a0(a1)
 51434fd8:	00600008 	jr	v1
 51434fdc:	00000000 	nop
-51434fe0:	0c50e006 	jal	0x51438018
+51434fe0:	0c50e006 	jal	0x51438018 <psx_change_cd>
 51434fe4:	02002021 	move	a0,s0
 51434fe8:	14400005 	bnez	v0,0x51435000
 51434fec:	00408821 	move	s1,v0
@@ -54396,7 +54436,7 @@ Disassembly of section .text:
 51435130:	8e040000 	lw	a0,0(s0)
 51435134:	1000ffb3 	b	0x51435004
 51435138:	02201021 	move	v0,s1
-5143513c:	0c50d334 	jal	0x51434cd0
+5143513c:	0c50d334 	jal	0x51434cd0 <psx_LoadState>
 51435140:	8e040000 	lw	a0,0(s0)
 51435144:	00408821 	move	s1,v0
 51435148:	02201021 	move	v0,s1
@@ -54405,7 +54445,7 @@ Disassembly of section .text:
 51435154:	8fb00010 	lw	s0,16(sp)
 51435158:	03e00008 	jr	ra
 5143515c:	27bd0020 	addiu	sp,sp,32
-51435160:	0c50d306 	jal	0x51434c18
+51435160:	0c50d306 	jal	0x51434c18 <psx_SaveState>
 51435164:	8e040000 	lw	a0,0(s0)
 51435168:	1000fff7 	b	0x51435148
 5143516c:	00408821 	move	s1,v0
@@ -54413,19 +54453,19 @@ Disassembly of section .text:
 51435174:	00000000 	nop
 51435178:	1000fff3 	b	0x51435148
 5143517c:	00408821 	move	s1,v0
-51435180:	0c50d2ba 	jal	0x51434ae8
+51435180:	0c50d2ba 	jal	0x51434ae8 <psx_Emu_Exit>
 51435184:	00000000 	nop
 51435188:	1000ff9e 	b	0x51435004
 5143518c:	02201021 	move	v0,s1
-51435190:	0c50d282 	jal	0x51434a08
+51435190:	0c50d282 	jal	0x51434a08 <psxLoadRom>
 51435194:	02002021 	move	a0,s0
 51435198:	1000ffeb 	b	0x51435148
 5143519c:	00408821 	move	s1,v0
-514351a0:	0c50e0bc 	jal	0x514382f0
+514351a0:	0c50e0bc 	jal	0x514382f0 <psxReset>
 514351a4:	00000000 	nop
 514351a8:	1000ff96 	b	0x51435004
 514351ac:	02201021 	move	v0,s1
-514351b0:	0c50d1fa 	jal	0x514347e8
+514351b0:	0c50d1fa 	jal	0x514347e8 <psx_Emu_Init>
 514351b4:	00000000 	nop
 514351b8:	1000ffe3 	b	0x51435148
 514351bc:	00408821 	move	s1,v0
@@ -57395,6 +57435,8 @@ Disassembly of section .text:
 5143800c:	03e00008 	jr	ra
 51438010:	27bd0028 	addiu	sp,sp,40
 51438014:	00000000 	nop
+
+51438018 <psx_change_cd>:
 51438018:	3c085147 	lui	t0,0x5147
 5143801c:	27bdfb38 	addiu	sp,sp,-1224
 51438020:	9107520c 	lbu	a3,21004(t0)
@@ -57577,6 +57619,8 @@ Disassembly of section .text:
 514382e4:	03e00008 	jr	ra
 514382e8:	27bd0020 	addiu	sp,sp,32
 514382ec:	00000000 	nop
+
+514382f0 <psxReset>:
 514382f0:	27bdffe8 	addiu	sp,sp,-24
 514382f4:	3c025148 	lui	v0,0x5148
 514382f8:	afbf0014 	sw	ra,20(sp)
@@ -67693,7 +67737,7 @@ Disassembly of section .text:
 514420f4:	00000000 	nop
 514420f8:	27bdffe8 	addiu	sp,sp,-24
 514420fc:	afbf0010 	sw	ra,16(sp)
-51442100:	0c500262 	jal	0x51400988
+51442100:	0c500262 	jal	0x51400988 <ClosePlugins>
 51442104:	00000000 	nop
 51442108:	3c045148 	lui	a0,0x5148
 5144210c:	0c51cada 	jal	0x51472b68 <printf>
@@ -107325,6 +107369,8 @@ Disassembly of section .text:
 51468c34:	00000000 	nop
 51468c38:	0851b421 	j	0x5146d084 <mmm_ao_cmd>
 51468c3c:	00000000 	nop
+
+51468c40 <psx_sound_open>:
 51468c40:	27bdffd0 	addiu	sp,sp,-48
 51468c44:	3c025148 	lui	v0,0x5148
 51468c48:	244496b4 	addiu	a0,v0,-26956
@@ -109789,7 +109835,7 @@ Disassembly of section .text:
 5146b2b4:	24050001 	li	a1,1
 5146b2b8:	0c51ca87 	jal	0x51472a1c <pthread_attr_setdetachstate>
 5146b2bc:	27a40010 	addiu	a0,sp,16
-5146b2c0:	0c51ca99 	jal	0x51472a64 <libc_sys_api_91>
+5146b2c0:	0c51ca99 	jal	0x51472a64 <sched_get_priority_max>
 5146b2c4:	24040002 	li	a0,2
 5146b2c8:	27a40010 	addiu	a0,sp,16
 5146b2cc:	27a50038 	addiu	a1,sp,56
@@ -110013,7 +110059,7 @@ Disassembly of section .text:
 5146b634:	acc03154 	sw	zero,12628(a2)
 5146b638:	0c50141e 	jal	0x51405078
 5146b63c:	acb05b44 	sw	s0,23364(a1)
-5146b640:	0c51a310 	jal	0x51468c40
+5146b640:	0c51a310 	jal	0x51468c40 <psx_sound_open>
 5146b644:	00000000 	nop
 5146b648:	1440ffda 	bnez	v0,0x5146b5b4
 5146b64c:	2403ffc4 	li	v1,-60
@@ -110190,7 +110236,7 @@ Disassembly of section .text:
 5146b8f8:	3c040080 	lui	a0,0x80
 5146b8fc:	afb1001c 	sw	s1,28(sp)
 5146b900:	afbf0020 	sw	ra,32(sp)
-5146b904:	0c51b42a 	jal	0x5146d0a8 <syscall_00160004>
+5146b904:	0c51b42a 	jal	0x5146d0a8 <alc_phys_malloc_t10>
 5146b908:	afb00018 	sw	s0,24(sp)
 5146b90c:	3c035149 	lui	v1,0x5149
 5146b910:	3c110002 	lui	s1,0x2
@@ -110204,7 +110250,7 @@ Disassembly of section .text:
 5146b930:	3c025149 	lui	v0,0x5149
 5146b934:	36245800 	ori	a0,s1,0x5800
 5146b938:	27a50010 	addiu	a1,sp,16
-5146b93c:	0c51b42a 	jal	0x5146d0a8 <syscall_00160004>
+5146b93c:	0c51b42a 	jal	0x5146d0a8 <alc_phys_malloc_t10>
 5146b940:	ac40368c 	sw	zero,13964(v0)
 5146b944:	3c075148 	lui	a3,0x5148
 5146b948:	36265800 	ori	a2,s1,0x5800
@@ -110275,11 +110321,11 @@ Disassembly of section .text:
 5146ba4c:	0851cae6 	j	0x51472b98 <kfree>
 5146ba50:	27bd0018 	addiu	sp,sp,24
 5146ba54:	00000000 	nop
-5146ba58:	0c51b42d 	jal	0x5146d0b4 <syscall_00160005>
+5146ba58:	0c51b42d 	jal	0x5146d0b4 <alc_phys_free_t10>
 5146ba5c:	00000000 	nop
 5146ba60:	1000fff2 	b	0x5146ba2c
 5146ba64:	3c075148 	lui	a3,0x5148
-5146ba68:	0c51b42d 	jal	0x5146d0b4 <syscall_00160005>
+5146ba68:	0c51b42d 	jal	0x5146d0b4 <alc_phys_free_t10>
 5146ba6c:	00000000 	nop
 5146ba70:	1000ffea 	b	0x5146ba1c
 5146ba74:	3c045148 	lui	a0,0x5148
@@ -111113,6 +111159,8 @@ Disassembly of section .text:
 5146c764:	03e00008 	jr	ra
 5146c768:	00000000 	nop
 5146c76c:	00000000 	nop
+
+5146c770 <zipfs_init>:
 5146c770:	27bdff68 	addiu	sp,sp,-152
 5146c774:	afa600a0 	sw	a2,160(sp)
 5146c778:	afa700a4 	sw	a3,164(sp)
@@ -111683,6 +111731,8 @@ Disassembly of section .text:
 5146d04c:	00672821 	addu	a1,v1,a3
 5146d050:	1000fff3 	b	0x5146d020
 5146d054:	00a41821 	addu	v1,a1,a0
+
+5146d058 <get_plugin_info>:
 5146d058:	3c025149 	lui	v0,0x5149
 5146d05c:	03e00008 	jr	ra
 5146d060:	2442db88 	addiu	v0,v0,-9336
@@ -111705,10 +111755,10 @@ Disassembly of section .text:
 5146d0a4:	0000000c 	syscall	# syscall 0x00150007 mmm_ao_close
 5146d0a8:	3c030016 	lui	v1,0x16
 5146d0ac:	34630004 	ori	v1,v1,0x4
-5146d0b0:	0000000c 	syscall	# syscall 0x00160004
+5146d0b0:	0000000c 	syscall	# syscall 0x00160004 alc_phys_malloc_t10
 5146d0b4:	3c030016 	lui	v1,0x16
 5146d0b8:	34630005 	ori	v1,v1,0x5
-5146d0bc:	0000000c 	syscall	# syscall 0x00160005
+5146d0bc:	0000000c 	syscall	# syscall 0x00160005 alc_phys_free_t10
 5146d0c0:	27bdffd8 	addiu	sp,sp,-40
 5146d0c4:	3c096666 	lui	t1,0x6666
 5146d0c8:	35286667 	ori	t0,t1,0x6667
@@ -114028,7 +114078,7 @@ Disassembly of section .text:
 5146f4f0:	24020058 	li	v0,88
 5146f4f4:	1000ffe4 	b	0x5146f488
 5146f4f8:	24020078 	li	v0,120
-5146f4fc:	0c51ca78 	jal	0x514729e0 <libc_sys_api_24>
+5146f4fc:	0c51ca78 	jal	0x514729e0 <__errno>
 5146f500:	00000000 	nop
 5146f504:	2404ffff 	li	a0,-1
 5146f508:	240e0022 	li	t6,34
@@ -114141,7 +114191,7 @@ Disassembly of section .text:
 5146f6b4:	00091023 	negu	v0,t1
 5146f6b8:	11600009 	beqz	t3,0x5146f6e0
 5146f6bc:	0130100a 	movz	v0,t1,s0
-5146f6c0:	0c51ca78 	jal	0x514729e0 <libc_sys_api_24>
+5146f6c0:	0c51ca78 	jal	0x514729e0 <__errno>
 5146f6c4:	00000000 	nop
 5146f6c8:	24080022 	li	t0,34
 5146f6cc:	ac480000 	sw	t0,0(v0)
@@ -117415,7 +117465,7 @@ Disassembly of section .text:
 514729dc:	00000000 	nop
 514729e0:	3c030007 	lui	v1,0x7
 514729e4:	34630024 	ori	v1,v1,0x24
-514729e8:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+514729e8:	0000000c 	syscall	# syscall 0x00070024 __errno
 514729ec:	3c030007 	lui	v1,0x7
 514729f0:	34630060 	ori	v1,v1,0x60
 514729f4:	0000000c 	syscall	# syscall 0x00070060 pthread_create
@@ -117448,7 +117498,7 @@ Disassembly of section .text:
 51472a60:	0000000c 	syscall	# syscall 0x00070084 usleep
 51472a64:	3c030007 	lui	v1,0x7
 51472a68:	34630091 	ori	v1,v1,0x91
-51472a6c:	0000000c 	syscall	# syscall 0x00070091 libc_sys_api_91
+51472a6c:	0000000c 	syscall	# syscall 0x00070091 sched_get_priority_max
 51472a70:	3c030006 	lui	v1,0x6
 51472a74:	3463000f 	ori	v1,v1,0xf
 51472a78:	0000000c 	syscall	# syscall 0x0006000f mkdir
@@ -119857,6 +119907,8 @@ Disassembly of section .text:
 51475004:	514320b0 	beql	t2,v1,0x5147d2c8
 51475008:	514320b0 	beql	t2,v1,0x5147d2cc
 5147500c:	514320b8 	beql	t2,v1,0x5147d2f0
+
+51475010 <psx_control_table>:
 51475010:	514351b0 	beql	t2,v1,0x514896d4
 51475014:	514351a0 	beql	t2,v1,0x51489698
 51475018:	51435190 	beql	t2,v1,0x5148965c

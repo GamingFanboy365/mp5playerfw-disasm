@@ -31,8 +31,12 @@ c9c00008:	03e00008 	jr	ra
 c9c0000c:	00001021 	move	v0,zero
 c9c00010:	03e00008 	jr	ra
 c9c00014:	00001021 	move	v0,zero
+
+c9c00018 <oem_init>:
 c9c00018:	03e00008 	jr	ra
 c9c0001c:	00001021 	move	v0,zero
+
+c9c00020 <oem_exit>:
 c9c00020:	03e00008 	jr	ra
 c9c00024:	00000000 	nop
 c9c00028:	24830040 	addiu	v1,a0,64
@@ -59,6 +63,8 @@ c9c00078:	14a0fff4 	bnez	a1,0xc9c0004c
 c9c0007c:	ad4b0004 	sw	t3,4(t2)
 c9c00080:	03e00008 	jr	ra
 c9c00084:	00001021 	move	v0,zero
+
+c9c00088 <oem_decrypt_file>:
 c9c00088:	27bdffc8 	addiu	sp,sp,-56
 c9c0008c:	afb40030 	sw	s4,48(sp)
 c9c00090:	afb3002c 	sw	s3,44(sp)
@@ -82,7 +88,7 @@ c9c000d4:	3c03c9c0 	lui	v1,0xc9c0
 c9c000d8:	247120b0 	addiu	s1,v1,8368
 c9c000dc:	02202021 	move	a0,s1
 c9c000e0:	27a50010 	addiu	a1,sp,16
-c9c000e4:	0e7004f0 	jal	0xc9c013c0
+c9c000e4:	0e7004f0 	jal	0xc9c013c0 <oem_cipher_key_setup>
 c9c000e8:	24060010 	li	a2,16
 c9c000ec:	02402021 	move	a0,s2
 c9c000f0:	02602821 	move	a1,s3
@@ -92,7 +98,7 @@ c9c000fc:	00008021 	move	s0,zero
 c9c00100:	02702821 	addu	a1,s3,s0
 c9c00104:	02503021 	addu	a2,s2,s0
 c9c00108:	02202021 	move	a0,s1
-c9c0010c:	0e700386 	jal	0xc9c00e18
+c9c0010c:	0e700386 	jal	0xc9c00e18 <oem_cipher_decrypt>
 c9c00110:	26100008 	addiu	s0,s0,8
 c9c00114:	2a040040 	slti	a0,s0,64
 c9c00118:	1480fffa 	bnez	a0,0xc9c00104
@@ -101,7 +107,7 @@ c9c00120:	24100060 	li	s0,96
 c9c00124:	02702821 	addu	a1,s3,s0
 c9c00128:	02503021 	addu	a2,s2,s0
 c9c0012c:	02202021 	move	a0,s1
-c9c00130:	0e700386 	jal	0xc9c00e18
+c9c00130:	0e700386 	jal	0xc9c00e18 <oem_cipher_decrypt>
 c9c00134:	26100008 	addiu	s0,s0,8
 c9c00138:	2a050120 	slti	a1,s0,288
 c9c0013c:	14a0fffa 	bnez	a1,0xc9c00128
@@ -114,7 +120,7 @@ c9c00154:	02202021 	move	a0,s1
 c9c00158:	02702821 	addu	a1,s3,s0
 c9c0015c:	02503021 	addu	a2,s2,s0
 c9c00160:	02202021 	move	a0,s1
-c9c00164:	0e700386 	jal	0xc9c00e18
+c9c00164:	0e700386 	jal	0xc9c00e18 <oem_cipher_decrypt>
 c9c00168:	26100008 	addiu	s0,s0,8
 c9c0016c:	0214382a 	slt	a3,s0,s4
 c9c00170:	14e0fffa 	bnez	a3,0xc9c0015c
@@ -134,6 +140,8 @@ c9c001a4:	8fb00020 	lw	s0,32(sp)
 c9c001a8:	00001021 	move	v0,zero
 c9c001ac:	03e00008 	jr	ra
 c9c001b0:	27bd0038 	addiu	sp,sp,56
+
+c9c001b4 <oem_read_chipid_buf_unused>:
 c9c001b4:	27bdffd8 	addiu	sp,sp,-40
 c9c001b8:	afb40020 	sw	s4,32(sp)
 c9c001bc:	afb3001c 	sw	s3,28(sp)
@@ -238,6 +246,8 @@ c9c00344:	0e7005fc 	jal	0xc9c017f0 <kernel_sym>
 c9c00348:	25041c44 	addiu	a0,t0,7236
 c9c0034c:	1000ffc2 	b	0xc9c00258
 c9c00350:	ae024148 	sw	v0,16712(s0)
+
+c9c00354 <get_oem_feature>:
 c9c00354:	27bdffa8 	addiu	sp,sp,-88
 c9c00358:	afb7004c 	sw	s7,76(sp)
 c9c0035c:	afbf0050 	sw	ra,80(sp)
@@ -251,7 +261,7 @@ c9c00378:	afb00030 	sw	s0,48(sp)
 c9c0037c:	0080b821 	move	s7,a0
 c9c00380:	108000a4 	beqz	a0,0xc9c00614
 c9c00384:	2403ffff 	li	v1,-1
-c9c00388:	0e7005b4 	jal	0xc9c016d0
+c9c00388:	0e7005b4 	jal	0xc9c016d0 <oem_check_request>
 c9c0038c:	00000000 	nop
 c9c00390:	044000a0 	bltz	v0,0xc9c00614
 c9c00394:	2403fffe 	li	v1,-2
@@ -340,12 +350,12 @@ c9c004dc:	0e7005ea 	jal	0xc9c017a8 <sys_close>
 c9c004e0:	02002021 	move	a0,s0
 c9c004e4:	02402021 	move	a0,s2
 c9c004e8:	02402821 	move	a1,s2
-c9c004ec:	0e700022 	jal	0xc9c00088
+c9c004ec:	0e700022 	jal	0xc9c00088 <oem_decrypt_file>
 c9c004f0:	02203021 	move	a2,s1
 c9c004f4:	41756000 	di	s5
 c9c004f8:	000000c0 	ehb
 c9c004fc:	02202821 	move	a1,s1
-c9c00500:	0e7001d9 	jal	0xc9c00764
+c9c00500:	0e7001d9 	jal	0xc9c00764 <oem_cache_load_wipe>
 c9c00504:	02402021 	move	a0,s2
 c9c00508:	00002021 	move	a0,zero
 c9c0050c:	00002821 	move	a1,zero
@@ -392,7 +402,7 @@ c9c005ac:	2631ffff 	addiu	s1,s1,-1
 c9c005b0:	ae020000 	sw	v0,0(s0)
 c9c005b4:	0621fffc 	bgez	s1,0xc9c005a8
 c9c005b8:	26100004 	addiu	s0,s0,4
-c9c005bc:	0e700585 	jal	0xc9c01614
+c9c005bc:	0e700585 	jal	0xc9c01614 <oem_encrypt_reply>
 c9c005c0:	02e02021 	move	a0,s7
 c9c005c4:	28570000 	slti	s7,v0,0
 c9c005c8:	2403fffc 	li	v1,-4
@@ -498,6 +508,8 @@ c9c00754:	1000ffe3 	b	0xc9c006e4
 c9c00758:	2ce30003 	sltiu	v1,a3,3
 c9c0075c:	1000ff90 	b	0xc9c005a0
 c9c00760:	aee20044 	sw	v0,68(s7)
+
+c9c00764 <oem_cache_load_wipe>:
 c9c00764:	00804021 	move	t0,a0
 c9c00768:	01054820 	add	t1,t0,a1
 c9c0076c:	240a0020 	li	t2,32
@@ -908,6 +920,8 @@ c9c00dbc:	01a74826 	xor	t1,t5,a3
 c9c00dc0:	aca90000 	sw	t1,0(a1)
 c9c00dc4:	03e00008 	jr	ra
 c9c00dc8:	acaa0004 	sw	t2,4(a1)
+
+c9c00dcc <oem_cipher_encrypt>:
 c9c00dcc:	27bdffd8 	addiu	sp,sp,-40
 c9c00dd0:	afbf0024 	sw	ra,36(sp)
 c9c00dd4:	afb00020 	sw	s0,32(sp)
@@ -927,6 +941,8 @@ c9c00e08:	ae030004 	sw	v1,4(s0)
 c9c00e0c:	8fb00020 	lw	s0,32(sp)
 c9c00e10:	03e00008 	jr	ra
 c9c00e14:	27bd0028 	addiu	sp,sp,40
+
+c9c00e18 <oem_cipher_decrypt>:
 c9c00e18:	8cca0000 	lw	t2,0(a2)
 c9c00e1c:	8c890044 	lw	t1,68(a0)
 c9c00e20:	248b0048 	addiu	t3,a0,72
@@ -1289,6 +1305,8 @@ c9c013b0:	01a74826 	xor	t1,t5,a3
 c9c013b4:	aca90000 	sw	t1,0(a1)
 c9c013b8:	03e00008 	jr	ra
 c9c013bc:	acaa0004 	sw	t2,4(a1)
+
+c9c013c0 <oem_cipher_key_setup>:
 c9c013c0:	27bdffd0 	addiu	sp,sp,-48
 c9c013c4:	3c028723 	lui	v0,0x8723
 c9c013c8:	3c03c9c0 	lui	v1,0xc9c0
@@ -1438,6 +1456,8 @@ c9c01604:	8fb00018 	lw	s0,24(sp)
 c9c01608:	00001021 	move	v0,zero
 c9c0160c:	03e00008 	jr	ra
 c9c01610:	27bd0030 	addiu	sp,sp,48
+
+c9c01614 <oem_encrypt_reply>:
 c9c01614:	27bdffd8 	addiu	sp,sp,-40
 c9c01618:	afb3001c 	sw	s3,28(sp)
 c9c0161c:	afbf0020 	sw	ra,32(sp)
@@ -1451,14 +1471,14 @@ c9c01638:	3c02c9c0 	lui	v0,0xc9c0
 c9c0163c:	245230f8 	addiu	s2,v0,12536
 c9c01640:	02402021 	move	a0,s2
 c9c01644:	02602821 	move	a1,s3
-c9c01648:	0e7004f0 	jal	0xc9c013c0
+c9c01648:	0e7004f0 	jal	0xc9c013c0 <oem_cipher_key_setup>
 c9c0164c:	24060020 	li	a2,32
 c9c01650:	02608021 	move	s0,s3
 c9c01654:	24110006 	li	s1,6
 c9c01658:	26050020 	addiu	a1,s0,32
 c9c0165c:	02003021 	move	a2,s0
 c9c01660:	02402021 	move	a0,s2
-c9c01664:	0e700373 	jal	0xc9c00dcc
+c9c01664:	0e700373 	jal	0xc9c00dcc <oem_cipher_encrypt>
 c9c01668:	2631fffe 	addiu	s1,s1,-2
 c9c0166c:	0621fffa 	bgez	s1,0xc9c01658
 c9c01670:	26100008 	addiu	s0,s0,8
@@ -1467,7 +1487,7 @@ c9c01678:	2411000e 	li	s1,14
 c9c0167c:	02002821 	move	a1,s0
 c9c01680:	02003021 	move	a2,s0
 c9c01684:	02402021 	move	a0,s2
-c9c01688:	0e700373 	jal	0xc9c00dcc
+c9c01688:	0e700373 	jal	0xc9c00dcc <oem_cipher_encrypt>
 c9c0168c:	2631fffe 	addiu	s1,s1,-2
 c9c01690:	0621fffa 	bgez	s1,0xc9c0167c
 c9c01694:	26100008 	addiu	s0,s0,8
@@ -1485,6 +1505,8 @@ c9c016c0:	8fb10014 	lw	s1,20(sp)
 c9c016c4:	8fb00010 	lw	s0,16(sp)
 c9c016c8:	03e00008 	jr	ra
 c9c016cc:	27bd0028 	addiu	sp,sp,40
+
+c9c016d0 <oem_check_request>:
 c9c016d0:	27bdffd8 	addiu	sp,sp,-40
 c9c016d4:	afb3001c 	sw	s3,28(sp)
 c9c016d8:	afbf0020 	sw	ra,32(sp)
@@ -1498,14 +1520,14 @@ c9c016f4:	3c02c9c0 	lui	v0,0xc9c0
 c9c016f8:	245230f8 	addiu	s2,v0,12536
 c9c016fc:	02402021 	move	a0,s2
 c9c01700:	02602821 	move	a1,s3
-c9c01704:	0e7004f0 	jal	0xc9c013c0
+c9c01704:	0e7004f0 	jal	0xc9c013c0 <oem_cipher_key_setup>
 c9c01708:	24060020 	li	a2,32
 c9c0170c:	26700020 	addiu	s0,s3,32
 c9c01710:	24110006 	li	s1,6
 c9c01714:	02002821 	move	a1,s0
 c9c01718:	02003021 	move	a2,s0
 c9c0171c:	02402021 	move	a0,s2
-c9c01720:	0e700386 	jal	0xc9c00e18
+c9c01720:	0e700386 	jal	0xc9c00e18 <oem_cipher_decrypt>
 c9c01724:	2631fffe 	addiu	s1,s1,-2
 c9c01728:	0621fffa 	bgez	s1,0xc9c01714
 c9c0172c:	26100008 	addiu	s0,s0,8
@@ -1520,7 +1542,7 @@ c9c0174c:	26700040 	addiu	s0,s3,64
 c9c01750:	02002821 	move	a1,s0
 c9c01754:	02003021 	move	a2,s0
 c9c01758:	26310002 	addiu	s1,s1,2
-c9c0175c:	0e700386 	jal	0xc9c00e18
+c9c0175c:	0e700386 	jal	0xc9c00e18 <oem_cipher_decrypt>
 c9c01760:	02402021 	move	a0,s2
 c9c01764:	2a230010 	slti	v1,s1,16
 c9c01768:	1460fff9 	bnez	v1,0xc9c01750
@@ -1560,6 +1582,8 @@ c9c017ec:	0000000c 	syscall	# syscall 0x00020003 memset
 c9c017f0:	3c030002 	lui	v1,0x2
 c9c017f4:	3463003e 	ori	v1,v1,0x3e
 c9c017f8:	0000000c 	syscall	# syscall 0x0002003e kernel_sym
+
+c9c017fc <oem_cipher_p_init>:
 c9c017fc:	8a2e1319 	lwl	t6,4889(s1)
 c9c01800:	73440370 	.word	0x73440370
 c9c01804:	a0943822 	sb	s4,14370(a0)
@@ -1578,6 +1602,8 @@ c9c01834:	5dc0d79c 	bgtzl	t6,0xc9bf76a8
 c9c01838:	d9d25916 	ldc2	$18,22806(t6)
 c9c0183c:	2939f1d0 	slti	t9,t1,-3632
 c9c01840:	f79b189b 	sdc1	$f27,6299(gp)
+
+c9c01844 <oem_cipher_s_seed>:
 c9c01844:	636920d8 	.word	0x636920d8
 c9c01848:	71574e69 	.word	0x71574e69
 c9c0184c:	a458fea3 	sh	t8,-349(v0)

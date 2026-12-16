@@ -13,7 +13,7 @@ their checksum). The game-header part has NOT been tested on a real encrypted
 game file, because the firmware ships none.
 
 usage: emu_keyfile.py key FILE...        decode 64-byte key files
-       emu_keyfile.py game FILE [KEYFILE]  check a game file's 128-byte header
+       emu_keyfile.py game FILE [KEYFILE]  check a game file's 128-byte trailer (its last 128 bytes)
 """
 import struct
 import sys
@@ -133,7 +133,8 @@ def main(argv):
         return
     data = open(argv[2], "rb").read()
     kf = decode_keyfile(open(argv[3], "rb").read()) if len(argv) > 3 else None
-    f, probs, key = parse_game_header(data, kf)
+    # The cores fseek to length - 128 and read the block there: it is a trailer.
+    f, probs, key = parse_game_header(data[-128:], kf)
     if f is None:
         print(probs[0])
         return

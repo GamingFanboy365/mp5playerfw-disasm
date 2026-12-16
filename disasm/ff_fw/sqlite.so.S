@@ -68,7 +68,7 @@ Disassembly of section .text:
 42400080:	24040008 	li	a0,8
 42400084:	0891244a 	j	0x42449128 <api_uninstall>
 42400088:	27bd0018 	addiu	sp,sp,24
-4240008c:	0c9084f1 	jal	0x424213c4
+4240008c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42400090:	00000000 	nop
 42400094:	ae00c1b4 	sw	zero,-15948(s0)
 42400098:	8fbf0014 	lw	ra,20(sp)
@@ -86,11 +86,11 @@ Disassembly of section .text:
 424000c8:	afb00028 	sw	s0,40(sp)
 424000cc:	0080a821 	move	s5,a0
 424000d0:	8cc40000 	lw	a0,0(a2)
-424000d4:	0c90f4f8 	jal	0x4243d3e0
+424000d4:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 424000d8:	00c08021 	move	s0,a2
 424000dc:	8e040004 	lw	a0,4(s0)
 424000e0:	00409021 	move	s2,v0
-424000e4:	0c90f4f8 	jal	0x4243d3e0
+424000e4:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 424000e8:	00408021 	move	s0,v0
 424000ec:	02a02021 	move	a0,s5
 424000f0:	0c90f61c 	jal	0x4243d870
@@ -141,7 +141,7 @@ Disassembly of section .text:
 424001a4:	00402821 	move	a1,v0
 424001a8:	02a02021 	move	a0,s5
 424001ac:	262713c4 	addiu	a3,s1,5060
-424001b0:	0c90f549 	jal	0x4243d524
+424001b0:	0c90f549 	jal	0x4243d524 <sqlite3_result_text>
 424001b4:	2406ffff 	li	a2,-1
 424001b8:	8fbf0040 	lw	ra,64(sp)
 424001bc:	8fb5003c 	lw	s5,60(sp)
@@ -165,11 +165,11 @@ Disassembly of section .text:
 42400204:	afb1002c 	sw	s1,44(sp)
 42400208:	0080b821 	move	s7,a0
 4240020c:	8cc40000 	lw	a0,0(a2)
-42400210:	0c90f4f8 	jal	0x4243d3e0
+42400210:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42400214:	00c08021 	move	s0,a2
 42400218:	8e040004 	lw	a0,4(s0)
 4240021c:	0040a021 	move	s4,v0
-42400220:	0c90f4f8 	jal	0x4243d3e0
+42400220:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42400224:	00408021 	move	s0,v0
 42400228:	02e02021 	move	a0,s7
 4240022c:	0c90f61c 	jal	0x4243d870
@@ -231,7 +231,7 @@ Disassembly of section .text:
 4240030c:	24c713c4 	addiu	a3,a2,5060
 42400310:	02e02021 	move	a0,s7
 42400314:	00402821 	move	a1,v0
-42400318:	0c90f549 	jal	0x4243d524
+42400318:	0c90f549 	jal	0x4243d524 <sqlite3_result_text>
 4240031c:	2406ffff 	li	a2,-1
 42400320:	8fbf004c 	lw	ra,76(sp)
 42400324:	8fbe0048 	lw	s8,72(sp)
@@ -309,7 +309,7 @@ Disassembly of section .text:
 42400444:	0c90b7a4 	jal	0x4242de90
 42400448:	26c5793c 	addiu	a1,s6,31036
 4240044c:	02202021 	move	a0,s1
-42400450:	0c9084f1 	jal	0x424213c4
+42400450:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42400454:	00409821 	move	s3,v0
 42400458:	8e100028 	lw	s0,40(s0)
 4240045c:	5600fff1 	bnezl	s0,0x42400424
@@ -477,7 +477,7 @@ Disassembly of section .text:
 424006e4:	8fb20040 	lw	s2,64(sp)
 424006e8:	8fb1003c 	lw	s1,60(sp)
 424006ec:	8fb00038 	lw	s0,56(sp)
-424006f0:	089084f1 	j	0x424213c4
+424006f0:	089084f1 	j	0x424213c4 <sqlite3_free>
 424006f4:	27bd0060 	addiu	sp,sp,96
 424006f8:	0c9122fc 	jal	0x42448bf0
 424006fc:	8e840000 	lw	a0,0(s4)
@@ -566,7 +566,7 @@ Disassembly of section .text:
 42400848:	02603821 	move	a3,s3
 4240084c:	0c9034f8 	jal	0x4240d3e0
 42400850:	afa20010 	sw	v0,16(sp)
-42400854:	0c9084f1 	jal	0x424213c4
+42400854:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42400858:	02002021 	move	a0,s0
 4240085c:	02202021 	move	a0,s1
 42400860:	02802821 	move	a1,s4
@@ -762,7 +762,7 @@ Disassembly of section .text:
 42400b58:	afb10018 	sw	s1,24(sp)
 42400b5c:	0c9034f8 	jal	0x4240d3e0
 42400b60:	afbe001c 	sw	s8,28(sp)
-42400b64:	0c9084f1 	jal	0x424213c4
+42400b64:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42400b68:	02002021 	move	a0,s0
 42400b6c:	24150002 	li	s5,2
 42400b70:	24060003 	li	a2,3
@@ -1567,7 +1567,7 @@ Disassembly of section .text:
 424017ec:	0c903570 	jal	0x4240d5c0
 424017f0:	00000000 	nop
 424017f4:	00408821 	move	s1,v0
-424017f8:	0c9084f1 	jal	0x424213c4
+424017f8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424017fc:	02002021 	move	a0,s0
 42401800:	1220ffcf 	beqz	s1,0x42401740
 42401804:	02602021 	move	a0,s3
@@ -1699,10 +1699,10 @@ Disassembly of section .text:
 424019fc:	25461840 	addiu	a2,t2,6208
 42401a00:	00402821 	move	a1,v0
 42401a04:	00408821 	move	s1,v0
-42401a08:	0c907b31 	jal	0x4241ecc4
+42401a08:	0c907b31 	jal	0x4241ecc4 <sqlite3_exec>
 42401a0c:	afa00010 	sw	zero,16(sp)
 42401a10:	00408021 	move	s0,v0
-42401a14:	0c9084f1 	jal	0x424213c4
+42401a14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42401a18:	02202021 	move	a0,s1
 42401a1c:	02001021 	move	v0,s0
 42401a20:	8fbf002c 	lw	ra,44(sp)
@@ -1763,10 +1763,10 @@ Disassembly of section .text:
 42401afc:	afb100a4 	sw	s1,164(sp)
 42401b00:	8e040000 	lw	a0,0(s0)
 42401b04:	00409021 	move	s2,v0
-42401b08:	0c90f4f8 	jal	0x4243d3e0
+42401b08:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42401b0c:	afa00098 	sw	zero,152(sp)
 42401b10:	8e040004 	lw	a0,4(s0)
-42401b14:	0c90f4f8 	jal	0x4243d3e0
+42401b14:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42401b18:	0040b021 	move	s6,v0
 42401b1c:	0000a821 	move	s5,zero
 42401b20:	12c000bf 	beqz	s6,0x42401e20
@@ -1813,7 +1813,7 @@ Disassembly of section .text:
 42401bc4:	02668821 	addu	s1,s3,a2
 42401bc8:	001178c0 	sll	t7,s1,0x3
 42401bcc:	00e02021 	move	a0,a3
-42401bd0:	0c908502 	jal	0x42421408
+42401bd0:	0c908502 	jal	0x42421408 <sqlite3_realloc>
 42401bd4:	25e50018 	addiu	a1,t7,24
 42401bd8:	104000a8 	beqz	v0,0x42401e7c
 42401bdc:	00408021 	move	s0,v0
@@ -1888,14 +1888,14 @@ Disassembly of section .text:
 42401cf0:	3c124245 	lui	s2,0x4245
 42401cf4:	26467e8c 	addiu	a2,s2,32396
 42401cf8:	24040080 	li	a0,128
-42401cfc:	0c90b7d4 	jal	0x4242df50
+42401cfc:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42401d00:	27a50018 	addiu	a1,sp,24
 42401d04:	8fa50098 	lw	a1,152(sp)
 42401d08:	14a0001e 	bnez	a1,0x42401d84
 42401d0c:	02e02021 	move	a0,s7
 42401d10:	27a50018 	addiu	a1,sp,24
 42401d14:	2406ffff 	li	a2,-1
-42401d18:	0c90f527 	jal	0x4243d49c
+42401d18:	0c90f527 	jal	0x4243d49c <sqlite3_result_error>
 42401d1c:	a3a00097 	sb	zero,151(sp)
 42401d20:	12a0001e 	beqz	s5,0x42401d9c
 42401d24:	8fbf00c0 	lw	ra,192(sp)
@@ -1917,14 +1917,14 @@ Disassembly of section .text:
 42401d64:	26067e9c 	addiu	a2,s0,32412
 42401d68:	02c03821 	move	a3,s6
 42401d6c:	24040080 	li	a0,128
-42401d70:	0c90b7d4 	jal	0x4242df50
+42401d70:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42401d74:	27a50018 	addiu	a1,sp,24
 42401d78:	8fa50098 	lw	a1,152(sp)
 42401d7c:	10a0ffe4 	beqz	a1,0x42401d10
 42401d80:	02e02021 	move	a0,s7
-42401d84:	0c90f527 	jal	0x4243d49c
+42401d84:	0c90f527 	jal	0x4243d49c <sqlite3_result_error>
 42401d88:	2406ffff 	li	a2,-1
-42401d8c:	0c9084f1 	jal	0x424213c4
+42401d8c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42401d90:	8fa40098 	lw	a0,152(sp)
 42401d94:	16a0ffe4 	bnez	s5,0x42401d28
 42401d98:	8fbf00c0 	lw	ra,192(sp)
@@ -1948,7 +1948,7 @@ Disassembly of section .text:
 42401de0:	1107ff9d 	beq	t0,a3,0x42401c58
 42401de4:	24c67eb8 	addiu	a2,a2,32440
 42401de8:	24040080 	li	a0,128
-42401dec:	0c90b7d4 	jal	0x4242df50
+42401dec:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42401df0:	27a50018 	addiu	a1,sp,24
 42401df4:	1000ffc4 	b	0x42401d08
 42401df8:	8fa50098 	lw	a1,152(sp)
@@ -1999,11 +1999,11 @@ Disassembly of section .text:
 42401eac:	27bd00c8 	addiu	sp,sp,200
 42401eb0:	25067e40 	addiu	a2,t0,32320
 42401eb4:	24040080 	li	a0,128
-42401eb8:	0c90b7d4 	jal	0x4242df50
+42401eb8:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42401ebc:	27a50018 	addiu	a1,sp,24
 42401ec0:	1000ff91 	b	0x42401d08
 42401ec4:	8fa50098 	lw	a1,152(sp)
-42401ec8:	0c9084b6 	jal	0x424212d8
+42401ec8:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42401ecc:	24040048 	li	a0,72
 42401ed0:	1040ffea 	beqz	v0,0x42401e7c
 42401ed4:	00408021 	move	s0,v0
@@ -2035,7 +2035,7 @@ Disassembly of section .text:
 42401f3c:	afb00090 	sw	s0,144(sp)
 42401f40:	0080a821 	move	s5,a0
 42401f44:	8cc40000 	lw	a0,0(a2)
-42401f48:	0c90f4f8 	jal	0x4243d3e0
+42401f48:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42401f4c:	00009021 	move	s2,zero
 42401f50:	02a02021 	move	a0,s5
 42401f54:	0c90f61c 	jal	0x4243d870
@@ -2069,11 +2069,11 @@ Disassembly of section .text:
 42401fc4:	24e67efc 	addiu	a2,a3,32508
 42401fc8:	02803821 	move	a3,s4
 42401fcc:	24040080 	li	a0,128
-42401fd0:	0c90b7d4 	jal	0x4242df50
+42401fd0:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42401fd4:	27a50010 	addiu	a1,sp,16
 42401fd8:	02a02021 	move	a0,s5
 42401fdc:	27a50010 	addiu	a1,sp,16
-42401fe0:	0c90f527 	jal	0x4243d49c
+42401fe0:	0c90f527 	jal	0x4243d49c <sqlite3_result_error>
 42401fe4:	2406ffff 	li	a2,-1
 42401fe8:	8fbf00a8 	lw	ra,168(sp)
 42401fec:	8fb500a4 	lw	s5,164(sp)
@@ -2115,14 +2115,14 @@ Disassembly of section .text:
 4240207c:	0224102a 	slt	v0,s1,a0
 42402080:	25667f30 	addiu	a2,t3,32560
 42402084:	24040080 	li	a0,128
-42402088:	0c90b7d4 	jal	0x4242df50
+42402088:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240208c:	27a50010 	addiu	a1,sp,16
 42402090:	1000ffd2 	b	0x42401fdc
 42402094:	02a02021 	move	a0,s5
 42402098:	25867f5c 	addiu	a2,t4,32604
 4240209c:	02803821 	move	a3,s4
 424020a0:	24040080 	li	a0,128
-424020a4:	0c90b7d4 	jal	0x4242df50
+424020a4:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 424020a8:	27a50010 	addiu	a1,sp,16
 424020ac:	1000ffcb 	b	0x42401fdc
 424020b0:	02a02021 	move	a0,s5
@@ -2159,7 +2159,7 @@ Disassembly of section .text:
 4240212c:	0c900a82 	jal	0x42402a08
 42402130:	afa00010 	sw	zero,16(sp)
 42402134:	00408021 	move	s0,v0
-42402138:	0c9084f1 	jal	0x424213c4
+42402138:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240213c:	02202021 	move	a0,s1
 42402140:	16000014 	bnez	s0,0x42402194
 42402144:	00000000 	nop
@@ -3104,7 +3104,7 @@ Disassembly of section .text:
 42402ff0:	8fb20018 	lw	s2,24(sp)
 42402ff4:	8fb10014 	lw	s1,20(sp)
 42402ff8:	8fb00010 	lw	s0,16(sp)
-42402ffc:	089084f1 	j	0x424213c4
+42402ffc:	089084f1 	j	0x424213c4 <sqlite3_free>
 42403000:	27bd0020 	addiu	sp,sp,32
 42403004:	00808021 	move	s0,a0
 42403008:	2411007c 	li	s1,124
@@ -3118,7 +3118,7 @@ Disassembly of section .text:
 42403028:	8fb20018 	lw	s2,24(sp)
 4240302c:	8fb10014 	lw	s1,20(sp)
 42403030:	8fb00010 	lw	s0,16(sp)
-42403034:	089084f1 	j	0x424213c4
+42403034:	089084f1 	j	0x424213c4 <sqlite3_free>
 42403038:	27bd0020 	addiu	sp,sp,32
 4240303c:	8fbf001c 	lw	ra,28(sp)
 42403040:	8fb20018 	lw	s2,24(sp)
@@ -3147,7 +3147,7 @@ Disassembly of section .text:
 4240309c:	000730c3 	sra	a2,a3,0x3
 424030a0:	24d00001 	addiu	s0,a2,1
 424030a4:	02002021 	move	a0,s0
-424030a8:	0c9084b6 	jal	0x424212d8
+424030a8:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424030ac:	00409021 	move	s2,v0
 424030b0:	2c450001 	sltiu	a1,v0,1
 424030b4:	2e440001 	sltiu	a0,s2,1
@@ -3218,7 +3218,7 @@ Disassembly of section .text:
 424031b8:	27a50010 	addiu	a1,sp,16
 424031bc:	1440ffcf 	bnez	v0,0x424030fc
 424031c0:	24080004 	li	t0,4
-424031c4:	0c90b7eb 	jal	0x4242dfac
+424031c4:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 424031c8:	00000000 	nop
 424031cc:	8fa70010 	lw	a3,16(sp)
 424031d0:	8e090004 	lw	t1,4(s0)
@@ -3286,7 +3286,7 @@ Disassembly of section .text:
 424032c8:	00e02821 	move	a1,a3
 424032cc:	10c0fff2 	beqz	a2,0x42403298
 424032d0:	afa70010 	sw	a3,16(sp)
-424032d4:	0c9084f1 	jal	0x424213c4
+424032d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424032d8:	02602021 	move	a0,s3
 424032dc:	0c900bf1 	jal	0x42402fc4
 424032e0:	02402021 	move	a0,s2
@@ -3305,7 +3305,7 @@ Disassembly of section .text:
 42403314:	27bd0040 	addiu	sp,sp,64
 42403318:	8fb50010 	lw	s5,16(sp)
 4240331c:	02602021 	move	a0,s3
-42403320:	0c9084f1 	jal	0x424213c4
+42403320:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42403324:	afb50014 	sw	s5,20(sp)
 42403328:	0c900bf1 	jal	0x42402fc4
 4240332c:	02402021 	move	a0,s2
@@ -3513,6 +3513,8 @@ Disassembly of section .text:
 42403654:	8ca30004 	lw	v1,4(a1)
 42403658:	03e00008 	jr	ra
 4240365c:	00000000 	nop
+
+42403660 <sqlite3_enable_shared_cache>:
 42403660:	3c024246 	lui	v0,0x4246
 42403664:	ac44c190 	sw	a0,-15984(v0)
 42403668:	03e00008 	jr	ra
@@ -3658,7 +3660,7 @@ Disassembly of section .text:
 42403898:	03e00008 	jr	ra
 4240389c:	27bd0020 	addiu	sp,sp,32
 424038a0:	8c65000c 	lw	a1,12(v1)
-424038a4:	0c9084f1 	jal	0x424213c4
+424038a4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424038a8:	ae050000 	sw	a1,0(s0)
 424038ac:	1000fff2 	b	0x42403878
 424038b0:	8e030000 	lw	v1,0(s0)
@@ -3672,7 +3674,7 @@ Disassembly of section .text:
 424038d0:	afbf0014 	sw	ra,20(sp)
 424038d4:	afb00010 	sw	s0,16(sp)
 424038d8:	00808021 	move	s0,a0
-424038dc:	0c9084f1 	jal	0x424213c4
+424038dc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424038e0:	8c84004c 	lw	a0,76(a0)
 424038e4:	ae00004c 	sw	zero,76(s0)
 424038e8:	8fbf0014 	lw	ra,20(sp)
@@ -3696,7 +3698,7 @@ Disassembly of section .text:
 42403930:	afbf0014 	sw	ra,20(sp)
 42403934:	afb00010 	sw	s0,16(sp)
 42403938:	00808021 	move	s0,a0
-4240393c:	0c9084f1 	jal	0x424213c4
+4240393c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42403940:	8c84003c 	lw	a0,60(a0)
 42403944:	a200003b 	sb	zero,59(s0)
 42403948:	ae00003c 	sw	zero,60(s0)
@@ -4703,9 +4705,9 @@ Disassembly of section .text:
 424048ec:	8e040000 	lw	a0,0(s0)
 424048f0:	1480009e 	bnez	a0,0x42404b6c
 424048f4:	00000000 	nop
-424048f8:	0c9084f1 	jal	0x424213c4
+424048f8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424048fc:	02002021 	move	a0,s0
-42404900:	0c9084f1 	jal	0x424213c4
+42404900:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42404904:	02202021 	move	a0,s1
 42404908:	8fb100b0 	lw	s1,176(sp)
 4240490c:	ae200000 	sw	zero,0(s1)
@@ -4729,7 +4731,7 @@ Disassembly of section .text:
 42404954:	00000000 	nop
 42404958:	8e540008 	lw	s4,8(s2)
 4240495c:	26900001 	addiu	s0,s4,1
-42404960:	0c9084b6 	jal	0x424212d8
+42404960:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42404964:	02002021 	move	a0,s0
 42404968:	24190001 	li	t9,1
 4240496c:	a2390009 	sb	t9,9(s1)
@@ -4854,7 +4856,7 @@ Disassembly of section .text:
 42404b48:	ae300004 	sw	s0,4(s1)
 42404b4c:	24450001 	addiu	a1,v0,1
 42404b50:	ae050050 	sw	a1,80(s0)
-42404b54:	0c9084f1 	jal	0x424213c4
+42404b54:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42404b58:	02802021 	move	a0,s4
 42404b5c:	1200ff4e 	beqz	s0,0x42404898
 42404b60:	00000000 	nop
@@ -4922,7 +4924,7 @@ Disassembly of section .text:
 42404c58:	ac910014 	sw	s1,20(a0)
 42404c5c:	1000ff2c 	b	0x42404910
 42404c60:	aef10000 	sw	s1,0(s7)
-42404c64:	0c9084f1 	jal	0x424213c4
+42404c64:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42404c68:	02202021 	move	a0,s1
 42404c6c:	1000ff29 	b	0x42404914
 42404c70:	24020007 	li	v0,7
@@ -5030,7 +5032,7 @@ Disassembly of section .text:
 42404e08:	5480fff2 	bnezl	a0,0x42404dd4
 42404e0c:	9609001c 	lhu	t1,28(s0)
 42404e10:	8e040060 	lw	a0,96(s0)
-42404e14:	0c9084f1 	jal	0x424213c4
+42404e14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42404e18:	a612001c 	sh	s2,28(s0)
 42404e1c:	8e040000 	lw	a0,0(s0)
 42404e20:	ae000060 	sw	zero,96(s0)
@@ -5401,7 +5403,7 @@ Disassembly of section .text:
 424053d4:	8fa40010 	lw	a0,16(sp)
 424053d8:	8e240060 	lw	a0,96(s1)
 424053dc:	a633001e 	sh	s3,30(s1)
-424053e0:	0c9084f1 	jal	0x424213c4
+424053e0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424053e4:	a632001c 	sh	s2,28(s1)
 424053e8:	8e240000 	lw	a0,0(s1)
 424053ec:	ae200060 	sw	zero,96(s1)
@@ -7150,7 +7152,7 @@ Disassembly of section .text:
 42406f28:	8e710018 	lw	s1,24(s3)
 42406f2c:	1000ff64 	b	0x42406cc0
 42406f30:	92220003 	lbu	v0,3(s1)
-42406f34:	0c9084b6 	jal	0x424212d8
+42406f34:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42406f38:	00000000 	nop
 42406f3c:	1040003f 	beqz	v0,0x4240703c
 42406f40:	00408021 	move	s0,v0
@@ -7165,7 +7167,7 @@ Disassembly of section .text:
 42406f64:	0c9104fa 	jal	0x424413e8
 42406f68:	0040b021 	move	s6,v0
 42406f6c:	02002021 	move	a0,s0
-42406f70:	0c9084f1 	jal	0x424213c4
+42406f70:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42406f74:	0040a021 	move	s4,v0
 42406f78:	12c0ffa8 	beqz	s6,0x42406e1c
 42406f7c:	00000000 	nop
@@ -7267,7 +7269,7 @@ Disassembly of section .text:
 424070fc:	00601021 	move	v0,v1
 42407100:	03e00008 	jr	ra
 42407104:	27bd0028 	addiu	sp,sp,40
-42407108:	0c9084f1 	jal	0x424213c4
+42407108:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240710c:	8e04003c 	lw	a0,60(s0)
 42407110:	1000ffef 	b	0x424070d0
 42407114:	ae00003c 	sw	zero,60(s0)
@@ -7491,7 +7493,7 @@ Disassembly of section .text:
 4240747c:	1480000e 	bnez	a0,0x424074b8
 42407480:	00000000 	nop
 42407484:	8e040040 	lw	a0,64(s0)
-42407488:	0c9084b6 	jal	0x424212d8
+42407488:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4240748c:	24110007 	li	s1,7
 42407490:	1040000d 	beqz	v0,0x424074c8
 42407494:	0040a021 	move	s4,v0
@@ -7524,7 +7526,7 @@ Disassembly of section .text:
 42407500:	8fb00010 	lw	s0,16(sp)
 42407504:	03e00008 	jr	ra
 42407508:	27bd0030 	addiu	sp,sp,48
-4240750c:	0c9084f1 	jal	0x424213c4
+4240750c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42407510:	02802021 	move	a0,s4
 42407514:	1000ffec 	b	0x424074c8
 42407518:	00000000 	nop
@@ -7636,7 +7638,7 @@ Disassembly of section .text:
 424076c0:	8e420010 	lw	v0,16(s2)
 424076c4:	54400001 	bnezl	v0,0x424076cc
 424076c8:	ac430014 	sw	v1,20(v0)
-424076cc:	0c9084f1 	jal	0x424213c4
+424076cc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424076d0:	02402021 	move	a0,s2
 424076d4:	8fbf001c 	lw	ra,28(sp)
 424076d8:	8fb20018 	lw	s2,24(sp)
@@ -7672,11 +7674,11 @@ Disassembly of section .text:
 42407750:	0040f809 	jalr	v0
 42407754:	00000000 	nop
 42407758:	8e240038 	lw	a0,56(s1)
-4240775c:	0c9084f1 	jal	0x424213c4
+4240775c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42407760:	00000000 	nop
-42407764:	0c9084f1 	jal	0x424213c4
+42407764:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42407768:	8e240060 	lw	a0,96(s1)
-4240776c:	0c9084f1 	jal	0x424213c4
+4240776c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42407770:	02202021 	move	a0,s1
 42407774:	1000ffce 	b	0x424076b0
 42407778:	8e430014 	lw	v1,20(s2)
@@ -9653,7 +9655,7 @@ Disassembly of section .text:
 42409644:	01078023 	subu	s0,t0,a3
 42409648:	00102040 	sll	a0,s0,0x1
 4240964c:	00903021 	addu	a2,a0,s0
-42409650:	0c9084b6 	jal	0x424212d8
+42409650:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42409654:	00062040 	sll	a0,a2,0x1
 42409658:	00409021 	move	s2,v0
 4240965c:	1240ffda 	beqz	s2,0x424095c8
@@ -9662,7 +9664,7 @@ Disassembly of section .text:
 42409668:	00102880 	sll	a1,s0,0x2
 4240966c:	11a00005 	beqz	t5,0x42409684
 42409670:	00b2a821 	addu	s5,a1,s2
-42409674:	0c9084f1 	jal	0x424213c4
+42409674:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42409678:	02402021 	move	a0,s2
 4240967c:	1000ffd2 	b	0x424095c8
 42409680:	02201021 	move	v0,s1
@@ -9713,7 +9715,7 @@ Disassembly of section .text:
 42409734:	02002821 	move	a1,s0
 42409738:	0c900e6e 	jal	0x424039b8
 4240973c:	8fa40020 	lw	a0,32(sp)
-42409740:	0c9084f1 	jal	0x424213c4
+42409740:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42409744:	02402021 	move	a0,s2
 42409748:	1000ff9f 	b	0x424095c8
 4240974c:	02201021 	move	v0,s1
@@ -10182,7 +10184,7 @@ Disassembly of section .text:
 42409e88:	24a40108 	addiu	a0,a1,264
 42409e8c:	93fe0016 	lbu	s8,22(ra)
 42409e90:	00909821 	addu	s3,a0,s0
-42409e94:	0c9084b6 	jal	0x424212d8
+42409e94:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42409e98:	027e200b 	movn	a0,s3,s8
 42409e9c:	104002ae 	beqz	v0,0x4240a958
 42409ea0:	afa2016c 	sw	v0,364(sp)
@@ -10752,7 +10754,7 @@ Disassembly of section .text:
 4240a770:	8fa50188 	lw	a1,392(sp)
 4240a774:	1040ff86 	beqz	v0,0x4240a590
 4240a778:	00409021 	move	s2,v0
-4240a77c:	0c9084f1 	jal	0x424213c4
+4240a77c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240a780:	8fa4016c 	lw	a0,364(sp)
 4240a784:	8fb4017c 	lw	s4,380(sp)
 4240a788:	12800009 	beqz	s4,0x4240a7b0
@@ -10895,7 +10897,7 @@ Disassembly of section .text:
 4240a9ac:	03e00008 	jr	ra
 4240a9b0:	27bd0018 	addiu	sp,sp,24
 4240a9b4:	9484001c 	lhu	a0,28(a0)
-4240a9b8:	0c9084b6 	jal	0x424212d8
+4240a9b8:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4240a9bc:	2484fff8 	addiu	a0,a0,-8
 4240a9c0:	ae020060 	sw	v0,96(s0)
 4240a9c4:	8fbf0014 	lw	ra,20(sp)
@@ -11933,9 +11935,9 @@ Disassembly of section .text:
 4240b9e4:	afb30010 	sw	s3,16(sp)
 4240b9e8:	0c90841f 	jal	0x4242107c
 4240b9ec:	afa00014 	sw	zero,20(sp)
-4240b9f0:	0c9084f1 	jal	0x424213c4
+4240b9f0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240b9f4:	02202021 	move	a0,s1
-4240b9f8:	0c9084f1 	jal	0x424213c4
+4240b9f8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240b9fc:	02602021 	move	a0,s3
 4240ba00:	8fbf0028 	lw	ra,40(sp)
 4240ba04:	8fb30024 	lw	s3,36(sp)
@@ -11947,7 +11949,7 @@ Disassembly of section .text:
 4240ba1c:	26040014 	addiu	a0,s0,20
 4240ba20:	0c90841f 	jal	0x4242107c
 4240ba24:	02603021 	move	a2,s3
-4240ba28:	0c9084f1 	jal	0x424213c4
+4240ba28:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240ba2c:	02602021 	move	a0,s3
 4240ba30:	1000fff4 	b	0x4240ba04
 4240ba34:	8fbf0028 	lw	ra,40(sp)
@@ -12225,7 +12227,7 @@ Disassembly of section .text:
 4240be74:	afbf00d4 	sw	ra,212(sp)
 4240be78:	afbe00d0 	sw	s8,208(sp)
 4240be7c:	afb700cc 	sw	s7,204(sp)
-4240be80:	0c90b7d4 	jal	0x4242df50
+4240be80:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240be84:	afb600c8 	sw	s6,200(sp)
 4240be88:	8e910000 	lw	s1,0(s4)
 4240be8c:	00001821 	move	v1,zero
@@ -12289,7 +12291,7 @@ Disassembly of section .text:
 4240bf74:	24040064 	li	a0,100
 4240bf78:	27a50018 	addiu	a1,sp,24
 4240bf7c:	02a03821 	move	a3,s5
-4240bf80:	0c90b7d4 	jal	0x4242df50
+4240bf80:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240bf84:	afb60010 	sw	s6,16(sp)
 4240bf88:	8fa40098 	lw	a0,152(sp)
 4240bf8c:	0016c840 	sll	t9,s6,0x1
@@ -12497,7 +12499,7 @@ Disassembly of section .text:
 4240c2b4:	afa20010 	sw	v0,16(sp)
 4240c2b8:	0c902e51 	jal	0x4240b944
 4240c2bc:	afb50014 	sw	s5,20(sp)
-4240c2c0:	0c9084f1 	jal	0x424213c4
+4240c2c0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240c2c4:	02402021 	move	a0,s2
 4240c2c8:	0c900e6e 	jal	0x424039b8
 4240c2cc:	8fa40098 	lw	a0,152(sp)
@@ -12572,7 +12574,7 @@ Disassembly of section .text:
 4240c3e0:	24040064 	li	a0,100
 4240c3e4:	27a50018 	addiu	a1,sp,24
 4240c3e8:	02a03821 	move	a3,s5
-4240c3ec:	0c90b7d4 	jal	0x4242df50
+4240c3ec:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240c3f0:	00408021 	move	s0,v0
 4240c3f4:	923f0016 	lbu	ra,22(s1)
 4240c3f8:	17e00008 	bnez	ra,0x4240c41c
@@ -12650,7 +12652,7 @@ Disassembly of section .text:
 4240c518:	00601021 	move	v0,v1
 4240c51c:	10400063 	beqz	v0,0x4240c6ac
 4240c520:	00022880 	sll	a1,v0,0x2
-4240c524:	0c9084b6 	jal	0x424212d8
+4240c524:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4240c528:	24a40004 	addiu	a0,a1,4
 4240c52c:	00403021 	move	a2,v0
 4240c530:	1040004b 	beqz	v0,0x4240c660
@@ -12810,7 +12812,7 @@ Disassembly of section .text:
 4240c798:	afa20010 	sw	v0,16(sp)
 4240c79c:	0c900ce1 	jal	0x42403384
 4240c7a0:	02802021 	move	a0,s4
-4240c7a4:	0c9084f1 	jal	0x424213c4
+4240c7a4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240c7a8:	8fa40024 	lw	a0,36(sp)
 4240c7ac:	8fb40030 	lw	s4,48(sp)
 4240c7b0:	8fa3002c 	lw	v1,44(sp)
@@ -13631,7 +13633,7 @@ Disassembly of section .text:
 4240d46c:	02002021 	move	a0,s0
 4240d470:	0c90d217 	jal	0x4243485c
 4240d474:	00003021 	move	a2,zero
-4240d478:	0c9084f1 	jal	0x424213c4
+4240d478:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240d47c:	02202021 	move	a0,s1
 4240d480:	27a50010 	addiu	a1,sp,16
 4240d484:	02402021 	move	a0,s2
@@ -13828,12 +13830,12 @@ Disassembly of section .text:
 4240d780:	afbf0014 	sw	ra,20(sp)
 4240d784:	afb00010 	sw	s0,16(sp)
 4240d788:	00808021 	move	s0,a0
-4240d78c:	0c9084f1 	jal	0x424213c4
+4240d78c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240d790:	8c84001c 	lw	a0,28(a0)
 4240d794:	02002021 	move	a0,s0
 4240d798:	8fbf0014 	lw	ra,20(sp)
 4240d79c:	8fb00010 	lw	s0,16(sp)
-4240d7a0:	089084f1 	j	0x424213c4
+4240d7a0:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240d7a4:	27bd0018 	addiu	sp,sp,24
 4240d7a8:	27bdffe0 	addiu	sp,sp,-32
 4240d7ac:	afbf001c 	sw	ra,28(sp)
@@ -13991,7 +13993,7 @@ Disassembly of section .text:
 4240da0c:	1500ffe8 	bnez	t0,0x4240d9b0
 4240da10:	0251102a 	slt	v0,s2,s1
 4240da14:	8e040000 	lw	a0,0(s0)
-4240da18:	0c9084f1 	jal	0x424213c4
+4240da18:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240da1c:	26310001 	addiu	s1,s1,1
 4240da20:	8e630004 	lw	v1,4(s3)
 4240da24:	8e650008 	lw	a1,8(s3)
@@ -14018,7 +14020,7 @@ Disassembly of section .text:
 4240da78:	02002021 	move	a0,s0
 4240da7c:	0c912340 	jal	0x42448d00
 4240da80:	24060030 	li	a2,48
-4240da84:	0c9084f1 	jal	0x424213c4
+4240da84:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240da88:	8e640008 	lw	a0,8(s3)
 4240da8c:	ae700008 	sw	s0,8(s3)
 4240da90:	8fbf0028 	lw	ra,40(sp)
@@ -14059,21 +14061,21 @@ Disassembly of section .text:
 4240db1c:	18400010 	blez	v0,0x4240db60
 4240db20:	00008821 	move	s1,zero
 4240db24:	8e040000 	lw	a0,0(s0)
-4240db28:	0c9084f1 	jal	0x424213c4
+4240db28:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240db2c:	26310001 	addiu	s1,s1,1
 4240db30:	0c90514d 	jal	0x42414534
 4240db34:	8e040004 	lw	a0,4(s0)
-4240db38:	0c9084f1 	jal	0x424213c4
+4240db38:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240db3c:	8e040008 	lw	a0,8(s0)
 4240db40:	8e04000c 	lw	a0,12(s0)
-4240db44:	0c9084f1 	jal	0x424213c4
+4240db44:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240db48:	26100014 	addiu	s0,s0,20
 4240db4c:	8e440004 	lw	a0,4(s2)
 4240db50:	0224182a 	slt	v1,s1,a0
 4240db54:	5460fff4 	bnezl	v1,0x4240db28
 4240db58:	8e040000 	lw	a0,0(s0)
 4240db5c:	8e440008 	lw	a0,8(s2)
-4240db60:	0c9084f1 	jal	0x424213c4
+4240db60:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240db64:	00000000 	nop
 4240db68:	ae400004 	sw	zero,4(s2)
 4240db6c:	ae400008 	sw	zero,8(s2)
@@ -14122,15 +14124,15 @@ Disassembly of section .text:
 4240dc18:	8e640024 	lw	a0,36(s3)
 4240dc1c:	10800005 	beqz	a0,0x4240dc34
 4240dc20:	00000000 	nop
-4240dc24:	0c9084f1 	jal	0x424213c4
+4240dc24:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240dc28:	8c920004 	lw	s2,4(a0)
 4240dc2c:	1640fffd 	bnez	s2,0x4240dc24
 4240dc30:	02402021 	move	a0,s2
 4240dc34:	0c9036bd 	jal	0x4240daf4
 4240dc38:	02602021 	move	a0,s3
-4240dc3c:	0c9084f1 	jal	0x424213c4
+4240dc3c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240dc40:	8e640000 	lw	a0,0(s3)
-4240dc44:	0c9084f1 	jal	0x424213c4
+4240dc44:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240dc48:	8e640028 	lw	a0,40(s3)
 4240dc4c:	0c90b873 	jal	0x4242e1cc
 4240dc50:	8e640018 	lw	a0,24(s3)
@@ -14144,7 +14146,7 @@ Disassembly of section .text:
 4240dc70:	8fb20018 	lw	s2,24(sp)
 4240dc74:	8fb10014 	lw	s1,20(sp)
 4240dc78:	8fb00010 	lw	s0,16(sp)
-4240dc7c:	089084f1 	j	0x424213c4
+4240dc7c:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240dc80:	27bd0028 	addiu	sp,sp,40
 4240dc84:	27bdffd8 	addiu	sp,sp,-40
 4240dc88:	00054040 	sll	t0,a1,0x1
@@ -14302,7 +14304,7 @@ Disassembly of section .text:
 4240dee8:	2610ffe8 	addiu	s0,s0,-24
 4240deec:	0621fff9 	bgez	s1,0x4240ded4
 4240def0:	00000000 	nop
-4240def4:	0c9084f1 	jal	0x424213c4
+4240def4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240def8:	02402021 	move	a0,s2
 4240defc:	02201021 	move	v0,s1
 4240df00:	8fbf0020 	lw	ra,32(sp)
@@ -14503,7 +14505,7 @@ Disassembly of section .text:
 4240e20c:	8fb20018 	lw	s2,24(sp)
 4240e210:	8fb10014 	lw	s1,20(sp)
 4240e214:	8fb00010 	lw	s0,16(sp)
-4240e218:	089084f1 	j	0x424213c4
+4240e218:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240e21c:	27bd0030 	addiu	sp,sp,48
 4240e220:	8c840180 	lw	a0,384(a0)
 4240e224:	1080000a 	beqz	a0,0x4240e250
@@ -14590,7 +14592,7 @@ Disassembly of section .text:
 4240e368:	00021080 	sll	v0,v0,0x2
 4240e36c:	8c870008 	lw	a3,8(a0)
 4240e370:	00e28021 	addu	s0,a3,v0
-4240e374:	0c9084f1 	jal	0x424213c4
+4240e374:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240e378:	8e040008 	lw	a0,8(s0)
 4240e37c:	8e240000 	lw	a0,0(s1)
 4240e380:	0c903768 	jal	0x4240dda0
@@ -14806,7 +14808,7 @@ Disassembly of section .text:
 4240e6c8:	8fb20018 	lw	s2,24(sp)
 4240e6cc:	8fb10014 	lw	s1,20(sp)
 4240e6d0:	8fb00010 	lw	s0,16(sp)
-4240e6d4:	089084f1 	j	0x424213c4
+4240e6d4:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240e6d8:	27bd0028 	addiu	sp,sp,40
 4240e6dc:	27bdffd0 	addiu	sp,sp,-48
 4240e6e0:	afb30024 	sw	s3,36(sp)
@@ -15094,7 +15096,7 @@ Disassembly of section .text:
 4240eb48:	00083840 	sll	a3,t0,0x1
 4240eb4c:	00e42821 	addu	a1,a3,a0
 4240eb50:	24b70023 	addiu	s7,a1,35
-4240eb54:	0c9084b6 	jal	0x424212d8
+4240eb54:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4240eb58:	02e02021 	move	a0,s7
 4240eb5c:	104000ee 	beqz	v0,0x4240ef18
 4240eb60:	00408821 	move	s1,v0
@@ -15104,7 +15106,7 @@ Disassembly of section .text:
 4240eb70:	3c0b4246 	lui	t3,0x4246
 4240eb74:	25668500 	addiu	a2,t3,-31488
 4240eb78:	02202821 	move	a1,s1
-4240eb7c:	0c90b7d4 	jal	0x4242df50
+4240eb7c:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240eb80:	02e02021 	move	a0,s7
 4240eb84:	0c9122fc 	jal	0x42448bf0
 4240eb88:	02202021 	move	a0,s1
@@ -15132,7 +15134,7 @@ Disassembly of section .text:
 4240ebe0:	a0490000 	sb	t1,0(v0)
 4240ebe4:	02282821 	addu	a1,s1,t0
 4240ebe8:	02e82023 	subu	a0,s7,t0
-4240ebec:	0c90b7d4 	jal	0x4242df50
+4240ebec:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240ebf0:	afa80090 	sw	t0,144(sp)
 4240ebf4:	0c9122fc 	jal	0x42448bf0
 4240ebf8:	02002021 	move	a0,s0
@@ -15146,7 +15148,7 @@ Disassembly of section .text:
 4240ec18:	26520014 	addiu	s2,s2,20
 4240ec1c:	8fa600a0 	lw	a2,160(sp)
 4240ec20:	02232821 	addu	a1,s1,v1
-4240ec24:	0c90b7d4 	jal	0x4242df50
+4240ec24:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240ec28:	02e32023 	subu	a0,s7,v1
 4240ec2c:	8fb00090 	lw	s0,144(sp)
 4240ec30:	8fa600a4 	lw	a2,164(sp)
@@ -15173,7 +15175,7 @@ Disassembly of section .text:
 4240ec84:	26f28b60 	addiu	s2,s7,-29856
 4240ec88:	8e460000 	lw	a2,0(s2)
 4240ec8c:	8fa700a8 	lw	a3,168(sp)
-4240ec90:	0c90b7d4 	jal	0x4242df50
+4240ec90:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4240ec94:	02232821 	addu	a1,s1,v1
 4240ec98:	02202021 	move	a0,s1
 4240ec9c:	00808021 	move	s0,a0
@@ -15206,7 +15208,7 @@ Disassembly of section .text:
 4240ed08:	afa20024 	sw	v0,36(sp)
 4240ed0c:	0c9034f8 	jal	0x4240d3e0
 4240ed10:	afb00020 	sw	s0,32(sp)
-4240ed14:	0c9084f1 	jal	0x424213c4
+4240ed14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240ed18:	02002021 	move	a0,s0
 4240ed1c:	8fa50094 	lw	a1,148(sp)
 4240ed20:	0c9039b7 	jal	0x4240e6dc
@@ -15702,7 +15704,7 @@ Disassembly of section .text:
 4240f4c8:	02a02021 	move	a0,s5
 4240f4cc:	0c90dfef 	jal	0x42437fbc
 4240f4d0:	26858680 	addiu	a1,s4,-31104
-4240f4d4:	0c9084f1 	jal	0x424213c4
+4240f4d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240f4d8:	02402021 	move	a0,s2
 4240f4dc:	0c905180 	jal	0x42414600
 4240f4e0:	02c02021 	move	a0,s6
@@ -15868,7 +15870,7 @@ Disassembly of section .text:
 4240f760:	03e00008 	jr	ra
 4240f764:	27bd0030 	addiu	sp,sp,48
 4240f768:	02402021 	move	a0,s2
-4240f76c:	0c9084f1 	jal	0x424213c4
+4240f76c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240f770:	00009021 	move	s2,zero
 4240f774:	02401021 	move	v0,s2
 4240f778:	8fbf0028 	lw	ra,40(sp)
@@ -16236,19 +16238,19 @@ Disassembly of section .text:
 4240fd20:	001130c0 	sll	a2,s1,0x3
 4240fd24:	00c72821 	addu	a1,a2,a3
 4240fd28:	8ca40000 	lw	a0,0(a1)
-4240fd2c:	0c9084f1 	jal	0x424213c4
+4240fd2c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240fd30:	26310001 	addiu	s1,s1,1
 4240fd34:	8e040004 	lw	a0,4(s0)
 4240fd38:	0224182a 	slt	v1,s1,a0
 4240fd3c:	5460fff8 	bnezl	v1,0x4240fd20
 4240fd40:	8e070000 	lw	a3,0(s0)
-4240fd44:	0c9084f1 	jal	0x424213c4
+4240fd44:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240fd48:	8e040000 	lw	a0,0(s0)
 4240fd4c:	02002021 	move	a0,s0
 4240fd50:	8fbf0018 	lw	ra,24(sp)
 4240fd54:	8fb10014 	lw	s1,20(sp)
 4240fd58:	8fb00010 	lw	s0,16(sp)
-4240fd5c:	089084f1 	j	0x424213c4
+4240fd5c:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240fd60:	27bd0020 	addiu	sp,sp,32
 4240fd64:	8fbf0018 	lw	ra,24(sp)
 4240fd68:	8fb10014 	lw	s1,20(sp)
@@ -16267,11 +16269,11 @@ Disassembly of section .text:
 4240fd9c:	18400015 	blez	v0,0x4240fdf4
 4240fda0:	00009021 	move	s2,zero
 4240fda4:	8e040000 	lw	a0,0(s0)
-4240fda8:	0c9084f1 	jal	0x424213c4
+4240fda8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240fdac:	26520001 	addiu	s2,s2,1
-4240fdb0:	0c9084f1 	jal	0x424213c4
+4240fdb0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240fdb4:	8e040004 	lw	a0,4(s0)
-4240fdb8:	0c9084f1 	jal	0x424213c4
+4240fdb8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4240fdbc:	8e040008 	lw	a0,8(s0)
 4240fdc0:	0c9036e2 	jal	0x4240db88
 4240fdc4:	8e04000c 	lw	a0,12(s0)
@@ -16291,7 +16293,7 @@ Disassembly of section .text:
 4240fdfc:	8fb20018 	lw	s2,24(sp)
 4240fe00:	8fb10014 	lw	s1,20(sp)
 4240fe04:	8fb00010 	lw	s0,16(sp)
-4240fe08:	089084f1 	j	0x424213c4
+4240fe08:	089084f1 	j	0x424213c4 <sqlite3_free>
 4240fe0c:	27bd0020 	addiu	sp,sp,32
 4240fe10:	8fbf001c 	lw	ra,28(sp)
 4240fe14:	8fb20018 	lw	s2,24(sp)
@@ -17116,7 +17118,7 @@ Disassembly of section .text:
 42410ae0:	27b30038 	addiu	s3,sp,56
 42410ae4:	25a68844 	addiu	a2,t5,-30652
 42410ae8:	2404001e 	li	a0,30
-42410aec:	0c90b7d4 	jal	0x4242df50
+42410aec:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42410af0:	02602821 	move	a1,s3
 42410af4:	8ea60000 	lw	a2,0(s5)
 42410af8:	3c0c4246 	lui	t4,0x4246
@@ -17276,7 +17278,7 @@ Disassembly of section .text:
 42410d60:	02802021 	move	a0,s4
 42410d64:	0c903f5e 	jal	0x4240fd78
 42410d68:	02c02021 	move	a0,s6
-42410d6c:	0c9084f1 	jal	0x424213c4
+42410d6c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42410d70:	8fa4005c 	lw	a0,92(sp)
 42410d74:	8fbf00ac 	lw	ra,172(sp)
 42410d78:	8fbe00a8 	lw	s8,168(sp)
@@ -17450,7 +17452,7 @@ Disassembly of section .text:
 42411018:	8c870000 	lw	a3,0(a0)
 4241101c:	02002821 	move	a1,s0
 42411020:	03c02021 	move	a0,s8
-42411024:	0c90b7d4 	jal	0x4242df50
+42411024:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42411028:	27069148 	addiu	a2,t8,-28344
 4241102c:	0c9122fc 	jal	0x42448bf0
 42411030:	02002021 	move	a0,s0
@@ -17554,7 +17556,7 @@ Disassembly of section .text:
 424111b8:	afbe0018 	sw	s8,24(sp)
 424111bc:	0c9034f8 	jal	0x4240d3e0
 424111c0:	afb3001c 	sw	s3,28(sp)
-424111c4:	0c9084f1 	jal	0x424213c4
+424111c4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424111c8:	02602021 	move	a0,s3
 424111cc:	12c0001a 	beqz	s6,0x42411238
 424111d0:	8fa50060 	lw	a1,96(sp)
@@ -18258,7 +18260,7 @@ Disassembly of section .text:
 42411cb8:	3c144246 	lui	s4,0x4246
 42411cbc:	0c90dfef 	jal	0x42437fbc
 42411cc0:	26858aa4 	addiu	a1,s4,-30044
-42411cc4:	0c9084f1 	jal	0x424213c4
+42411cc4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42411cc8:	02402021 	move	a0,s2
 42411ccc:	8fbf0044 	lw	ra,68(sp)
 42411cd0:	8fbe0040 	lw	s8,64(sp)
@@ -18430,7 +18432,7 @@ Disassembly of section .text:
 42411f68:	afb50010 	sw	s5,16(sp)
 42411f6c:	5040ff40 	beqzl	v0,0x42411c70
 42411f70:	92900198 	lbu	s0,408(s4)
-42411f74:	0c9084f1 	jal	0x424213c4
+42411f74:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42411f78:	02402021 	move	a0,s2
 42411f7c:	1000ff54 	b	0x42411cd0
 42411f80:	8fbf0044 	lw	ra,68(sp)
@@ -18454,7 +18456,7 @@ Disassembly of section .text:
 42411fc8:	249e0001 	addiu	s8,a0,1
 42411fcc:	ae9e0040 	sw	s8,64(s4)
 42411fd0:	ae970004 	sw	s7,4(s4)
-42411fd4:	0c9084f1 	jal	0x424213c4
+42411fd4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42411fd8:	02402021 	move	a0,s2
 42411fdc:	1000ff3c 	b	0x42411cd0
 42411fe0:	8fbf0044 	lw	ra,68(sp)
@@ -18774,7 +18776,7 @@ Disassembly of section .text:
 424124c8:	02202021 	move	a0,s1
 424124cc:	0c9048e4 	jal	0x42412390
 424124d0:	02402821 	move	a1,s2
-424124d4:	0c9084f1 	jal	0x424213c4
+424124d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424124d8:	02402021 	move	a0,s2
 424124dc:	8fbf0034 	lw	ra,52(sp)
 424124e0:	8fb40030 	lw	s4,48(sp)
@@ -18794,7 +18796,7 @@ Disassembly of section .text:
 42412518:	8fb00020 	lw	s0,32(sp)
 4241251c:	03e00008 	jr	ra
 42412520:	27bd0038 	addiu	sp,sp,56
-42412524:	0c9084f1 	jal	0x424213c4
+42412524:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42412528:	02402021 	move	a0,s2
 4241252c:	02002821 	move	a1,s0
 42412530:	02603021 	move	a2,s3
@@ -18823,7 +18825,7 @@ Disassembly of section .text:
 4241258c:	02202021 	move	a0,s1
 42412590:	0c90489d 	jal	0x42412274
 42412594:	00003021 	move	a2,zero
-42412598:	0c9084f1 	jal	0x424213c4
+42412598:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241259c:	02402021 	move	a0,s2
 424125a0:	1000ffcf 	b	0x424124e0
 424125a4:	8fbf0034 	lw	ra,52(sp)
@@ -18832,7 +18834,7 @@ Disassembly of section .text:
 424125b0:	0c9035a6 	jal	0x4240d698
 424125b4:	02402821 	move	a1,s2
 424125b8:	00409821 	move	s3,v0
-424125bc:	0c9084f1 	jal	0x424213c4
+424125bc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424125c0:	02402021 	move	a0,s2
 424125c4:	1260000a 	beqz	s3,0x424125f0
 424125c8:	02003021 	move	a2,s0
@@ -18925,7 +18927,7 @@ Disassembly of section .text:
 42412724:	1040ffd4 	beqz	v0,0x42412678
 42412728:	02003821 	move	a3,s0
 4241272c:	a296001e 	sb	s6,30(s4)
-42412730:	0c9084f1 	jal	0x424213c4
+42412730:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42412734:	00402021 	move	a0,v0
 42412738:	1000ffce 	b	0x42412674
 4241273c:	00008021 	move	s0,zero
@@ -19026,7 +19028,7 @@ Disassembly of section .text:
 424128b8:	02402821 	move	a1,s2
 424128bc:	0100f809 	jalr	t0
 424128c0:	00403821 	move	a3,v0
-424128c4:	0c9084f1 	jal	0x424213c4
+424128c4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424128c8:	02002021 	move	a0,s0
 424128cc:	1000ffb8 	b	0x424127b0
 424128d0:	8e4900b8 	lw	t1,184(s2)
@@ -19244,7 +19246,7 @@ Disassembly of section .text:
 42412c20:	1452ffd1 	bne	v0,s2,0x42412b68
 42412c24:	240a0001 	li	t2,1
 42412c28:	a2ea001e 	sb	t2,30(s7)
-42412c2c:	0c9084f1 	jal	0x424213c4
+42412c2c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42412c30:	02402021 	move	a0,s2
 42412c34:	8fbf0034 	lw	ra,52(sp)
 42412c38:	8fbe0030 	lw	s8,48(sp)
@@ -19388,7 +19390,7 @@ Disassembly of section .text:
 42412e60:	00809021 	move	s2,a0
 42412e64:	afbf005c 	sw	ra,92(sp)
 42412e68:	afb10054 	sw	s1,84(sp)
-42412e6c:	0c90f619 	jal	0x4243d864
+42412e6c:	0c90f619 	jal	0x4243d864 <sqlite3_user_data>
 42412e70:	afb00050 	sw	s0,80(sp)
 42412e74:	27b00028 	addiu	s0,sp,40
 42412e78:	02402021 	move	a0,s2
@@ -19404,7 +19406,7 @@ Disassembly of section .text:
 42412ea0:	02402021 	move	a0,s2
 42412ea4:	27a50010 	addiu	a1,sp,16
 42412ea8:	2406ffff 	li	a2,-1
-42412eac:	0c90f549 	jal	0x4243d524
+42412eac:	0c90f549 	jal	0x4243d524 <sqlite3_result_text>
 42412eb0:	2407ffff 	li	a3,-1
 42412eb4:	8fbf005c 	lw	ra,92(sp)
 42412eb8:	8fb20058 	lw	s2,88(sp)
@@ -20404,7 +20406,7 @@ Disassembly of section .text:
 42413e40:	02002021 	move	a0,s0
 42413e44:	1440000a 	bnez	v0,0x42413e70
 42413e48:	2406ffff 	li	a2,-1
-42413e4c:	0c9084f1 	jal	0x424213c4
+42413e4c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42413e50:	02202021 	move	a0,s1
 42413e54:	02401021 	move	v0,s2
 42413e58:	8fbf001c 	lw	ra,28(sp)
@@ -20421,7 +20423,7 @@ Disassembly of section .text:
 42413e84:	ae420004 	sw	v0,4(s2)
 42413e88:	34a40100 	ori	a0,a1,0x100
 42413e8c:	a6440002 	sh	a0,2(s2)
-42413e90:	0c9084f1 	jal	0x424213c4
+42413e90:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42413e94:	02202021 	move	a0,s1
 42413e98:	02401021 	move	v0,s2
 42413e9c:	8fbf001c 	lw	ra,28(sp)
@@ -20870,15 +20872,15 @@ Disassembly of section .text:
 42414588:	02002021 	move	a0,s0
 4241458c:	8fbf0014 	lw	ra,20(sp)
 42414590:	8fb00010 	lw	s0,16(sp)
-42414594:	089084f1 	j	0x424213c4
+42414594:	089084f1 	j	0x424213c4 <sqlite3_free>
 42414598:	27bd0018 	addiu	sp,sp,24
-4241459c:	0c9084f1 	jal	0x424213c4
+4241459c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424145a0:	8c84001c 	lw	a0,28(a0)
 424145a4:	8e050018 	lw	a1,24(s0)
 424145a8:	30a40001 	andi	a0,a1,0x1
 424145ac:	1080ffee 	beqz	a0,0x42414568
 424145b0:	00000000 	nop
-424145b4:	0c9084f1 	jal	0x424213c4
+424145b4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424145b8:	8e040014 	lw	a0,20(s0)
 424145bc:	0c90514d 	jal	0x42414534
 424145c0:	8e040008 	lw	a0,8(s0)
@@ -20891,7 +20893,7 @@ Disassembly of section .text:
 424145dc:	02002021 	move	a0,s0
 424145e0:	8fbf0014 	lw	ra,20(sp)
 424145e4:	8fb00010 	lw	s0,16(sp)
-424145e8:	089084f1 	j	0x424213c4
+424145e8:	089084f1 	j	0x424213c4 <sqlite3_free>
 424145ec:	27bd0018 	addiu	sp,sp,24
 424145f0:	8fbf0014 	lw	ra,20(sp)
 424145f4:	8fb00010 	lw	s0,16(sp)
@@ -20913,21 +20915,21 @@ Disassembly of section .text:
 42414634:	0c90514d 	jal	0x42414534
 42414638:	26310001 	addiu	s1,s1,1
 4241463c:	8e040004 	lw	a0,4(s0)
-42414640:	0c9084f1 	jal	0x424213c4
+42414640:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42414644:	2610000c 	addiu	s0,s0,12
 42414648:	8e440000 	lw	a0,0(s2)
 4241464c:	0224182a 	slt	v1,s1,a0
 42414650:	5460fff8 	bnezl	v1,0x42414634
 42414654:	8e040000 	lw	a0,0(s0)
 42414658:	8e44000c 	lw	a0,12(s2)
-4241465c:	0c9084f1 	jal	0x424213c4
+4241465c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42414660:	00000000 	nop
 42414664:	02402021 	move	a0,s2
 42414668:	8fbf001c 	lw	ra,28(sp)
 4241466c:	8fb20018 	lw	s2,24(sp)
 42414670:	8fb10014 	lw	s1,20(sp)
 42414674:	8fb00010 	lw	s0,16(sp)
-42414678:	089084f1 	j	0x424213c4
+42414678:	089084f1 	j	0x424213c4 <sqlite3_free>
 4241467c:	27bd0020 	addiu	sp,sp,32
 42414680:	8fbf001c 	lw	ra,28(sp)
 42414684:	8fb20018 	lw	s2,24(sp)
@@ -20956,7 +20958,7 @@ Disassembly of section .text:
 424146e0:	8fb00010 	lw	s0,16(sp)
 424146e4:	03e00008 	jr	ra
 424146e8:	27bd0020 	addiu	sp,sp,32
-424146ec:	0c9084f1 	jal	0x424213c4
+424146ec:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424146f0:	8ca40000 	lw	a0,0(a1)
 424146f4:	8e450000 	lw	a1,0(s2)
 424146f8:	10a0fff5 	beqz	a1,0x424146d0
@@ -21066,7 +21068,7 @@ Disassembly of section .text:
 42414898:	8fb00010 	lw	s0,16(sp)
 4241489c:	03e00008 	jr	ra
 424148a0:	27bd0030 	addiu	sp,sp,48
-424148a4:	0c9084f1 	jal	0x424213c4
+424148a4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424148a8:	02602021 	move	a0,s3
 424148ac:	1000fff4 	b	0x42414880
 424148b0:	00001021 	move	v0,zero
@@ -21383,7 +21385,7 @@ Disassembly of section .text:
 42414d8c:	8fb00010 	lw	s0,16(sp)
 42414d90:	03e00008 	jr	ra
 42414d94:	27bd0030 	addiu	sp,sp,48
-42414d98:	0c9084f1 	jal	0x424213c4
+42414d98:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42414d9c:	02802021 	move	a0,s4
 42414da0:	1000fff3 	b	0x42414d70
 42414da4:	00001021 	move	v0,zero
@@ -22354,9 +22356,9 @@ Disassembly of section .text:
 42415cb8:	00681004 	sllv	v0,t0,v1
 42415cbc:	0222f825 	or	ra,s1,v0
 42415cc0:	aedf0024 	sw	ra,36(s6)
-42415cc4:	0c9084f1 	jal	0x424213c4
+42415cc4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42415cc8:	8fa40018 	lw	a0,24(sp)
-42415ccc:	0c9084f1 	jal	0x424213c4
+42415ccc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42415cd0:	03c02021 	move	a0,s8
 42415cd4:	8fa7007c 	lw	a3,124(sp)
 42415cd8:	0c90514d 	jal	0x42414534
@@ -22369,7 +22371,7 @@ Disassembly of section .text:
 42415cf4:	2406ff95 	li	a2,-107
 42415cf8:	a3c60000 	sb	a2,0(s8)
 42415cfc:	afc0000c 	sw	zero,12(s8)
-42415d00:	0c9084f1 	jal	0x424213c4
+42415d00:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42415d04:	02e02021 	move	a0,s7
 42415d08:	8fa9001c 	lw	t1,28(sp)
 42415d0c:	24170001 	li	s7,1
@@ -22502,7 +22504,7 @@ Disassembly of section .text:
 42415f08:	00601021 	move	v0,v1
 42415f0c:	03e00008 	jr	ra
 42415f10:	27bd0068 	addiu	sp,sp,104
-42415f14:	0c9084f1 	jal	0x424213c4
+42415f14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42415f18:	02e02021 	move	a0,s7
 42415f1c:	1000fff0 	b	0x42415ee0
 42415f20:	00001821 	move	v1,zero
@@ -22541,7 +22543,7 @@ Disassembly of section .text:
 42415fa4:	02002821 	move	a1,s0
 42415fa8:	0c912340 	jal	0x42448d00
 42415fac:	24060044 	li	a2,68
-42415fb0:	0c9084f1 	jal	0x424213c4
+42415fb0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42415fb4:	02002021 	move	a0,s0
 42415fb8:	24100001 	li	s0,1
 42415fbc:	afb0001c 	sw	s0,28(sp)
@@ -22586,11 +22588,11 @@ Disassembly of section .text:
 42416058:	8fa3007c 	lw	v1,124(sp)
 4241605c:	1000ffea 	b	0x42416008
 42416060:	ac620004 	sw	v0,4(v1)
-42416064:	0c9084f1 	jal	0x424213c4
+42416064:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42416068:	8c840014 	lw	a0,20(a0)
 4241606c:	1000ffcd 	b	0x42415fa4
 42416070:	8fa4007c 	lw	a0,124(sp)
-42416074:	0c9084f1 	jal	0x424213c4
+42416074:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42416078:	8c64001c 	lw	a0,28(v1)
 4241607c:	1000ffc4 	b	0x42415f90
 42416080:	8fa4007c 	lw	a0,124(sp)
@@ -22598,7 +22600,7 @@ Disassembly of section .text:
 42416088:	25c58cfc 	addiu	a1,t6,-29444
 4241608c:	0c90dfef 	jal	0x42437fbc
 42416090:	02203021 	move	a2,s1
-42416094:	0c9084f1 	jal	0x424213c4
+42416094:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42416098:	02e02021 	move	a0,s7
 4241609c:	1000ff1e 	b	0x42415d18
 424160a0:	24030002 	li	v1,2
@@ -26020,14 +26022,14 @@ Disassembly of section .text:
 42419600:	8fb00010 	lw	s0,16(sp)
 42419604:	03e00008 	jr	ra
 42419608:	27bd0038 	addiu	sp,sp,56
-4241960c:	0c90f619 	jal	0x4243d864
+4241960c:	0c90f619 	jal	0x4243d864 <sqlite3_user_data>
 42419610:	0000b021 	move	s6,zero
 42419614:	2405ffff 	li	a1,-1
 42419618:	02e02021 	move	a0,s7
 4241961c:	0c906566 	jal	0x42419598
 42419620:	00a2b00b 	movn	s6,a1,v0
 42419624:	8e640000 	lw	a0,0(s3)
-42419628:	0c90f51a 	jal	0x4243d468
+42419628:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241962c:	0040a821 	move	s5,v0
 42419630:	24030005 	li	v1,5
 42419634:	1043ffe9 	beq	v0,v1,0x424195dc
@@ -26037,7 +26039,7 @@ Disassembly of section .text:
 42419644:	10400013 	beqz	v0,0x42419694
 42419648:	241e0005 	li	s8,5
 4241964c:	26700004 	addiu	s0,s3,4
-42419650:	0c90f51a 	jal	0x4243d468
+42419650:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419654:	8e040000 	lw	a0,0(s0)
 42419658:	00142080 	sll	a0,s4,0x2
 4241965c:	00931821 	addu	v1,a0,s3
@@ -26068,7 +26070,7 @@ Disassembly of section .text:
 424196c0:	8fb20018 	lw	s2,24(sp)
 424196c4:	8fb10014 	lw	s1,20(sp)
 424196c8:	8fb00010 	lw	s0,16(sp)
-424196cc:	0890f571 	j	0x4243d5c4
+424196cc:	0890f571 	j	0x4243d5c4 <sqlite3_result_value>
 424196d0:	27bd0038 	addiu	sp,sp,56
 424196d4:	27bdffe0 	addiu	sp,sp,-32
 424196d8:	afb10014 	sw	s1,20(sp)
@@ -26076,7 +26078,7 @@ Disassembly of section .text:
 424196e0:	afbf0018 	sw	ra,24(sp)
 424196e4:	00808821 	move	s1,a0
 424196e8:	8cc40000 	lw	a0,0(a2)
-424196ec:	0c90f51a 	jal	0x4243d468
+424196ec:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 424196f0:	00008021 	move	s0,zero
 424196f4:	00401821 	move	v1,v0
 424196f8:	2c420006 	sltiu	v0,v0,6
@@ -26098,7 +26100,7 @@ Disassembly of section .text:
 42419738:	8fb00010 	lw	s0,16(sp)
 4241973c:	2406ffff 	li	a2,-1
 42419740:	00003821 	move	a3,zero
-42419744:	0890f549 	j	0x4243d524
+42419744:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 42419748:	27bd0020 	addiu	sp,sp,32
 4241974c:	3c084246 	lui	t0,0x4246
 42419750:	1000fff5 	b	0x42419728
@@ -26118,7 +26120,7 @@ Disassembly of section .text:
 42419788:	afbf0018 	sw	ra,24(sp)
 4241978c:	00808821 	move	s1,a0
 42419790:	8cc40000 	lw	a0,0(a2)
-42419794:	0c90f51a 	jal	0x4243d468
+42419794:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419798:	00c08021 	move	s0,a2
 4241979c:	00401821 	move	v1,v0
 424197a0:	24020003 	li	v0,3
@@ -26132,20 +26134,20 @@ Disassembly of section .text:
 424197c0:	8fbf0018 	lw	ra,24(sp)
 424197c4:	8fb10014 	lw	s1,20(sp)
 424197c8:	8fb00010 	lw	s0,16(sp)
-424197cc:	0890f547 	j	0x4243d51c
+424197cc:	0890f547 	j	0x4243d51c <sqlite3_result_null>
 424197d0:	27bd0020 	addiu	sp,sp,32
 424197d4:	5860fffa 	blezl	v1,0x424197c0
 424197d8:	02202021 	move	a0,s1
-424197dc:	0c90f4ea 	jal	0x4243d3a8
+424197dc:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 424197e0:	8e040000 	lw	a0,0(s0)
 424197e4:	00402821 	move	a1,v0
 424197e8:	02202021 	move	a0,s1
 424197ec:	8fbf0018 	lw	ra,24(sp)
 424197f0:	8fb10014 	lw	s1,20(sp)
 424197f4:	8fb00010 	lw	s0,16(sp)
-424197f8:	0890f543 	j	0x4243d50c
+424197f8:	0890f543 	j	0x4243d50c <sqlite3_result_int>
 424197fc:	27bd0020 	addiu	sp,sp,32
-42419800:	0c90f4f8 	jal	0x4243d3e0
+42419800:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42419804:	8e040000 	lw	a0,0(s0)
 42419808:	1040001f 	beqz	v0,0x42419888
 4241980c:	00402021 	move	a0,v0
@@ -26156,7 +26158,7 @@ Disassembly of section .text:
 42419820:	8fbf0018 	lw	ra,24(sp)
 42419824:	8fb10014 	lw	s1,20(sp)
 42419828:	8fb00010 	lw	s0,16(sp)
-4241982c:	0890f543 	j	0x4243d50c
+4241982c:	0890f543 	j	0x4243d50c <sqlite3_result_int>
 42419830:	27bd0020 	addiu	sp,sp,32
 42419834:	10000007 	b	0x42419854
 42419838:	24070080 	li	a3,128
@@ -26190,7 +26192,7 @@ Disassembly of section .text:
 424198a8:	afbf0018 	sw	ra,24(sp)
 424198ac:	00808821 	move	s1,a0
 424198b0:	8cc40000 	lw	a0,0(a2)
-424198b4:	0c90f51a 	jal	0x4243d468
+424198b4:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 424198b8:	00c08021 	move	s0,a2
 424198bc:	00401821 	move	v1,v0
 424198c0:	24020001 	li	v0,1
@@ -26212,7 +26214,7 @@ Disassembly of section .text:
 42419900:	8fbf0018 	lw	ra,24(sp)
 42419904:	8fb10014 	lw	s1,20(sp)
 42419908:	8fb00010 	lw	s0,16(sp)
-4241990c:	0890f547 	j	0x4243d51c
+4241990c:	0890f547 	j	0x4243d51c <sqlite3_result_null>
 42419910:	27bd0020 	addiu	sp,sp,32
 42419914:	0c90f4f6 	jal	0x4243d3d8
 42419918:	8e040000 	lw	a0,0(s0)
@@ -26233,7 +26235,7 @@ Disassembly of section .text:
 42419954:	8fbf0018 	lw	ra,24(sp)
 42419958:	8fb10014 	lw	s1,20(sp)
 4241995c:	8fb00010 	lw	s0,16(sp)
-42419960:	0890f527 	j	0x4243d49c
+42419960:	0890f527 	j	0x4243d49c <sqlite3_result_error>
 42419964:	27bd0020 	addiu	sp,sp,32
 42419968:	27bdffd0 	addiu	sp,sp,-48
 4241996c:	afb60028 	sw	s6,40(sp)
@@ -26247,13 +26249,13 @@ Disassembly of section .text:
 4241998c:	0080b021 	move	s6,a0
 42419990:	8cc40000 	lw	a0,0(a2)
 42419994:	00c09821 	move	s3,a2
-42419998:	0c90f51a 	jal	0x4243d468
+42419998:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241999c:	00a0a821 	move	s5,a1
 424199a0:	0040a021 	move	s4,v0
 424199a4:	24020004 	li	v0,4
 424199a8:	1282006b 	beq	s4,v0,0x42419b58
 424199ac:	00000000 	nop
-424199b0:	0c90f4f8 	jal	0x4243d3e0
+424199b0:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 424199b4:	8e640000 	lw	a0,0(s3)
 424199b8:	1040006e 	beqz	v0,0x42419b74
 424199bc:	00408021 	move	s0,v0
@@ -26276,7 +26278,7 @@ Disassembly of section .text:
 42419a00:	90830000 	lbu	v1,0(a0)
 42419a04:	1460fffb 	bnez	v1,0x424199f4
 42419a08:	26520001 	addiu	s2,s2,1
-42419a0c:	0c90f4f4 	jal	0x4243d3d0
+42419a0c:	0c90f4f4 	jal	0x4243d3d0 <sqlite3_value_int>
 42419a10:	8e640004 	lw	a0,4(s3)
 42419a14:	24030003 	li	v1,3
 42419a18:	12a30089 	beq	s5,v1,0x42419c40
@@ -26342,7 +26344,7 @@ Disassembly of section .text:
 42419b08:	8fb10014 	lw	s1,20(sp)
 42419b0c:	8fb00010 	lw	s0,16(sp)
 42419b10:	2407ffff 	li	a3,-1
-42419b14:	0890f549 	j	0x4243d524
+42419b14:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 42419b18:	27bd0030 	addiu	sp,sp,48
 42419b1c:	24840001 	addiu	a0,a0,1
 42419b20:	90830000 	lbu	v1,0(a0)
@@ -26359,10 +26361,10 @@ Disassembly of section .text:
 42419b4c:	26100001 	addiu	s0,s0,1
 42419b50:	1000ffcf 	b	0x42419a90
 42419b54:	24c6ffff 	addiu	a2,a2,-1
-42419b58:	0c90f4ea 	jal	0x4243d3a8
+42419b58:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 42419b5c:	8e640000 	lw	a0,0(s3)
 42419b60:	8e640000 	lw	a0,0(s3)
-42419b64:	0c90f4fa 	jal	0x4243d3e8
+42419b64:	0c90f4fa 	jal	0x4243d3e8 <sqlite3_value_blob>
 42419b68:	00409021 	move	s2,v0
 42419b6c:	1440ffa7 	bnez	v0,0x42419a0c
 42419b70:	00408021 	move	s0,v0
@@ -26415,9 +26417,9 @@ Disassembly of section .text:
 42419c2c:	8fb10014 	lw	s1,20(sp)
 42419c30:	8fb00010 	lw	s0,16(sp)
 42419c34:	2407ffff 	li	a3,-1
-42419c38:	0890f51c 	j	0x4243d470
+42419c38:	0890f51c 	j	0x4243d470 <sqlite3_result_blob>
 42419c3c:	27bd0030 	addiu	sp,sp,48
-42419c40:	0c90f4f4 	jal	0x4243d3d0
+42419c40:	0c90f4f4 	jal	0x4243d3d0 <sqlite3_value_int>
 42419c44:	8e640008 	lw	a0,8(s3)
 42419c48:	0011482a 	slt	t1,zero,s1
 42419c4c:	00402021 	move	a0,v0
@@ -26439,7 +26441,7 @@ Disassembly of section .text:
 42419c8c:	00809021 	move	s2,a0
 42419c90:	10a2001c 	beq	a1,v0,0x42419d04
 42419c94:	00008821 	move	s1,zero
-42419c98:	0c90f51a 	jal	0x4243d468
+42419c98:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419c9c:	8e040000 	lw	a0,0(s0)
 42419ca0:	24040005 	li	a0,5
 42419ca4:	10440012 	beq	v0,a0,0x42419cf0
@@ -26452,7 +26454,7 @@ Disassembly of section .text:
 42419cc0:	240401f4 	li	a0,500
 42419cc4:	27a50018 	addiu	a1,sp,24
 42419cc8:	afa20010 	sw	v0,16(sp)
-42419ccc:	0c90b7d4 	jal	0x4242df50
+42419ccc:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42419cd0:	afa20210 	sw	v0,528(sp)
 42419cd4:	27a40018 	addiu	a0,sp,24
 42419cd8:	0c90e161 	jal	0x42438584
@@ -26467,12 +26469,12 @@ Disassembly of section .text:
 42419cfc:	03e00008 	jr	ra
 42419d00:	27bd0228 	addiu	sp,sp,552
 42419d04:	8cc40004 	lw	a0,4(a2)
-42419d08:	0c90f51a 	jal	0x4243d468
+42419d08:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419d0c:	2411001e 	li	s1,30
 42419d10:	24030005 	li	v1,5
 42419d14:	1043fff6 	beq	v0,v1,0x42419cf0
 42419d18:	8fbf0224 	lw	ra,548(sp)
-42419d1c:	0c90f4f4 	jal	0x4243d3d0
+42419d1c:	0c90f4f4 	jal	0x4243d3d0 <sqlite3_value_int>
 42419d20:	8e040004 	lw	a0,4(s0)
 42419d24:	2845001f 	slti	a1,v0,31
 42419d28:	10a0ffdb 	beqz	a1,0x42419c98
@@ -26502,7 +26504,7 @@ Disassembly of section .text:
 42419d88:	8fb00010 	lw	s0,16(sp)
 42419d8c:	03e00008 	jr	ra
 42419d90:	27bd0020 	addiu	sp,sp,32
-42419d94:	0c9084b6 	jal	0x424212d8
+42419d94:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42419d98:	00000000 	nop
 42419d9c:	2c440001 	sltiu	a0,v0,1
 42419da0:	0010302a 	slt	a2,zero,s0
@@ -26528,15 +26530,15 @@ Disassembly of section .text:
 42419df0:	00809821 	move	s3,a0
 42419df4:	18a00025 	blez	a1,0x42419e8c
 42419df8:	00c08021 	move	s0,a2
-42419dfc:	0c90f51a 	jal	0x4243d468
+42419dfc:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419e00:	8cc40000 	lw	a0,0(a2)
 42419e04:	24030005 	li	v1,5
 42419e08:	10430021 	beq	v0,v1,0x42419e90
 42419e0c:	8fbf0020 	lw	ra,32(sp)
-42419e10:	0c90f4f8 	jal	0x4243d3e0
+42419e10:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42419e14:	8e040000 	lw	a0,0(s0)
 42419e18:	8e040000 	lw	a0,0(s0)
-42419e1c:	0c90f4ea 	jal	0x4243d3a8
+42419e1c:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 42419e20:	00409021 	move	s2,v0
 42419e24:	12400019 	beqz	s2,0x42419e8c
 42419e28:	24510001 	addiu	s1,v0,1
@@ -26562,7 +26564,7 @@ Disassembly of section .text:
 42419e78:	8fb10014 	lw	s1,20(sp)
 42419e7c:	8fb00010 	lw	s0,16(sp)
 42419e80:	2406ffff 	li	a2,-1
-42419e84:	0890f549 	j	0x4243d524
+42419e84:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 42419e88:	27bd0028 	addiu	sp,sp,40
 42419e8c:	8fbf0020 	lw	ra,32(sp)
 42419e90:	8fb3001c 	lw	s3,28(sp)
@@ -26596,15 +26598,15 @@ Disassembly of section .text:
 42419f00:	00809821 	move	s3,a0
 42419f04:	18a00025 	blez	a1,0x42419f9c
 42419f08:	00c08021 	move	s0,a2
-42419f0c:	0c90f51a 	jal	0x4243d468
+42419f0c:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 42419f10:	8cc40000 	lw	a0,0(a2)
 42419f14:	24030005 	li	v1,5
 42419f18:	10430021 	beq	v0,v1,0x42419fa0
 42419f1c:	8fbf0020 	lw	ra,32(sp)
-42419f20:	0c90f4f8 	jal	0x4243d3e0
+42419f20:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42419f24:	8e040000 	lw	a0,0(s0)
 42419f28:	8e040000 	lw	a0,0(s0)
-42419f2c:	0c90f4ea 	jal	0x4243d3a8
+42419f2c:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 42419f30:	00409021 	move	s2,v0
 42419f34:	12400019 	beqz	s2,0x42419f9c
 42419f38:	24510001 	addiu	s1,v0,1
@@ -26630,7 +26632,7 @@ Disassembly of section .text:
 42419f88:	8fb10014 	lw	s1,20(sp)
 42419f8c:	8fb00010 	lw	s0,16(sp)
 42419f90:	2406ffff 	li	a2,-1
-42419f94:	0890f549 	j	0x4243d524
+42419f94:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 42419f98:	27bd0028 	addiu	sp,sp,40
 42419f9c:	8fbf0020 	lw	ra,32(sp)
 42419fa0:	8fb3001c 	lw	s3,28(sp)
@@ -26667,7 +26669,7 @@ Disassembly of section .text:
 4241a01c:	00a08021 	move	s0,a1
 4241a020:	24120005 	li	s2,5
 4241a024:	8e240000 	lw	a0,0(s1)
-4241a028:	0c90f51a 	jal	0x4243d468
+4241a028:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241a02c:	2610ffff 	addiu	s0,s0,-1
 4241a030:	5452000a 	bnel	v0,s2,0x4241a05c
 4241a034:	8e250000 	lw	a1,0(s1)
@@ -26686,14 +26688,14 @@ Disassembly of section .text:
 4241a068:	8fb20018 	lw	s2,24(sp)
 4241a06c:	8fb10014 	lw	s1,20(sp)
 4241a070:	8fb00010 	lw	s0,16(sp)
-4241a074:	0890f571 	j	0x4243d5c4
+4241a074:	0890f571 	j	0x4243d5c4 <sqlite3_result_value>
 4241a078:	27bd0028 	addiu	sp,sp,40
 4241a07c:	27bdffe0 	addiu	sp,sp,-32
 4241a080:	afb00018 	sw	s0,24(sp)
 4241a084:	27a50010 	addiu	a1,sp,16
 4241a088:	00808021 	move	s0,a0
 4241a08c:	afbf001c 	sw	ra,28(sp)
-4241a090:	0c90b7eb 	jal	0x4242dfac
+4241a090:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 4241a094:	24040004 	li	a0,4
 4241a098:	8fa50010 	lw	a1,16(sp)
 4241a09c:	00051040 	sll	v0,a1,0x1
@@ -26714,7 +26716,7 @@ Disassembly of section .text:
 4241a0d8:	afb00010 	sw	s0,16(sp)
 4241a0dc:	00809021 	move	s2,a0
 4241a0e0:	8cc40000 	lw	a0,0(a2)
-4241a0e4:	0c90f4f4 	jal	0x4243d3d0
+4241a0e4:	0c90f4f4 	jal	0x4243d3d0 <sqlite3_value_int>
 4241a0e8:	24110001 	li	s1,1
 4241a0ec:	0002182a 	slt	v1,zero,v0
 4241a0f0:	0043880b 	movn	s1,v0,v1
@@ -26725,7 +26727,7 @@ Disassembly of section .text:
 4241a104:	02202021 	move	a0,s1
 4241a108:	1040000e 	beqz	v0,0x4241a144
 4241a10c:	00402821 	move	a1,v0
-4241a110:	0c90b7eb 	jal	0x4242dfac
+4241a110:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 4241a114:	00000000 	nop
 4241a118:	3c074242 	lui	a3,0x4242
 4241a11c:	02402021 	move	a0,s2
@@ -26736,7 +26738,7 @@ Disassembly of section .text:
 4241a130:	8fb10014 	lw	s1,20(sp)
 4241a134:	8fb00010 	lw	s0,16(sp)
 4241a138:	24e713c4 	addiu	a3,a3,5060
-4241a13c:	0890f51c 	j	0x4243d470
+4241a13c:	0890f51c 	j	0x4243d470 <sqlite3_result_blob>
 4241a140:	27bd0020 	addiu	sp,sp,32
 4241a144:	8fbf001c 	lw	ra,28(sp)
 4241a148:	8fb20018 	lw	s2,24(sp)
@@ -26749,7 +26751,7 @@ Disassembly of section .text:
 4241a164:	afb00010 	sw	s0,16(sp)
 4241a168:	0c90f61c 	jal	0x4243d870
 4241a16c:	00808021 	move	s0,a0
-4241a170:	0c907cf3 	jal	0x4241f3cc
+4241a170:	0c907cf3 	jal	0x4241f3cc <sqlite3_last_insert_rowid>
 4241a174:	00402021 	move	a0,v0
 4241a178:	00402821 	move	a1,v0
 4241a17c:	02002021 	move	a0,s0
@@ -26762,26 +26764,26 @@ Disassembly of section .text:
 4241a198:	afb00010 	sw	s0,16(sp)
 4241a19c:	0c90f61c 	jal	0x4243d870
 4241a1a0:	00808021 	move	s0,a0
-4241a1a4:	0c907cf5 	jal	0x4241f3d4
+4241a1a4:	0c907cf5 	jal	0x4241f3d4 <sqlite3_changes>
 4241a1a8:	00402021 	move	a0,v0
 4241a1ac:	00402821 	move	a1,v0
 4241a1b0:	02002021 	move	a0,s0
 4241a1b4:	8fbf0014 	lw	ra,20(sp)
 4241a1b8:	8fb00010 	lw	s0,16(sp)
-4241a1bc:	0890f543 	j	0x4243d50c
+4241a1bc:	0890f543 	j	0x4243d50c <sqlite3_result_int>
 4241a1c0:	27bd0018 	addiu	sp,sp,24
 4241a1c4:	27bdffe8 	addiu	sp,sp,-24
 4241a1c8:	afbf0014 	sw	ra,20(sp)
 4241a1cc:	afb00010 	sw	s0,16(sp)
 4241a1d0:	0c90f61c 	jal	0x4243d870
 4241a1d4:	00808021 	move	s0,a0
-4241a1d8:	0c907cf7 	jal	0x4241f3dc
+4241a1d8:	0c907cf7 	jal	0x4241f3dc <sqlite3_total_changes>
 4241a1dc:	00402021 	move	a0,v0
 4241a1e0:	00402821 	move	a1,v0
 4241a1e4:	02002021 	move	a0,s0
 4241a1e8:	8fbf0014 	lw	ra,20(sp)
 4241a1ec:	8fb00010 	lw	s0,16(sp)
-4241a1f0:	0890f543 	j	0x4243d50c
+4241a1f0:	0890f543 	j	0x4243d50c <sqlite3_result_int>
 4241a1f4:	27bd0018 	addiu	sp,sp,24
 4241a1f8:	27bdffb8 	addiu	sp,sp,-72
 4241a1fc:	afbf0044 	sw	ra,68(sp)
@@ -27128,13 +27130,13 @@ Disassembly of section .text:
 4241a750:	0c90f61c 	jal	0x4243d870
 4241a754:	00809021 	move	s2,a0
 4241a758:	8e240000 	lw	a0,0(s1)
-4241a75c:	0c90f4f8 	jal	0x4243d3e0
+4241a75c:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241a760:	00408021 	move	s0,v0
 4241a764:	8e240004 	lw	a0,4(s1)
-4241a768:	0c90f4f8 	jal	0x4243d3e0
+4241a768:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241a76c:	0040a021 	move	s4,v0
 4241a770:	8e240000 	lw	a0,0(s1)
-4241a774:	0c90f4ea 	jal	0x4243d3a8
+4241a774:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241a778:	00409821 	move	s3,v0
 4241a77c:	8e070068 	lw	a3,104(s0)
 4241a780:	3c054246 	lui	a1,0x4246
@@ -27162,7 +27164,7 @@ Disassembly of section .text:
 4241a7d8:	8fb00018 	lw	s0,24(sp)
 4241a7dc:	03e00008 	jr	ra
 4241a7e0:	27bd0038 	addiu	sp,sp,56
-4241a7e4:	0c90f527 	jal	0x4243d49c
+4241a7e4:	0c90f527 	jal	0x4243d49c <sqlite3_result_error>
 4241a7e8:	00000000 	nop
 4241a7ec:	8fbf0034 	lw	ra,52(sp)
 4241a7f0:	8fb60030 	lw	s6,48(sp)
@@ -27174,7 +27176,7 @@ Disassembly of section .text:
 4241a808:	8fb00018 	lw	s0,24(sp)
 4241a80c:	03e00008 	jr	ra
 4241a810:	27bd0038 	addiu	sp,sp,56
-4241a814:	0c90f619 	jal	0x4243d864
+4241a814:	0c90f619 	jal	0x4243d864 <sqlite3_user_data>
 4241a818:	00000000 	nop
 4241a81c:	00403021 	move	a2,v0
 4241a820:	02802021 	move	a0,s4
@@ -27182,7 +27184,7 @@ Disassembly of section .text:
 4241a828:	0c90687e 	jal	0x4241a1f8
 4241a82c:	02c03821 	move	a3,s6
 4241a830:	00402821 	move	a1,v0
-4241a834:	0c90f543 	jal	0x4243d50c
+4241a834:	0c90f543 	jal	0x4243d50c <sqlite3_result_int>
 4241a838:	02402021 	move	a0,s2
 4241a83c:	8fbf0034 	lw	ra,52(sp)
 4241a840:	8fb60030 	lw	s6,48(sp)
@@ -27194,7 +27196,7 @@ Disassembly of section .text:
 4241a858:	8fb00018 	lw	s0,24(sp)
 4241a85c:	03e00008 	jr	ra
 4241a860:	27bd0038 	addiu	sp,sp,56
-4241a864:	0c90f4f8 	jal	0x4243d3e0
+4241a864:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241a868:	8e240008 	lw	a0,8(s1)
 4241a86c:	00402021 	move	a0,v0
 4241a870:	2405ffff 	li	a1,-1
@@ -27236,12 +27238,12 @@ Disassembly of section .text:
 4241a900:	8fbf0018 	lw	ra,24(sp)
 4241a904:	8fb10014 	lw	s1,20(sp)
 4241a908:	8fb00010 	lw	s0,16(sp)
-4241a90c:	0890f571 	j	0x4243d5c4
+4241a90c:	0890f571 	j	0x4243d5c4 <sqlite3_result_value>
 4241a910:	27bd0020 	addiu	sp,sp,32
 4241a914:	3c054245 	lui	a1,0x4245
 4241a918:	24a59d90 	addiu	a1,a1,-25200
 4241a91c:	2406ffff 	li	a2,-1
-4241a920:	0890f549 	j	0x4243d524
+4241a920:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241a924:	00003821 	move	a3,zero
 4241a928:	27bdffd8 	addiu	sp,sp,-40
 4241a92c:	afb20018 	sw	s2,24(sp)
@@ -27253,7 +27255,7 @@ Disassembly of section .text:
 4241a944:	00809021 	move	s2,a0
 4241a948:	18a0000e 	blez	a1,0x4241a984
 4241a94c:	00c08021 	move	s0,a2
-4241a950:	0c90f51a 	jal	0x4243d468
+4241a950:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241a954:	8cc40000 	lw	a0,0(a2)
 4241a958:	00401821 	move	v1,v0
 4241a95c:	2c420006 	sltiu	v0,v0,6
@@ -27285,12 +27287,12 @@ Disassembly of section .text:
 4241a9c4:	8fb20018 	lw	s2,24(sp)
 4241a9c8:	8fb10014 	lw	s1,20(sp)
 4241a9cc:	8fb00010 	lw	s0,16(sp)
-4241a9d0:	0890f549 	j	0x4243d524
+4241a9d0:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241a9d4:	27bd0028 	addiu	sp,sp,40
-4241a9d8:	0c90f4fa 	jal	0x4243d3e8
+4241a9d8:	0c90f4fa 	jal	0x4243d3e8 <sqlite3_value_blob>
 4241a9dc:	8e040000 	lw	a0,0(s0)
 4241a9e0:	8e040000 	lw	a0,0(s0)
-4241a9e4:	0c90f4ea 	jal	0x4243d3a8
+4241a9e4:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241a9e8:	00409821 	move	s3,v0
 4241a9ec:	0002a040 	sll	s4,v0,0x1
 4241a9f0:	02402021 	move	a0,s2
@@ -27329,7 +27331,7 @@ Disassembly of section .text:
 4241aa74:	a2300001 	sb	s0,1(s1)
 4241aa78:	02402021 	move	a0,s2
 4241aa7c:	2406ffff 	li	a2,-1
-4241aa80:	0c90f549 	jal	0x4243d524
+4241aa80:	0c90f549 	jal	0x4243d524 <sqlite3_result_text>
 4241aa84:	2407ffff 	li	a3,-1
 4241aa88:	02202021 	move	a0,s1
 4241aa8c:	8fbf0024 	lw	ra,36(sp)
@@ -27338,9 +27340,9 @@ Disassembly of section .text:
 4241aa98:	8fb20018 	lw	s2,24(sp)
 4241aa9c:	8fb10014 	lw	s1,20(sp)
 4241aaa0:	8fb00010 	lw	s0,16(sp)
-4241aaa4:	089084f1 	j	0x424213c4
+4241aaa4:	089084f1 	j	0x424213c4 <sqlite3_free>
 4241aaa8:	27bd0028 	addiu	sp,sp,40
-4241aaac:	0c90f4f8 	jal	0x4243d3e0
+4241aaac:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241aab0:	8e040000 	lw	a0,0(s0)
 4241aab4:	1040ffb3 	beqz	v0,0x4241a984
 4241aab8:	00408021 	move	s0,v0
@@ -27389,7 +27391,7 @@ Disassembly of section .text:
 4241ab64:	8fb20018 	lw	s2,24(sp)
 4241ab68:	8fb10014 	lw	s1,20(sp)
 4241ab6c:	8fb00010 	lw	s0,16(sp)
-4241ab70:	0890f571 	j	0x4243d5c4
+4241ab70:	0890f571 	j	0x4243d5c4 <sqlite3_result_value>
 4241ab74:	27bd0028 	addiu	sp,sp,40
 4241ab78:	02002021 	move	a0,s0
 4241ab7c:	24080027 	li	t0,39
@@ -27417,10 +27419,10 @@ Disassembly of section .text:
 4241abd4:	afb00010 	sw	s0,16(sp)
 4241abd8:	00809821 	move	s3,a0
 4241abdc:	8cc40000 	lw	a0,0(a2)
-4241abe0:	0c90f4fa 	jal	0x4243d3e8
+4241abe0:	0c90f4fa 	jal	0x4243d3e8 <sqlite3_value_blob>
 4241abe4:	00c08021 	move	s0,a2
 4241abe8:	8e040000 	lw	a0,0(s0)
-4241abec:	0c90f4ea 	jal	0x4243d3a8
+4241abec:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241abf0:	00408821 	move	s1,v0
 4241abf4:	00029040 	sll	s2,v0,0x1
 4241abf8:	02602021 	move	a0,s3
@@ -27458,7 +27460,7 @@ Disassembly of section .text:
 4241ac78:	8fb00010 	lw	s0,16(sp)
 4241ac7c:	01202821 	move	a1,t1
 4241ac80:	24e713c4 	addiu	a3,a3,5060
-4241ac84:	0890f549 	j	0x4243d524
+4241ac84:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241ac88:	27bd0028 	addiu	sp,sp,40
 4241ac8c:	8fbf0020 	lw	ra,32(sp)
 4241ac90:	8fb3001c 	lw	s3,28(sp)
@@ -27485,7 +27487,7 @@ Disassembly of section .text:
 4241ace4:	27bd0018 	addiu	sp,sp,24
 4241ace8:	8fbf0014 	lw	ra,20(sp)
 4241acec:	8fb00010 	lw	s0,16(sp)
-4241acf0:	0890f573 	j	0x4243d5cc
+4241acf0:	0890f573 	j	0x4243d5cc <sqlite3_result_zeroblob>
 4241acf4:	27bd0018 	addiu	sp,sp,24
 4241acf8:	27bdffb0 	addiu	sp,sp,-80
 4241acfc:	afb70044 	sw	s7,68(sp)
@@ -27500,14 +27502,14 @@ Disassembly of section .text:
 4241ad20:	afb1002c 	sw	s1,44(sp)
 4241ad24:	0080b821 	move	s7,a0
 4241ad28:	8cc40000 	lw	a0,0(a2)
-4241ad2c:	0c90f4f8 	jal	0x4243d3e0
+4241ad2c:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241ad30:	00c08021 	move	s0,a2
 4241ad34:	1040000b 	beqz	v0,0x4241ad64
 4241ad38:	00409821 	move	s3,v0
-4241ad3c:	0c90f4ea 	jal	0x4243d3a8
+4241ad3c:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241ad40:	8e040000 	lw	a0,0(s0)
 4241ad44:	8e040004 	lw	a0,4(s0)
-4241ad48:	0c90f4f8 	jal	0x4243d3e0
+4241ad48:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241ad4c:	0040f021 	move	s8,v0
 4241ad50:	10400004 	beqz	v0,0x4241ad64
 4241ad54:	00408821 	move	s1,v0
@@ -27526,16 +27528,16 @@ Disassembly of section .text:
 4241ad88:	8fb00028 	lw	s0,40(sp)
 4241ad8c:	03e00008 	jr	ra
 4241ad90:	27bd0050 	addiu	sp,sp,80
-4241ad94:	0c90f4ea 	jal	0x4243d3a8
+4241ad94:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241ad98:	8e040004 	lw	a0,4(s0)
 4241ad9c:	8e040008 	lw	a0,8(s0)
-4241ada0:	0c90f4f8 	jal	0x4243d3e0
+4241ada0:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241ada4:	0040b021 	move	s6,v0
 4241ada8:	1040ffee 	beqz	v0,0x4241ad64
 4241adac:	afa20010 	sw	v0,16(sp)
 4241adb0:	8e040008 	lw	a0,8(s0)
 4241adb4:	27c30001 	addiu	v1,s8,1
-4241adb8:	0c90f4ea 	jal	0x4243d3a8
+4241adb8:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241adbc:	afa30018 	sw	v1,24(sp)
 4241adc0:	8fa50018 	lw	a1,24(sp)
 4241adc4:	02e02021 	move	a0,s7
@@ -27590,7 +27592,7 @@ Disassembly of section .text:
 4241ae88:	8fb20030 	lw	s2,48(sp)
 4241ae8c:	8fb1002c 	lw	s1,44(sp)
 4241ae90:	8fb00028 	lw	s0,40(sp)
-4241ae94:	0890f549 	j	0x4243d524
+4241ae94:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241ae98:	27bd0050 	addiu	sp,sp,80
 4241ae9c:	0c9122b7 	jal	0x42448adc
 4241aea0:	afb50020 	sw	s5,32(sp)
@@ -27609,7 +27611,7 @@ Disassembly of section .text:
 4241aed4:	afac0018 	sw	t4,24(sp)
 4241aed8:	10e0000e 	beqz	a3,0x4241af14
 4241aedc:	01802821 	move	a1,t4
-4241aee0:	0c908502 	jal	0x42421408
+4241aee0:	0c908502 	jal	0x42421408 <sqlite3_realloc>
 4241aee4:	00000000 	nop
 4241aee8:	8fa60014 	lw	a2,20(sp)
 4241aeec:	00542021 	addu	a0,v0,s4
@@ -27635,7 +27637,7 @@ Disassembly of section .text:
 4241af3c:	8fb20030 	lw	s2,48(sp)
 4241af40:	8fb1002c 	lw	s1,44(sp)
 4241af44:	8fb00028 	lw	s0,40(sp)
-4241af48:	089084f1 	j	0x424213c4
+4241af48:	089084f1 	j	0x424213c4 <sqlite3_free>
 4241af4c:	27bd0050 	addiu	sp,sp,80
 4241af50:	0c90f585 	jal	0x4243d614
 4241af54:	02e02021 	move	a0,s7
@@ -27655,22 +27657,22 @@ Disassembly of section .text:
 4241af8c:	0080b821 	move	s7,a0
 4241af90:	8cc40000 	lw	a0,0(a2)
 4241af94:	00c08021 	move	s0,a2
-4241af98:	0c90f51a 	jal	0x4243d468
+4241af98:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241af9c:	00a08821 	move	s1,a1
 4241afa0:	24030005 	li	v1,5
 4241afa4:	10430024 	beq	v0,v1,0x4241b038
 4241afa8:	8fbf0044 	lw	ra,68(sp)
-4241afac:	0c90f4f8 	jal	0x4243d3e0
+4241afac:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241afb0:	8e040000 	lw	a0,0(s0)
 4241afb4:	1040001f 	beqz	v0,0x4241b034
 4241afb8:	0040a821 	move	s5,v0
-4241afbc:	0c90f4ea 	jal	0x4243d3a8
+4241afbc:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241afc0:	8e040000 	lw	a0,0(s0)
 4241afc4:	0040a021 	move	s4,v0
 4241afc8:	24020001 	li	v0,1
 4241afcc:	12220025 	beq	s1,v0,0x4241b064
 4241afd0:	3c074245 	lui	a3,0x4245
-4241afd4:	0c90f4f8 	jal	0x4243d3e0
+4241afd4:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241afd8:	8e040004 	lw	a0,4(s0)
 4241afdc:	10400015 	beqz	v0,0x4241b034
 4241afe0:	afa20010 	sw	v0,16(sp)
@@ -27692,7 +27694,7 @@ Disassembly of section .text:
 4241b020:	8fb10024 	lw	s1,36(sp)
 4241b024:	8fb00020 	lw	s0,32(sp)
 4241b028:	2407ffff 	li	a3,-1
-4241b02c:	0890f549 	j	0x4243d524
+4241b02c:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241b030:	27bd0048 	addiu	sp,sp,72
 4241b034:	8fbf0044 	lw	ra,68(sp)
 4241b038:	8fbe0040 	lw	s8,64(sp)
@@ -27713,7 +27715,7 @@ Disassembly of section .text:
 4241b074:	afa40018 	sw	a0,24(sp)
 4241b078:	24160001 	li	s6,1
 4241b07c:	afa00010 	sw	zero,16(sp)
-4241b080:	0c90f619 	jal	0x4243d864
+4241b080:	0c90f619 	jal	0x4243d864 <sqlite3_user_data>
 4241b084:	02e02021 	move	a0,s7
 4241b088:	305f0001 	andi	ra,v0,0x1
 4241b08c:	13e00012 	beqz	ra,0x4241b0d8
@@ -27768,7 +27770,7 @@ Disassembly of section .text:
 4241b150:	8fb60010 	lw	s6,16(sp)
 4241b154:	52c0ffa8 	beqzl	s6,0x4241aff8
 4241b158:	02e02021 	move	a0,s7
-4241b15c:	0c9084f1 	jal	0x424213c4
+4241b15c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241b160:	8fa40018 	lw	a0,24(sp)
 4241b164:	1000ffa4 	b	0x4241aff8
 4241b168:	02e02021 	move	a0,s7
@@ -27854,10 +27856,10 @@ Disassembly of section .text:
 4241b2a8:	00c08821 	move	s1,a2
 4241b2ac:	afbf001c 	sw	ra,28(sp)
 4241b2b0:	afb20018 	sw	s2,24(sp)
-4241b2b4:	0c90f634 	jal	0x4243d8d0
+4241b2b4:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b2b8:	afb00010 	sw	s0,16(sp)
 4241b2bc:	8e240000 	lw	a0,0(s1)
-4241b2c0:	0c90e53f 	jal	0x424394fc
+4241b2c0:	0c90e53f 	jal	0x424394fc <sqlite3_value_numeric_type>
 4241b2c4:	00408021 	move	s0,v0
 4241b2c8:	38460005 	xori	a2,v0,0x5
 4241b2cc:	0006182b 	sltu	v1,zero,a2
@@ -27910,7 +27912,7 @@ Disassembly of section .text:
 4241b388:	00002821 	move	a1,zero
 4241b38c:	afb00010 	sw	s0,16(sp)
 4241b390:	afbf0014 	sw	ra,20(sp)
-4241b394:	0c90f634 	jal	0x4243d8d0
+4241b394:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b398:	00808021 	move	s0,a0
 4241b39c:	10400015 	beqz	v0,0x4241b3f4
 4241b3a0:	00401821 	move	v1,v0
@@ -27932,7 +27934,7 @@ Disassembly of section .text:
 4241b3e0:	27bd0018 	addiu	sp,sp,24
 4241b3e4:	8fbf0014 	lw	ra,20(sp)
 4241b3e8:	8fb00010 	lw	s0,16(sp)
-4241b3ec:	0890f527 	j	0x4243d49c
+4241b3ec:	0890f527 	j	0x4243d49c <sqlite3_result_error>
 4241b3f0:	27bd0018 	addiu	sp,sp,24
 4241b3f4:	8fbf0014 	lw	ra,20(sp)
 4241b3f8:	8fb00010 	lw	s0,16(sp)
@@ -27946,7 +27948,7 @@ Disassembly of section .text:
 4241b418:	00002821 	move	a1,zero
 4241b41c:	afb00010 	sw	s0,16(sp)
 4241b420:	afbf0014 	sw	ra,20(sp)
-4241b424:	0c90f634 	jal	0x4243d8d0
+4241b424:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b428:	00808021 	move	s0,a0
 4241b42c:	1040000c 	beqz	v0,0x4241b460
 4241b430:	00402821 	move	a1,v0
@@ -27969,7 +27971,7 @@ Disassembly of section .text:
 4241b474:	00002821 	move	a1,zero
 4241b478:	afb00010 	sw	s0,16(sp)
 4241b47c:	afbf0014 	sw	ra,20(sp)
-4241b480:	0c90f634 	jal	0x4243d8d0
+4241b480:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b484:	00808021 	move	s0,a0
 4241b488:	02002021 	move	a0,s0
 4241b48c:	10400002 	beqz	v0,0x4241b498
@@ -27986,7 +27988,7 @@ Disassembly of section .text:
 4241b4b8:	afb20018 	sw	s2,24(sp)
 4241b4bc:	afb10014 	sw	s1,20(sp)
 4241b4c0:	afbf001c 	sw	ra,28(sp)
-4241b4c4:	0c90f634 	jal	0x4243d8d0
+4241b4c4:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b4c8:	00c09021 	move	s2,a2
 4241b4cc:	1600000b 	bnez	s0,0x4241b4fc
 4241b4d0:	00408821 	move	s1,v0
@@ -28000,7 +28002,7 @@ Disassembly of section .text:
 4241b4f0:	8fb00010 	lw	s0,16(sp)
 4241b4f4:	03e00008 	jr	ra
 4241b4f8:	27bd0020 	addiu	sp,sp,32
-4241b4fc:	0c90f51a 	jal	0x4243d468
+4241b4fc:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241b500:	8e440000 	lw	a0,0(s2)
 4241b504:	24030005 	li	v1,5
 4241b508:	1443fff2 	bne	v0,v1,0x4241b4d4
@@ -28011,7 +28013,7 @@ Disassembly of section .text:
 4241b51c:	00002821 	move	a1,zero
 4241b520:	afb00010 	sw	s0,16(sp)
 4241b524:	afbf0014 	sw	ra,20(sp)
-4241b528:	0c90f634 	jal	0x4243d8d0
+4241b528:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b52c:	00808021 	move	s0,a0
 4241b530:	02002021 	move	a0,s0
 4241b534:	10400002 	beqz	v0,0x4241b540
@@ -28029,13 +28031,13 @@ Disassembly of section .text:
 4241b564:	afb00010 	sw	s0,16(sp)
 4241b568:	8cd30000 	lw	s3,0(a2)
 4241b56c:	00808821 	move	s1,a0
-4241b570:	0c90f51a 	jal	0x4243d468
+4241b570:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241b574:	02602021 	move	a0,s3
 4241b578:	24030005 	li	v1,5
 4241b57c:	24050020 	li	a1,32
 4241b580:	10430025 	beq	v0,v1,0x4241b618
 4241b584:	02202021 	move	a0,s1
-4241b588:	0c90f634 	jal	0x4243d8d0
+4241b588:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b58c:	00000000 	nop
 4241b590:	10400021 	beqz	v0,0x4241b618
 4241b594:	00409021 	move	s2,v0
@@ -28054,7 +28056,7 @@ Disassembly of section .text:
 4241b5c8:	0c906566 	jal	0x42419598
 4241b5cc:	00000000 	nop
 4241b5d0:	00408021 	move	s0,v0
-4241b5d4:	0c90f619 	jal	0x4243d864
+4241b5d4:	0c90f619 	jal	0x4243d864 <sqlite3_user_data>
 4241b5d8:	02202021 	move	a0,s1
 4241b5dc:	02003021 	move	a2,s0
 4241b5e0:	02402021 	move	a0,s2
@@ -28083,7 +28085,7 @@ Disassembly of section .text:
 4241b63c:	afb10014 	sw	s1,20(sp)
 4241b640:	afb00010 	sw	s0,16(sp)
 4241b644:	afbf0018 	sw	ra,24(sp)
-4241b648:	0c90f634 	jal	0x4243d8d0
+4241b648:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b64c:	00808821 	move	s1,a0
 4241b650:	1040000b 	beqz	v0,0x4241b680
 4241b654:	00408021 	move	s0,v0
@@ -28102,7 +28104,7 @@ Disassembly of section .text:
 4241b688:	8fb00010 	lw	s0,16(sp)
 4241b68c:	03e00008 	jr	ra
 4241b690:	27bd0020 	addiu	sp,sp,32
-4241b694:	0c90f571 	jal	0x4243d5c4
+4241b694:	0c90f571 	jal	0x4243d5c4 <sqlite3_result_value>
 4241b698:	00000000 	nop
 4241b69c:	02002021 	move	a0,s0
 4241b6a0:	8fbf0018 	lw	ra,24(sp)
@@ -28119,13 +28121,13 @@ Disassembly of section .text:
 4241b6cc:	00808021 	move	s0,a0
 4241b6d0:	8cc40000 	lw	a0,0(a2)
 4241b6d4:	00a09821 	move	s3,a1
-4241b6d8:	0c90f51a 	jal	0x4243d468
+4241b6d8:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4241b6dc:	00c09021 	move	s2,a2
 4241b6e0:	24030005 	li	v1,5
 4241b6e4:	24050018 	li	a1,24
 4241b6e8:	1043001d 	beq	v0,v1,0x4241b760
 4241b6ec:	02002021 	move	a0,s0
-4241b6f0:	0c90f634 	jal	0x4243d8d0
+4241b6f0:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b6f4:	00000000 	nop
 4241b6f8:	00408821 	move	s1,v0
 4241b6fc:	10400018 	beqz	v0,0x4241b760
@@ -28138,10 +28140,10 @@ Disassembly of section .text:
 4241b718:	8e220008 	lw	v0,8(s1)
 4241b71c:	14400017 	bnez	v0,0x4241b77c
 4241b720:	ae240010 	sw	a0,16(s1)
-4241b724:	0c90f4f8 	jal	0x4243d3e0
+4241b724:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241b728:	8e440000 	lw	a0,0(s2)
 4241b72c:	8e440000 	lw	a0,0(s2)
-4241b730:	0c90f4ea 	jal	0x4243d3a8
+4241b730:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241b734:	00408021 	move	s0,v0
 4241b738:	00403021 	move	a2,v0
 4241b73c:	02202021 	move	a0,s1
@@ -28169,10 +28171,10 @@ Disassembly of section .text:
 4241b794:	00403021 	move	a2,v0
 4241b798:	0c90b4bc 	jal	0x4242d2f0
 4241b79c:	02202021 	move	a0,s1
-4241b7a0:	0c90f4f8 	jal	0x4243d3e0
+4241b7a0:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241b7a4:	8e440000 	lw	a0,0(s2)
 4241b7a8:	8e440000 	lw	a0,0(s2)
-4241b7ac:	0c90f4ea 	jal	0x4243d3a8
+4241b7ac:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241b7b0:	00408021 	move	s0,v0
 4241b7b4:	00403021 	move	a2,v0
 4241b7b8:	02202021 	move	a0,s1
@@ -28184,10 +28186,10 @@ Disassembly of section .text:
 4241b7d0:	8fb00010 	lw	s0,16(sp)
 4241b7d4:	0890b4bc 	j	0x4242d2f0
 4241b7d8:	27bd0028 	addiu	sp,sp,40
-4241b7dc:	0c90f4f8 	jal	0x4243d3e0
+4241b7dc:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4241b7e0:	8e440004 	lw	a0,4(s2)
 4241b7e4:	8e440004 	lw	a0,4(s2)
-4241b7e8:	0c90f4ea 	jal	0x4243d3a8
+4241b7e8:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4241b7ec:	00408021 	move	s0,v0
 4241b7f0:	00403021 	move	a2,v0
 4241b7f4:	02002821 	move	a1,s0
@@ -28199,7 +28201,7 @@ Disassembly of section .text:
 4241b80c:	00002821 	move	a1,zero
 4241b810:	afb00010 	sw	s0,16(sp)
 4241b814:	afbf0014 	sw	ra,20(sp)
-4241b818:	0c90f634 	jal	0x4243d8d0
+4241b818:	0c90f634 	jal	0x4243d8d0 <sqlite3_aggregate_context>
 4241b81c:	00808021 	move	s0,a0
 4241b820:	1040001b 	beqz	v0,0x4241b890
 4241b824:	00401821 	move	v1,v0
@@ -28227,7 +28229,7 @@ Disassembly of section .text:
 4241b87c:	00402821 	move	a1,v0
 4241b880:	24e713c4 	addiu	a3,a3,5060
 4241b884:	2406ffff 	li	a2,-1
-4241b888:	0890f549 	j	0x4243d524
+4241b888:	0890f549 	j	0x4243d524 <sqlite3_result_text>
 4241b88c:	27bd0018 	addiu	sp,sp,24
 4241b890:	8fbf0014 	lw	ra,20(sp)
 4241b894:	8fb00010 	lw	s0,16(sp)
@@ -28435,7 +28437,7 @@ Disassembly of section .text:
 4241bbbc:	27bd0040 	addiu	sp,sp,64
 4241bbc0:	25a59028 	addiu	a1,t5,-28632
 4241bbc4:	02a02021 	move	a0,s5
-4241bbc8:	0c907f75 	jal	0x4241fdd4
+4241bbc8:	0c907f75 	jal	0x4241fdd4 <sqlite3_overload_function>
 4241bbcc:	24060002 	li	a2,2
 4241bbd0:	24070007 	li	a3,7
 4241bbd4:	1447ffef 	bne	v0,a3,0x4241bb94
@@ -28507,14 +28509,14 @@ Disassembly of section .text:
 4241bcdc:	00809021 	move	s2,a0
 4241bce0:	8c90000c 	lw	s0,12(a0)
 4241bce4:	8c840010 	lw	a0,16(a0)
-4241bce8:	0c9084f1 	jal	0x424213c4
+4241bce8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241bcec:	ae40000c 	sw	zero,12(s2)
 4241bcf0:	ae400010 	sw	zero,16(s2)
 4241bcf4:	16000007 	bnez	s0,0x4241bd14
 4241bcf8:	ae400008 	sw	zero,8(s2)
 4241bcfc:	10000012 	b	0x4241bd48
 4241bd00:	ae400004 	sw	zero,4(s2)
-4241bd04:	0c9084f1 	jal	0x424213c4
+4241bd04:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241bd08:	02002021 	move	a0,s0
 4241bd0c:	1220000d 	beqz	s1,0x4241bd44
 4241bd10:	02208021 	move	s0,s1
@@ -28524,9 +28526,9 @@ Disassembly of section .text:
 4241bd20:	8e03000c 	lw	v1,12(s0)
 4241bd24:	1060fff7 	beqz	v1,0x4241bd04
 4241bd28:	00602021 	move	a0,v1
-4241bd2c:	0c9084f1 	jal	0x424213c4
+4241bd2c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241bd30:	00000000 	nop
-4241bd34:	0c9084f1 	jal	0x424213c4
+4241bd34:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241bd38:	02002021 	move	a0,s0
 4241bd3c:	1620fff5 	bnez	s1,0x4241bd14
 4241bd40:	02208021 	move	s0,s1
@@ -28664,7 +28666,7 @@ Disassembly of section .text:
 4241bf50:	00002021 	move	a0,zero
 4241bf54:	12400019 	beqz	s2,0x4241bfbc
 4241bf58:	8fbf0028 	lw	ra,40(sp)
-4241bf5c:	0c9084f1 	jal	0x424213c4
+4241bf5c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241bf60:	8e640010 	lw	a0,16(s3)
 4241bf64:	82640000 	lb	a0,0(s3)
 4241bf68:	ae720010 	sw	s2,16(s3)
@@ -28825,7 +28827,7 @@ Disassembly of section .text:
 4241c1d4:	00409021 	move	s2,v0
 4241c1d8:	12a00028 	beqz	s5,0x4241c27c
 4241c1dc:	00001021 	move	v0,zero
-4241c1e0:	0c9084b6 	jal	0x424212d8
+4241c1e0:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4241c1e4:	24040014 	li	a0,20
 4241c1e8:	00408021 	move	s0,v0
 4241c1ec:	12000023 	beqz	s0,0x4241c27c
@@ -28903,7 +28905,7 @@ Disassembly of section .text:
 4241c30c:	27bd0030 	addiu	sp,sp,48
 4241c310:	16400018 	bnez	s2,0x4241c374
 4241c314:	ae200004 	sw	zero,4(s1)
-4241c318:	0c9084f1 	jal	0x424213c4
+4241c318:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241c31c:	02002021 	move	a0,s0
 4241c320:	02a01021 	move	v0,s5
 4241c324:	8fbf002c 	lw	ra,44(sp)
@@ -28916,7 +28918,7 @@ Disassembly of section .text:
 4241c340:	8fb00010 	lw	s0,16(sp)
 4241c344:	03e00008 	jr	ra
 4241c348:	27bd0030 	addiu	sp,sp,48
-4241c34c:	0c9084b6 	jal	0x424212d8
+4241c34c:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4241c350:	02802021 	move	a0,s4
 4241c354:	1040fff0 	beqz	v0,0x4241c318
 4241c358:	ae02000c 	sw	v0,12(s0)
@@ -28926,9 +28928,9 @@ Disassembly of section .text:
 4241c368:	02803021 	move	a2,s4
 4241c36c:	1000ffa9 	b	0x4241c214
 4241c370:	ae140010 	sw	s4,16(s0)
-4241c374:	0c9084f1 	jal	0x424213c4
+4241c374:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241c378:	8e04000c 	lw	a0,12(s0)
-4241c37c:	0c9084f1 	jal	0x424213c4
+4241c37c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241c380:	02002021 	move	a0,s0
 4241c384:	1000ffe7 	b	0x4241c324
 4241c388:	02a01021 	move	v0,s5
@@ -28959,7 +28961,7 @@ Disassembly of section .text:
 4241c3ec:	822a0001 	lb	t2,1(s1)
 4241c3f0:	1540000d 	bnez	t2,0x4241c428
 4241c3f4:	00000000 	nop
-4241c3f8:	0c9084f1 	jal	0x424213c4
+4241c3f8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241c3fc:	02002021 	move	a0,s0
 4241c400:	8e2c0004 	lw	t4,4(s1)
 4241c404:	258bffff 	addiu	t3,t4,-1
@@ -28971,7 +28973,7 @@ Disassembly of section .text:
 4241c41c:	02401021 	move	v0,s2
 4241c420:	1000ffe3 	b	0x4241c3b0
 4241c424:	ae23000c 	sw	v1,12(s1)
-4241c428:	0c9084f1 	jal	0x424213c4
+4241c428:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241c42c:	8e04000c 	lw	a0,12(s0)
 4241c430:	1000fff1 	b	0x4241c3f8
 4241c434:	00000000 	nop
@@ -29713,7 +29715,7 @@ Disassembly of section .text:
 4241cfb4:	3c1e4246 	lui	s8,0x4246
 4241cfb8:	27c69074 	addiu	a2,s8,-28556
 4241cfbc:	240400c8 	li	a0,200
-4241cfc0:	0c90b7d4 	jal	0x4242df50
+4241cfc0:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4241cfc4:	27a50020 	addiu	a1,sp,32
 4241cfc8:	0c9122fc 	jal	0x42448bf0
 4241cfcc:	27a40020 	addiu	a0,sp,32
@@ -29748,7 +29750,7 @@ Disassembly of section .text:
 4241d040:	01d02821 	addu	a1,t6,s0
 4241d044:	1bc00003 	blez	s8,0x4241d054
 4241d048:	25a6907c 	addiu	a2,t5,-28548
-4241d04c:	0c90b7d4 	jal	0x4242df50
+4241d04c:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4241d050:	26100002 	addiu	s0,s0,2
 4241d054:	02203821 	move	a3,s1
 4241d058:	8fb10108 	lw	s1,264(sp)
@@ -29761,7 +29763,7 @@ Disassembly of section .text:
 4241d074:	01702023 	subu	a0,t3,s0
 4241d078:	114000b9 	beqz	t2,0x4241d360
 4241d07c:	27de0001 	addiu	s8,s8,1
-4241d080:	0c90b7d4 	jal	0x4242df50
+4241d080:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4241d084:	02208021 	move	s0,s1
 4241d088:	8e440004 	lw	a0,4(s2)
 4241d08c:	2e2d00aa 	sltiu	t5,s1,170
@@ -29779,7 +29781,7 @@ Disassembly of section .text:
 4241d0bc:	01d02023 	subu	a0,t6,s0
 4241d0c0:	3c104246 	lui	s0,0x4246
 4241d0c4:	26069090 	addiu	a2,s0,-28528
-4241d0c8:	0c90b7d4 	jal	0x4242df50
+4241d0c8:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4241d0cc:	00000000 	nop
 4241d0d0:	8fa7010c 	lw	a3,268(sp)
 4241d0d4:	27b80020 	addiu	t8,sp,32
@@ -29950,7 +29952,7 @@ Disassembly of section .text:
 4241d368:	3c114246 	lui	s1,0x4246
 4241d36c:	01502023 	subu	a0,t2,s0
 4241d370:	00702821 	addu	a1,v1,s0
-4241d374:	0c90b7d4 	jal	0x4242df50
+4241d374:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4241d378:	262690a0 	addiu	a2,s1,-28512
 4241d37c:	8e440004 	lw	a0,4(s2)
 4241d380:	1000ff47 	b	0x4241d0a0
@@ -30394,7 +30396,7 @@ Disassembly of section .text:
 4241da58:	02c02021 	move	a0,s6
 4241da5c:	0c903f3e 	jal	0x4240fcf8
 4241da60:	02a02021 	move	a0,s5
-4241da64:	0c9084f1 	jal	0x424213c4
+4241da64:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241da68:	8fa400b8 	lw	a0,184(sp)
 4241da6c:	8fbf0134 	lw	ra,308(sp)
 4241da70:	8fbe0130 	lw	s8,304(sp)
@@ -31570,6 +31572,8 @@ Disassembly of section .text:
 4241ecb8:	02202021 	move	a0,s1
 4241ecbc:	1000fffa 	b	0x4241eca8
 4241ecc0:	24050027 	li	a1,39
+
+4241ecc4 <sqlite3_exec>:
 4241ecc4:	27bdffa8 	addiu	sp,sp,-88
 4241ecc8:	afb7004c 	sw	s7,76(sp)
 4241eccc:	afb3003c 	sw	s3,60(sp)
@@ -31609,7 +31613,7 @@ Disassembly of section .text:
 4241ed54:	0000a821 	move	s5,zero
 4241ed58:	27a30018 	addiu	v1,sp,24
 4241ed5c:	afa30010 	sw	v1,16(sp)
-4241ed60:	0c90b443 	jal	0x4242d10c
+4241ed60:	0c90b443 	jal	0x4242d10c <sqlite3_prepare>
 4241ed64:	afa0001c 	sw	zero,28(sp)
 4241ed68:	1440ffed 	bnez	v0,0x4241ed20
 4241ed6c:	00409821 	move	s3,v0
@@ -31632,7 +31636,7 @@ Disassembly of section .text:
 4241edb0:	8fa30020 	lw	v1,32(sp)
 4241edb4:	10600004 	beqz	v1,0x4241edc8
 4241edb8:	02602821 	move	a1,s3
-4241edbc:	0c9084f1 	jal	0x424213c4
+4241edbc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241edc0:	00602021 	move	a0,v1
 4241edc4:	02602821 	move	a1,s3
 4241edc8:	0c908454 	jal	0x42421150
@@ -31655,7 +31659,7 @@ Disassembly of section .text:
 4241ee0c:	8fb00030 	lw	s0,48(sp)
 4241ee10:	03e00008 	jr	ra
 4241ee14:	27bd0058 	addiu	sp,sp,88
-4241ee18:	0c90f6c6 	jal	0x4243db18
+4241ee18:	0c90f6c6 	jal	0x4243db18 <sqlite3_column_count>
 4241ee1c:	0000f021 	move	s8,zero
 4241ee20:	0002282a 	slt	a1,zero,v0
 4241ee24:	000220c0 	sll	a0,v0,0x3
@@ -31663,7 +31667,7 @@ Disassembly of section .text:
 4241ee2c:	24160064 	li	s6,100
 4241ee30:	afa5002c 	sw	a1,44(sp)
 4241ee34:	afa40028 	sw	a0,40(sp)
-4241ee38:	0c90f594 	jal	0x4243d650
+4241ee38:	0c90f594 	jal	0x4243d650 <sqlite3_step>
 4241ee3c:	8fa4001c 	lw	a0,28(sp)
 4241ee40:	8fa60060 	lw	a2,96(sp)
 4241ee44:	10c0003c 	beqz	a2,0x4241ef38
@@ -31688,7 +31692,7 @@ Disassembly of section .text:
 4241ee90:	00008821 	move	s1,zero
 4241ee94:	8fb00020 	lw	s0,32(sp)
 4241ee98:	8fa4001c 	lw	a0,28(sp)
-4241ee9c:	0c90f7d4 	jal	0x4243df50
+4241ee9c:	0c90f7d4 	jal	0x4243df50 <sqlite3_column_name>
 4241eea0:	02202821 	move	a1,s1
 4241eea4:	26310001 	addiu	s1,s1,1
 4241eea8:	ae020000 	sw	v0,0(s0)
@@ -31712,14 +31716,14 @@ Disassembly of section .text:
 4241eef0:	13e0ffa4 	beqz	ra,0x4241ed84
 4241eef4:	8fa40064 	lw	a0,100(sp)
 4241eef8:	8fa4001c 	lw	a0,28(sp)
-4241eefc:	0c90f766 	jal	0x4243dd98
+4241eefc:	0c90f766 	jal	0x4243dd98 <sqlite3_column_text>
 4241ef00:	02202821 	move	a1,s1
 4241ef04:	ae020000 	sw	v0,0(s0)
 4241ef08:	02202821 	move	a1,s1
 4241ef0c:	26100004 	addiu	s0,s0,4
 4241ef10:	1440fff6 	bnez	v0,0x4241eeec
 4241ef14:	26310001 	addiu	s1,s1,1
-4241ef18:	0c90f797 	jal	0x4243de5c
+4241ef18:	0c90f797 	jal	0x4243de5c <sqlite3_column_type>
 4241ef1c:	8fa4001c 	lw	a0,28(sp)
 4241ef20:	24190005 	li	t9,5
 4241ef24:	1059fff2 	beq	v0,t9,0x4241eef0
@@ -31729,7 +31733,7 @@ Disassembly of section .text:
 4241ef34:	a2e2001e 	sb	v0,30(s7)
 4241ef38:	1276ffbf 	beq	s3,s6,0x4241ee38
 4241ef3c:	8fa4001c 	lw	a0,28(sp)
-4241ef40:	0c90f494 	jal	0x4243d250
+4241ef40:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 4241ef44:	24140011 	li	s4,17
 4241ef48:	00409821 	move	s3,v0
 4241ef4c:	1054000c 	beq	v0,s4,0x4241ef80
@@ -31745,32 +31749,32 @@ Disassembly of section .text:
 4241ef74:	02dea825 	or	s5,s6,s8
 4241ef78:	56a0fff8 	bnezl	s5,0x4241ef5c
 4241ef7c:	26520001 	addiu	s2,s2,1
-4241ef80:	0c9084f1 	jal	0x424213c4
+4241ef80:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241ef84:	8fa40020 	lw	a0,32(sp)
 4241ef88:	1000ff63 	b	0x4241ed18
 4241ef8c:	afa00020 	sw	zero,32(sp)
-4241ef90:	0c90f494 	jal	0x4243d250
+4241ef90:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 4241ef94:	00000000 	nop
 4241ef98:	1000ff86 	b	0x4241edb4
 4241ef9c:	8fa30020 	lw	v1,32(sp)
-4241efa0:	0c908049 	jal	0x42420124
+4241efa0:	0c908049 	jal	0x42420124 <sqlite3_errcode>
 4241efa4:	02e02021 	move	a0,s7
 4241efa8:	1450ff8c 	bne	v0,s0,0x4241eddc
 4241efac:	8fa20068 	lw	v0,104(sp)
 4241efb0:	8fb20068 	lw	s2,104(sp)
 4241efb4:	1240ff8c 	beqz	s2,0x4241ede8
 4241efb8:	02001021 	move	v0,s0
-4241efbc:	0c907feb 	jal	0x4241ffac
+4241efbc:	0c907feb 	jal	0x4241ffac <sqlite3_errmsg>
 4241efc0:	02e02021 	move	a0,s7
 4241efc4:	0c9122fc 	jal	0x42448bf0
 4241efc8:	00402021 	move	a0,v0
 4241efcc:	24510001 	addiu	s1,v0,1
-4241efd0:	0c9084b6 	jal	0x424212d8
+4241efd0:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4241efd4:	02202021 	move	a0,s1
 4241efd8:	8fb30068 	lw	s3,104(sp)
 4241efdc:	1040ff81 	beqz	v0,0x4241ede4
 4241efe0:	ae620000 	sw	v0,0(s3)
-4241efe4:	0c907feb 	jal	0x4241ffac
+4241efe4:	0c907feb 	jal	0x4241ffac <sqlite3_errmsg>
 4241efe8:	02e02021 	move	a0,s7
 4241efec:	8fb70068 	lw	s7,104(sp)
 4241eff0:	00402821 	move	a1,v0
@@ -31824,7 +31828,7 @@ Disassembly of section .text:
 4241f0b0:	2513c1ac 	addiu	s3,t0,-15956
 4241f0b4:	00052880 	sll	a1,a1,0x2
 4241f0b8:	8e640004 	lw	a0,4(s3)
-4241f0bc:	0c908502 	jal	0x42421408
+4241f0bc:	0c908502 	jal	0x42421408 <sqlite3_realloc>
 4241f0c0:	24a50004 	addiu	a1,a1,4
 4241f0c4:	10400011 	beqz	v0,0x4241f10c
 4241f0c8:	8fbf0020 	lw	ra,32(sp)
@@ -31853,7 +31857,7 @@ Disassembly of section .text:
 4241f124:	2630c1ac 	addiu	s0,s1,-15956
 4241f128:	8e040004 	lw	a0,4(s0)
 4241f12c:	afbf0018 	sw	ra,24(sp)
-4241f130:	0c9084f1 	jal	0x424213c4
+4241f130:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f134:	00000000 	nop
 4241f138:	ae000004 	sw	zero,4(s0)
 4241f13c:	ae20c1ac 	sw	zero,-15956(s1)
@@ -31914,7 +31918,7 @@ Disassembly of section .text:
 4241f218:	0c90dfbf 	jal	0x42437efc
 4241f21c:	00008821 	move	s1,zero
 4241f220:	8fa40010 	lw	a0,16(sp)
-4241f224:	0c9084f1 	jal	0x424213c4
+4241f224:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f228:	24140001 	li	s4,1
 4241f22c:	1620ffe3 	bnez	s1,0x4241f1bc
 4241f230:	26100001 	addiu	s0,s0,1
@@ -32020,12 +32024,20 @@ Disassembly of section .text:
 4241f3c0:	8fb00010 	lw	s0,16(sp)
 4241f3c4:	03e00008 	jr	ra
 4241f3c8:	27bd0020 	addiu	sp,sp,32
+
+4241f3cc <sqlite3_last_insert_rowid>:
 4241f3cc:	03e00008 	jr	ra
 4241f3d0:	8c820030 	lw	v0,48(a0)
+
+4241f3d4 <sqlite3_changes>:
 4241f3d4:	03e00008 	jr	ra
 4241f3d8:	8c82003c 	lw	v0,60(a0)
+
+4241f3dc <sqlite3_total_changes>:
 4241f3dc:	03e00008 	jr	ra
 4241f3e0:	8c820040 	lw	v0,64(a0)
+
+4241f3e4 <sqlite3_close>:
 4241f3e4:	27bdffd8 	addiu	sp,sp,-40
 4241f3e8:	afb40020 	sw	s4,32(sp)
 4241f3ec:	afbf0024 	sw	ra,36(sp)
@@ -32082,7 +32094,7 @@ Disassembly of section .text:
 4241f4b8:	8e240008 	lw	a0,8(s1)
 4241f4bc:	50800006 	beqzl	a0,0x4241f4d8
 4241f4c0:	8e310000 	lw	s1,0(s1)
-4241f4c4:	0c9084f1 	jal	0x424213c4
+4241f4c4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f4c8:	8c90000c 	lw	s0,12(a0)
 4241f4cc:	1600fffd 	bnez	s0,0x4241f4c4
 4241f4d0:	02002021 	move	a0,s0
@@ -32100,7 +32112,7 @@ Disassembly of section .text:
 4241f500:	2631ffff 	addiu	s1,s1,-1
 4241f504:	0621fffc 	bgez	s1,0x4241f4f8
 4241f508:	26100014 	addiu	s0,s0,20
-4241f50c:	0c9084f1 	jal	0x424213c4
+4241f50c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f510:	02602021 	move	a0,s3
 4241f514:	8e520000 	lw	s2,0(s2)
 4241f518:	5640fff5 	bnezl	s2,0x4241f4f0
@@ -32114,7 +32126,7 @@ Disassembly of section .text:
 4241f538:	8e02000c 	lw	v0,12(s0)
 4241f53c:	1440002e 	bnez	v0,0x4241f5f8
 4241f540:	00000000 	nop
-4241f544:	0c9084f1 	jal	0x424213c4
+4241f544:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f548:	02002021 	move	a0,s0
 4241f54c:	8e310000 	lw	s1,0(s1)
 4241f550:	5620fff9 	bnezl	s1,0x4241f538
@@ -32134,12 +32146,12 @@ Disassembly of section .text:
 4241f588:	3c0ab535 	lui	t2,0xb535
 4241f58c:	8d64002c 	lw	a0,44(t3)
 4241f590:	35497930 	ori	t1,t2,0x7930
-4241f594:	0c9084f1 	jal	0x424213c4
+4241f594:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f598:	ae890038 	sw	t1,56(s4)
 4241f59c:	3c089f3c 	lui	t0,0x9f3c
 4241f5a0:	35052d33 	ori	a1,t0,0x2d33
 4241f5a4:	ae850038 	sw	a1,56(s4)
-4241f5a8:	0c9084f1 	jal	0x424213c4
+4241f5a8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f5ac:	02802021 	move	a0,s4
 4241f5b0:	0c90cfbb 	jal	0x42433eec
 4241f5b4:	00000000 	nop
@@ -32161,7 +32173,7 @@ Disassembly of section .text:
 4241f5f4:	00000000 	nop
 4241f5f8:	0040f809 	jalr	v0
 4241f5fc:	8e040008 	lw	a0,8(s0)
-4241f600:	0c9084f1 	jal	0x424213c4
+4241f600:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241f604:	02002021 	move	a0,s0
 4241f608:	1000ffd1 	b	0x4241f550
 4241f60c:	8e310000 	lw	s1,0(s1)
@@ -32442,6 +32454,8 @@ Disassembly of section .text:
 4241fa58:	00001021 	move	v0,zero
 4241fa5c:	03e00008 	jr	ra
 4241fa60:	27bd0018 	addiu	sp,sp,24
+
+4241fa64 <sqlite3_interrupt>:
 4241fa64:	27bdffe8 	addiu	sp,sp,-24
 4241fa68:	afb00010 	sw	s0,16(sp)
 4241fa6c:	afbf0014 	sw	ra,20(sp)
@@ -32598,6 +32612,8 @@ Disassembly of section .text:
 4241fcc8:	24050005 	li	a1,5
 4241fccc:	1000ff91 	b	0x4241fb14
 4241fcd0:	24020005 	li	v0,5
+
+4241fcd4 <sqlite3_create_function>:
 4241fcd4:	27bdffd8 	addiu	sp,sp,-40
 4241fcd8:	8fa90038 	lw	t1,56(sp)
 4241fcdc:	8fa8003c 	lw	t0,60(sp)
@@ -32647,7 +32663,7 @@ Disassembly of section .text:
 4241fd8c:	0c907ea5 	jal	0x4241fa94
 4241fd90:	afb6001c 	sw	s6,28(sp)
 4241fd94:	00408021 	move	s0,v0
-4241fd98:	0c9084f1 	jal	0x424213c4
+4241fd98:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4241fd9c:	02202021 	move	a0,s1
 4241fda0:	02e02021 	move	a0,s7
 4241fda4:	02002821 	move	a1,s0
@@ -32662,6 +32678,8 @@ Disassembly of section .text:
 4241fdc8:	8fb00020 	lw	s0,32(sp)
 4241fdcc:	08908454 	j	0x42421150
 4241fdd0:	27bd0048 	addiu	sp,sp,72
+
+4241fdd4 <sqlite3_overload_function>:
 4241fdd4:	27bdffd0 	addiu	sp,sp,-48
 4241fdd8:	afb20028 	sw	s2,40(sp)
 4241fddc:	00809021 	move	s2,a0
@@ -32708,14 +32726,20 @@ Disassembly of section .text:
 4241fe80:	00002821 	move	a1,zero
 4241fe84:	08908454 	j	0x42421150
 4241fe88:	27bd0030 	addiu	sp,sp,48
+
+4241fe8c <sqlite3_commit_hook>:
 4241fe8c:	8c82009c 	lw	v0,156(a0)
 4241fe90:	ac8500a0 	sw	a1,160(a0)
 4241fe94:	03e00008 	jr	ra
 4241fe98:	ac86009c 	sw	a2,156(a0)
+
+4241fe9c <sqlite3_update_hook>:
 4241fe9c:	8c8200ac 	lw	v0,172(a0)
 4241fea0:	ac8500b0 	sw	a1,176(a0)
 4241fea4:	03e00008 	jr	ra
 4241fea8:	ac8600ac 	sw	a2,172(a0)
+
+4241feac <sqlite3_rollback_hook>:
 4241feac:	8c8200a4 	lw	v0,164(a0)
 4241feb0:	ac8500a8 	sw	a1,168(a0)
 4241feb4:	03e00008 	jr	ra
@@ -32780,6 +32804,8 @@ Disassembly of section .text:
 4241ffa0:	3c0c4246 	lui	t4,0x4246
 4241ffa4:	1000ffd8 	b	0x4241ff08
 4241ffa8:	25898090 	addiu	t1,t4,-32624
+
+4241ffac <sqlite3_errmsg>:
 4241ffac:	27bdffe8 	addiu	sp,sp,-24
 4241ffb0:	afb00010 	sw	s0,16(sp)
 4241ffb4:	afbf0014 	sw	ra,20(sp)
@@ -32802,7 +32828,7 @@ Disassembly of section .text:
 4241fff8:	24020015 	li	v0,21
 4241fffc:	1062fffa 	beq	v1,v0,0x4241ffe8
 42420000:	8fbf0014 	lw	ra,20(sp)
-42420004:	0c90f4f8 	jal	0x4243d3e0
+42420004:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 42420008:	8e0400c0 	lw	a0,192(s0)
 4242000c:	10400004 	beqz	v0,0x42420020
 42420010:	8fbf0014 	lw	ra,20(sp)
@@ -32829,7 +32855,7 @@ Disassembly of section .text:
 42420064:	24050015 	li	a1,21
 42420068:	10c5000f 	beq	a2,a1,0x424200a8
 4242006c:	8128d0c0 	lb	t0,-12096(t1)
-42420070:	0c90f510 	jal	0x4243d440
+42420070:	0c90f510 	jal	0x4243d440 <sqlite3_value_text16>
 42420074:	8e2400c0 	lw	a0,192(s1)
 42420078:	1040001a 	beqz	v0,0x424200e4
 4242007c:	00408021 	move	s0,v0
@@ -32866,7 +32892,7 @@ Disassembly of section .text:
 424200f8:	24070001 	li	a3,1
 424200fc:	0c910d28 	jal	0x424434a0
 42420100:	afa00010 	sw	zero,16(sp)
-42420104:	0c90f510 	jal	0x4243d440
+42420104:	0c90f510 	jal	0x4243d440 <sqlite3_value_text16>
 42420108:	8e2400c0 	lw	a0,192(s1)
 4242010c:	00408021 	move	s0,v0
 42420110:	00002021 	move	a0,zero
@@ -32874,6 +32900,8 @@ Disassembly of section .text:
 42420118:	00002821 	move	a1,zero
 4242011c:	1000ffdc 	b	0x42420090
 42420120:	02001021 	move	v0,s0
+
+42420124 <sqlite3_errcode>:
 42420124:	27bdffe8 	addiu	sp,sp,-24
 42420128:	afb00010 	sw	s0,16(sp)
 4242012c:	afbf0014 	sw	ra,20(sp)
@@ -33033,6 +33061,8 @@ Disassembly of section .text:
 42420394:	24050005 	li	a1,5
 42420398:	1000ff96 	b	0x424201f4
 4242039c:	24020005 	li	v0,5
+
+424203a0 <sqlite3_limit>:
 424203a0:	00051880 	sll	v1,a1,0x2
 424203a4:	2ca5000a 	sltiu	a1,a1,10
 424203a8:	00643821 	addu	a3,v1,a0
@@ -33152,7 +33182,7 @@ Disassembly of section .text:
 42420570:	3c154b77 	lui	s5,0x4b77
 42420574:	36b31290 	ori	s3,s5,0x1290
 42420578:	ae330038 	sw	s3,56(s1)
-4242057c:	0c908049 	jal	0x42420124
+4242057c:	0c908049 	jal	0x42420124 <sqlite3_errcode>
 42420580:	02202021 	move	a0,s1
 42420584:	00408021 	move	s0,v0
 42420588:	24020007 	li	v0,7
@@ -33246,7 +33276,7 @@ Disassembly of section .text:
 424206e8:	02202021 	move	a0,s1
 424206ec:	0c907c55 	jal	0x4241f154
 424206f0:	02202021 	move	a0,s1
-424206f4:	0c908049 	jal	0x42420124
+424206f4:	0c908049 	jal	0x42420124 <sqlite3_errcode>
 424206f8:	02202021 	move	a0,s1
 424206fc:	1440ff9f 	bnez	v0,0x4242057c
 42420700:	02202021 	move	a0,s1
@@ -33264,14 +33294,14 @@ Disassembly of section .text:
 42420730:	02202021 	move	a0,s1
 42420734:	0c90dfbf 	jal	0x42437efc
 42420738:	24050001 	li	a1,1
-4242073c:	0c908049 	jal	0x42420124
+4242073c:	0c908049 	jal	0x42420124 <sqlite3_errcode>
 42420740:	02202021 	move	a0,s1
 42420744:	00408021 	move	s0,v0
 42420748:	24020007 	li	v0,7
 4242074c:	5602ff92 	bnel	s0,v0,0x42420598
 42420750:	aed10000 	sw	s1,0(s6)
 42420754:	02202021 	move	a0,s1
-42420758:	0c907cf9 	jal	0x4241f3e4
+42420758:	0c907cf9 	jal	0x4241f3e4 <sqlite3_close>
 4242075c:	00008821 	move	s1,zero
 42420760:	aed10000 	sw	s1,0(s6)
 42420764:	02002821 	move	a1,s0
@@ -33292,6 +33322,8 @@ Disassembly of section .text:
 424207a0:	00003021 	move	a2,zero
 424207a4:	1000ff73 	b	0x42420574
 424207a8:	3c154b77 	lui	s5,0x4b77
+
+424207ac <sqlite3_open>:
 424207ac:	24060006 	li	a2,6
 424207b0:	089080f9 	j	0x424203e4
 424207b4:	00003821 	move	a3,zero
@@ -33355,6 +33387,8 @@ Disassembly of section .text:
 4242089c:	00002021 	move	a0,zero
 424208a0:	08908454 	j	0x42421150
 424208a4:	27bd0030 	addiu	sp,sp,48
+
+424208a8 <sqlite3_create_collation>:
 424208a8:	27bdffe0 	addiu	sp,sp,-32
 424208ac:	8fa20030 	lw	v0,48(sp)
 424208b0:	afbf001c 	sw	ra,28(sp)
@@ -33369,6 +33403,8 @@ Disassembly of section .text:
 424208d4:	8fb00018 	lw	s0,24(sp)
 424208d8:	08908454 	j	0x42421150
 424208dc:	27bd0020 	addiu	sp,sp,32
+
+424208e0 <sqlite3_create_collation_v2>:
 424208e0:	27bdffe0 	addiu	sp,sp,-32
 424208e4:	8fa20030 	lw	v0,48(sp)
 424208e8:	8fa30034 	lw	v1,52(sp)
@@ -33384,6 +33420,8 @@ Disassembly of section .text:
 42420910:	8fb00018 	lw	s0,24(sp)
 42420914:	08908454 	j	0x42421150
 42420918:	27bd0020 	addiu	sp,sp,32
+
+4242091c <sqlite3_create_collation16>:
 4242091c:	27bdffd0 	addiu	sp,sp,-48
 42420920:	afb1001c 	sw	s1,28(sp)
 42420924:	00c08821 	move	s1,a2
@@ -33408,7 +33446,7 @@ Disassembly of section .text:
 42420970:	0c908062 	jal	0x42420188
 42420974:	afa00014 	sw	zero,20(sp)
 42420978:	02402021 	move	a0,s2
-4242097c:	0c9084f1 	jal	0x424213c4
+4242097c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42420980:	00408021 	move	s0,v0
 42420984:	02602021 	move	a0,s3
 42420988:	02002821 	move	a1,s0
@@ -33420,11 +33458,15 @@ Disassembly of section .text:
 424209a0:	8fb00018 	lw	s0,24(sp)
 424209a4:	08908454 	j	0x42421150
 424209a8:	27bd0030 	addiu	sp,sp,48
+
+424209ac <sqlite3_collation_needed>:
 424209ac:	00001021 	move	v0,zero
 424209b0:	ac8500bc 	sw	a1,188(a0)
 424209b4:	ac8600b4 	sw	a2,180(a0)
 424209b8:	03e00008 	jr	ra
 424209bc:	ac8000b8 	sw	zero,184(a0)
+
+424209c0 <sqlite3_collation_needed16>:
 424209c0:	00001021 	move	v0,zero
 424209c4:	ac8500bc 	sw	a1,188(a0)
 424209c8:	ac8600b8 	sw	a2,184(a0)
@@ -33432,6 +33474,8 @@ Disassembly of section .text:
 424209d0:	ac8000b4 	sw	zero,180(a0)
 424209d4:	03e00008 	jr	ra
 424209d8:	00001021 	move	v0,zero
+
+424209dc <sqlite3_get_autocommit>:
 424209dc:	03e00008 	jr	ra
 424209e0:	9082001c 	lbu	v0,28(a0)
 424209e4:	03e00008 	jr	ra
@@ -33610,6 +33654,8 @@ Disassembly of section .text:
 42420c98:	00000000 	nop
 42420c9c:	1000ffde 	b	0x42420c18
 42420ca0:	02001021 	move	v0,s0
+
+42420ca4 <sqlite3_release_memory>:
 42420ca4:	27bdffe0 	addiu	sp,sp,-32
 42420ca8:	afbf0018 	sw	ra,24(sp)
 42420cac:	afb10014 	sw	s1,20(sp)
@@ -33625,6 +33671,8 @@ Disassembly of section .text:
 42420cd4:	8fb00010 	lw	s0,16(sp)
 42420cd8:	03e00008 	jr	ra
 42420cdc:	27bd0020 	addiu	sp,sp,32
+
+42420ce0 <sqlite3_soft_heap_limit>:
 42420ce0:	27bdffe8 	addiu	sp,sp,-24
 42420ce4:	afb00010 	sw	s0,16(sp)
 42420ce8:	00808021 	move	s0,a0
@@ -33637,19 +33685,19 @@ Disassembly of section .text:
 42420d04:	3c044242 	lui	a0,0x4242
 42420d08:	0c908489 	jal	0x42421224
 42420d0c:	00000000 	nop
-42420d10:	0c908470 	jal	0x424211c0
+42420d10:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 42420d14:	00000000 	nop
 42420d18:	00501023 	subu	v0,v0,s0
 42420d1c:	1840000d 	blez	v0,0x42420d54
 42420d20:	00402021 	move	a0,v0
 42420d24:	8fbf0014 	lw	ra,20(sp)
 42420d28:	8fb00010 	lw	s0,16(sp)
-42420d2c:	08908329 	j	0x42420ca4
+42420d2c:	08908329 	j	0x42420ca4 <sqlite3_release_memory>
 42420d30:	27bd0018 	addiu	sp,sp,24
 42420d34:	24840d64 	addiu	a0,a0,3428
 42420d38:	0c908489 	jal	0x42421224
 42420d3c:	02003021 	move	a2,s0
-42420d40:	0c908470 	jal	0x424211c0
+42420d40:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 42420d44:	00000000 	nop
 42420d48:	00501023 	subu	v0,v0,s0
 42420d4c:	1c40fff5 	bgtz	v0,0x42420d24
@@ -33658,13 +33706,13 @@ Disassembly of section .text:
 42420d58:	8fb00010 	lw	s0,16(sp)
 42420d5c:	03e00008 	jr	ra
 42420d60:	27bd0018 	addiu	sp,sp,24
-42420d64:	08908329 	j	0x42420ca4
+42420d64:	08908329 	j	0x42420ca4 <sqlite3_release_memory>
 42420d68:	00c02021 	move	a0,a2
 42420d6c:	27bdffe0 	addiu	sp,sp,-32
 42420d70:	afb10014 	sw	s1,20(sp)
 42420d74:	afb00010 	sw	s0,16(sp)
 42420d78:	afbf0018 	sw	ra,24(sp)
-42420d7c:	0c9084b6 	jal	0x424212d8
+42420d7c:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42420d80:	00808021 	move	s0,a0
 42420d84:	00408821 	move	s1,v0
 42420d88:	02003021 	move	a2,s0
@@ -33689,7 +33737,7 @@ Disassembly of section .text:
 42420dd4:	9202001e 	lbu	v0,30(s0)
 42420dd8:	1440000b 	bnez	v0,0x42420e08
 42420ddc:	8fbf0014 	lw	ra,20(sp)
-42420de0:	0c9084b6 	jal	0x424212d8
+42420de0:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42420de4:	00000000 	nop
 42420de8:	2c460001 	sltiu	a2,v0,1
 42420dec:	0010182b 	sltu	v1,zero,s0
@@ -33736,7 +33784,7 @@ Disassembly of section .text:
 42420e90:	00601021 	move	v0,v1
 42420e94:	03e00008 	jr	ra
 42420e98:	27bd0018 	addiu	sp,sp,24
-42420e9c:	0c908502 	jal	0x42421408
+42420e9c:	0c908502 	jal	0x42421408 <sqlite3_realloc>
 42420ea0:	00000000 	nop
 42420ea4:	1440fff8 	bnez	v0,0x42420e88
 42420ea8:	00401821 	move	v1,v0
@@ -33758,7 +33806,7 @@ Disassembly of section .text:
 42420ee8:	8fb00010 	lw	s0,16(sp)
 42420eec:	03e00008 	jr	ra
 42420ef0:	27bd0020 	addiu	sp,sp,32
-42420ef4:	0c9084f1 	jal	0x424213c4
+42420ef4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42420ef8:	00000000 	nop
 42420efc:	1000fff8 	b	0x42420ee0
 42420f00:	02201021 	move	v0,s1
@@ -33773,7 +33821,7 @@ Disassembly of section .text:
 42420f24:	0c9122fc 	jal	0x42448bf0
 42420f28:	00000000 	nop
 42420f2c:	24500001 	addiu	s0,v0,1
-42420f30:	0c9084b6 	jal	0x424212d8
+42420f30:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42420f34:	02002021 	move	a0,s0
 42420f38:	00408821 	move	s1,v0
 42420f3c:	02402821 	move	a1,s2
@@ -33799,7 +33847,7 @@ Disassembly of section .text:
 42420f8c:	24a40001 	addiu	a0,a1,1
 42420f90:	1240000d 	beqz	s2,0x42420fc8
 42420f94:	00001021 	move	v0,zero
-42420f98:	0c9084b6 	jal	0x424212d8
+42420f98:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42420f9c:	00000000 	nop
 42420fa0:	00408021 	move	s0,v0
 42420fa4:	02402821 	move	a1,s2
@@ -33878,10 +33926,10 @@ Disassembly of section .text:
 424210c8:	1460fffb 	bnez	v1,0x424210b8
 424210cc:	00602021 	move	a0,v1
 424210d0:	8fa20028 	lw	v0,40(sp)
-424210d4:	0c9084f1 	jal	0x424213c4
+424210d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424210d8:	8c440000 	lw	a0,0(v0)
 424210dc:	8fb00028 	lw	s0,40(sp)
-424210e0:	0c9084b6 	jal	0x424212d8
+424210e0:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424210e4:	02202021 	move	a0,s1
 424210e8:	00409021 	move	s2,v0
 424210ec:	10400011 	beqz	v0,0x42421134
@@ -33937,6 +33985,8 @@ Disassembly of section .text:
 424211b4:	3c024246 	lui	v0,0x4246
 424211b8:	03e00008 	jr	ra
 424211bc:	ac43c1c8 	sw	v1,-15928(v0)
+
+424211c0 <sqlite3_memory_used>:
 424211c0:	27bdffe8 	addiu	sp,sp,-24
 424211c4:	afbf0010 	sw	ra,16(sp)
 424211c8:	0c90846c 	jal	0x424211b0
@@ -33946,6 +33996,8 @@ Disassembly of section .text:
 424211d8:	8fbf0010 	lw	ra,16(sp)
 424211dc:	03e00008 	jr	ra
 424211e0:	27bd0018 	addiu	sp,sp,24
+
+424211e4 <sqlite3_memory_highwater>:
 424211e4:	27bdffe8 	addiu	sp,sp,-24
 424211e8:	afb00010 	sw	s0,16(sp)
 424211ec:	afbf0014 	sw	ra,20(sp)
@@ -34007,6 +34059,8 @@ Disassembly of section .text:
 424212cc:	8fb00010 	lw	s0,16(sp)
 424212d0:	03e00008 	jr	ra
 424212d4:	27bd0018 	addiu	sp,sp,24
+
+424212d8 <sqlite3_malloc>:
 424212d8:	27bdffe0 	addiu	sp,sp,-32
 424212dc:	afb00010 	sw	s0,16(sp)
 424212e0:	afbf001c 	sw	ra,28(sp)
@@ -34066,6 +34120,8 @@ Disassembly of section .text:
 424213b8:	00402821 	move	a1,v0
 424213bc:	1000ffdb 	b	0x4242132c
 424213c0:	8fbf001c 	lw	ra,28(sp)
+
+424213c4 <sqlite3_free>:
 424213c4:	3c024246 	lui	v0,0x4246
 424213c8:	2445c1b8 	addiu	a1,v0,-15944
 424213cc:	00801021 	move	v0,a0
@@ -34083,6 +34139,8 @@ Disassembly of section .text:
 424213fc:	8c82fffc 	lw	v0,-4(a0)
 42421400:	03e00008 	jr	ra
 42421404:	00000000 	nop
+
+42421408 <sqlite3_realloc>:
 42421408:	27bdffd8 	addiu	sp,sp,-40
 4242140c:	afb00010 	sw	s0,16(sp)
 42421410:	afbf0024 	sw	ra,36(sp)
@@ -34145,7 +34203,7 @@ Disassembly of section .text:
 424214f4:	8fb10014 	lw	s1,20(sp)
 424214f8:	8fb00010 	lw	s0,16(sp)
 424214fc:	00a02021 	move	a0,a1
-42421500:	089084b6 	j	0x424212d8
+42421500:	089084b6 	j	0x424212d8 <sqlite3_malloc>
 42421504:	27bd0028 	addiu	sp,sp,40
 42421508:	0c90849e 	jal	0x42421278
 4242150c:	02002021 	move	a0,s0
@@ -34156,7 +34214,7 @@ Disassembly of section .text:
 42421520:	00403021 	move	a2,v0
 42421524:	1000ffd2 	b	0x42421470
 42421528:	00c01021 	move	v0,a2
-4242152c:	0c9084f1 	jal	0x424213c4
+4242152c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42421530:	00000000 	nop
 42421534:	1000ffce 	b	0x42421470
 42421538:	00001021 	move	v0,zero
@@ -34196,7 +34254,7 @@ Disassembly of section .text:
 424215c0:	27bdffe8 	addiu	sp,sp,-24
 424215c4:	afb00010 	sw	s0,16(sp)
 424215c8:	afbf0014 	sw	ra,20(sp)
-424215cc:	0c908470 	jal	0x424211c0
+424215cc:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 424215d0:	00808021 	move	s0,a0
 424215d4:	3c060003 	lui	a2,0x3
 424215d8:	34c5e800 	ori	a1,a2,0xe800
@@ -34224,7 +34282,7 @@ Disassembly of section .text:
 42421630:	afb00010 	sw	s0,16(sp)
 42421634:	00808821 	move	s1,a0
 42421638:	afbf0018 	sw	ra,24(sp)
-4242163c:	0c908470 	jal	0x424211c0
+4242163c:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 42421640:	00a08021 	move	s0,a1
 42421644:	3c070003 	lui	a3,0x3
 42421648:	02002821 	move	a1,s0
@@ -35104,7 +35162,7 @@ Disassembly of section .text:
 424223f0:	8c840004 	lw	a0,4(a0)
 424223f4:	00c0a021 	move	s4,a2
 424223f8:	00a08821 	move	s1,a1
-424223fc:	0c9084b6 	jal	0x424212d8
+424223fc:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42422400:	00e09021 	move	s2,a3
 42422404:	00409821 	move	s3,v0
 42422408:	02002021 	move	a0,s0
@@ -35129,7 +35187,7 @@ Disassembly of section .text:
 42422454:	8fb00018 	lw	s0,24(sp)
 42422458:	03e00008 	jr	ra
 4242245c:	27bd0030 	addiu	sp,sp,48
-42422460:	0c9084f1 	jal	0x424213c4
+42422460:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42422464:	00000000 	nop
 42422468:	02001021 	move	v0,s0
 4242246c:	8fbf002c 	lw	ra,44(sp)
@@ -35147,7 +35205,7 @@ Disassembly of section .text:
 4242249c:	0c90888d 	jal	0x42422234
 424224a0:	00808021 	move	s0,a0
 424224a4:	00408821 	move	s1,v0
-424224a8:	0c9084f1 	jal	0x424213c4
+424224a8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424224ac:	02002021 	move	a0,s0
 424224b0:	02201021 	move	v0,s1
 424224b4:	8fbf0018 	lw	ra,24(sp)
@@ -35331,7 +35389,7 @@ Disassembly of section .text:
 4242277c:	00601021 	move	v0,v1
 42422780:	03e00008 	jr	ra
 42422784:	27bd0040 	addiu	sp,sp,64
-42422788:	0c91240b 	jal	0x4244902c <libc_sys_api_24>
+42422788:	0c91240b 	jal	0x4244902c <__errno>
 4242278c:	00000000 	nop
 42422790:	3c0c4246 	lui	t4,0x4246
 42422794:	3c0b4245 	lui	t3,0x4245
@@ -35366,7 +35424,7 @@ Disassembly of section .text:
 42422808:	240700df 	li	a3,223
 4242280c:	0c91244d 	jal	0x42449134 <printf>
 42422810:	00000000 	nop
-42422814:	0c908470 	jal	0x424211c0
+42422814:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 42422818:	00000000 	nop
 4242281c:	3c0e4246 	lui	t6,0x4246
 42422820:	25c49b3c 	addiu	a0,t6,-25796
@@ -35388,7 +35446,7 @@ Disassembly of section .text:
 42422860:	00000000 	nop
 42422864:	0c9123c0 	jal	0x42448f00
 42422868:	00000000 	nop
-4242286c:	0c912408 	jal	0x42449020 <libc_sys_api_16>
+4242286c:	0c912408 	jal	0x42449020 <getpid>
 42422870:	00000000 	nop
 42422874:	8e640004 	lw	a0,4(s3)
 42422878:	0c90cf70 	jal	0x42433dc0
@@ -35470,7 +35528,7 @@ Disassembly of section .text:
 424229a8:	27bd0030 	addiu	sp,sp,48
 424229ac:	0c91245f 	jal	0x4244917c <os_mem_query>
 424229b0:	00000000 	nop
-424229b4:	0c908470 	jal	0x424211c0
+424229b4:	0c908470 	jal	0x424211c0 <sqlite3_memory_used>
 424229b8:	00408021 	move	s0,v0
 424229bc:	3c074246 	lui	a3,0x4246
 424229c0:	24e49c10 	addiu	a0,a3,-25584
@@ -35783,7 +35841,7 @@ Disassembly of section .text:
 42422e8c:	24669148 	addiu	a2,v1,-28344
 42422e90:	24e79ca8 	addiu	a3,a3,-25432
 42422e94:	27a50010 	addiu	a1,sp,16
-42422e98:	0c90b7d4 	jal	0x4242df50
+42422e98:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42422e9c:	240400e2 	li	a0,226
 42422ea0:	0c9122fc 	jal	0x42448bf0
 42422ea4:	27a40010 	addiu	a0,sp,16
@@ -35799,14 +35857,14 @@ Disassembly of section .text:
 42422ecc:	24a69cbc 	addiu	a2,a1,-25412
 42422ed0:	a0800000 	sb	zero,0(a0)
 42422ed4:	02402821 	move	a1,s2
-42422ed8:	0c90b7d4 	jal	0x4242df50
+42422ed8:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42422edc:	2604ffe2 	addiu	a0,s0,-30
 42422ee0:	0c9122fc 	jal	0x42448bf0
 42422ee4:	02402021 	move	a0,s2
 42422ee8:	02428021 	addu	s0,s2,v0
 42422eec:	24040014 	li	a0,20
 42422ef0:	02002821 	move	a1,s0
-42422ef4:	0c90b7eb 	jal	0x4242dfac
+42422ef4:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 42422ef8:	00408821 	move	s1,v0
 42422efc:	3c044246 	lui	a0,0x4246
 42422f00:	2486c068 	addiu	a2,a0,-16280
@@ -35859,7 +35917,7 @@ Disassembly of section .text:
 42422fbc:	3c064246 	lui	a2,0x4246
 42422fc0:	00e02821 	move	a1,a3
 42422fc4:	24c69148 	addiu	a2,a2,-28344
-42422fc8:	0c90b7d4 	jal	0x4242df50
+42422fc8:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42422fcc:	00403821 	move	a3,v0
 42422fd0:	8fbf0010 	lw	ra,16(sp)
 42422fd4:	00001021 	move	v0,zero
@@ -35984,6 +36042,8 @@ Disassembly of section .text:
 424231b0:	3c024246 	lui	v0,0x4246
 424231b4:	03e00008 	jr	ra
 424231b8:	2442c0a8 	addiu	v0,v0,-16216
+
+424231bc <sqlite_set_temp_directory>:
 424231bc:	27bdffe0 	addiu	sp,sp,-32
 424231c0:	afb10014 	sw	s1,20(sp)
 424231c4:	afb00010 	sw	s0,16(sp)
@@ -35999,7 +36059,7 @@ Disassembly of section .text:
 424231ec:	00a02021 	move	a0,a1
 424231f0:	0c9122fc 	jal	0x42448bf0
 424231f4:	02002021 	move	a0,s0
-424231f8:	0c9084b6 	jal	0x424212d8
+424231f8:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424231fc:	24440001 	addiu	a0,v0,1
 42423200:	00402021 	move	a0,v0
 42423204:	02002821 	move	a1,s0
@@ -36012,7 +36072,7 @@ Disassembly of section .text:
 42423220:	00801021 	move	v0,a0
 42423224:	03e00008 	jr	ra
 42423228:	27bd0020 	addiu	sp,sp,32
-4242322c:	0c9084f1 	jal	0x424213c4
+4242322c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42423230:	00000000 	nop
 42423234:	1000ffee 	b	0x424231f0
 42423238:	ae20c1b4 	sw	zero,-15948(s1)
@@ -36331,7 +36391,7 @@ Disassembly of section .text:
 4242371c:	0c90e2d4 	jal	0x42438b50
 42423720:	00000000 	nop
 42423724:	24040004 	li	a0,4
-42423728:	0c90b7eb 	jal	0x4242dfac
+42423728:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 4242372c:	26050034 	addiu	a1,s0,52
 42423730:	8e050034 	lw	a1,52(s0)
 42423734:	0c90e2d4 	jal	0x42438b50
@@ -36409,9 +36469,9 @@ Disassembly of section .text:
 42423854:	02202021 	move	a0,s1
 42423858:	0c908cd4 	jal	0x42423350
 4242385c:	8e300018 	lw	s0,24(s1)
-42423860:	0c9084f1 	jal	0x424213c4
+42423860:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42423864:	8e240034 	lw	a0,52(s1)
-42423868:	0c9084f1 	jal	0x424213c4
+42423868:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242386c:	02202021 	move	a0,s1
 42423870:	1600fff8 	bnez	s0,0x42423854
 42423874:	02008821 	move	s1,s0
@@ -36419,7 +36479,7 @@ Disassembly of section .text:
 4242387c:	ae40008c 	sw	zero,140(s2)
 42423880:	ae400088 	sw	zero,136(s2)
 42423884:	ae400090 	sw	zero,144(s2)
-42423888:	0c9084f1 	jal	0x424213c4
+42423888:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242388c:	ae4000b4 	sw	zero,180(s2)
 42423890:	ae400048 	sw	zero,72(s2)
 42423894:	ae400044 	sw	zero,68(s2)
@@ -36546,7 +36606,7 @@ Disassembly of section .text:
 42423a78:	8e040004 	lw	a0,4(s0)
 42423a7c:	a2000010 	sb	zero,16(s0)
 42423a80:	ae000008 	sw	zero,8(s0)
-42423a84:	0c9084f1 	jal	0x424213c4
+42423a84:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42423a88:	ae00000c 	sw	zero,12(s0)
 42423a8c:	ae000004 	sw	zero,4(s0)
 42423a90:	1620fff5 	bnez	s1,0x42423a68
@@ -36892,7 +36952,7 @@ Disassembly of section .text:
 42423fe0:	8e250048 	lw	a1,72(s1)
 42423fe4:	14a00014 	bnez	a1,0x42424038
 42423fe8:	02002021 	move	a0,s0
-42423fec:	0c9084b6 	jal	0x424212d8
+42423fec:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42423ff0:	00000000 	nop
 42423ff4:	0040a021 	move	s4,v0
 42423ff8:	10400018 	beqz	v0,0x4242405c
@@ -36904,7 +36964,7 @@ Disassembly of section .text:
 42424010:	02202021 	move	a0,s1
 42424014:	0c908fd3 	jal	0x42423f4c
 42424018:	ae300040 	sw	s0,64(s1)
-4242401c:	0c9084f1 	jal	0x424213c4
+4242401c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424020:	8e2400cc 	lw	a0,204(s1)
 42424024:	ae3400cc 	sw	s4,204(s1)
 42424028:	0c908c93 	jal	0x4242324c
@@ -37093,7 +37153,7 @@ Disassembly of section .text:
 42424304:	00c0b021 	move	s6,a2
 42424308:	afa20028 	sw	v0,40(sp)
 4242430c:	afa5002c 	sw	a1,44(sp)
-42424310:	0c9084b6 	jal	0x424212d8
+42424310:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42424314:	8eb70004 	lw	s7,4(s5)
 42424318:	00408821 	move	s1,v0
 4242431c:	24030400 	li	v1,1024
@@ -37125,7 +37185,7 @@ Disassembly of section .text:
 42424384:	00409021 	move	s2,v0
 42424388:	10400023 	beqz	v0,0x42424418
 4242438c:	0040a021 	move	s4,v0
-42424390:	0c9084f1 	jal	0x424213c4
+42424390:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424394:	02202021 	move	a0,s1
 42424398:	02801021 	move	v0,s4
 4242439c:	8fbf005c 	lw	ra,92(sp)
@@ -37206,7 +37266,7 @@ Disassembly of section .text:
 424244c8:	02602821 	move	a1,s3
 424244cc:	0c912340 	jal	0x42448d00
 424244d0:	27c60001 	addiu	a2,s8,1
-424244d4:	0c9084f1 	jal	0x424213c4
+424244d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424244d8:	02202021 	move	a0,s1
 424244dc:	12c00007 	beqz	s6,0x424244fc
 424244e0:	8fbf0020 	lw	ra,32(sp)
@@ -37233,7 +37293,7 @@ Disassembly of section .text:
 42424534:	8e040064 	lw	a0,100(s0)
 42424538:	0c90888d 	jal	0x42422234
 4242453c:	8e04006c 	lw	a0,108(s0)
-42424540:	0c9084f1 	jal	0x424213c4
+42424540:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424544:	02002021 	move	a0,s0
 42424548:	24020007 	li	v0,7
 4242454c:	0294100b 	movn	v0,s4,s4
@@ -37249,7 +37309,7 @@ Disassembly of section .text:
 42424574:	8fb00038 	lw	s0,56(sp)
 42424578:	03e00008 	jr	ra
 4242457c:	27bd0060 	addiu	sp,sp,96
-42424580:	0c9084f1 	jal	0x424213c4
+42424580:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424584:	02202021 	move	a0,s1
 42424588:	02001021 	move	v0,s0
 4242458c:	8fbf005c 	lw	ra,92(sp)
@@ -37410,7 +37470,7 @@ Disassembly of section .text:
 424247f8:	02002021 	move	a0,s0
 424247fc:	1000ffe0 	b	0x42424780
 42424800:	8fa50064 	lw	a1,100(sp)
-42424804:	0c9084f1 	jal	0x424213c4
+42424804:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424808:	02202021 	move	a0,s1
 4242480c:	1000fee3 	b	0x4242439c
 42424810:	24020007 	li	v0,7
@@ -37556,9 +37616,9 @@ Disassembly of section .text:
 42424a40:	afbf0014 	sw	ra,20(sp)
 42424a44:	afb00010 	sw	s0,16(sp)
 42424a48:	00808021 	move	s0,a0
-42424a4c:	0c9084f1 	jal	0x424213c4
+42424a4c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424a50:	8c840000 	lw	a0,0(a0)
-42424a54:	0c9084f1 	jal	0x424213c4
+42424a54:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424a58:	8e040004 	lw	a0,4(s0)
 42424a5c:	ae000004 	sw	zero,4(s0)
 42424a60:	ae000000 	sw	zero,0(s0)
@@ -37664,9 +37724,9 @@ Disassembly of section .text:
 42424bf0:	ae270000 	sw	a3,0(s1)
 42424bf4:	0c908f42 	jal	0x42423d08
 42424bf8:	02002021 	move	a0,s0
-42424bfc:	0c9084f1 	jal	0x424213c4
+42424bfc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424c00:	8e040034 	lw	a0,52(s0)
-42424c04:	0c9084f1 	jal	0x424213c4
+42424c04:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42424c08:	02002021 	move	a0,s0
 42424c0c:	8e650044 	lw	a1,68(s3)
 42424c10:	8e300000 	lw	s0,0(s1)
@@ -37879,7 +37939,7 @@ Disassembly of section .text:
 42424f4c:	8e560000 	lw	s6,0(s2)
 42424f50:	8ec30004 	lw	v1,4(s6)
 42424f54:	24130007 	li	s3,7
-42424f58:	0c9084b6 	jal	0x424212d8
+42424f58:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42424f5c:	00032040 	sll	a0,v1,0x1
 42424f60:	8ec60004 	lw	a2,4(s6)
 42424f64:	0040a821 	move	s5,v0
@@ -37906,7 +37966,7 @@ Disassembly of section .text:
 42424fb8:	8d070008 	lw	a3,8(t0)
 42424fbc:	24e50001 	addiu	a1,a3,1
 42424fc0:	00852021 	addu	a0,a0,a1
-42424fc4:	0c9084b6 	jal	0x424212d8
+42424fc4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42424fc8:	afa5002c 	sw	a1,44(sp)
 42424fcc:	10400043 	beqz	v0,0x424250dc
 42424fd0:	0040f021 	move	s8,v0
@@ -37971,14 +38031,14 @@ Disassembly of section .text:
 424250bc:	00000000 	nop
 424250c0:	13c00004 	beqz	s8,0x424250d4
 424250c4:	24100001 	li	s0,1
-424250c8:	0c9084f1 	jal	0x424213c4
+424250c8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424250cc:	03c02021 	move	a0,s8
 424250d0:	24100001 	li	s0,1
 424250d4:	12000003 	beqz	s0,0x424250e4
 424250d8:	00000000 	nop
 424250dc:	0c90888d 	jal	0x42422234
 424250e0:	02a02021 	move	a0,s5
-424250e4:	0c9084f1 	jal	0x424213c4
+424250e4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424250e8:	02a02021 	move	a0,s5
 424250ec:	1000ff5f 	b	0x42424e6c
 424250f0:	02608821 	move	s1,s3
@@ -38338,11 +38398,11 @@ Disassembly of section .text:
 42425678:	00000000 	nop
 4242567c:	0c90888d 	jal	0x42422234
 42425680:	8e04006c 	lw	a0,108(s0)
-42425684:	0c9084f1 	jal	0x424213c4
+42425684:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42425688:	8e0400b8 	lw	a0,184(s0)
-4242568c:	0c9084f1 	jal	0x424213c4
+4242568c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42425690:	8e0400cc 	lw	a0,204(s0)
-42425694:	0c9084f1 	jal	0x424213c4
+42425694:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42425698:	02002021 	move	a0,s0
 4242569c:	8fbf0014 	lw	ra,20(sp)
 424256a0:	8fb00010 	lw	s0,16(sp)
@@ -38355,11 +38415,11 @@ Disassembly of section .text:
 424256bc:	8e040074 	lw	a0,116(s0)
 424256c0:	0c90888d 	jal	0x42422234
 424256c4:	8e04006c 	lw	a0,108(s0)
-424256c8:	0c9084f1 	jal	0x424213c4
+424256c8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424256cc:	8e0400b8 	lw	a0,184(s0)
-424256d0:	0c9084f1 	jal	0x424213c4
+424256d0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424256d4:	8e0400cc 	lw	a0,204(s0)
-424256d8:	0c9084f1 	jal	0x424213c4
+424256d8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424256dc:	02002021 	move	a0,s0
 424256e0:	8fbf0014 	lw	ra,20(sp)
 424256e4:	8fb00010 	lw	s0,16(sp)
@@ -38751,9 +38811,9 @@ Disassembly of section .text:
 42425cec:	033fc021 	addu	t8,t9,ra
 42425cf0:	8e240034 	lw	a0,52(s1)
 42425cf4:	03137821 	addu	t7,t8,s3
-42425cf8:	0c9084f1 	jal	0x424213c4
+42425cf8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42425cfc:	25f3003c 	addiu	s3,t7,60
-42425d00:	0c9084f1 	jal	0x424213c4
+42425d00:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42425d04:	02202021 	move	a0,s1
 42425d08:	8e4e0044 	lw	t6,68(s2)
 42425d0c:	0274682a 	slt	t5,s3,s4
@@ -39058,7 +39118,7 @@ Disassembly of section .text:
 424261b8:	02402021 	move	a0,s2
 424261bc:	5200009e 	beqzl	s0,0x42426438
 424261c0:	8e4600b4 	lw	a2,180(s2)
-424261c4:	0c9084f1 	jal	0x424213c4
+424261c4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424261c8:	8e4400b8 	lw	a0,184(s2)
 424261cc:	8e440088 	lw	a0,136(s2)
 424261d0:	02203021 	move	a2,s1
@@ -39226,7 +39286,7 @@ Disassembly of section .text:
 42426458:	00112880 	sll	a1,s1,0x2
 4242645c:	0065f821 	addu	ra,v1,a1
 42426460:	27f0003c 	addiu	s0,ra,60
-42426464:	0c9084b6 	jal	0x424212d8
+42426464:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42426468:	02002021 	move	a0,s0
 4242646c:	14400021 	bnez	v0,0x424264f4
 42426470:	afa20030 	sw	v0,48(sp)
@@ -39262,11 +39322,11 @@ Disassembly of section .text:
 424264e8:	8fa4002c 	lw	a0,44(sp)
 424264ec:	1000fee1 	b	0x42426074
 424264f0:	afc40000 	sw	a0,0(s8)
-424264f4:	0c9084b6 	jal	0x424212d8
+424264f4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424264f8:	8e440040 	lw	a0,64(s2)
 424264fc:	1440ffdd 	bnez	v0,0x42426474
 42426500:	afa20034 	sw	v0,52(sp)
-42426504:	0c9084f1 	jal	0x424213c4
+42426504:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42426508:	8fa40030 	lw	a0,48(sp)
 4242650c:	1000ffd9 	b	0x42426474
 42426510:	afa00030 	sw	zero,48(sp)
@@ -39999,7 +40059,7 @@ Disassembly of section .text:
 4242706c:	02202021 	move	a0,s1
 42427070:	8e3f003c 	lw	ra,60(s1)
 42427074:	03f28021 	addu	s0,ra,s2
-42427078:	0c9084b6 	jal	0x424212d8
+42427078:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4242707c:	8e240040 	lw	a0,64(s1)
 42427080:	ae020038 	sw	v0,56(s0)
 42427084:	1040ffa8 	beqz	v0,0x42426f28
@@ -40031,7 +40091,7 @@ Disassembly of section .text:
 424270ec:	8e23003c 	lw	v1,60(s1)
 424270f0:	8e240040 	lw	a0,64(s1)
 424270f4:	00722821 	addu	a1,v1,s2
-424270f8:	0c9084b6 	jal	0x424212d8
+424270f8:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424270fc:	24b40038 	addiu	s4,a1,56
 42427100:	14400062 	bnez	v0,0x4242728c
 42427104:	ae820004 	sw	v0,4(s4)
@@ -40678,7 +40738,7 @@ Disassembly of section .text:
 42427b08:	8c840034 	lw	a0,52(a0)
 42427b0c:	0c912340 	jal	0x42448d00
 42427b10:	8e260040 	lw	a2,64(s1)
-42427b14:	0c9084f1 	jal	0x424213c4
+42427b14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42427b18:	8e040004 	lw	a0,4(s0)
 42427b1c:	8e040008 	lw	a0,8(s0)
 42427b20:	1000ffa3 	b	0x424279b0
@@ -43337,9 +43397,9 @@ Disassembly of section .text:
 4242a494:	92c50009 	lbu	a1,9(s6)
 4242a498:	0c901332 	jal	0x42404cc8
 4242a49c:	8ec40004 	lw	a0,4(s6)
-4242a4a0:	0c9084f1 	jal	0x424213c4
+4242a4a0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242a4a4:	03c02021 	move	a0,s8
-4242a4a8:	0c9084f1 	jal	0x424213c4
+4242a4a8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242a4ac:	8fa40028 	lw	a0,40(sp)
 4242a4b0:	8fbf0084 	lw	ra,132(sp)
 4242a4b4:	8fbe0080 	lw	s8,128(sp)
@@ -43911,7 +43971,7 @@ Disassembly of section .text:
 4242ad8c:	0c90a85f 	jal	0x4242a17c
 4242ad90:	02802021 	move	a0,s4
 4242ad94:	3c104246 	lui	s0,0x4246
-4242ad98:	0c9084f1 	jal	0x424213c4
+4242ad98:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242ad9c:	8e04c1b4 	lw	a0,-15948(s0)
 4242ada0:	8fa40028 	lw	a0,40(sp)
 4242ada4:	80870000 	lb	a3,0(a0)
@@ -45286,7 +45346,7 @@ Disassembly of section .text:
 4242c308:	02002021 	move	a0,s0
 4242c30c:	00003021 	move	a2,zero
 4242c310:	00003821 	move	a3,zero
-4242c314:	0c907b31 	jal	0x4241ecc4
+4242c314:	0c907b31 	jal	0x4241ecc4 <sqlite3_exec>
 4242c318:	afa90010 	sw	t1,16(sp)
 4242c31c:	1040ffeb 	beqz	v0,0x4242c2cc
 4242c320:	ae000070 	sw	zero,112(s0)
@@ -45299,7 +45359,7 @@ Disassembly of section .text:
 4242c33c:	8e250000 	lw	a1,0(s1)
 4242c340:	0c90b06d 	jal	0x4242c1b4
 4242c344:	02402021 	move	a0,s2
-4242c348:	0c9084f1 	jal	0x424213c4
+4242c348:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242c34c:	8fa40018 	lw	a0,24(sp)
 4242c350:	24020001 	li	v0,1
 4242c354:	8fbf002c 	lw	ra,44(sp)
@@ -45332,7 +45392,7 @@ Disassembly of section .text:
 4242c3c0:	24020007 	li	v0,7
 4242c3c4:	24070001 	li	a3,1
 4242c3c8:	a207001e 	sb	a3,30(s0)
-4242c3cc:	0c9084f1 	jal	0x424213c4
+4242c3cc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242c3d0:	8fa40018 	lw	a0,24(sp)
 4242c3d4:	1000ffdf 	b	0x4242c354
 4242c3d8:	24020001 	li	v0,1
@@ -45549,7 +45609,7 @@ Disassembly of section .text:
 4242c724:	a7c9005a 	sh	t1,90(s8)
 4242c728:	0c901413 	jal	0x4240504c
 4242c72c:	8fa40060 	lw	a0,96(sp)
-4242c730:	0c9084f1 	jal	0x424213c4
+4242c730:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242c734:	8fa40060 	lw	a0,96(sp)
 4242c738:	0c900ce1 	jal	0x42403384
 4242c73c:	8e840004 	lw	a0,4(s4)
@@ -45585,14 +45645,14 @@ Disassembly of section .text:
 4242c7b4:	27a70050 	addiu	a3,sp,80
 4242c7b8:	00402821 	move	a1,v0
 4242c7bc:	0040b021 	move	s6,v0
-4242c7c0:	0c907b31 	jal	0x4241ecc4
+4242c7c0:	0c907b31 	jal	0x4241ecc4 <sqlite3_exec>
 4242c7c4:	afa00010 	sw	zero,16(sp)
 4242c7c8:	8fb8005c 	lw	t8,92(sp)
 4242c7cc:	38590004 	xori	t9,v0,0x4
 4242c7d0:	00409021 	move	s2,v0
 4242c7d4:	0319900a 	movz	s2,t8,t9
 4242c7d8:	aeb100d0 	sw	s1,208(s5)
-4242c7dc:	0c9084f1 	jal	0x424213c4
+4242c7dc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242c7e0:	02c02021 	move	a0,s6
 4242c7e4:	5640ffbf 	bnezl	s2,0x4242c6e4
 4242c7e8:	92b3001e 	lbu	s3,30(s5)
@@ -45862,7 +45922,7 @@ Disassembly of section .text:
 4242cc08:	00402821 	move	a1,v0
 4242cc0c:	0c90d217 	jal	0x4243485c
 4242cc10:	27a601c0 	addiu	a2,sp,448
-4242cc14:	0c9084f1 	jal	0x424213c4
+4242cc14:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242cc18:	02002021 	move	a0,s0
 4242cc1c:	8fad0194 	lw	t5,404(sp)
 4242cc20:	01b06023 	subu	t4,t5,s0
@@ -45968,7 +46028,7 @@ Disassembly of section .text:
 4242cdb0:	924c001e 	lbu	t4,30(s2)
 4242cdb4:	11800014 	beqz	t4,0x4242ce08
 4242cdb8:	8fad0200 	lw	t5,512(sp)
-4242cdbc:	0c90f494 	jal	0x4243d250
+4242cdbc:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 4242cdc0:	00000000 	nop
 4242cdc4:	8fa701c0 	lw	a3,448(sp)
 4242cdc8:	50e00013 	beqzl	a3,0x4242ce18
@@ -45978,7 +46038,7 @@ Disassembly of section .text:
 4242cdd8:	02202821 	move	a1,s1
 4242cddc:	0c90dfbf 	jal	0x42437efc
 4242cde0:	02402021 	move	a0,s2
-4242cde4:	0c9084f1 	jal	0x424213c4
+4242cde4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242cde8:	8fa401c0 	lw	a0,448(sp)
 4242cdec:	02202821 	move	a1,s1
 4242cdf0:	0c908454 	jal	0x42421150
@@ -46016,7 +46076,7 @@ Disassembly of section .text:
 4242ce70:	24100006 	li	s0,6
 4242ce74:	0c90176e 	jal	0x42405db8
 4242ce78:	24160001 	li	s6,1
-4242ce7c:	0c9084b6 	jal	0x424212d8
+4242ce7c:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4242ce80:	00402021 	move	a0,v0
 4242ce84:	10400064 	beqz	v0,0x4242d018
 4242ce88:	00409821 	move	s3,v0
@@ -46112,7 +46172,7 @@ Disassembly of section .text:
 4242cff0:	afb00010 	sw	s0,16(sp)
 4242cff4:	1000ff69 	b	0x4242cd9c
 4242cff8:	8fa40024 	lw	a0,36(sp)
-4242cffc:	0c9084f1 	jal	0x424213c4
+4242cffc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242d000:	02602021 	move	a0,s3
 4242d004:	16c0ff15 	bnez	s6,0x4242cc5c
 4242d008:	8fb0001c 	lw	s0,28(sp)
@@ -46129,7 +46189,7 @@ Disassembly of section .text:
 4242d034:	00808821 	move	s1,a0
 4242d038:	afbf002c 	sw	ra,44(sp)
 4242d03c:	afb20028 	sw	s2,40(sp)
-4242d040:	0c90f9c9 	jal	0x4243e724
+4242d040:	0c90f9c9 	jal	0x4243e724 <sqlite3_sql>
 4242d044:	afb00020 	sw	s0,32(sp)
 4242d048:	02202021 	move	a0,s1
 4242d04c:	0c91067a 	jal	0x424419e8
@@ -46166,7 +46226,7 @@ Disassembly of section .text:
 4242d0c8:	0c90f9cb 	jal	0x4243e72c
 4242d0cc:	8fa40018 	lw	a0,24(sp)
 4242d0d0:	8fa40018 	lw	a0,24(sp)
-4242d0d4:	0c90f96b 	jal	0x4243e5ac
+4242d0d4:	0c90f96b 	jal	0x4243e5ac <sqlite3_transfer_bindings>
 4242d0d8:	02202821 	move	a1,s1
 4242d0dc:	0c91022a 	jal	0x424408a8
 4242d0e0:	8fa40018 	lw	a0,24(sp)
@@ -46180,6 +46240,8 @@ Disassembly of section .text:
 4242d100:	00801021 	move	v0,a0
 4242d104:	03e00008 	jr	ra
 4242d108:	27bd0030 	addiu	sp,sp,48
+
+4242d10c <sqlite3_prepare>:
 4242d10c:	27bdffe0 	addiu	sp,sp,-32
 4242d110:	8fa20030 	lw	v0,48(sp)
 4242d114:	afa70010 	sw	a3,16(sp)
@@ -46190,6 +46252,8 @@ Disassembly of section .text:
 4242d128:	8fbf0018 	lw	ra,24(sp)
 4242d12c:	03e00008 	jr	ra
 4242d130:	27bd0020 	addiu	sp,sp,32
+
+4242d134 <sqlite3_prepare_v2>:
 4242d134:	27bdffe0 	addiu	sp,sp,-32
 4242d138:	8fa20030 	lw	v0,48(sp)
 4242d13c:	afa70010 	sw	a3,16(sp)
@@ -46242,7 +46306,7 @@ Disassembly of section .text:
 4242d1f8:	02002021 	move	a0,s0
 4242d1fc:	14c00011 	bnez	a2,0x4242d244
 4242d200:	01302823 	subu	a1,t1,s0
-4242d204:	0c9084f1 	jal	0x424213c4
+4242d204:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242d208:	02002021 	move	a0,s0
 4242d20c:	02202021 	move	a0,s1
 4242d210:	0c908454 	jal	0x42421150
@@ -46294,7 +46358,7 @@ Disassembly of section .text:
 4242d2c8:	00808021 	move	s0,a0
 4242d2cc:	10430004 	beq	v0,v1,0x4242d2e0
 4242d2d0:	00402021 	move	a0,v0
-4242d2d4:	0c9084f1 	jal	0x424213c4
+4242d2d4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242d2d8:	00000000 	nop
 4242d2dc:	ae000004 	sw	zero,4(s0)
 4242d2e0:	8fbf0014 	lw	ra,20(sp)
@@ -46358,7 +46422,7 @@ Disassembly of section .text:
 4242d3c8:	15400010 	bnez	t2,0x4242d40c
 4242d3cc:	00a6602a 	slt	t4,a1,a2
 4242d3d0:	ae04000c 	sw	a0,12(s0)
-4242d3d4:	0c9084b6 	jal	0x424212d8
+4242d3d4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4242d3d8:	00000000 	nop
 4242d3dc:	10400013 	beqz	v0,0x4242d42c
 4242d3e0:	00409021 	move	s2,v0
@@ -46728,7 +46792,7 @@ Disassembly of section .text:
 4242d990:	8fa401a0 	lw	a0,416(sp)
 4242d994:	52e00004 	beqzl	s7,0x4242d9a8
 4242d998:	82020001 	lb	v0,1(s0)
-4242d99c:	0c9084f1 	jal	0x424213c4
+4242d99c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242d9a0:	02e02021 	move	a0,s7
 4242d9a4:	82020001 	lb	v0,1(s0)
 4242d9a8:	1000fee0 	b	0x4242d52c
@@ -46942,7 +47006,7 @@ Disassembly of section .text:
 4242dce8:	00005021 	move	t2,zero
 4242dcec:	1000ffab 	b	0x4242db9c
 4242dcf0:	9282fffc 	lbu	v0,-4(s4)
-4242dcf4:	0c9084b6 	jal	0x424212d8
+4242dcf4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4242dcf8:	00000000 	nop
 4242dcfc:	0040b821 	move	s7,v0
 4242dd00:	1440ff50 	bnez	v0,0x4242da44
@@ -46986,7 +47050,7 @@ Disassembly of section .text:
 4242dd98:	00601021 	move	v0,v1
 4242dd9c:	03e00008 	jr	ra
 4242dda0:	27bd0018 	addiu	sp,sp,24
-4242dda4:	0c9084b6 	jal	0x424212d8
+4242dda4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4242dda8:	24c40001 	addiu	a0,a2,1
 4242ddac:	00401821 	move	v1,v0
 4242ddb0:	00402021 	move	a0,v0
@@ -47055,6 +47119,8 @@ Disassembly of section .text:
 4242deac:	8fbf0010 	lw	ra,16(sp)
 4242deb0:	03e00008 	jr	ra
 4242deb4:	27bd0018 	addiu	sp,sp,24
+
+4242deb8 <sqlite3_vmprintf>:
 4242deb8:	27bdfe68 	addiu	sp,sp,-408
 4242debc:	afb00188 	sw	s0,392(sp)
 4242dec0:	3c073b9a 	lui	a3,0x3b9a
@@ -47082,17 +47148,21 @@ Disassembly of section .text:
 4242df18:	8fb00188 	lw	s0,392(sp)
 4242df1c:	03e00008 	jr	ra
 4242df20:	27bd0198 	addiu	sp,sp,408
+
+4242df24 <sqlite3_mprintf>:
 4242df24:	27bdffe8 	addiu	sp,sp,-24
 4242df28:	afa5001c 	sw	a1,28(sp)
 4242df2c:	27a5001c 	addiu	a1,sp,28
 4242df30:	afbf0010 	sw	ra,16(sp)
 4242df34:	afa60020 	sw	a2,32(sp)
 4242df38:	afa70024 	sw	a3,36(sp)
-4242df3c:	0c90b7ae 	jal	0x4242deb8
+4242df3c:	0c90b7ae 	jal	0x4242deb8 <sqlite3_vmprintf>
 4242df40:	afa40018 	sw	a0,24(sp)
 4242df44:	8fbf0010 	lw	ra,16(sp)
 4242df48:	03e00008 	jr	ra
 4242df4c:	27bd0018 	addiu	sp,sp,24
+
+4242df50 <sqlite3_snprintf>:
 4242df50:	27bdffd0 	addiu	sp,sp,-48
 4242df54:	00801821 	move	v1,a0
 4242df58:	afa7003c 	sw	a3,60(sp)
@@ -47116,6 +47186,8 @@ Disassembly of section .text:
 4242dfa0:	8fbf0028 	lw	ra,40(sp)
 4242dfa4:	03e00008 	jr	ra
 4242dfa8:	27bd0030 	addiu	sp,sp,48
+
+4242dfac <sqlite3_randomness>:
 4242dfac:	27bdfed0 	addiu	sp,sp,-304
 4242dfb0:	afb3011c 	sw	s3,284(sp)
 4242dfb4:	afbf0128 	sw	ra,296(sp)
@@ -47262,7 +47334,7 @@ Disassembly of section .text:
 4242e1e8:	02002021 	move	a0,s0
 4242e1ec:	8fbf0014 	lw	ra,20(sp)
 4242e1f0:	8fb00010 	lw	s0,16(sp)
-4242e1f4:	089084f1 	j	0x424213c4
+4242e1f4:	089084f1 	j	0x424213c4 <sqlite3_free>
 4242e1f8:	27bd0018 	addiu	sp,sp,24
 4242e1fc:	8fbf0014 	lw	ra,20(sp)
 4242e200:	8fb00010 	lw	s0,16(sp)
@@ -48949,7 +49021,7 @@ Disassembly of section .text:
 4242fc44:	24e6a2cc 	addiu	a2,a3,-23860
 4242fc48:	2404001e 	li	a0,30
 4242fc4c:	27a50018 	addiu	a1,sp,24
-4242fc50:	0c90b7d4 	jal	0x4242df50
+4242fc50:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4242fc54:	02003821 	move	a3,s0
 4242fc58:	02602021 	move	a0,s3
 4242fc5c:	02202821 	move	a1,s1
@@ -49140,11 +49212,11 @@ Disassembly of section .text:
 4242ff40:	03202021 	move	a0,t9
 4242ff44:	15e0ffed 	bnez	t7,0x4242fefc
 4242ff48:	afb90038 	sw	t9,56(sp)
-4242ff4c:	0c9084f1 	jal	0x424213c4
+4242ff4c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242ff50:	02202021 	move	a0,s1
 4242ff54:	1000ff93 	b	0x4242fda4
 4242ff58:	27a40010 	addiu	a0,sp,16
-4242ff5c:	0c9084f1 	jal	0x424213c4
+4242ff5c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4242ff60:	02202021 	move	a0,s1
 4242ff64:	8fb00038 	lw	s0,56(sp)
 4242ff68:	1000ff7e 	b	0x4242fd64
@@ -49642,7 +49714,7 @@ Disassembly of section .text:
 42430718:	00408021 	move	s0,v0
 4243071c:	24160001 	li	s6,1
 42430720:	a296001e 	sb	s6,30(s4)
-42430724:	0c9084f1 	jal	0x424213c4
+42430724:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42430728:	02002021 	move	a0,s0
 4243072c:	0c9036e2 	jal	0x4240db88
 42430730:	8fa40040 	lw	a0,64(sp)
@@ -50075,7 +50147,7 @@ Disassembly of section .text:
 42430ddc:	00403021 	move	a2,v0
 42430de0:	24040001 	li	a0,1
 42430de4:	afa40028 	sw	a0,40(sp)
-42430de8:	0c9084f1 	jal	0x424213c4
+42430de8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42430dec:	8fa40048 	lw	a0,72(sp)
 42430df0:	1000ffab 	b	0x42430ca0
 42430df4:	8fa9002c 	lw	t1,44(sp)
@@ -51431,9 +51503,9 @@ Disassembly of section .text:
 4243230c:	8fa600d8 	lw	a2,216(sp)
 42432310:	0c90be54 	jal	0x4242f950
 42432314:	02802021 	move	a0,s4
-42432318:	0c9084f1 	jal	0x424213c4
+42432318:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243231c:	8fa40040 	lw	a0,64(sp)
-42432320:	0c9084f1 	jal	0x424213c4
+42432320:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42432324:	8fa40050 	lw	a0,80(sp)
 42432328:	1000fe99 	b	0x42431d90
 4243232c:	8fa400f0 	lw	a0,240(sp)
@@ -51755,7 +51827,7 @@ Disassembly of section .text:
 4243281c:	afb70010 	sw	s7,16(sp)
 42432820:	0c90bcb3 	jal	0x4242f2cc
 42432824:	0000b821 	move	s7,zero
-42432828:	0c9084f1 	jal	0x424213c4
+42432828:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243282c:	02e02021 	move	a0,s7
 42432830:	8fb50074 	lw	s5,116(sp)
 42432834:	8fb40070 	lw	s4,112(sp)
@@ -52538,11 +52610,11 @@ Disassembly of section .text:
 42433458:	8e24000c 	lw	a0,12(s1)
 4243345c:	0c9036e2 	jal	0x4240db88
 42433460:	8e3e0018 	lw	s8,24(s1)
-42433464:	0c9084f1 	jal	0x424213c4
+42433464:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42433468:	8e240000 	lw	a0,0(s1)
-4243346c:	0c9084f1 	jal	0x424213c4
+4243346c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42433470:	8e240004 	lw	a0,4(s1)
-42433474:	0c9084f1 	jal	0x424213c4
+42433474:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42433478:	8e240008 	lw	a0,8(s1)
 4243347c:	8fa40168 	lw	a0,360(sp)
 42433480:	ae200008 	sw	zero,8(s1)
@@ -53071,7 +53143,7 @@ Disassembly of section .text:
 42433cac:	00000000 	nop
 42433cb0:	1000ffe5 	b	0x42433c48
 42433cb4:	00002821 	move	a1,zero
-42433cb8:	0c91240b 	jal	0x4244902c <libc_sys_api_24>
+42433cb8:	0c91240b 	jal	0x4244902c <__errno>
 42433cbc:	00000000 	nop
 42433cc0:	2403000c 	li	v1,12
 42433cc4:	00002821 	move	a1,zero
@@ -53203,14 +53275,14 @@ Disassembly of section .text:
 42433ebc:	8fb00010 	lw	s0,16(sp)
 42433ec0:	08908817 	j	0x4242205c
 42433ec4:	27bd0018 	addiu	sp,sp,24
-42433ec8:	0c912423 	jal	0x4244908c <syscall_00060018>
+42433ec8:	0c912423 	jal	0x4244908c <fflush>
 42433ecc:	8c840000 	lw	a0,0(a0)
 42433ed0:	0c91242c 	jal	0x424490b0 <fileno>
 42433ed4:	8e040000 	lw	a0,0(s0)
 42433ed8:	00402021 	move	a0,v0
 42433edc:	8fbf0014 	lw	ra,20(sp)
 42433ee0:	8fb00010 	lw	s0,16(sp)
-42433ee4:	0891243b 	j	0x424490ec <syscall_0006000b>
+42433ee4:	0891243b 	j	0x424490ec <fsync>
 42433ee8:	27bd0018 	addiu	sp,sp,24
 42433eec:	08908885 	j	0x42422214
 42433ef0:	00000000 	nop
@@ -53912,14 +53984,14 @@ Disassembly of section .text:
 424349d0:	923f0013 	lbu	ra,19(s1)
 424349d4:	13e00073 	beqz	ra,0x42434ba4
 424349d8:	00000000 	nop
-424349dc:	0c9084f1 	jal	0x424213c4
+424349dc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424349e0:	8e2401a0 	lw	a0,416(s1)
 424349e4:	92320198 	lbu	s2,408(s1)
 424349e8:	12400062 	beqz	s2,0x42434b74
 424349ec:	00000000 	nop
 424349f0:	0c90d32d 	jal	0x42434cb4
 424349f4:	8e240184 	lw	a0,388(s1)
-424349f8:	0c9084f1 	jal	0x424213c4
+424349f8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424349fc:	8e240158 	lw	a0,344(s1)
 42434a00:	1ae0000a 	blez	s7,0x42434a2c
 42434a04:	02e01821 	move	v1,s7
@@ -54005,11 +54077,11 @@ Disassembly of section .text:
 42434b44:	92220013 	lbu	v0,19(s1)
 42434b48:	1440ffa4 	bnez	v0,0x424349dc
 42434b4c:	00000000 	nop
-42434b50:	0c9084f1 	jal	0x424213c4
+42434b50:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434b54:	8e240140 	lw	a0,320(s1)
 42434b58:	8e2401a0 	lw	a0,416(s1)
 42434b5c:	ae200140 	sw	zero,320(s1)
-42434b60:	0c9084f1 	jal	0x424213c4
+42434b60:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434b64:	ae20013c 	sw	zero,316(s1)
 42434b68:	92320198 	lbu	s2,408(s1)
 42434b6c:	1640ffa0 	bnez	s2,0x424349f0
@@ -54022,7 +54094,7 @@ Disassembly of section .text:
 42434b88:	92030000 	lbu	v1,0(s0)
 42434b8c:	1000ffb6 	b	0x42434a68
 42434b90:	ae30017c 	sw	s0,380(s1)
-42434b94:	0c9084f1 	jal	0x424213c4
+42434b94:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434b98:	00602021 	move	a0,v1
 42434b9c:	1000ff86 	b	0x424349b8
 42434ba0:	8e24000c 	lw	a0,12(s1)
@@ -54039,7 +54111,7 @@ Disassembly of section .text:
 42434bcc:	53c0000a 	beqzl	s8,0x42434bf8
 42434bd0:	02928021 	addu	s0,s4,s2
 42434bd4:	8fc40000 	lw	a0,0(s8)
-42434bd8:	0c9084f1 	jal	0x424213c4
+42434bd8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434bdc:	3c174246 	lui	s7,0x4246
 42434be0:	02602021 	move	a0,s3
 42434be4:	26e5a694 	addiu	a1,s7,-22892
@@ -54077,7 +54149,7 @@ Disassembly of section .text:
 42434c64:	8e04000c 	lw	a0,12(s0)
 42434c68:	0c903f3e 	jal	0x4240fcf8
 42434c6c:	8e040020 	lw	a0,32(s0)
-42434c70:	0c9084f1 	jal	0x424213c4
+42434c70:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434c74:	02002021 	move	a0,s0
 42434c78:	12200009 	beqz	s1,0x42434ca0
 42434c7c:	02208021 	move	s0,s1
@@ -54085,7 +54157,7 @@ Disassembly of section .text:
 42434c84:	30620001 	andi	v0,v1,0x1
 42434c88:	1040fff1 	beqz	v0,0x42434c50
 42434c8c:	8e310024 	lw	s1,36(s1)
-42434c90:	0c9084f1 	jal	0x424213c4
+42434c90:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434c94:	8e040010 	lw	a0,16(s0)
 42434c98:	1000ffed 	b	0x42434c50
 42434c9c:	00000000 	nop
@@ -54101,9 +54173,9 @@ Disassembly of section .text:
 42434cc4:	00808021 	move	s0,a0
 42434cc8:	0c90d30e 	jal	0x42434c38
 42434ccc:	8c840024 	lw	a0,36(a0)
-42434cd0:	0c9084f1 	jal	0x424213c4
+42434cd0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434cd4:	8e040000 	lw	a0,0(s0)
-42434cd8:	0c9084f1 	jal	0x424213c4
+42434cd8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434cdc:	8e040004 	lw	a0,4(s0)
 42434ce0:	0c90514d 	jal	0x42414534
 42434ce4:	8e04000c 	lw	a0,12(s0)
@@ -54115,18 +54187,18 @@ Disassembly of section .text:
 42434cfc:	02002021 	move	a0,s0
 42434d00:	8fbf0014 	lw	ra,20(sp)
 42434d04:	8fb00010 	lw	s0,16(sp)
-42434d08:	089084f1 	j	0x424213c4
+42434d08:	089084f1 	j	0x424213c4 <sqlite3_free>
 42434d0c:	27bd0018 	addiu	sp,sp,24
 42434d10:	8fbf0014 	lw	ra,20(sp)
 42434d14:	8fb00010 	lw	s0,16(sp)
 42434d18:	03e00008 	jr	ra
 42434d1c:	27bd0018 	addiu	sp,sp,24
-42434d20:	0c9084f1 	jal	0x424213c4
+42434d20:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434d24:	8e040014 	lw	a0,20(s0)
 42434d28:	02002021 	move	a0,s0
 42434d2c:	8fbf0014 	lw	ra,20(sp)
 42434d30:	8fb00010 	lw	s0,16(sp)
-42434d34:	089084f1 	j	0x424213c4
+42434d34:	089084f1 	j	0x424213c4 <sqlite3_free>
 42434d38:	27bd0018 	addiu	sp,sp,24
 42434d3c:	27bdffa0 	addiu	sp,sp,-96
 42434d40:	afb60050 	sw	s6,80(sp)
@@ -54161,7 +54233,7 @@ Disassembly of section .text:
 42434db4:	9203001e 	lbu	v1,30(s0)
 42434db8:	1060003b 	beqz	v1,0x42434ea8
 42434dbc:	02602021 	move	a0,s3
-42434dc0:	0c9084f1 	jal	0x424213c4
+42434dc0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434dc4:	02a02021 	move	a0,s5
 42434dc8:	0c903f5e 	jal	0x4240fd78
 42434dcc:	02802021 	move	a0,s4
@@ -54188,7 +54260,7 @@ Disassembly of section .text:
 42434e20:	02602021 	move	a0,s3
 42434e24:	0c90dfef 	jal	0x42437fbc
 42434e28:	00000000 	nop
-42434e2c:	0c9084f1 	jal	0x424213c4
+42434e2c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42434e30:	02a02021 	move	a0,s5
 42434e34:	0c903f5e 	jal	0x4240fd78
 42434e38:	02802021 	move	a0,s4
@@ -54496,7 +54568,7 @@ Disassembly of section .text:
 424352f0:	afa20014 	sw	v0,20(sp)
 424352f4:	0c9034f8 	jal	0x4240d3e0
 424352f8:	afb50018 	sw	s5,24(sp)
-424352fc:	0c9084f1 	jal	0x424213c4
+424352fc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42435300:	02a02021 	move	a0,s5
 42435304:	02402021 	move	a0,s2
 42435308:	0c9039b7 	jal	0x4240e6dc
@@ -55567,9 +55639,9 @@ Disassembly of section .text:
 424363ac:	00000000 	nop
 424363b0:	0c900abe 	jal	0x42402af8
 424363b4:	27a40030 	addiu	a0,sp,48
-424363b8:	0c9084f1 	jal	0x424213c4
+424363b8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424363bc:	8fa4007c 	lw	a0,124(sp)
-424363c0:	0c9084f1 	jal	0x424213c4
+424363c0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424363c4:	8fa40080 	lw	a0,128(sp)
 424363c8:	0c903f5e 	jal	0x4240fd78
 424363cc:	8fa4011c 	lw	a0,284(sp)
@@ -57370,7 +57442,7 @@ Disassembly of section .text:
 42437fd8:	ae020040 	sw	v0,64(s0)
 42437fdc:	afa60020 	sw	a2,32(sp)
 42437fe0:	afa70024 	sw	a3,36(sp)
-42437fe4:	0c9084f1 	jal	0x424213c4
+42437fe4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42437fe8:	afa5001c 	sw	a1,28(sp)
 42437fec:	8e040000 	lw	a0,0(s0)
 42437ff0:	8fa5001c 	lw	a1,28(sp)
@@ -57389,7 +57461,7 @@ Disassembly of section .text:
 42438024:	afbf0014 	sw	ra,20(sp)
 42438028:	afb00010 	sw	s0,16(sp)
 4243802c:	00808021 	move	s0,a0
-42438030:	0c9084f1 	jal	0x424213c4
+42438030:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42438034:	8c840008 	lw	a0,8(a0)
 42438038:	ae000040 	sw	zero,64(s0)
 4243803c:	ae000008 	sw	zero,8(s0)
@@ -58215,22 +58287,22 @@ Disassembly of section .text:
 42438d0c:	24020007 	li	v0,7
 42438d10:	2406ffff 	li	a2,-1
 42438d14:	27a70018 	addiu	a3,sp,24
-42438d18:	0c90b443 	jal	0x4242d10c
+42438d18:	0c90b443 	jal	0x4242d10c <sqlite3_prepare>
 42438d1c:	afa00010 	sw	zero,16(sp)
 42438d20:	1440000c 	bnez	v0,0x42438d54
 42438d24:	24100064 	li	s0,100
-42438d28:	0c90f594 	jal	0x4243d650
+42438d28:	0c90f594 	jal	0x4243d650 <sqlite3_step>
 42438d2c:	8fa40018 	lw	a0,24(sp)
 42438d30:	1050fffd 	beq	v0,s0,0x42438d28
 42438d34:	00000000 	nop
-42438d38:	0c90f494 	jal	0x4243d250
+42438d38:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42438d3c:	8fa40018 	lw	a0,24(sp)
 42438d40:	8fbf0028 	lw	ra,40(sp)
 42438d44:	8fb10024 	lw	s1,36(sp)
 42438d48:	8fb00020 	lw	s0,32(sp)
 42438d4c:	03e00008 	jr	ra
 42438d50:	27bd0030 	addiu	sp,sp,48
-42438d54:	0c908049 	jal	0x42420124
+42438d54:	0c908049 	jal	0x42420124 <sqlite3_errcode>
 42438d58:	02202021 	move	a0,s1
 42438d5c:	8fbf0028 	lw	ra,40(sp)
 42438d60:	8fb10024 	lw	s1,36(sp)
@@ -58245,23 +58317,23 @@ Disassembly of section .text:
 42438d84:	afb10024 	sw	s1,36(sp)
 42438d88:	afb00020 	sw	s0,32(sp)
 42438d8c:	afa00010 	sw	zero,16(sp)
-42438d90:	0c90b443 	jal	0x4242d10c
+42438d90:	0c90b443 	jal	0x4242d10c <sqlite3_prepare>
 42438d94:	00809021 	move	s2,a0
 42438d98:	14400010 	bnez	v0,0x42438ddc
 42438d9c:	00401821 	move	v1,v0
 42438da0:	24110064 	li	s1,100
-42438da4:	0c90f594 	jal	0x4243d650
+42438da4:	0c90f594 	jal	0x4243d650 <sqlite3_step>
 42438da8:	8fa40018 	lw	a0,24(sp)
 42438dac:	14510012 	bne	v0,s1,0x42438df8
 42438db0:	00002821 	move	a1,zero
-42438db4:	0c90f766 	jal	0x4243dd98
+42438db4:	0c90f766 	jal	0x4243dd98 <sqlite3_column_text>
 42438db8:	8fa40018 	lw	a0,24(sp)
 42438dbc:	00402821 	move	a1,v0
 42438dc0:	0c90e33d 	jal	0x42438cf4
 42438dc4:	02402021 	move	a0,s2
 42438dc8:	1040fff6 	beqz	v0,0x42438da4
 42438dcc:	00408021 	move	s0,v0
-42438dd0:	0c90f494 	jal	0x4243d250
+42438dd0:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42438dd4:	8fa40018 	lw	a0,24(sp)
 42438dd8:	02001821 	move	v1,s0
 42438ddc:	8fbf002c 	lw	ra,44(sp)
@@ -58271,7 +58343,7 @@ Disassembly of section .text:
 42438dec:	00601021 	move	v0,v1
 42438df0:	03e00008 	jr	ra
 42438df4:	27bd0030 	addiu	sp,sp,48
-42438df8:	0c90f494 	jal	0x4243d250
+42438df8:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42438dfc:	8fa40018 	lw	a0,24(sp)
 42438e00:	00401821 	move	v1,v0
 42438e04:	8fbf002c 	lw	ra,44(sp)
@@ -58720,6 +58792,8 @@ Disassembly of section .text:
 424394f0:	3064fff3 	andi	a0,v1,0xfff3
 424394f4:	1000fff3 	b	0x424394c4
 424394f8:	a6040014 	sh	a0,20(s0)
+
+424394fc <sqlite3_value_numeric_type>:
 424394fc:	27bdffe8 	addiu	sp,sp,-24
 42439500:	afb00010 	sw	s0,16(sp)
 42439504:	afbf0014 	sw	ra,20(sp)
@@ -59560,7 +59634,7 @@ Disassembly of section .text:
 4243a210:	8fa6015c 	lw	a2,348(sp)
 4243a214:	5226fd4e 	beql	s1,a2,0x42439750
 4243a218:	26940001 	addiu	s4,s4,1
-4243a21c:	0c9084f1 	jal	0x424213c4
+4243a21c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243a220:	8ec400f4 	lw	a0,244(s6)
 4243a224:	3c024246 	lui	v0,0x4246
 4243a228:	244592b4 	addiu	a1,v0,-27980
@@ -60262,7 +60336,7 @@ Disassembly of section .text:
 4243ad08:	8e690008 	lw	t1,8(s3)
 4243ad0c:	00095080 	sll	t2,t1,0x2
 4243ad10:	25440004 	addiu	a0,t2,4
-4243ad14:	0c9084b6 	jal	0x424212d8
+4243ad14:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4243ad18:	afa90234 	sw	t1,564(sp)
 4243ad1c:	1040facb 	beqz	v0,0x4243984c
 4243ad20:	afa20238 	sw	v0,568(sp)
@@ -60322,7 +60396,7 @@ Disassembly of section .text:
 4243adf8:	8fa401c0 	lw	a0,448(sp)
 4243adfc:	0c9108aa 	jal	0x424422a8
 4243ae00:	8fa501bc 	lw	a1,444(sp)
-4243ae04:	0c9084f1 	jal	0x424213c4
+4243ae04:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243ae08:	8fa40238 	lw	a0,568(sp)
 4243ae0c:	1000fa50 	b	0x42439750
 4243ae10:	26940001 	addiu	s4,s4,1
@@ -60971,13 +61045,13 @@ Disassembly of section .text:
 4243b81c:	02a02021 	move	a0,s5
 4243b820:	00402821 	move	a1,v0
 4243b824:	27a700c8 	addiu	a3,sp,200
-4243b828:	0c907b31 	jal	0x4241ecc4
+4243b828:	0c907b31 	jal	0x4241ecc4 <sqlite3_exec>
 4243b82c:	afa00010 	sw	zero,16(sp)
 4243b830:	8fa700d4 	lw	a3,212(sp)
 4243b834:	38530004 	xori	s3,v0,0x4
 4243b838:	0040b821 	move	s7,v0
 4243b83c:	02202021 	move	a0,s1
-4243b840:	0c9084f1 	jal	0x424213c4
+4243b840:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243b844:	00f3b80a 	movz	s7,a3,s3
 4243b848:	24060007 	li	a2,7
 4243b84c:	16e6f7bf 	bne	s7,a2,0x4243974c
@@ -61339,7 +61413,7 @@ Disassembly of section .text:
 4243bddc:	02a02021 	move	a0,s5
 4243bde0:	1000f65a 	b	0x4243974c
 4243bde4:	aec00104 	sw	zero,260(s6)
-4243bde8:	0c90f4f8 	jal	0x4243d3e0
+4243bde8:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4243bdec:	02002021 	move	a0,s0
 4243bdf0:	00402821 	move	a1,v0
 4243bdf4:	26c400f4 	addiu	a0,s6,244
@@ -61392,7 +61466,7 @@ Disassembly of section .text:
 4243beb0:	37f90010 	ori	t9,ra,0x10
 4243beb4:	1000f625 	b	0x4243974c
 4243beb8:	a4990014 	sh	t9,20(a0)
-4243bebc:	0c90f4f8 	jal	0x4243d3e0
+4243bebc:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4243bec0:	02002021 	move	a0,s0
 4243bec4:	00402821 	move	a1,v0
 4243bec8:	26c400f4 	addiu	a0,s6,244
@@ -61884,7 +61958,7 @@ Disassembly of section .text:
 4243c660:	a26d0001 	sb	t5,1(s3)
 4243c664:	1000fd34 	b	0x4243bb38
 4243c668:	ae640010 	sw	a0,16(s3)
-4243c66c:	0c90f4f8 	jal	0x4243d3e0
+4243c66c:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4243c670:	02002021 	move	a0,s0
 4243c674:	00402821 	move	a1,v0
 4243c678:	26c400f4 	addiu	a0,s6,244
@@ -61931,7 +62005,7 @@ Disassembly of section .text:
 4243c71c:	10640009 	beq	v1,a0,0x4243c744
 4243c720:	24620001 	addiu	v0,v1,1
 4243c724:	24040004 	li	a0,4
-4243c728:	0c90b7eb 	jal	0x4242dfac
+4243c728:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 4243c72c:	27a5017c 	addiu	a1,sp,380
 4243c730:	2a2d0005 	slti	t5,s1,5
 4243c734:	11a00005 	beqz	t5,0x4243c74c
@@ -62241,7 +62315,7 @@ Disassembly of section .text:
 4243cbf4:	34730004 	ori	s3,v1,0x4
 4243cbf8:	1000f2d4 	b	0x4243974c
 4243cbfc:	a7d30014 	sh	s3,20(s8)
-4243cc00:	0c9084f1 	jal	0x424213c4
+4243cc00:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243cc04:	8e040028 	lw	a0,40(s0)
 4243cc08:	1000f5eb 	b	0x4243a3b8
 4243cc0c:	92030017 	lbu	v1,23(s0)
@@ -62286,7 +62360,7 @@ Disassembly of section .text:
 4243cca8:	27a50194 	addiu	a1,sp,404
 4243ccac:	1000f419 	b	0x42439d14
 4243ccb0:	ae000048 	sw	zero,72(s0)
-4243ccb4:	0c9084b6 	jal	0x424212d8
+4243ccb4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4243ccb8:	24840002 	addiu	a0,a0,2
 4243ccbc:	1040f2e3 	beqz	v0,0x4243984c
 4243ccc0:	ae020028 	sw	v0,40(s0)
@@ -62391,7 +62465,7 @@ Disassembly of section .text:
 4243ce4c:	ae030030 	sw	v1,48(s0)
 4243ce50:	1000f23e 	b	0x4243974c
 4243ce54:	a20e001a 	sb	t6,26(s0)
-4243ce58:	0c9084f1 	jal	0x424213c4
+4243ce58:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243ce5c:	8e640010 	lw	a0,16(s3)
 4243ce60:	1000f631 	b	0x4243a728
 4243ce64:	a2700001 	sb	s0,1(s3)
@@ -62645,6 +62719,8 @@ Disassembly of section .text:
 4243d244:	24030001 	li	v1,1
 4243d248:	03e00008 	jr	ra
 4243d24c:	00601021 	move	v0,v1
+
+4243d250 <sqlite3_finalize>:
 4243d250:	27bdffe8 	addiu	sp,sp,-24
 4243d254:	afb00010 	sw	s0,16(sp)
 4243d258:	afbf0014 	sw	ra,20(sp)
@@ -62659,6 +62735,8 @@ Disassembly of section .text:
 4243d27c:	8fb00010 	lw	s0,16(sp)
 4243d280:	03e00008 	jr	ra
 4243d284:	27bd0018 	addiu	sp,sp,24
+
+4243d288 <sqlite3_reset>:
 4243d288:	27bdffd8 	addiu	sp,sp,-40
 4243d28c:	afb1001c 	sw	s1,28(sp)
 4243d290:	afb00018 	sw	s0,24(sp)
@@ -62701,6 +62779,8 @@ Disassembly of section .text:
 4243d324:	ac700150 	sw	s0,336(v1)
 4243d328:	1000ffe5 	b	0x4243d2c0
 4243d32c:	ac900004 	sw	s0,4(a0)
+
+4243d330 <sqlite3_clear_bindings>:
 4243d330:	27bdffd8 	addiu	sp,sp,-40
 4243d334:	afb20018 	sw	s2,24(sp)
 4243d338:	afb10014 	sw	s1,20(sp)
@@ -62731,8 +62811,12 @@ Disassembly of section .text:
 4243d39c:	00001021 	move	v0,zero
 4243d3a0:	03e00008 	jr	ra
 4243d3a4:	27bd0028 	addiu	sp,sp,40
+
+4243d3a8 <sqlite3_value_bytes>:
 4243d3a8:	08910dce 	j	0x42443738
 4243d3ac:	24050001 	li	a1,1
+
+4243d3b0 <sqlite3_value_bytes16>:
 4243d3b0:	3c024245 	lui	v0,0x4245
 4243d3b4:	8046d0c0 	lb	a2,-12096(v0)
 4243d3b8:	24030002 	li	v1,2
@@ -62741,12 +62825,18 @@ Disassembly of section .text:
 4243d3c4:	0066280b 	movn	a1,v1,a2
 4243d3c8:	08910a3d 	j	0x424428f4
 4243d3cc:	00000000 	nop
+
+4243d3d0 <sqlite3_value_int>:
 4243d3d0:	08910a0f 	j	0x4244283c
 4243d3d4:	00000000 	nop
 4243d3d8:	08910a0f 	j	0x4244283c
 4243d3dc:	00000000 	nop
+
+4243d3e0 <sqlite3_value_text>:
 4243d3e0:	08910be7 	j	0x42442f9c
 4243d3e4:	24050001 	li	a1,1
+
+4243d3e8 <sqlite3_value_blob>:
 4243d3e8:	27bdffe8 	addiu	sp,sp,-24
 4243d3ec:	afb00010 	sw	s0,16(sp)
 4243d3f0:	afbf0014 	sw	ra,20(sp)
@@ -62756,7 +62846,7 @@ Disassembly of section .text:
 4243d400:	00808021 	move	s0,a0
 4243d404:	8fbf0014 	lw	ra,20(sp)
 4243d408:	8fb00010 	lw	s0,16(sp)
-4243d40c:	0890f4f8 	j	0x4243d3e0
+4243d40c:	0890f4f8 	j	0x4243d3e0 <sqlite3_value_text>
 4243d410:	27bd0018 	addiu	sp,sp,24
 4243d414:	0c910910 	jal	0x42442440
 4243d418:	00000000 	nop
@@ -62769,6 +62859,8 @@ Disassembly of section .text:
 4243d434:	8fb00010 	lw	s0,16(sp)
 4243d438:	03e00008 	jr	ra
 4243d43c:	27bd0018 	addiu	sp,sp,24
+
+4243d440 <sqlite3_value_text16>:
 4243d440:	3c024245 	lui	v0,0x4245
 4243d444:	8046d0c0 	lb	a2,-12096(v0)
 4243d448:	24030002 	li	v1,2
@@ -62779,8 +62871,12 @@ Disassembly of section .text:
 4243d45c:	24050003 	li	a1,3
 4243d460:	08910be7 	j	0x42442f9c
 4243d464:	24050002 	li	a1,2
+
+4243d468 <sqlite3_value_type>:
 4243d468:	03e00008 	jr	ra
 4243d46c:	90820016 	lbu	v0,22(a0)
+
+4243d470 <sqlite3_result_blob>:
 4243d470:	27bdffe0 	addiu	sp,sp,-32
 4243d474:	afa70010 	sw	a3,16(sp)
 4243d478:	24840008 	addiu	a0,a0,8
@@ -62792,6 +62888,8 @@ Disassembly of section .text:
 4243d490:	27bd0020 	addiu	sp,sp,32
 4243d494:	08910af6 	j	0x42442bd8
 4243d498:	24840008 	addiu	a0,a0,8
+
+4243d49c <sqlite3_result_error>:
 4243d49c:	24030001 	li	v1,1
 4243d4a0:	27bdffe0 	addiu	sp,sp,-32
 4243d4a4:	ac83002c 	sw	v1,44(a0)
@@ -62820,12 +62918,18 @@ Disassembly of section .text:
 4243d500:	8fbf0018 	lw	ra,24(sp)
 4243d504:	03e00008 	jr	ra
 4243d508:	27bd0020 	addiu	sp,sp,32
+
+4243d50c <sqlite3_result_int>:
 4243d50c:	08910ae5 	j	0x42442b94
 4243d510:	24840008 	addiu	a0,a0,8
 4243d514:	08910ae5 	j	0x42442b94
 4243d518:	24840008 	addiu	a0,a0,8
+
+4243d51c <sqlite3_result_null>:
 4243d51c:	08910ac0 	j	0x42442b00
 4243d520:	24840008 	addiu	a0,a0,8
+
+4243d524 <sqlite3_result_text>:
 4243d524:	27bdffe0 	addiu	sp,sp,-32
 4243d528:	afa70010 	sw	a3,16(sp)
 4243d52c:	24840008 	addiu	a0,a0,8
@@ -62835,6 +62939,8 @@ Disassembly of section .text:
 4243d53c:	8fbf0018 	lw	ra,24(sp)
 4243d540:	03e00008 	jr	ra
 4243d544:	27bd0020 	addiu	sp,sp,32
+
+4243d548 <sqlite3_result_text16>:
 4243d548:	3c084245 	lui	t0,0x4245
 4243d54c:	27bdffe0 	addiu	sp,sp,-32
 4243d550:	8103d0c0 	lb	v1,-12096(t0)
@@ -62866,8 +62972,12 @@ Disassembly of section .text:
 4243d5b8:	8fbf0018 	lw	ra,24(sp)
 4243d5bc:	03e00008 	jr	ra
 4243d5c0:	27bd0020 	addiu	sp,sp,32
+
+4243d5c4 <sqlite3_result_value>:
 4243d5c4:	08910b3f 	j	0x42442cfc
 4243d5c8:	24840008 	addiu	a0,a0,8
+
+4243d5cc <sqlite3_result_zeroblob>:
 4243d5cc:	08910acc 	j	0x42442b30
 4243d5d0:	24840008 	addiu	a0,a0,8
 4243d5d4:	03e00008 	jr	ra
@@ -62901,6 +63011,8 @@ Disassembly of section .text:
 4243d644:	27bd0018 	addiu	sp,sp,24
 4243d648:	03e00008 	jr	ra
 4243d64c:	a083001e 	sb	v1,30(a0)
+
+4243d650 <sqlite3_step>:
 4243d650:	27bdffd8 	addiu	sp,sp,-40
 4243d654:	afb00010 	sw	s0,16(sp)
 4243d658:	afbf0024 	sw	ra,36(sp)
@@ -62926,7 +63038,7 @@ Disassembly of section .text:
 4243d6a8:	02002021 	move	a0,s0
 4243d6ac:	1040002c 	beqz	v0,0x4243d760
 4243d6b0:	240e0011 	li	t6,17
-4243d6b4:	0c90f4a2 	jal	0x4243d288
+4243d6b4:	0c90f4a2 	jal	0x4243d288 <sqlite3_reset>
 4243d6b8:	02002021 	move	a0,s0
 4243d6bc:	a20000ff 	sb	zero,255(s0)
 4243d6c0:	8e030044 	lw	v1,68(s0)
@@ -62987,10 +63099,10 @@ Disassembly of section .text:
 4243d79c:	8e8400c0 	lw	a0,192(s4)
 4243d7a0:	5080fff2 	beqzl	a0,0x4243d76c
 4243d7a4:	02802021 	move	a0,s4
-4243d7a8:	0c90f4f8 	jal	0x4243d3e0
+4243d7a8:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4243d7ac:	00000000 	nop
 4243d7b0:	8e0400f4 	lw	a0,244(s0)
-4243d7b4:	0c9084f1 	jal	0x424213c4
+4243d7b4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243d7b8:	00409021 	move	s2,v0
 4243d7bc:	9293001e 	lbu	s3,30(s4)
 4243d7c0:	1260001f 	beqz	s3,0x4243d840
@@ -63034,6 +63146,8 @@ Disassembly of section .text:
 4243d858:	02202821 	move	a1,s1
 4243d85c:	1000ffc6 	b	0x4243d778
 4243d860:	8fbf0024 	lw	ra,36(sp)
+
+4243d864 <sqlite3_user_data>:
 4243d864:	8c830000 	lw	v1,0(a0)
 4243d868:	03e00008 	jr	ra
 4243d86c:	8c620008 	lw	v0,8(v1)
@@ -63053,14 +63167,16 @@ Disassembly of section .text:
 4243d8a4:	00408021 	move	s0,v0
 4243d8a8:	02202021 	move	a0,s1
 4243d8ac:	00402821 	move	a1,v0
-4243d8b0:	0c90f527 	jal	0x4243d49c
+4243d8b0:	0c90f527 	jal	0x4243d49c <sqlite3_result_error>
 4243d8b4:	2406ffff 	li	a2,-1
 4243d8b8:	02002021 	move	a0,s0
 4243d8bc:	8fbf0018 	lw	ra,24(sp)
 4243d8c0:	8fb10014 	lw	s1,20(sp)
 4243d8c4:	8fb00010 	lw	s0,16(sp)
-4243d8c8:	089084f1 	j	0x424213c4
+4243d8c8:	089084f1 	j	0x424213c4 <sqlite3_free>
 4243d8cc:	27bd0020 	addiu	sp,sp,32
+
+4243d8d0 <sqlite3_aggregate_context>:
 4243d8d0:	27bdffe0 	addiu	sp,sp,-32
 4243d8d4:	afb20018 	sw	s2,24(sp)
 4243d8d8:	afb10014 	sw	s1,20(sp)
@@ -63207,11 +63323,15 @@ Disassembly of section .text:
 4243db0c:	8c830028 	lw	v1,40(a0)
 4243db10:	03e00008 	jr	ra
 4243db14:	8c620010 	lw	v0,16(v1)
+
+4243db18 <sqlite3_column_count>:
 4243db18:	10800002 	beqz	a0,0x4243db24
 4243db1c:	00001021 	move	v0,zero
 4243db20:	8c8200ec 	lw	v0,236(a0)
 4243db24:	03e00008 	jr	ra
 4243db28:	00000000 	nop
+
+4243db2c <sqlite3_data_count>:
 4243db2c:	10800004 	beqz	a0,0x4243db40
 4243db30:	00001821 	move	v1,zero
 4243db34:	8c8200f8 	lw	v0,248(a0)
@@ -63265,13 +63385,15 @@ Disassembly of section .text:
 4243dbf4:	8fb00010 	lw	s0,16(sp)
 4243dbf8:	03e00008 	jr	ra
 4243dbfc:	27bd0018 	addiu	sp,sp,24
+
+4243dc00 <sqlite3_column_blob>:
 4243dc00:	27bdffe0 	addiu	sp,sp,-32
 4243dc04:	afbf0018 	sw	ra,24(sp)
 4243dc08:	afb10014 	sw	s1,20(sp)
 4243dc0c:	afb00010 	sw	s0,16(sp)
 4243dc10:	0c90f6d4 	jal	0x4243db50
 4243dc14:	00808821 	move	s1,a0
-4243dc18:	0c90f4fa 	jal	0x4243d3e8
+4243dc18:	0c90f4fa 	jal	0x4243d3e8 <sqlite3_value_blob>
 4243dc1c:	00402021 	move	a0,v0
 4243dc20:	00408021 	move	s0,v0
 4243dc24:	0c90f6f3 	jal	0x4243dbcc
@@ -63282,13 +63404,15 @@ Disassembly of section .text:
 4243dc38:	8fb00010 	lw	s0,16(sp)
 4243dc3c:	03e00008 	jr	ra
 4243dc40:	27bd0020 	addiu	sp,sp,32
+
+4243dc44 <sqlite3_column_bytes>:
 4243dc44:	27bdffe0 	addiu	sp,sp,-32
 4243dc48:	afbf0018 	sw	ra,24(sp)
 4243dc4c:	afb10014 	sw	s1,20(sp)
 4243dc50:	afb00010 	sw	s0,16(sp)
 4243dc54:	0c90f6d4 	jal	0x4243db50
 4243dc58:	00808821 	move	s1,a0
-4243dc5c:	0c90f4ea 	jal	0x4243d3a8
+4243dc5c:	0c90f4ea 	jal	0x4243d3a8 <sqlite3_value_bytes>
 4243dc60:	00402021 	move	a0,v0
 4243dc64:	00408021 	move	s0,v0
 4243dc68:	0c90f6f3 	jal	0x4243dbcc
@@ -63299,13 +63423,15 @@ Disassembly of section .text:
 4243dc7c:	8fb00010 	lw	s0,16(sp)
 4243dc80:	03e00008 	jr	ra
 4243dc84:	27bd0020 	addiu	sp,sp,32
+
+4243dc88 <sqlite3_column_bytes16>:
 4243dc88:	27bdffe0 	addiu	sp,sp,-32
 4243dc8c:	afbf0018 	sw	ra,24(sp)
 4243dc90:	afb10014 	sw	s1,20(sp)
 4243dc94:	afb00010 	sw	s0,16(sp)
 4243dc98:	0c90f6d4 	jal	0x4243db50
 4243dc9c:	00808821 	move	s1,a0
-4243dca0:	0c90f4ec 	jal	0x4243d3b0
+4243dca0:	0c90f4ec 	jal	0x4243d3b0 <sqlite3_value_bytes16>
 4243dca4:	00402021 	move	a0,v0
 4243dca8:	00408021 	move	s0,v0
 4243dcac:	0c90f6f3 	jal	0x4243dbcc
@@ -63333,13 +63459,15 @@ Disassembly of section .text:
 4243dd04:	8fb00010 	lw	s0,16(sp)
 4243dd08:	03e00008 	jr	ra
 4243dd0c:	27bd0020 	addiu	sp,sp,32
+
+4243dd10 <sqlite3_column_int>:
 4243dd10:	27bdffe0 	addiu	sp,sp,-32
 4243dd14:	afbf0018 	sw	ra,24(sp)
 4243dd18:	afb10014 	sw	s1,20(sp)
 4243dd1c:	afb00010 	sw	s0,16(sp)
 4243dd20:	0c90f6d4 	jal	0x4243db50
 4243dd24:	00808821 	move	s1,a0
-4243dd28:	0c90f4f4 	jal	0x4243d3d0
+4243dd28:	0c90f4f4 	jal	0x4243d3d0 <sqlite3_value_int>
 4243dd2c:	00402021 	move	a0,v0
 4243dd30:	00408021 	move	s0,v0
 4243dd34:	0c90f6f3 	jal	0x4243dbcc
@@ -63367,13 +63495,15 @@ Disassembly of section .text:
 4243dd8c:	8fb00010 	lw	s0,16(sp)
 4243dd90:	03e00008 	jr	ra
 4243dd94:	27bd0020 	addiu	sp,sp,32
+
+4243dd98 <sqlite3_column_text>:
 4243dd98:	27bdffe0 	addiu	sp,sp,-32
 4243dd9c:	afbf0018 	sw	ra,24(sp)
 4243dda0:	afb10014 	sw	s1,20(sp)
 4243dda4:	afb00010 	sw	s0,16(sp)
 4243dda8:	0c90f6d4 	jal	0x4243db50
 4243ddac:	00808821 	move	s1,a0
-4243ddb0:	0c90f4f8 	jal	0x4243d3e0
+4243ddb0:	0c90f4f8 	jal	0x4243d3e0 <sqlite3_value_text>
 4243ddb4:	00402021 	move	a0,v0
 4243ddb8:	00408021 	move	s0,v0
 4243ddbc:	0c90f6f3 	jal	0x4243dbcc
@@ -63384,6 +63514,8 @@ Disassembly of section .text:
 4243ddd0:	8fb00010 	lw	s0,16(sp)
 4243ddd4:	03e00008 	jr	ra
 4243ddd8:	27bd0020 	addiu	sp,sp,32
+
+4243dddc <sqlite3_column_value>:
 4243dddc:	27bdffe0 	addiu	sp,sp,-32
 4243dde0:	afbf0018 	sw	ra,24(sp)
 4243dde4:	afb10014 	sw	s1,20(sp)
@@ -63399,13 +63531,15 @@ Disassembly of section .text:
 4243de0c:	8fb00010 	lw	s0,16(sp)
 4243de10:	03e00008 	jr	ra
 4243de14:	27bd0020 	addiu	sp,sp,32
+
+4243de18 <sqlite3_column_text16>:
 4243de18:	27bdffe0 	addiu	sp,sp,-32
 4243de1c:	afbf0018 	sw	ra,24(sp)
 4243de20:	afb10014 	sw	s1,20(sp)
 4243de24:	afb00010 	sw	s0,16(sp)
 4243de28:	0c90f6d4 	jal	0x4243db50
 4243de2c:	00808821 	move	s1,a0
-4243de30:	0c90f510 	jal	0x4243d440
+4243de30:	0c90f510 	jal	0x4243d440 <sqlite3_value_text16>
 4243de34:	00402021 	move	a0,v0
 4243de38:	00408021 	move	s0,v0
 4243de3c:	0c90f6f3 	jal	0x4243dbcc
@@ -63416,13 +63550,15 @@ Disassembly of section .text:
 4243de50:	8fb00010 	lw	s0,16(sp)
 4243de54:	03e00008 	jr	ra
 4243de58:	27bd0020 	addiu	sp,sp,32
+
+4243de5c <sqlite3_column_type>:
 4243de5c:	27bdffe0 	addiu	sp,sp,-32
 4243de60:	afbf0018 	sw	ra,24(sp)
 4243de64:	afb10014 	sw	s1,20(sp)
 4243de68:	afb00010 	sw	s0,16(sp)
 4243de6c:	0c90f6d4 	jal	0x4243db50
 4243de70:	00808821 	move	s1,a0
-4243de74:	0c90f51a 	jal	0x4243d468
+4243de74:	0c90f51a 	jal	0x4243d468 <sqlite3_value_type>
 4243de78:	00402021 	move	a0,v0
 4243de7c:	00408021 	move	s0,v0
 4243de80:	0c90f6f3 	jal	0x4243dbcc
@@ -63446,7 +63582,7 @@ Disassembly of section .text:
 4243dec8:	00c0a021 	move	s4,a2
 4243decc:	1080000b 	beqz	a0,0x4243defc
 4243ded0:	00009021 	move	s2,zero
-4243ded4:	0c90f6c6 	jal	0x4243db18
+4243ded4:	0c90f6c6 	jal	0x4243db18 <sqlite3_column_count>
 4243ded8:	00000000 	nop
 4243dedc:	72223802 	mul	a3,s1,v0
 4243dee0:	00102827 	nor	a1,zero,s0
@@ -63477,10 +63613,14 @@ Disassembly of section .text:
 4243df44:	00009021 	move	s2,zero
 4243df48:	1000ffec 	b	0x4243defc
 4243df4c:	a080001e 	sb	zero,30(a0)
+
+4243df50 <sqlite3_column_name>:
 4243df50:	3c064244 	lui	a2,0x4244
 4243df54:	24c6d3e0 	addiu	a2,a2,-11296
 4243df58:	0890f7a8 	j	0x4243dea0
 4243df5c:	00003821 	move	a3,zero
+
+4243df60 <sqlite3_column_name16>:
 4243df60:	3c064244 	lui	a2,0x4244
 4243df64:	24c6d440 	addiu	a2,a2,-11200
 4243df68:	0890f7a8 	j	0x4243dea0
@@ -63604,6 +63744,8 @@ Disassembly of section .text:
 4243e140:	91050059 	lbu	a1,89(t0)
 4243e144:	1000fff1 	b	0x4243e10c
 4243e148:	00408821 	move	s1,v0
+
+4243e14c <sqlite3_bind_blob>:
 4243e14c:	27bdffe0 	addiu	sp,sp,-32
 4243e150:	8fa20030 	lw	v0,48(sp)
 4243e154:	afbf0018 	sw	ra,24(sp)
@@ -63613,6 +63755,8 @@ Disassembly of section .text:
 4243e164:	8fbf0018 	lw	ra,24(sp)
 4243e168:	03e00008 	jr	ra
 4243e16c:	27bd0020 	addiu	sp,sp,32
+
+4243e170 <sqlite3_bind_double>:
 4243e170:	27bdffd8 	addiu	sp,sp,-40
 4243e174:	afb3001c 	sw	s3,28(sp)
 4243e178:	afb20018 	sw	s2,24(sp)
@@ -63647,6 +63791,8 @@ Disassembly of section .text:
 4243e1ec:	8fb00010 	lw	s0,16(sp)
 4243e1f0:	03e00008 	jr	ra
 4243e1f4:	27bd0028 	addiu	sp,sp,40
+
+4243e1f8 <sqlite3_bind_int64>:
 4243e1f8:	27bdffd8 	addiu	sp,sp,-40
 4243e1fc:	afb3001c 	sw	s3,28(sp)
 4243e200:	afb20018 	sw	s2,24(sp)
@@ -63681,10 +63827,16 @@ Disassembly of section .text:
 4243e274:	8fb00010 	lw	s0,16(sp)
 4243e278:	03e00008 	jr	ra
 4243e27c:	27bd0028 	addiu	sp,sp,40
-4243e280:	0890f87e 	j	0x4243e1f8
+
+4243e280 <sqlite3_bind_int>:
+4243e280:	0890f87e 	j	0x4243e1f8 <sqlite3_bind_int64>
 4243e284:	00000000 	nop
+
+4243e288 <sqlite3_bind_null>:
 4243e288:	0890f7e4 	j	0x4243df90
 4243e28c:	00000000 	nop
+
+4243e290 <sqlite3_bind_text>:
 4243e290:	27bdffe0 	addiu	sp,sp,-32
 4243e294:	8fa20030 	lw	v0,48(sp)
 4243e298:	24030001 	li	v1,1
@@ -63695,6 +63847,8 @@ Disassembly of section .text:
 4243e2ac:	8fbf0018 	lw	ra,24(sp)
 4243e2b0:	03e00008 	jr	ra
 4243e2b4:	27bd0020 	addiu	sp,sp,32
+
+4243e2b8 <sqlite3_bind_text16>:
 4243e2b8:	3c0a4245 	lui	t2,0x4245
 4243e2bc:	27bdffe0 	addiu	sp,sp,-32
 4243e2c0:	8149d0c0 	lb	t1,-12096(t2)
@@ -63709,6 +63863,8 @@ Disassembly of section .text:
 4243e2e4:	8fbf0018 	lw	ra,24(sp)
 4243e2e8:	03e00008 	jr	ra
 4243e2ec:	27bd0020 	addiu	sp,sp,32
+
+4243e2f0 <sqlite3_bind_value>:
 4243e2f0:	27bdffe0 	addiu	sp,sp,-32
 4243e2f4:	afb20018 	sw	s2,24(sp)
 4243e2f8:	afb10014 	sw	s1,20(sp)
@@ -63741,6 +63897,8 @@ Disassembly of section .text:
 4243e364:	00402821 	move	a1,v0
 4243e368:	08908454 	j	0x42421150
 4243e36c:	27bd0020 	addiu	sp,sp,32
+
+4243e370 <sqlite3_bind_zeroblob>:
 4243e370:	27bdffd8 	addiu	sp,sp,-40
 4243e374:	afb3001c 	sw	s3,28(sp)
 4243e378:	afb20018 	sw	s2,24(sp)
@@ -63775,6 +63933,8 @@ Disassembly of section .text:
 4243e3ec:	8fb00010 	lw	s0,16(sp)
 4243e3f0:	03e00008 	jr	ra
 4243e3f4:	27bd0028 	addiu	sp,sp,40
+
+4243e3f8 <sqlite3_bind_parameter_count>:
 4243e3f8:	10800002 	beqz	a0,0x4243e404
 4243e3fc:	00001021 	move	v0,zero
 4243e400:	8c820034 	lw	v0,52(a0)
@@ -63806,6 +63966,8 @@ Disassembly of section .text:
 4243e468:	ace50040 	sw	a1,64(a3)
 4243e46c:	03e00008 	jr	ra
 4243e470:	00000000 	nop
+
+4243e474 <sqlite3_bind_parameter_name>:
 4243e474:	27bdffe0 	addiu	sp,sp,-32
 4243e478:	afb10014 	sw	s1,20(sp)
 4243e47c:	00a08821 	move	s1,a1
@@ -63839,6 +64001,8 @@ Disassembly of section .text:
 4243e4ec:	00601021 	move	v0,v1
 4243e4f0:	03e00008 	jr	ra
 4243e4f4:	27bd0020 	addiu	sp,sp,32
+
+4243e4f8 <sqlite3_bind_parameter_index>:
 4243e4f8:	27bdffe0 	addiu	sp,sp,-32
 4243e4fc:	afb20018 	sw	s2,24(sp)
 4243e500:	afb10014 	sw	s1,20(sp)
@@ -63884,6 +64048,8 @@ Disassembly of section .text:
 4243e5a0:	8fb00010 	lw	s0,16(sp)
 4243e5a4:	03e00008 	jr	ra
 4243e5a8:	27bd0020 	addiu	sp,sp,32
+
+4243e5ac <sqlite3_transfer_bindings>:
 4243e5ac:	27bdffe0 	addiu	sp,sp,-32
 4243e5b0:	afb10014 	sw	s1,20(sp)
 4243e5b4:	afb00010 	sw	s0,16(sp)
@@ -63936,6 +64102,8 @@ Disassembly of section .text:
 4243e670:	8e2c0038 	lw	t4,56(s1)
 4243e674:	1000ffdd 	b	0x4243e5ec
 4243e678:	00001821 	move	v1,zero
+
+4243e67c <sqlite3_db_handle>:
 4243e67c:	10800002 	beqz	a0,0x4243e688
 4243e680:	00001021 	move	v0,zero
 4243e684:	8c820000 	lw	v0,0(a0)
@@ -63978,6 +64146,8 @@ Disassembly of section .text:
 4243e718:	8fb00010 	lw	s0,16(sp)
 4243e71c:	03e00008 	jr	ra
 4243e720:	27bd0018 	addiu	sp,sp,24
+
+4243e724 <sqlite3_sql>:
 4243e724:	03e00008 	jr	ra
 4243e728:	8c820144 	lw	v0,324(a0)
 4243e72c:	27bdfea8 	addiu	sp,sp,-344
@@ -64342,7 +64512,7 @@ Disassembly of section .text:
 4243ecc8:	00000000 	nop
 4243eccc:	03e00008 	jr	ra
 4243ecd0:	00000000 	nop
-4243ecd4:	089084f1 	j	0x424213c4
+4243ecd4:	089084f1 	j	0x424213c4 <sqlite3_free>
 4243ecd8:	00000000 	nop
 4243ecdc:	27bdffd8 	addiu	sp,sp,-40
 4243ece0:	afb3001c 	sw	s3,28(sp)
@@ -64412,7 +64582,7 @@ Disassembly of section .text:
 4243ede0:	02002021 	move	a0,s0
 4243ede4:	8fbf0014 	lw	ra,20(sp)
 4243ede8:	8fb00010 	lw	s0,16(sp)
-4243edec:	089084f1 	j	0x424213c4
+4243edec:	089084f1 	j	0x424213c4 <sqlite3_free>
 4243edf0:	27bd0018 	addiu	sp,sp,24
 4243edf4:	02002021 	move	a0,s0
 4243edf8:	8fbf0014 	lw	ra,20(sp)
@@ -64542,7 +64712,7 @@ Disassembly of section .text:
 4243efe8:	000c5880 	sll	t3,t4,0x2
 4243efec:	016c5021 	addu	t2,t3,t4
 4243eff0:	25540010 	addiu	s4,t2,16
-4243eff4:	0c9084b6 	jal	0x424212d8
+4243eff4:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 4243eff8:	02802021 	move	a0,s4
 4243effc:	1040000b 	beqz	v0,0x4243f02c
 4243f000:	ae620010 	sw	v0,16(s3)
@@ -64872,7 +65042,7 @@ Disassembly of section .text:
 4243f510:	8f070000 	lw	a3,0(t8)
 4243f514:	02002821 	move	a1,s0
 4243f518:	2646ae4c 	addiu	a2,s2,-20916
-4243f51c:	0c90b7d4 	jal	0x4242df50
+4243f51c:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f520:	24040020 	li	a0,32
 4243f524:	1000ffaf 	b	0x4243f3e4
 4243f528:	8eb0000c 	lw	s0,12(s5)
@@ -64883,7 +65053,7 @@ Disassembly of section .text:
 4243f53c:	27e6ae5c 	addiu	a2,ra,-20900
 4243f540:	2727001c 	addiu	a3,t9,28
 4243f544:	24040020 	li	a0,32
-4243f548:	0c90b7d4 	jal	0x4242df50
+4243f548:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f54c:	afa20010 	sw	v0,16(sp)
 4243f550:	1000ffa4 	b	0x4243f3e4
 4243f554:	8eb0000c 	lw	s0,12(s5)
@@ -64893,7 +65063,7 @@ Disassembly of section .text:
 4243f564:	24c6ae64 	addiu	a2,a2,-20892
 4243f568:	24040020 	li	a0,32
 4243f56c:	02002821 	move	a1,s0
-4243f570:	0c90b7d4 	jal	0x4242df50
+4243f570:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f574:	afa8001c 	sw	t0,28(sp)
 4243f578:	0c9122fc 	jal	0x42448bf0
 4243f57c:	02002021 	move	a0,s0
@@ -64975,7 +65145,7 @@ Disassembly of section .text:
 4243f6ac:	02002821 	move	a1,s0
 4243f6b0:	25c6ae78 	addiu	a2,t6,-20872
 4243f6b4:	24040020 	li	a0,32
-4243f6b8:	0c90b7d4 	jal	0x4242df50
+4243f6b8:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f6bc:	afa20010 	sw	v0,16(sp)
 4243f6c0:	1000ff48 	b	0x4243f3e4
 4243f6c4:	8eb0000c 	lw	s0,12(s5)
@@ -64984,7 +65154,7 @@ Disassembly of section .text:
 4243f6d0:	8c470000 	lw	a3,0(v0)
 4243f6d4:	02002821 	move	a1,s0
 4243f6d8:	2466ae84 	addiu	a2,v1,-20860
-4243f6dc:	0c90b7d4 	jal	0x4242df50
+4243f6dc:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f6e0:	24040020 	li	a0,32
 4243f6e4:	1000ff3f 	b	0x4243f3e4
 4243f6e8:	8eb0000c 	lw	s0,12(s5)
@@ -64992,7 +65162,7 @@ Disassembly of section .text:
 4243f6f0:	8ec70010 	lw	a3,16(s6)
 4243f6f4:	2486a518 	addiu	a2,a0,-23272
 4243f6f8:	02002821 	move	a1,s0
-4243f6fc:	0c90b7d4 	jal	0x4242df50
+4243f6fc:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f700:	24040020 	li	a0,32
 4243f704:	1000ff37 	b	0x4243f3e4
 4243f708:	8eb0000c 	lw	s0,12(s5)
@@ -65001,7 +65171,7 @@ Disassembly of section .text:
 4243f714:	8ca70000 	lw	a3,0(a1)
 4243f718:	25a6ae8c 	addiu	a2,t5,-20852
 4243f71c:	02002821 	move	a1,s0
-4243f720:	0c90b7d4 	jal	0x4242df50
+4243f720:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f724:	24040020 	li	a0,32
 4243f728:	1000ff2e 	b	0x4243f3e4
 4243f72c:	8eb0000c 	lw	s0,12(s5)
@@ -65024,7 +65194,7 @@ Disassembly of section .text:
 4243f770:	8e25000c 	lw	a1,12(s1)
 4243f774:	3c144246 	lui	s4,0x4246
 4243f778:	2686ae94 	addiu	a2,s4,-20844
-4243f77c:	0c90b7d4 	jal	0x4242df50
+4243f77c:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 4243f780:	24040003 	li	a0,3
 4243f784:	26b60040 	addiu	s6,s5,64
 4243f788:	240f0005 	li	t7,5
@@ -65140,7 +65310,7 @@ Disassembly of section .text:
 4243f940:	0621ffde 	bgez	s1,0x4243f8bc
 4243f944:	26100014 	addiu	s0,s0,20
 4243f948:	8e440020 	lw	a0,32(s2)
-4243f94c:	0c9084f1 	jal	0x424213c4
+4243f94c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243f950:	2fd10001 	sltiu	s1,s8,1
 4243f954:	8fb60018 	lw	s6,24(sp)
 4243f958:	afb30010 	sw	s3,16(sp)
@@ -65315,7 +65485,7 @@ Disassembly of section .text:
 4243fbfc:	8fbf0018 	lw	ra,24(sp)
 4243fc00:	8fb10014 	lw	s1,20(sp)
 4243fc04:	8fb00010 	lw	s0,16(sp)
-4243fc08:	089084f1 	j	0x424213c4
+4243fc08:	089084f1 	j	0x424213c4 <sqlite3_free>
 4243fc0c:	27bd0020 	addiu	sp,sp,32
 4243fc10:	8e060044 	lw	a2,68(s0)
 4243fc14:	24070001 	li	a3,1
@@ -65417,12 +65587,12 @@ Disassembly of section .text:
 4243fd94:	1480fff8 	bnez	a0,0x4243fd78
 4243fd98:	26100014 	addiu	s0,s0,20
 4243fd9c:	8e44006c 	lw	a0,108(s2)
-4243fda0:	0c9084f1 	jal	0x424213c4
+4243fda0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243fda4:	00000000 	nop
 4243fda8:	8e4400f4 	lw	a0,244(s2)
 4243fdac:	ae40006c 	sw	zero,108(s2)
 4243fdb0:	ae400068 	sw	zero,104(s2)
-4243fdb4:	0c9084f1 	jal	0x424213c4
+4243fdb4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243fdb8:	ae400064 	sw	zero,100(s2)
 4243fdbc:	ae4000f8 	sw	zero,248(s2)
 4243fdc0:	ae4000f4 	sw	zero,244(s2)
@@ -65447,7 +65617,7 @@ Disassembly of section .text:
 4243fe0c:	0c90fc44 	jal	0x4243f110
 4243fe10:	00022840 	sll	a1,v0,0x1
 4243fe14:	8e240028 	lw	a0,40(s1)
-4243fe18:	0c9084f1 	jal	0x424213c4
+4243fe18:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4243fe1c:	00109040 	sll	s2,s0,0x1
 4243fe20:	8e240000 	lw	a0,0(s1)
 4243fe24:	ae3000ec 	sw	s0,236(s1)
@@ -65841,10 +66011,10 @@ Disassembly of section .text:
 42440434:	00008021 	move	s0,zero
 42440438:	afa00024 	sw	zero,36(sp)
 4244043c:	24160001 	li	s6,1
-42440440:	0c9084f1 	jal	0x424213c4
+42440440:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440444:	02002021 	move	a0,s0
 42440448:	24040004 	li	a0,4
-4244044c:	0c90b7eb 	jal	0x4242dfac
+4244044c:	0c90b7eb 	jal	0x4242dfac <sqlite3_randomness>
 42440450:	27a50018 	addiu	a1,sp,24
 42440454:	3c054246 	lui	a1,0x4246
 42440458:	8fab0018 	lw	t3,24(sp)
@@ -65865,7 +66035,7 @@ Disassembly of section .text:
 42440494:	00000000 	nop
 42440498:	1040000e 	beqz	v0,0x424404d4
 4244049c:	24160c0a 	li	s6,3082
-424404a0:	0c9084f1 	jal	0x424213c4
+424404a0:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424404a4:	02002021 	move	a0,s0
 424404a8:	02c01821 	move	v1,s6
 424404ac:	24100005 	li	s0,5
@@ -66066,7 +66236,7 @@ Disassembly of section .text:
 424407b8:	0c9088d3 	jal	0x4242234c
 424407bc:	24060001 	li	a2,1
 424407c0:	0040a821 	move	s5,v0
-424407c4:	0c9084f1 	jal	0x424213c4
+424407c4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424407c8:	02002021 	move	a0,s0
 424407cc:	16a0ff37 	bnez	s5,0x424404ac
 424407d0:	02a01821 	move	v1,s5
@@ -66244,13 +66414,13 @@ Disassembly of section .text:
 42440a80:	14e0fff9 	bnez	a3,0x42440a68
 42440a84:	26100014 	addiu	s0,s0,20
 42440a88:	8e240014 	lw	a0,20(s1)
-42440a8c:	0c9084f1 	jal	0x424213c4
+42440a8c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440a90:	00000000 	nop
 42440a94:	8e240038 	lw	a0,56(s1)
 42440a98:	8e250034 	lw	a1,52(s1)
 42440a9c:	0c90fc44 	jal	0x4243f110
 42440aa0:	24060001 	li	a2,1
-42440aa4:	0c9084f1 	jal	0x424213c4
+42440aa4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440aa8:	8e240020 	lw	a0,32(s1)
 42440aac:	8e24004c 	lw	a0,76(s1)
 42440ab0:	1480001c 	bnez	a0,0x42440b24
@@ -66260,9 +66430,9 @@ Disassembly of section .text:
 42440ac0:	000b2840 	sll	a1,t3,0x1
 42440ac4:	0c90fc44 	jal	0x4243f110
 42440ac8:	24060001 	li	a2,1
-42440acc:	0c9084f1 	jal	0x424213c4
+42440acc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440ad0:	8e240028 	lw	a0,40(s1)
-42440ad4:	0c9084f1 	jal	0x424213c4
+42440ad4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440ad8:	8e240144 	lw	a0,324(s1)
 42440adc:	3c0ab606 	lui	t2,0xb606
 42440ae0:	3549c3c8 	ori	t1,t2,0xc3c8
@@ -66272,7 +66442,7 @@ Disassembly of section .text:
 42440af0:	8fb20018 	lw	s2,24(sp)
 42440af4:	8fb10014 	lw	s1,20(sp)
 42440af8:	8fb00010 	lw	s0,16(sp)
-42440afc:	089084f1 	j	0x424213c4
+42440afc:	089084f1 	j	0x424213c4 <sqlite3_free>
 42440b00:	27bd0020 	addiu	sp,sp,32
 42440b04:	1000ffcc 	b	0x42440a38
 42440b08:	ac620008 	sw	v0,8(v1)
@@ -66282,16 +66452,16 @@ Disassembly of section .text:
 42440b18:	8fb00010 	lw	s0,16(sp)
 42440b1c:	03e00008 	jr	ra
 42440b20:	27bd0020 	addiu	sp,sp,32
-42440b24:	0c9084f1 	jal	0x424213c4
+42440b24:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440b28:	24840020 	addiu	a0,a0,32
 42440b2c:	8e2b00ec 	lw	t3,236(s1)
 42440b30:	8e240028 	lw	a0,40(s1)
 42440b34:	000b2840 	sll	a1,t3,0x1
 42440b38:	0c90fc44 	jal	0x4243f110
 42440b3c:	24060001 	li	a2,1
-42440b40:	0c9084f1 	jal	0x424213c4
+42440b40:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440b44:	8e240028 	lw	a0,40(s1)
-42440b48:	0c9084f1 	jal	0x424213c4
+42440b48:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42440b4c:	8e240144 	lw	a0,324(s1)
 42440b50:	3c0ab606 	lui	t2,0xb606
 42440b54:	3549c3c8 	ori	t1,t2,0xc3c8
@@ -66301,7 +66471,7 @@ Disassembly of section .text:
 42440b64:	8fb20018 	lw	s2,24(sp)
 42440b68:	8fb10014 	lw	s1,20(sp)
 42440b6c:	8fb00010 	lw	s0,16(sp)
-42440b70:	089084f1 	j	0x424213c4
+42440b70:	089084f1 	j	0x424213c4 <sqlite3_free>
 42440b74:	27bd0020 	addiu	sp,sp,32
 42440b78:	27bdffe0 	addiu	sp,sp,-32
 42440b7c:	afb10014 	sw	s1,20(sp)
@@ -66841,7 +67011,7 @@ Disassembly of section .text:
 424413d4:	8fb20018 	lw	s2,24(sp)
 424413d8:	8fb10014 	lw	s1,20(sp)
 424413dc:	8fb00010 	lw	s0,16(sp)
-424413e0:	089084f1 	j	0x424213c4
+424413e0:	089084f1 	j	0x424213c4 <sqlite3_free>
 424413e4:	27bd0020 	addiu	sp,sp,32
 424413e8:	27bdff98 	addiu	sp,sp,-104
 424413ec:	afbe0060 	sw	s8,96(sp)
@@ -67229,6 +67399,8 @@ Disassembly of section .text:
 424419e4:	00000000 	nop
 424419e8:	03e00008 	jr	ra
 424419ec:	8c820000 	lw	v0,0(a0)
+
+424419f0 <sqlite3_blob_open>:
 424419f0:	27bdfd90 	addiu	sp,sp,-624
 424419f4:	afbe0268 	sw	s8,616(sp)
 424419f8:	afb70264 	sw	s7,612(sp)
@@ -67375,21 +67547,21 @@ Disassembly of section .text:
 42441c2c:	00008021 	move	s0,zero
 42441c30:	8fa60280 	lw	a2,640(sp)
 42441c34:	02a02021 	move	a0,s5
-42441c38:	0c90f87e 	jal	0x4243e1f8
+42441c38:	0c90f87e 	jal	0x4243e1f8 <sqlite3_bind_int64>
 42441c3c:	24050001 	li	a1,1
-42441c40:	0c90f594 	jal	0x4243d650
+42441c40:	0c90f594 	jal	0x4243d650 <sqlite3_step>
 42441c44:	02a02021 	move	a0,s5
 42441c48:	24110064 	li	s1,100
 42441c4c:	1051000e 	beq	v0,s1,0x42441c88
 42441c50:	00408021 	move	s0,v0
-42441c54:	0c90f494 	jal	0x4243d250
+42441c54:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42441c58:	02a02021 	move	a0,s5
 42441c5c:	02c02021 	move	a0,s6
-42441c60:	0c907feb 	jal	0x4241ffac
+42441c60:	0c907feb 	jal	0x4241ffac <sqlite3_errmsg>
 42441c64:	00408021 	move	s0,v0
 42441c68:	00403021 	move	a2,v0
 42441c6c:	24040080 	li	a0,128
-42441c70:	0c90b7d4 	jal	0x4242df50
+42441c70:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441c74:	27a50018 	addiu	a1,sp,24
 42441c78:	8fa30240 	lw	v1,576(sp)
 42441c7c:	24750001 	addiu	s5,v1,1
@@ -67411,7 +67583,7 @@ Disassembly of section .text:
 42441cbc:	92d4001e 	lbu	s4,30(s6)
 42441cc0:	12800006 	beqz	s4,0x42441cdc
 42441cc4:	00003021 	move	a2,zero
-42441cc8:	0c90f494 	jal	0x4243d250
+42441cc8:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42441ccc:	02a02021 	move	a0,s5
 42441cd0:	16000002 	bnez	s0,0x42441cdc
 42441cd4:	27a60018 	addiu	a2,sp,24
@@ -67437,7 +67609,7 @@ Disassembly of section .text:
 42441d24:	3c134246 	lui	s3,0x4246
 42441d28:	2666af00 	addiu	a2,s3,-20736
 42441d2c:	24040080 	li	a0,128
-42441d30:	0c90b7d4 	jal	0x4242df50
+42441d30:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441d34:	27a50018 	addiu	a1,sp,24
 42441d38:	02c02021 	move	a0,s6
 42441d3c:	0c900d2e 	jal	0x424034b8
@@ -67458,7 +67630,7 @@ Disassembly of section .text:
 42441d78:	8fa400a0 	lw	a0,160(sp)
 42441d7c:	14800008 	bnez	a0,0x42441da0
 42441d80:	00803821 	move	a3,a0
-42441d84:	0c9084f1 	jal	0x424213c4
+42441d84:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42441d88:	00000000 	nop
 42441d8c:	02c02021 	move	a0,s6
 42441d90:	0c900d2e 	jal	0x424034b8
@@ -67468,16 +67640,16 @@ Disassembly of section .text:
 42441da0:	3c044246 	lui	a0,0x4246
 42441da4:	24869148 	addiu	a2,a0,-28344
 42441da8:	27a50018 	addiu	a1,sp,24
-42441dac:	0c90b7d4 	jal	0x4242df50
+42441dac:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441db0:	24040080 	li	a0,128
-42441db4:	0c9084f1 	jal	0x424213c4
+42441db4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42441db8:	8fa400a0 	lw	a0,160(sp)
 42441dbc:	1000fff4 	b	0x42441d90
 42441dc0:	02c02021 	move	a0,s6
 42441dc4:	8fa70280 	lw	a3,640(sp)
 42441dc8:	2526aeec 	addiu	a2,t1,-20756
 42441dcc:	24040080 	li	a0,128
-42441dd0:	0c90b7d4 	jal	0x4242df50
+42441dd0:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441dd4:	27a50018 	addiu	a1,sp,24
 42441dd8:	1000ffb6 	b	0x42441cb4
 42441ddc:	24100001 	li	s0,1
@@ -67501,7 +67673,7 @@ Disassembly of section .text:
 42441e24:	3c124246 	lui	s2,0x4246
 42441e28:	2646af28 	addiu	a2,s2,-20696
 42441e2c:	24040080 	li	a0,128
-42441e30:	0c90b7d4 	jal	0x4242df50
+42441e30:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441e34:	27a50018 	addiu	a1,sp,24
 42441e38:	1000ff9e 	b	0x42441cb4
 42441e3c:	24100001 	li	s0,1
@@ -67509,7 +67681,7 @@ Disassembly of section .text:
 42441e44:	2626af48 	addiu	a2,s1,-20664
 42441e48:	02e03821 	move	a3,s7
 42441e4c:	24040080 	li	a0,128
-42441e50:	0c90b7d4 	jal	0x4242df50
+42441e50:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42441e54:	27a50018 	addiu	a1,sp,24
 42441e58:	02c02021 	move	a0,s6
 42441e5c:	0c900d2e 	jal	0x424034b8
@@ -67554,19 +67726,21 @@ Disassembly of section .text:
 42441ef8:	af310000 	sw	s1,0(t9)
 42441efc:	1000ff6d 	b	0x42441cb4
 42441f00:	ae360014 	sw	s6,20(s1)
-42441f04:	0c9084f1 	jal	0x424213c4
+42441f04:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42441f08:	00402021 	move	a0,v0
 42441f0c:	1000ff69 	b	0x42441cb4
 42441f10:	00000000 	nop
+
+42441f14 <sqlite3_blob_close>:
 42441f14:	27bdffe0 	addiu	sp,sp,-32
 42441f18:	afbf0018 	sw	ra,24(sp)
 42441f1c:	afb10014 	sw	s1,20(sp)
 42441f20:	afb00010 	sw	s0,16(sp)
 42441f24:	00808021 	move	s0,a0
-42441f28:	0c90f494 	jal	0x4243d250
+42441f28:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 42441f2c:	8c840010 	lw	a0,16(a0)
 42441f30:	00408821 	move	s1,v0
-42441f34:	0c9084f1 	jal	0x424213c4
+42441f34:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42441f38:	02002021 	move	a0,s0
 42441f3c:	02201021 	move	v0,s1
 42441f40:	8fbf0018 	lw	ra,24(sp)
@@ -67642,6 +67816,8 @@ Disassembly of section .text:
 42442058:	00000000 	nop
 4244205c:	1000ffe4 	b	0x42441ff0
 42442060:	ae000010 	sw	zero,16(s0)
+
+42442064 <sqlite3_blob_read>:
 42442064:	3c034240 	lui	v1,0x4240
 42442068:	27bdffe0 	addiu	sp,sp,-32
 4244206c:	24627118 	addiu	v0,v1,28952
@@ -67651,6 +67827,8 @@ Disassembly of section .text:
 4244207c:	8fbf0018 	lw	ra,24(sp)
 42442080:	03e00008 	jr	ra
 42442084:	27bd0020 	addiu	sp,sp,32
+
+42442088 <sqlite3_blob_write>:
 42442088:	3c034241 	lui	v1,0x4241
 4244208c:	27bdffe0 	addiu	sp,sp,-32
 42442090:	2462cf64 	addiu	v0,v1,-12444
@@ -67660,6 +67838,8 @@ Disassembly of section .text:
 424420a0:	8fbf0018 	lw	ra,24(sp)
 424420a4:	03e00008 	jr	ra
 424420a8:	27bd0020 	addiu	sp,sp,32
+
+424420ac <sqlite3_blob_bytes>:
 424420ac:	03e00008 	jr	ra
 424420b0:	8c820004 	lw	v0,4(a0)
 424420b4:	27bdffe8 	addiu	sp,sp,-24
@@ -67669,7 +67849,7 @@ Disassembly of section .text:
 424420c4:	0082800b 	movn	s0,a0,v0
 424420c8:	00102080 	sll	a0,s0,0x2
 424420cc:	afbf0014 	sw	ra,20(sp)
-424420d0:	0c9084b6 	jal	0x424212d8
+424420d0:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 424420d4:	24840010 	addiu	a0,a0,16
 424420d8:	10400005 	beqz	v0,0x424420f0
 424420dc:	8fbf0014 	lw	ra,20(sp)
@@ -67762,7 +67942,7 @@ Disassembly of section .text:
 42442238:	03e00008 	jr	ra
 4244223c:	27bd0018 	addiu	sp,sp,24
 42442240:	8ccf000c 	lw	t7,12(a2)
-42442244:	0c9084f1 	jal	0x424213c4
+42442244:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42442248:	ae0f0004 	sw	t7,4(s0)
 4244224c:	8e040000 	lw	a0,0(s0)
 42442250:	5080fff5 	beqzl	a0,0x42442228
@@ -67777,7 +67957,7 @@ Disassembly of section .text:
 42442274:	8c840004 	lw	a0,4(a0)
 42442278:	50800006 	beqzl	a0,0x42442294
 4244227c:	02202021 	move	a0,s1
-42442280:	0c9084f1 	jal	0x424213c4
+42442280:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42442284:	8c90000c 	lw	s0,12(a0)
 42442288:	1600fffd 	bnez	s0,0x42442280
 4244228c:	02002021 	move	a0,s0
@@ -67816,7 +67996,7 @@ Disassembly of section .text:
 42442310:	8e05000c 	lw	a1,12(s0)
 42442314:	50a30041 	beql	a1,v1,0x4244241c
 42442318:	8e040008 	lw	a0,8(s0)
-4244231c:	0c9084f1 	jal	0x424213c4
+4244231c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42442320:	00602021 	move	a0,v1
 42442324:	8e040008 	lw	a0,8(s0)
 42442328:	0c90836e 	jal	0x42420db8
@@ -68028,7 +68208,7 @@ Disassembly of section .text:
 42442660:	8e270004 	lw	a3,4(s1)
 42442664:	2446af60 	addiu	a2,v0,-20640
 42442668:	24040020 	li	a0,32
-4244266c:	0c90b7d4 	jal	0x4242df50
+4244266c:	0c90b7d4 	jal	0x4242df50 <sqlite3_snprintf>
 42442670:	00000000 	nop
 42442674:	0c9122fc 	jal	0x42448bf0
 42442678:	8e24000c 	lw	a0,12(s1)
@@ -68074,7 +68254,7 @@ Disassembly of section .text:
 42442718:	afa00034 	sw	zero,52(sp)
 4244271c:	00c0f809 	jalr	a2
 42442720:	afa0003c 	sw	zero,60(sp)
-42442724:	0c9084f1 	jal	0x424213c4
+42442724:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42442728:	8e04001c 	lw	a0,28(s0)
 4244272c:	8fa20034 	lw	v0,52(sp)
 42442730:	8fa30018 	lw	v1,24(sp)
@@ -68133,7 +68313,7 @@ Disassembly of section .text:
 42442804:	afbf0014 	sw	ra,20(sp)
 42442808:	0c9109e1 	jal	0x42442784
 4244280c:	00808021 	move	s0,a0
-42442810:	0c9084f1 	jal	0x424213c4
+42442810:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42442814:	8e04001c 	lw	a0,28(s0)
 42442818:	ae000018 	sw	zero,24(s0)
 4244281c:	ae00000c 	sw	zero,12(s0)
@@ -68956,7 +69136,7 @@ Disassembly of section .text:
 424434e0:	02002021 	move	a0,s0
 424434e4:	8fbf0014 	lw	ra,20(sp)
 424434e8:	8fb00010 	lw	s0,16(sp)
-424434ec:	089084f1 	j	0x424213c4
+424434ec:	089084f1 	j	0x424213c4 <sqlite3_free>
 424434f0:	27bd0018 	addiu	sp,sp,24
 424434f4:	8fbf0014 	lw	ra,20(sp)
 424434f8:	8fb00010 	lw	s0,16(sp)
@@ -69096,7 +69276,7 @@ Disassembly of section .text:
 42443710:	ae530000 	sw	s3,0(s2)
 42443714:	240d0001 	li	t5,1
 42443718:	a28d001e 	sb	t5,30(s4)
-4244371c:	0c9084f1 	jal	0x424213c4
+4244371c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443720:	02202021 	move	a0,s1
 42443724:	0c910d31 	jal	0x424434c4
 42443728:	8fa40018 	lw	a0,24(sp)
@@ -69180,7 +69360,7 @@ Disassembly of section .text:
 42443860:	8c42000c 	lw	v0,12(v0)
 42443864:	14400013 	bnez	v0,0x424438b4
 42443868:	00000000 	nop
-4244386c:	0c9084f1 	jal	0x424213c4
+4244386c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443870:	02002021 	move	a0,s0
 42443874:	02802021 	move	a0,s4
 42443878:	0c90361e 	jal	0x4240d878
@@ -69254,7 +69434,7 @@ Disassembly of section .text:
 42443988:	8fbf0018 	lw	ra,24(sp)
 4244398c:	8fb10014 	lw	s1,20(sp)
 42443990:	8fb00010 	lw	s0,16(sp)
-42443994:	089084f1 	j	0x424213c4
+42443994:	089084f1 	j	0x424213c4 <sqlite3_free>
 42443998:	27bd0020 	addiu	sp,sp,32
 4244399c:	8fb10014 	lw	s1,20(sp)
 424439a0:	8fb00010 	lw	s0,16(sp)
@@ -69263,7 +69443,7 @@ Disassembly of section .text:
 424439ac:	00113880 	sll	a3,s1,0x2
 424439b0:	00e43021 	addu	a2,a3,a0
 424439b4:	8cc40000 	lw	a0,0(a2)
-424439b8:	0c9084f1 	jal	0x424213c4
+424439b8:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424439bc:	26310001 	addiu	s1,s1,1
 424439c0:	8e050044 	lw	a1,68(s0)
 424439c4:	0225202a 	slt	a0,s1,a1
@@ -69272,7 +69452,7 @@ Disassembly of section .text:
 424439d0:	8fbf0018 	lw	ra,24(sp)
 424439d4:	8fb10014 	lw	s1,20(sp)
 424439d8:	8fb00010 	lw	s0,16(sp)
-424439dc:	089084f1 	j	0x424213c4
+424439dc:	089084f1 	j	0x424213c4 <sqlite3_free>
 424439e0:	27bd0020 	addiu	sp,sp,32
 424439e4:	27bdffd8 	addiu	sp,sp,-40
 424439e8:	afb40020 	sw	s4,32(sp)
@@ -69312,14 +69492,14 @@ Disassembly of section .text:
 42443a70:	00122080 	sll	a0,s2,0x2
 42443a74:	00862821 	addu	a1,a0,a2
 42443a78:	8ca40000 	lw	a0,0(a1)
-42443a7c:	0c9084f1 	jal	0x424213c4
+42443a7c:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443a80:	26520001 	addiu	s2,s2,1
 42443a84:	0250102a 	slt	v0,s2,s0
 42443a88:	5440fff9 	bnezl	v0,0x42443a70
 42443a8c:	8e660048 	lw	a2,72(s3)
-42443a90:	0c9084f1 	jal	0x424213c4
+42443a90:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443a94:	02802021 	move	a0,s4
-42443a98:	0c9084f1 	jal	0x424213c4
+42443a98:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443a9c:	8e640048 	lw	a0,72(s3)
 42443aa0:	ae710048 	sw	s1,72(s3)
 42443aa4:	ae600044 	sw	zero,68(s3)
@@ -69539,7 +69719,7 @@ Disassembly of section .text:
 42443dfc:	afa8001c 	sw	t0,28(sp)
 42443e00:	0c9034f8 	jal	0x4240d3e0
 42443e04:	afb00018 	sw	s0,24(sp)
-42443e08:	0c9084f1 	jal	0x424213c4
+42443e08:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42443e0c:	02002021 	move	a0,s0
 42443e10:	0c90c4d2 	jal	0x42431348
 42443e14:	02402021 	move	a0,s2
@@ -69695,7 +69875,7 @@ Disassembly of section .text:
 4244406c:	8fa40058 	lw	a0,88(sp)
 42444070:	ac820000 	sw	v0,0(a0)
 42444074:	ae4000f8 	sw	zero,248(s2)
-42444078:	0c9084f1 	jal	0x424213c4
+42444078:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4244407c:	02602021 	move	a0,s3
 42444080:	17c00038 	bnez	s8,0x42444164
 42444084:	03c01021 	move	v0,s8
@@ -69825,7 +70005,7 @@ Disassembly of section .text:
 42444274:	02e02821 	move	a1,s7
 42444278:	8fa90058 	lw	t1,88(sp)
 4244427c:	8fa4001c 	lw	a0,28(sp)
-42444280:	0c9084f1 	jal	0x424213c4
+42444280:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42444284:	ad220000 	sw	v0,0(t1)
 42444288:	1000ff7b 	b	0x42444078
 4244428c:	ae4000f8 	sw	zero,248(s2)
@@ -69854,7 +70034,7 @@ Disassembly of section .text:
 424442e8:	afa00018 	sw	zero,24(sp)
 424442ec:	1440000f 	bnez	v0,0x4244432c
 424442f0:	00408021 	move	s0,v0
-424442f4:	0c9084f1 	jal	0x424213c4
+424442f4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424442f8:	8fa40018 	lw	a0,24(sp)
 424442fc:	02001021 	move	v0,s0
 42444300:	8fbf0028 	lw	ra,40(sp)
@@ -69873,7 +70053,7 @@ Disassembly of section .text:
 42444334:	02202021 	move	a0,s1
 42444338:	0c90dfef 	jal	0x42437fbc
 4244433c:	25259148 	addiu	a1,t1,-28344
-42444340:	0c9084f1 	jal	0x424213c4
+42444340:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42444344:	8fa40018 	lw	a0,24(sp)
 42444348:	1000ffed 	b	0x42444300
 4244434c:	02001021 	move	v0,s0
@@ -69998,6 +70178,8 @@ Disassembly of section .text:
 42444528:	00601021 	move	v0,v1
 4244452c:	03e00008 	jr	ra
 42444530:	27bd0028 	addiu	sp,sp,40
+
+42444534 <sqlite3_declare_vtab>:
 42444534:	27bdfe28 	addiu	sp,sp,-472
 42444538:	afb301cc 	sw	s3,460(sp)
 4244453c:	afb201c8 	sw	s2,456(sp)
@@ -70030,10 +70212,10 @@ Disassembly of section .text:
 424445a8:	8fa601b8 	lw	a2,440(sp)
 424445ac:	0c90dfbf 	jal	0x42437efc
 424445b0:	24130001 	li	s3,1
-424445b4:	0c9084f1 	jal	0x424213c4
+424445b4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424445b8:	8fa401b8 	lw	a0,440(sp)
 424445bc:	8fa4001c 	lw	a0,28(sp)
-424445c0:	0c90f494 	jal	0x4243d250
+424445c0:	0c90f494 	jal	0x4243d250 <sqlite3_finalize>
 424445c4:	a3a001a8 	sb	zero,424(sp)
 424445c8:	0c9036e2 	jal	0x4240db88
 424445cc:	8fa40190 	lw	a0,400(sp)
@@ -70158,7 +70340,7 @@ Disassembly of section .text:
 424447a8:	8c880000 	lw	t0,0(a0)
 424447ac:	5500ffed 	bnezl	t0,0x42444764
 424447b0:	8c900000 	lw	s0,0(a0)
-424447b4:	0c9084f1 	jal	0x424213c4
+424447b4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424447b8:	00602021 	move	a0,v1
 424447bc:	ae2000fc 	sw	zero,252(s1)
 424447c0:	ae200100 	sw	zero,256(s1)
@@ -70170,7 +70352,7 @@ Disassembly of section .text:
 424447d8:	03e00008 	jr	ra
 424447dc:	27bd0028 	addiu	sp,sp,40
 424447e0:	8e2300fc 	lw	v1,252(s1)
-424447e4:	0c9084f1 	jal	0x424213c4
+424447e4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 424447e8:	00602021 	move	a0,v1
 424447ec:	ae2000fc 	sw	zero,252(s1)
 424447f0:	1000fff4 	b	0x424447c4
@@ -70354,7 +70536,7 @@ Disassembly of section .text:
 42444ab8:	0040f809 	jalr	v0
 42444abc:	27a7001c 	addiu	a3,sp,28
 42444ac0:	00408021 	move	s0,v0
-42444ac4:	0c9084f1 	jal	0x424213c4
+42444ac4:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42444ac8:	02402021 	move	a0,s2
 42444acc:	16000003 	bnez	s0,0x42444adc
 42444ad0:	00000000 	nop
@@ -70418,7 +70600,7 @@ Disassembly of section .text:
 42444bb8:	54a0fffb 	bnezl	a1,0x42444ba8
 42444bbc:	8c620000 	lw	v0,0(v1)
 42444bc0:	00072880 	sll	a1,a3,0x2
-42444bc4:	0c908502 	jal	0x42421408
+42444bc4:	0c908502 	jal	0x42421408 <sqlite3_realloc>
 42444bc8:	24a50004 	addiu	a1,a1,4
 42444bcc:	1040000c 	beqz	v0,0x42444c00
 42444bd0:	ae0201a0 	sw	v0,416(s0)
@@ -70482,7 +70664,7 @@ Disassembly of section .text:
 42444cb8:	8fb20018 	lw	s2,24(sp)
 42444cbc:	8fb10014 	lw	s1,20(sp)
 42444cc0:	8fb00010 	lw	s0,16(sp)
-42444cc4:	089084f1 	j	0x424213c4
+42444cc4:	089084f1 	j	0x424213c4 <sqlite3_free>
 42444cc8:	27bd0020 	addiu	sp,sp,32
 42444ccc:	8fb20018 	lw	s2,24(sp)
 42444cd0:	8fb10014 	lw	s1,20(sp)
@@ -70525,7 +70707,7 @@ Disassembly of section .text:
 42444d64:	27bd0028 	addiu	sp,sp,40
 42444d68:	03e00008 	jr	ra
 42444d6c:	a5f80004 	sh	t8,4(t7)
-42444d70:	0c9084b6 	jal	0x424212d8
+42444d70:	0c9084b6 	jal	0x424212d8 <sqlite3_malloc>
 42444d74:	8e110010 	lw	s1,16(s0)
 42444d78:	00402021 	move	a0,v0
 42444d7c:	02202821 	move	a1,s1
@@ -70560,7 +70742,7 @@ Disassembly of section .text:
 42444df0:	26060014 	addiu	a2,s0,20
 42444df4:	10d10003 	beq	a2,s1,0x42444e04
 42444df8:	02202021 	move	a0,s1
-42444dfc:	0c9084f1 	jal	0x424213c4
+42444dfc:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42444e00:	00000000 	nop
 42444e04:	8e0e000c 	lw	t6,12(s0)
 42444e08:	8e070008 	lw	a3,8(s0)
@@ -71927,7 +72109,7 @@ Disassembly of section .text:
 4244634c:	2610004c 	addiu	s0,s0,76
 42446350:	10400004 	beqz	v0,0x42446364
 42446354:	00402021 	move	a0,v0
-42446358:	0c9084f1 	jal	0x424213c4
+42446358:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4244635c:	00000000 	nop
 42446360:	8e430018 	lw	v1,24(s2)
 42446364:	0223202a 	slt	a0,s1,v1
@@ -71938,7 +72120,7 @@ Disassembly of section .text:
 42446378:	8fb20018 	lw	s2,24(sp)
 4244637c:	8fb10014 	lw	s1,20(sp)
 42446380:	8fb00010 	lw	s0,16(sp)
-42446384:	089084f1 	j	0x424213c4
+42446384:	089084f1 	j	0x424213c4 <sqlite3_free>
 42446388:	27bd0020 	addiu	sp,sp,32
 4244638c:	8fbf001c 	lw	ra,28(sp)
 42446390:	8fb20018 	lw	s2,24(sp)
@@ -73277,7 +73459,7 @@ Disassembly of section .text:
 42447864:	8c89002c 	lw	t1,44(a0)
 42447868:	1000ff0b 	b	0x42447498
 4244786c:	0296a025 	or	s4,s4,s6
-42447870:	0c9084f1 	jal	0x424213c4
+42447870:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 42447874:	8e040018 	lw	a0,24(s0)
 42447878:	1000fb9f 	b	0x424466f8
 4244787c:	8e130008 	lw	s3,8(s0)
@@ -74083,7 +74265,7 @@ Disassembly of section .text:
 424484fc:	1e20fff1 	bgtz	s1,0x424484c4
 42448500:	2610fff8 	addiu	s0,s0,-8
 42448504:	8e440040 	lw	a0,64(s2)
-42448508:	0c9084f1 	jal	0x424213c4
+42448508:	0c9084f1 	jal	0x424213c4 <sqlite3_free>
 4244850c:	00000000 	nop
 42448510:	8e45001c 	lw	a1,28(s2)
 42448514:	0c90fa91 	jal	0x4243ea44
@@ -74435,6 +74617,8 @@ Disassembly of section .text:
 42448a7c:	24020001 	li	v0,1
 42448a80:	1000ff66 	b	0x4244881c
 42448a84:	02051023 	subu	v0,s0,a1
+
+42448a88 <pinyin_collation_cmp>:
 42448a88:	27bdffe0 	addiu	sp,sp,-32
 42448a8c:	afb00010 	sw	s0,16(sp)
 42448a90:	00a08021 	move	s0,a1
@@ -74454,6 +74638,8 @@ Disassembly of section .text:
 42448ac8:	8fb00010 	lw	s0,16(sp)
 42448acc:	03e00008 	jr	ra
 42448ad0:	27bd0020 	addiu	sp,sp,32
+
+42448ad4 <sqlite_api_stub_returns_0>:
 42448ad4:	03e00008 	jr	ra
 42448ad8:	00001021 	move	v0,zero
 42448adc:	00001021 	move	v0,zero
@@ -74795,10 +74981,10 @@ Disassembly of section .text:
 4244901c:	00000000 	nop
 42449020:	3c030007 	lui	v1,0x7
 42449024:	34630016 	ori	v1,v1,0x16
-42449028:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+42449028:	0000000c 	syscall	# syscall 0x00070016 getpid
 4244902c:	3c030007 	lui	v1,0x7
 42449030:	34630024 	ori	v1,v1,0x24
-42449034:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+42449034:	0000000c 	syscall	# syscall 0x00070024 __errno
 42449038:	3c030007 	lui	v1,0x7
 4244903c:	34630052 	ori	v1,v1,0x52
 42449040:	0000000c 	syscall	# syscall 0x00070052 pthread_mutex_lock
@@ -74822,7 +75008,7 @@ Disassembly of section .text:
 42449088:	0000000c 	syscall	# syscall 0x00060017 feof
 4244908c:	3c030006 	lui	v1,0x6
 42449090:	34630018 	ori	v1,v1,0x18
-42449094:	0000000c 	syscall	# syscall 0x00060018
+42449094:	0000000c 	syscall	# syscall 0x00060018 fflush
 42449098:	3c030006 	lui	v1,0x6
 4244909c:	34630019 	ori	v1,v1,0x19
 424490a0:	0000000c 	syscall	# syscall 0x00060019 fread
@@ -74846,7 +75032,7 @@ Disassembly of section .text:
 424490e8:	0000000c 	syscall	# syscall 0x00060007 remove
 424490ec:	3c030006 	lui	v1,0x6
 424490f0:	3463000b 	ori	v1,v1,0xb
-424490f4:	0000000c 	syscall	# syscall 0x0006000b
+424490f4:	0000000c 	syscall	# syscall 0x0006000b fsync
 424490f8:	3c030001 	lui	v1,0x1
 424490fc:	3463000e 	ori	v1,v1,0xe
 42449100:	0000000c 	syscall	# syscall 0x0001000e OS_Getidfromprio
@@ -74938,6 +75124,8 @@ Disassembly of section .text:
 42449258:	27bd0020 	addiu	sp,sp,32
 4244925c:	03e00008 	jr	ra
 42449260:	00000000 	nop
+
+42449264 <sqlite_api_table>:
 42449264:	424207ac 	c0	0x4207ac
 42449268:	4241f3e4 	c0	0x41f3e4
 4244926c:	4241ecc4 	c0	0x41ecc4

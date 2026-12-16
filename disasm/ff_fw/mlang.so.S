@@ -122,6 +122,8 @@ Disassembly of section .text:
 42000148:	00e01021 	move	v0,a3
 4200014c:	03e00008 	jr	ra
 42000150:	27bd0020 	addiu	sp,sp,32
+
+42000154 <mlang_unicode_to_mbcs>:
 42000154:	27bdffc8 	addiu	sp,sp,-56
 42000158:	afb60028 	sw	s6,40(sp)
 4200015c:	2ca20001 	sltiu	v0,a1,1
@@ -229,7 +231,7 @@ Disassembly of section .text:
 420002f4:	a2030000 	sb	v1,0(s0)
 420002f8:	1000ffaf 	b	0x420001b8
 420002fc:	8cb04960 	lw	s0,18784(a1)
-42000300:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000300:	0c800cb7 	jal	0x420032dc <__errno>
 42000304:	00000000 	nop
 42000308:	2404ffff 	li	a0,-1
 4200030c:	24036591 	li	v1,26001
@@ -254,7 +256,7 @@ Disassembly of section .text:
 42000358:	24060090 	li	a2,144
 4200035c:	1000ffed 	b	0x42000314
 42000360:	2404ffff 	li	a0,-1
-42000364:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000364:	0c800cb7 	jal	0x420032dc <__errno>
 42000368:	00000000 	nop
 4200036c:	2404ffff 	li	a0,-1
 42000370:	1000ffe7 	b	0x42000310
@@ -284,6 +286,8 @@ Disassembly of section .text:
 420003d0:	00e01021 	move	v0,a3
 420003d4:	03e00008 	jr	ra
 420003d8:	27bd0020 	addiu	sp,sp,32
+
+420003dc <mlang_mbcs_to_unicode>:
 420003dc:	27bdffc0 	addiu	sp,sp,-64
 420003e0:	afb60030 	sw	s6,48(sp)
 420003e4:	2ca20001 	sltiu	v0,a1,1
@@ -385,7 +389,7 @@ Disassembly of section .text:
 42000564:	27bd0040 	addiu	sp,sp,64
 42000568:	1000ffb5 	b	0x42000440
 4200056c:	8cb44960 	lw	s4,18784(a1)
-42000570:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000570:	0c800cb7 	jal	0x420032dc <__errno>
 42000574:	00000000 	nop
 42000578:	2404ffff 	li	a0,-1
 4200057c:	24036591 	li	v1,26001
@@ -415,7 +419,7 @@ Disassembly of section .text:
 420005dc:	2406011f 	li	a2,287
 420005e0:	1000ffe8 	b	0x42000584
 420005e4:	2404ffff 	li	a0,-1
-420005e8:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+420005e8:	0c800cb7 	jal	0x420032dc <__errno>
 420005ec:	00000000 	nop
 420005f0:	2404ffff 	li	a0,-1
 420005f4:	1000ffe2 	b	0x42000580
@@ -468,6 +472,8 @@ Disassembly of section .text:
 420006b0:	0083400a 	movz	t0,a0,v1
 420006b4:	03e00008 	jr	ra
 420006b8:	a1270000 	sb	a3,0(t1)
+
+420006bc <mlang_unicode_to_utf8>:
 420006bc:	27bdffd0 	addiu	sp,sp,-48
 420006c0:	afb20018 	sw	s2,24(sp)
 420006c4:	2cc20001 	sltiu	v0,a2,1
@@ -537,6 +543,8 @@ Disassembly of section .text:
 420007c4:	02a03821 	move	a3,s5
 420007c8:	1000fff1 	b	0x42000790
 420007cc:	2402ffff 	li	v0,-1
+
+420007d0 <mlang_utf8_to_unicode>:
 420007d0:	00804821 	move	t1,a0
 420007d4:	2d220001 	sltiu	v0,t1,1
 420007d8:	2cc40001 	sltiu	a0,a2,1
@@ -623,6 +631,8 @@ Disassembly of section .text:
 4200091c:	2402ffff 	li	v0,-1
 42000920:	03e00008 	jr	ra
 42000924:	27bd0018 	addiu	sp,sp,24
+
+42000928 <mlang_mbcs_to_utf8>:
 42000928:	27bdffc0 	addiu	sp,sp,-64
 4200092c:	afb40030 	sw	s4,48(sp)
 42000930:	2cc20001 	sltiu	v0,a2,1
@@ -660,13 +670,13 @@ Disassembly of section .text:
 420009b0:	02603021 	move	a2,s3
 420009b4:	02202821 	move	a1,s1
 420009b8:	27a70018 	addiu	a3,sp,24
-420009bc:	0c8000f7 	jal	0x420003dc
+420009bc:	0c8000f7 	jal	0x420003dc <mlang_mbcs_to_unicode>
 420009c0:	afb20010 	sw	s2,16(sp)
 420009c4:	04400025 	bltz	v0,0x42000a5c
 420009c8:	02c03021 	move	a2,s6
 420009cc:	8fa50018 	lw	a1,24(sp)
 420009d0:	02a03821 	move	a3,s5
-420009d4:	0c8001af 	jal	0x420006bc
+420009d4:	0c8001af 	jal	0x420006bc <mlang_unicode_to_utf8>
 420009d8:	02202021 	move	a0,s1
 420009dc:	00408021 	move	s0,v0
 420009e0:	0c800cf0 	jal	0x420033c0 <free>
@@ -1030,7 +1040,7 @@ Disassembly of section .text:
 42000f78:	8fb00020 	lw	s0,32(sp)
 42000f7c:	03e00008 	jr	ra
 42000f80:	27bd0038 	addiu	sp,sp,56
-42000f84:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000f84:	0c800cb7 	jal	0x420032dc <__errno>
 42000f88:	00000000 	nop
 42000f8c:	8c430000 	lw	v1,0(v0)
 42000f90:	24070011 	li	a3,17
@@ -1042,7 +1052,7 @@ Disassembly of section .text:
 42000fa8:	00009821 	move	s3,zero
 42000fac:	0441ffd6 	bgez	v0,0x42000f08
 42000fb0:	00408021 	move	s0,v0
-42000fb4:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000fb4:	0c800cb7 	jal	0x420032dc <__errno>
 42000fb8:	00000000 	nop
 42000fbc:	8c450000 	lw	a1,0(v0)
 42000fc0:	3c044200 	lui	a0,0x4200
@@ -1050,7 +1060,7 @@ Disassembly of section .text:
 42000fc8:	24843538 	addiu	a0,a0,13624
 42000fcc:	1000ffe6 	b	0x42000f68
 42000fd0:	2402ffff 	li	v0,-1
-42000fd4:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42000fd4:	0c800cb7 	jal	0x420032dc <__errno>
 42000fd8:	00000000 	nop
 42000fdc:	8c450000 	lw	a1,0(v0)
 42000fe0:	3c064200 	lui	a2,0x4200
@@ -1206,7 +1216,7 @@ Disassembly of section .text:
 42001238:	8fb00010 	lw	s0,16(sp)
 4200123c:	03e00008 	jr	ra
 42001240:	27bd0020 	addiu	sp,sp,32
-42001244:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42001244:	0c800cb7 	jal	0x420032dc <__errno>
 42001248:	00000000 	nop
 4200124c:	8c470000 	lw	a3,0(v0)
 42001250:	24060011 	li	a2,17
@@ -1312,6 +1322,8 @@ Disassembly of section .text:
 420013e0:	00000000 	nop
 420013e4:	1000ffe0 	b	0x42001368
 420013e8:	2405ffff 	li	a1,-1
+
+420013ec <mlang_set_current_language>:
 420013ec:	27bdffe8 	addiu	sp,sp,-24
 420013f0:	afb00010 	sw	s0,16(sp)
 420013f4:	afbf0014 	sw	ra,20(sp)
@@ -1336,7 +1348,7 @@ Disassembly of section .text:
 42001440:	00801021 	move	v0,a0
 42001444:	03e00008 	jr	ra
 42001448:	27bd0018 	addiu	sp,sp,24
-4200144c:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+4200144c:	0c800cb7 	jal	0x420032dc <__errno>
 42001450:	00000000 	nop
 42001454:	24036595 	li	v1,26005
 42001458:	2404ffff 	li	a0,-1
@@ -1404,7 +1416,7 @@ Disassembly of section .text:
 42001550:	00001021 	move	v0,zero
 42001554:	03e00008 	jr	ra
 42001558:	27bd0098 	addiu	sp,sp,152
-4200155c:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+4200155c:	0c800cb7 	jal	0x420032dc <__errno>
 42001560:	00000000 	nop
 42001564:	8c450000 	lw	a1,0(v0)
 42001568:	3c044200 	lui	a0,0x4200
@@ -2389,7 +2401,7 @@ Disassembly of section .text:
 420024b4:	8e04493c 	lw	a0,18748(s0)
 420024b8:	1480000e 	bnez	a0,0x420024f4
 420024bc:	00000000 	nop
-420024c0:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+420024c0:	0c800cb7 	jal	0x420032dc <__errno>
 420024c4:	00000000 	nop
 420024c8:	240e6594 	li	t6,26004
 420024cc:	ac4e0000 	sw	t6,0(v0)
@@ -2404,7 +2416,7 @@ Disassembly of section .text:
 420024f0:	00002021 	move	a0,zero
 420024f4:	0c800cf0 	jal	0x420033c0 <free>
 420024f8:	00000000 	nop
-420024fc:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+420024fc:	0c800cb7 	jal	0x420032dc <__errno>
 42002500:	ae00493c 	sw	zero,18748(s0)
 42002504:	240e6594 	li	t6,26004
 42002508:	1000fff1 	b	0x420024d0
@@ -2414,7 +2426,7 @@ Disassembly of section .text:
 42002518:	24060376 	li	a2,886
 4200251c:	0c800ce7 	jal	0x4200339c <printf>
 42002520:	24e53814 	addiu	a1,a3,14356
-42002524:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42002524:	0c800cb7 	jal	0x420032dc <__errno>
 42002528:	00000000 	nop
 4200252c:	24066593 	li	a2,26003
 42002530:	2404ffff 	li	a0,-1
@@ -2541,6 +2553,8 @@ Disassembly of section .text:
 42002714:	0083280a 	movz	a1,a0,v1
 42002718:	1000ffe2 	b	0x420026a4
 4200271c:	00a01021 	move	v0,a1
+
+42002720 <mlang_get_locale_name>:
 42002720:	00a03021 	move	a2,a1
 42002724:	3c074200 	lui	a3,0x4200
 42002728:	000518c0 	sll	v1,a1,0x3
@@ -2557,7 +2571,7 @@ Disassembly of section .text:
 42002754:	00801021 	move	v0,a0
 42002758:	03e00008 	jr	ra
 4200275c:	27bd0018 	addiu	sp,sp,24
-42002760:	0c800cb7 	jal	0x420032dc <libc_sys_api_24>
+42002760:	0c800cb7 	jal	0x420032dc <__errno>
 42002764:	00000000 	nop
 42002768:	2404ffff 	li	a0,-1
 4200276c:	24086595 	li	t0,26005
@@ -3294,7 +3308,7 @@ Disassembly of section .text:
 420032d8:	0000000c 	syscall	# syscall 0x000700a9 sem_post
 420032dc:	3c030007 	lui	v1,0x7
 420032e0:	34630024 	ori	v1,v1,0x24
-420032e4:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+420032e4:	0000000c 	syscall	# syscall 0x00070024 __errno
 420032e8:	3c030007 	lui	v1,0x7
 420032ec:	34630095 	ori	v1,v1,0x95
 420032f0:	0000000c 	syscall	# syscall 0x00070095 mmap
@@ -3373,6 +3387,8 @@ Disassembly of section .text:
 42003414:	6f6c5f67 	.word	0x6f6c5f67
 42003418:	695f6b63 	.word	0x695f6b63
 4200341c:	0074696e 	.word	0x74696e
+
+42003420 <mlang_api_table>:
 42003420:	42000154 	c0	0x154
 42003424:	420003dc 	c0	0x3dc
 42003428:	420006bc 	c0	0x6bc

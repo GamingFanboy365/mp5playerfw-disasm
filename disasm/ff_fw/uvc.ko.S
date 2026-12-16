@@ -1490,6 +1490,8 @@ c4c016b4:	8fbe0060 	lw	s8,96(sp)
 c4c016b8:	27bd0068 	addiu	sp,sp,104
 c4c016bc:	03e00008 	jr	ra
 c4c016c0:	00000000 	nop
+
+c4c016c4 <do_disconnect>:
 c4c016c4:	27bdffe0 	addiu	sp,sp,-32
 c4c016c8:	afbf001c 	sw	ra,28(sp)
 c4c016cc:	afbe0018 	sw	s8,24(sp)
@@ -2399,6 +2401,8 @@ c4c024e8:	8fbe0028 	lw	s8,40(sp)
 c4c024ec:	27bd0030 	addiu	sp,sp,48
 c4c024f0:	03e00008 	jr	ra
 c4c024f4:	00000000 	nop
+
+c4c024f8 <uvc_task>:
 c4c024f8:	27bdffe0 	addiu	sp,sp,-32
 c4c024fc:	afbf001c 	sw	ra,28(sp)
 c4c02500:	afbe0018 	sw	s8,24(sp)
@@ -3172,6 +3176,8 @@ c4c030fc:	8fbe0000 	lw	s8,0(sp)
 c4c03100:	27bd0008 	addiu	sp,sp,8
 c4c03104:	03e00008 	jr	ra
 c4c03108:	00000000 	nop
+
+c4c0310c <uvc_open>:
 c4c0310c:	27bdfff8 	addiu	sp,sp,-8
 c4c03110:	afbe0000 	sw	s8,0(sp)
 c4c03114:	03a0f021 	move	s8,sp
@@ -3183,6 +3189,8 @@ c4c03128:	8fbe0000 	lw	s8,0(sp)
 c4c0312c:	27bd0008 	addiu	sp,sp,8
 c4c03130:	03e00008 	jr	ra
 c4c03134:	00000000 	nop
+
+c4c03138 <uvc_release>:
 c4c03138:	27bdfff8 	addiu	sp,sp,-8
 c4c0313c:	afbe0000 	sw	s8,0(sp)
 c4c03140:	03a0f021 	move	s8,sp
@@ -3194,6 +3202,8 @@ c4c03154:	8fbe0000 	lw	s8,0(sp)
 c4c03158:	27bd0008 	addiu	sp,sp,8
 c4c0315c:	03e00008 	jr	ra
 c4c03160:	00000000 	nop
+
+c4c03164 <uvc_ioctl>:
 c4c03164:	27bdffe0 	addiu	sp,sp,-32
 c4c03168:	afbf001c 	sw	ra,28(sp)
 c4c0316c:	afbe0018 	sw	s8,24(sp)
@@ -3209,7 +3219,7 @@ c4c03190:	10620003 	beq	v1,v0,0xc4c031a0
 c4c03194:	00000000 	nop
 c4c03198:	10000003 	b	0xc4c031a8
 c4c0319c:	00000000 	nop
-c4c031a0:	0d3005b1 	jal	0xc4c016c4
+c4c031a0:	0d3005b1 	jal	0xc4c016c4 <do_disconnect>
 c4c031a4:	00000000 	nop
 c4c031a8:	8fc20010 	lw	v0,16(s8)
 c4c031ac:	03c0e821 	move	sp,s8
@@ -3218,6 +3228,8 @@ c4c031b4:	8fbe0018 	lw	s8,24(sp)
 c4c031b8:	27bd0020 	addiu	sp,sp,32
 c4c031bc:	03e00008 	jr	ra
 c4c031c0:	00000000 	nop
+
+c4c031c4 <uvc_get_ksyms>:
 c4c031c4:	27bdffe0 	addiu	sp,sp,-32
 c4c031c8:	afbf0018 	sw	ra,24(sp)
 c4c031cc:	afbe0014 	sw	s8,20(sp)
@@ -4750,7 +4762,7 @@ c4c04994:	afbe001c 	sw	s8,28(sp)
 c4c04998:	afb00018 	sw	s0,24(sp)
 c4c0499c:	03a0f021 	move	s8,sp
 c4c049a0:	afc00010 	sw	zero,16(s8)
-c4c049a4:	0d300c71 	jal	0xc4c031c4
+c4c049a4:	0d300c71 	jal	0xc4c031c4 <uvc_get_ksyms>
 c4c049a8:	00000000 	nop
 c4c049ac:	2404000d 	li	a0,13
 c4c049b0:	3c02c4c0 	lui	v0,0xc4c0

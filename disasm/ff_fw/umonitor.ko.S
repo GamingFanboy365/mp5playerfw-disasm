@@ -252,6 +252,8 @@ c280035c:	8fbe0018 	lw	s8,24(sp)
 c2800360:	27bd0020 	addiu	sp,sp,32
 c2800364:	03e00008 	jr	ra
 c2800368:	00000000 	nop
+
+c280036c <register_callbacks_to_uoc>:
 c280036c:	27bdffe0 	addiu	sp,sp,-32
 c2800370:	afbf001c 	sw	ra,28(sp)
 c2800374:	afbe0018 	sw	s8,24(sp)
@@ -330,6 +332,8 @@ c2800494:	8fbe0018 	lw	s8,24(sp)
 c2800498:	27bd0020 	addiu	sp,sp,32
 c280049c:	03e00008 	jr	ra
 c28004a0:	00000000 	nop
+
+c28004a4 <unregister_callbacks_from_uoc>:
 c28004a4:	27bdffe0 	addiu	sp,sp,-32
 c28004a8:	afbf001c 	sw	ra,28(sp)
 c28004ac:	afbe0018 	sw	s8,24(sp)
@@ -404,6 +408,8 @@ c28005bc:	8fbe0018 	lw	s8,24(sp)
 c28005c0:	27bd0020 	addiu	sp,sp,32
 c28005c4:	03e00008 	jr	ra
 c28005c8:	00000000 	nop
+
+c28005cc <otg_set_transceiver>:
 c28005cc:	27bdffe0 	addiu	sp,sp,-32
 c28005d0:	afbf001c 	sw	ra,28(sp)
 c28005d4:	afbe0018 	sw	s8,24(sp)
@@ -469,6 +475,8 @@ c28006c0:	8fbe0000 	lw	s8,0(sp)
 c28006c4:	27bd0008 	addiu	sp,sp,8
 c28006c8:	03e00008 	jr	ra
 c28006cc:	00000000 	nop
+
+c28006d0 <otg_get_transceiver>:
 c28006d0:	27bdffe8 	addiu	sp,sp,-24
 c28006d4:	afbf0014 	sw	ra,20(sp)
 c28006d8:	afbe0010 	sw	s8,16(sp)
@@ -1422,6 +1430,8 @@ c28015a4:	8fbe0000 	lw	s8,0(sp)
 c28015a8:	27bd0008 	addiu	sp,sp,8
 c28015ac:	03e00008 	jr	ra
 c28015b0:	00000000 	nop
+
+c28015b4 <enable_usb_interrupt>:
 c28015b4:	27bdffd8 	addiu	sp,sp,-40
 c28015b8:	afbf0020 	sw	ra,32(sp)
 c28015bc:	afbe001c 	sw	s8,28(sp)
@@ -1566,6 +1576,8 @@ c28017e4:	8fbe0000 	lw	s8,0(sp)
 c28017e8:	27bd0008 	addiu	sp,sp,8
 c28017ec:	03e00008 	jr	ra
 c28017f0:	00000000 	nop
+
+c28017f4 <is_extern_irq>:
 c28017f4:	27bdfff8 	addiu	sp,sp,-8
 c28017f8:	afbe0000 	sw	s8,0(sp)
 c28017fc:	03a0f021 	move	s8,sp
@@ -1600,6 +1612,8 @@ c280186c:	8fb00010 	lw	s0,16(sp)
 c2801870:	27bd0020 	addiu	sp,sp,32
 c2801874:	03e00008 	jr	ra
 c2801878:	00000000 	nop
+
+c280187c <umonitor_open>:
 c280187c:	27bdfff8 	addiu	sp,sp,-8
 c2801880:	afbe0000 	sw	s8,0(sp)
 c2801884:	03a0f021 	move	s8,sp
@@ -1611,6 +1625,8 @@ c2801898:	8fbe0000 	lw	s8,0(sp)
 c280189c:	27bd0008 	addiu	sp,sp,8
 c28018a0:	03e00008 	jr	ra
 c28018a4:	00000000 	nop
+
+c28018a8 <umonitor_release>:
 c28018a8:	27bdfff8 	addiu	sp,sp,-8
 c28018ac:	afbe0000 	sw	s8,0(sp)
 c28018b0:	03a0f021 	move	s8,sp
@@ -1660,6 +1676,8 @@ c280195c:	8fbe0000 	lw	s8,0(sp)
 c2801960:	27bd0008 	addiu	sp,sp,8
 c2801964:	03e00008 	jr	ra
 c2801968:	00000000 	nop
+
+c280196c <umonitor_ioctl>:
 c280196c:	27bdffc0 	addiu	sp,sp,-64
 c2801970:	afbf0038 	sw	ra,56(sp)
 c2801974:	afbe0034 	sw	s8,52(sp)
@@ -1689,7 +1707,7 @@ c28019d0:	00621021 	addu	v0,v1,v0
 c28019d4:	8c420000 	lw	v0,0(v0)
 c28019d8:	00400008 	jr	v0
 c28019dc:	00000000 	nop
-c28019e0:	0ca00e34 	jal	0xc28038d0
+c28019e0:	0ca00e34 	jal	0xc28038d0 <get_usb_connection>
 c28019e4:	00000000 	nop
 c28019e8:	00401821 	move	v1,v0
 c28019ec:	8fc2004c 	lw	v0,76(s8)
@@ -1735,12 +1753,12 @@ c2801a88:	afc20010 	sw	v0,16(s8)
 c2801a8c:	100000c1 	b	0xc2801d94
 c2801a90:	00000000 	nop
 c2801a94:	8fc4004c 	lw	a0,76(s8)
-c2801a98:	0ca00eb3 	jal	0xc2803acc
+c2801a98:	0ca00eb3 	jal	0xc2803acc <enable_usb_detection>
 c2801a9c:	00000000 	nop
 c2801aa0:	afc20010 	sw	v0,16(s8)
 c2801aa4:	100000bb 	b	0xc2801d94
 c2801aa8:	00000000 	nop
-c2801aac:	0ca00f71 	jal	0xc2803dc4
+c2801aac:	0ca00f71 	jal	0xc2803dc4 <is_detection_running>
 c2801ab0:	00000000 	nop
 c2801ab4:	00401821 	move	v1,v0
 c2801ab8:	8fc2004c 	lw	v0,76(s8)
@@ -1792,7 +1810,7 @@ c2801b6c:	00000000 	nop
 c2801b70:	10000088 	b	0xc2801d94
 c2801b74:	00000000 	nop
 c2801b78:	8fc4004c 	lw	a0,76(s8)
-c2801b7c:	0ca0056d 	jal	0xc28015b4
+c2801b7c:	0ca0056d 	jal	0xc28015b4 <enable_usb_interrupt>
 c2801b80:	00000000 	nop
 c2801b84:	10000083 	b	0xc2801d94
 c2801b88:	00000000 	nop
@@ -2055,7 +2073,7 @@ c2801f88:	00002021 	move	a0,zero
 c2801f8c:	0ca01745 	jal	0xc2805d14
 c2801f90:	00000000 	nop
 c2801f94:	24040001 	li	a0,1
-c2801f98:	0ca00eb3 	jal	0xc2803acc
+c2801f98:	0ca00eb3 	jal	0xc2803acc <enable_usb_detection>
 c2801f9c:	00000000 	nop
 c2801fa0:	00001021 	move	v0,zero
 c2801fa4:	03c0e821 	move	sp,s8
@@ -2160,6 +2178,8 @@ c280212c:	8fbe0000 	lw	s8,0(sp)
 c2802130:	27bd0008 	addiu	sp,sp,8
 c2802134:	03e00008 	jr	ra
 c2802138:	00000000 	nop
+
+c280213c <otg_distinguish_charger>:
 c280213c:	27bdffe8 	addiu	sp,sp,-24
 c2802140:	afbf0014 	sw	ra,20(sp)
 c2802144:	afbe0010 	sw	s8,16(sp)
@@ -2174,6 +2194,8 @@ c2802164:	8fbe0010 	lw	s8,16(sp)
 c2802168:	27bd0018 	addiu	sp,sp,24
 c280216c:	03e00008 	jr	ra
 c2802170:	00000000 	nop
+
+c2802174 <uhc_update_uoc_state>:
 c2802174:	27bdffd8 	addiu	sp,sp,-40
 c2802178:	afbf0024 	sw	ra,36(sp)
 c280217c:	afbe0020 	sw	s8,32(sp)
@@ -2330,12 +2352,12 @@ c28023d4:	8fc20018 	lw	v0,24(s8)
 c28023d8:	10400006 	beqz	v0,0xc28023f4
 c28023dc:	00000000 	nop
 c28023e0:	24040001 	li	a0,1
-c28023e4:	0ca01bd9 	jal	0xc2806f64 <syscall_001a0007>
+c28023e4:	0ca01bd9 	jal	0xc2806f64 <mfp_set_vbus_switch>
 c28023e8:	00000000 	nop
 c28023ec:	10000004 	b	0xc2802400
 c28023f0:	00000000 	nop
 c28023f4:	00002021 	move	a0,zero
-c28023f8:	0ca01bd9 	jal	0xc2806f64 <syscall_001a0007>
+c28023f8:	0ca01bd9 	jal	0xc2806f64 <mfp_set_vbus_switch>
 c28023fc:	00000000 	nop
 c2802400:	00001021 	move	v0,zero
 c2802404:	03c0e821 	move	sp,s8
@@ -3669,6 +3691,8 @@ c28038c0:	8fbe0000 	lw	s8,0(sp)
 c28038c4:	27bd0008 	addiu	sp,sp,8
 c28038c8:	03e00008 	jr	ra
 c28038cc:	00000000 	nop
+
+c28038d0 <get_usb_connection>:
 c28038d0:	27bdfff0 	addiu	sp,sp,-16
 c28038d4:	afbe0008 	sw	s8,8(sp)
 c28038d8:	03a0f021 	move	s8,sp
@@ -3796,6 +3820,8 @@ c2803abc:	8fbe0020 	lw	s8,32(sp)
 c2803ac0:	27bd0028 	addiu	sp,sp,40
 c2803ac4:	03e00008 	jr	ra
 c2803ac8:	00000000 	nop
+
+c2803acc <enable_usb_detection>:
 c2803acc:	27bdffe8 	addiu	sp,sp,-24
 c2803ad0:	afbf0014 	sw	ra,20(sp)
 c2803ad4:	afbe0010 	sw	s8,16(sp)
@@ -3924,6 +3950,8 @@ c2803cbc:	8fbe0010 	lw	s8,16(sp)
 c2803cc0:	27bd0018 	addiu	sp,sp,24
 c2803cc4:	03e00008 	jr	ra
 c2803cc8:	00000000 	nop
+
+c2803ccc <get_usb_port_mode>:
 c2803ccc:	27bdffe0 	addiu	sp,sp,-32
 c2803cd0:	afbf001c 	sw	ra,28(sp)
 c2803cd4:	afbe0018 	sw	s8,24(sp)
@@ -3986,6 +4014,8 @@ c2803db4:	8fbe0018 	lw	s8,24(sp)
 c2803db8:	27bd0020 	addiu	sp,sp,32
 c2803dbc:	03e00008 	jr	ra
 c2803dc0:	00000000 	nop
+
+c2803dc4 <is_detection_running>:
 c2803dc4:	27bdfff8 	addiu	sp,sp,-8
 c2803dc8:	afbe0000 	sw	s8,0(sp)
 c2803dcc:	03a0f021 	move	s8,sp
@@ -5836,10 +5866,10 @@ c2805a9c:	0ca01b86 	jal	0xc2806e18 <mdelay>
 c2805aa0:	00000000 	nop
 c2805aa4:	afc00018 	sw	zero,24(s8)
 c2805aa8:	2404001b 	li	a0,27
-c2805aac:	0ca01bd6 	jal	0xc2806f58 <syscall_001a0006>
+c2805aac:	0ca01bd6 	jal	0xc2806f58 <mfp_module_reset>
 c2805ab0:	00000000 	nop
 c2805ab4:	2404000d 	li	a0,13
-c2805ab8:	0ca01bd6 	jal	0xc2806f58 <syscall_001a0006>
+c2805ab8:	0ca01bd6 	jal	0xc2806f58 <mfp_module_reset>
 c2805abc:	00000000 	nop
 c2805ac0:	24040003 	li	a0,3
 c2805ac4:	0ca01b86 	jal	0xc2806e18 <mdelay>
@@ -7161,10 +7191,10 @@ c2806f50:	34630005 	ori	v1,v1,0x5
 c2806f54:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
 c2806f58:	3c03001a 	lui	v1,0x1a
 c2806f5c:	34630006 	ori	v1,v1,0x6
-c2806f60:	0000000c 	syscall	# syscall 0x001a0006
+c2806f60:	0000000c 	syscall	# syscall 0x001a0006 mfp_module_reset
 c2806f64:	3c03001a 	lui	v1,0x1a
 c2806f68:	34630007 	ori	v1,v1,0x7
-c2806f6c:	0000000c 	syscall	# syscall 0x001a0007
+c2806f6c:	0000000c 	syscall	# syscall 0x001a0007 mfp_set_vbus_switch
 c2806f70:	3c03001a 	lui	v1,0x1a
 c2806f74:	34630009 	ori	v1,v1,0x9
 c2806f78:	0000000c 	syscall	# syscall 0x001a0009 get_gpio
@@ -7375,6 +7405,8 @@ c28072a8:	25783020 	addiu	t8,t3,12320
 c28072ac:	202c7838 	addi	t4,at,30776
 c28072b0:	252c7325 	addiu	t4,t1,29477
 c28072b4:	00000a64 	.word	0xa64
+
+c28072b8 <umonitor_ioctl_table>:
 c28072b8:	c28019e0 	ll	zero,6624(s4)
 c28072bc:	c2801a84 	ll	zero,6788(s4)
 c28072c0:	c2801a94 	ll	zero,6804(s4)

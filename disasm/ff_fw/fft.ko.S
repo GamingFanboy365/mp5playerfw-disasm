@@ -4976,6 +4976,8 @@ c9004d44:	8fb1001c 	lw	s1,28(sp)
 c9004d48:	8fb00018 	lw	s0,24(sp)
 c9004d4c:	03e00008 	jr	ra
 c9004d50:	27bd0028 	addiu	sp,sp,40
+
+c9004d54 <FT_New_Library>:
 c9004d54:	27bdffd8 	addiu	sp,sp,-40
 c9004d58:	afb20020 	sw	s2,32(sp)
 c9004d5c:	afb1001c 	sw	s1,28(sp)
@@ -5253,6 +5255,8 @@ c9005198:	8fb1001c 	lw	s1,28(sp)
 c900519c:	8fb00018 	lw	s0,24(sp)
 c90051a0:	03e00008 	jr	ra
 c90051a4:	27bd0028 	addiu	sp,sp,40
+
+c90051a8 <FT_Add_Module>:
 c90051a8:	27bdffc8 	addiu	sp,sp,-56
 c90051ac:	afb40028 	sw	s4,40(sp)
 c90051b0:	afb30024 	sw	s3,36(sp)
@@ -8235,6 +8239,8 @@ c9008030:	afa3001c 	sw	v1,28(sp)
 c9008034:	8fbf0030 	lw	ra,48(sp)
 c9008038:	03e00008 	jr	ra
 c900803c:	27bd0038 	addiu	sp,sp,56
+
+c9008040 <FT_New_Memory>:
 c9008040:	27bdffe8 	addiu	sp,sp,-24
 c9008044:	afbf0010 	sw	ra,16(sp)
 c9008048:	0e4080e4 	jal	0xc9020390
@@ -8253,6 +8259,8 @@ c9008078:	ac400000 	sw	zero,0(v0)
 c900807c:	8fbf0010 	lw	ra,16(sp)
 c9008080:	03e00008 	jr	ra
 c9008084:	27bd0018 	addiu	sp,sp,24
+
+c9008088 <FT_Done_Memory>:
 c9008088:	8c990008 	lw	t9,8(a0)
 c900808c:	03200008 	jr	t9
 c9008090:	00802821 	move	a1,a0
@@ -9733,6 +9741,8 @@ c9009798:	1540fff6 	bnez	t2,0xc9009774
 c900979c:	02769821 	addu	s3,s3,s6
 c90097a0:	1000ff6e 	b	0xc900955c
 c90097a4:	8e05000c 	lw	a1,12(s0)
+
+c90097a8 <FT_Add_Default_Modules>:
 c90097a8:	27bdffe0 	addiu	sp,sp,-32
 c90097ac:	afb10014 	sw	s1,20(sp)
 c90097b0:	afb00010 	sw	s0,16(sp)
@@ -9742,7 +9752,7 @@ c90097bc:	8c452914 	lw	a1,10516(v0)
 c90097c0:	00808821 	move	s1,a0
 c90097c4:	10000004 	b	0xc90097d8
 c90097c8:	24502914 	addiu	s0,v0,10516
-c90097cc:	0e40146a 	jal	0xc90051a8
+c90097cc:	0e40146a 	jal	0xc90051a8 <FT_Add_Module>
 c90097d0:	02202021 	move	a0,s1
 c90097d4:	8e050000 	lw	a1,0(s0)
 c90097d8:	14a0fffc 	bnez	a1,0xc90097cc
@@ -9752,24 +9762,26 @@ c90097e4:	8fb10014 	lw	s1,20(sp)
 c90097e8:	8fb00010 	lw	s0,16(sp)
 c90097ec:	03e00008 	jr	ra
 c90097f0:	27bd0020 	addiu	sp,sp,32
+
+c90097f4 <FT_Init_FreeType>:
 c90097f4:	27bdffe0 	addiu	sp,sp,-32
 c90097f8:	afb20018 	sw	s2,24(sp)
 c90097fc:	afb00010 	sw	s0,16(sp)
 c9009800:	00809021 	move	s2,a0
 c9009804:	afbf001c 	sw	ra,28(sp)
-c9009808:	0e402010 	jal	0xc9008040
+c9009808:	0e402010 	jal	0xc9008040 <FT_New_Memory>
 c900980c:	afb10014 	sw	s1,20(sp)
 c9009810:	00408021 	move	s0,v0
 c9009814:	00402021 	move	a0,v0
 c9009818:	02402821 	move	a1,s2
 c900981c:	12000009 	beqz	s0,0xc9009844
 c9009820:	24020007 	li	v0,7
-c9009824:	0e401355 	jal	0xc9004d54
+c9009824:	0e401355 	jal	0xc9004d54 <FT_New_Library>
 c9009828:	00000000 	nop
 c900982c:	00408821 	move	s1,v0
 c9009830:	1040000a 	beqz	v0,0xc900985c
 c9009834:	02002021 	move	a0,s0
-c9009838:	0e402022 	jal	0xc9008088
+c9009838:	0e402022 	jal	0xc9008088 <FT_Done_Memory>
 c900983c:	00000000 	nop
 c9009840:	02201021 	move	v0,s1
 c9009844:	8fbf001c 	lw	ra,28(sp)
@@ -9784,7 +9796,7 @@ c9009864:	24030003 	li	v1,3
 c9009868:	24020005 	li	v0,5
 c900986c:	ac85000c 	sw	a1,12(a0)
 c9009870:	ac830010 	sw	v1,16(a0)
-c9009874:	0e4025ea 	jal	0xc90097a8
+c9009874:	0e4025ea 	jal	0xc90097a8 <FT_Add_Default_Modules>
 c9009878:	ac820014 	sw	v0,20(a0)
 c900987c:	1000fff1 	b	0xc9009844
 c9009880:	02201021 	move	v0,s1
@@ -9794,7 +9806,7 @@ c900988c:	10800005 	beqz	a0,0xc90098a4
 c9009890:	afb00010 	sw	s0,16(sp)
 c9009894:	0e400dab 	jal	0xc90036ac
 c9009898:	8c900000 	lw	s0,0(a0)
-c900989c:	0e402022 	jal	0xc9008088
+c900989c:	0e402022 	jal	0xc9008088 <FT_Done_Memory>
 c90098a0:	02002021 	move	a0,s0
 c90098a4:	8fbf0014 	lw	ra,20(sp)
 c90098a8:	8fb00010 	lw	s0,16(sp)
@@ -32941,13 +32953,21 @@ c9020238:	27bd0028 	addiu	sp,sp,40
 c902023c:	8e25fff0 	lw	a1,-16(s1)
 c9020240:	1000fff0 	b	0xc9020204
 c9020244:	00603021 	move	a2,v1
+
+c9020248 <fft_open>:
 c9020248:	0a4088ec 	j	0xc90223b0
 c902024c:	00000000 	nop
+
+c9020250 <fft_release>:
 c9020250:	0a408903 	j	0xc902240c
 c9020254:	00000000 	nop
+
+c9020258 <fft_ioctl>:
 c9020258:	00c02021 	move	a0,a2
 c902025c:	0a408909 	j	0xc9022424
 c9020260:	00e02821 	move	a1,a3
+
+c9020264 <fft_module_init>:
 c9020264:	3c05c902 	lui	a1,0xc902
 c9020268:	3c06c902 	lui	a2,0xc902
 c902026c:	27bdffe8 	addiu	sp,sp,-24
@@ -32976,6 +32996,8 @@ c90202c4:	8fbf0014 	lw	ra,20(sp)
 c90202c8:	8fb00010 	lw	s0,16(sp)
 c90202cc:	03e00008 	jr	ra
 c90202d0:	27bd0018 	addiu	sp,sp,24
+
+c90202d4 <fft_module_exit>:
 c90202d4:	3c03c902 	lui	v1,0xc902
 c90202d8:	8c6250c0 	lw	v0,20672(v1)
 c90202dc:	27bdffe8 	addiu	sp,sp,-24
@@ -33136,6 +33158,8 @@ c9020544:	3c03c902 	lui	v1,0xc902
 c9020548:	27bd0018 	addiu	sp,sp,24
 c902054c:	03e00008 	jr	ra
 c9020550:	ac605620 	sw	zero,22048(v1)
+
+c9020554 <freetype_disablememoryfont>:
 c9020554:	27bdffd8 	addiu	sp,sp,-40
 c9020558:	afb10014 	sw	s1,20(sp)
 c902055c:	3c11c902 	lui	s1,0xc902
@@ -33289,6 +33313,8 @@ c90207a8:	0e4029fe 	jal	0xc900a7f8
 c90207ac:	02002821 	move	a1,s0
 c90207b0:	1000fff1 	b	0xc9020778
 c90207b4:	2402ffff 	li	v0,-1
+
+c90207b8 <freetype_enablememoryfont>:
 c90207b8:	27bdffa0 	addiu	sp,sp,-96
 c90207bc:	afb00050 	sw	s0,80(sp)
 c90207c0:	afbf005c 	sw	ra,92(sp)
@@ -33455,6 +33481,8 @@ c9020a40:	3c07c902 	lui	a3,0xc902
 c9020a44:	ace85024 	sw	t0,20516(a3)
 c9020a48:	1000ff78 	b	0xc902082c
 c9020a4c:	acc050bc 	sw	zero,20668(a2)
+
+c9020a50 <freetype_setfontattr>:
 c9020a50:	27bdffe8 	addiu	sp,sp,-24
 c9020a54:	00804021 	move	t0,a0
 c9020a58:	00a04821 	move	t1,a1
@@ -33522,6 +33550,8 @@ c9020b4c:	8fb00010 	lw	s0,16(sp)
 c9020b50:	00001021 	move	v0,zero
 c9020b54:	03e00008 	jr	ra
 c9020b58:	27bd0020 	addiu	sp,sp,32
+
+c9020b5c <freetype_setfontsize>:
 c9020b5c:	27bdffa8 	addiu	sp,sp,-88
 c9020b60:	afb1003c 	sw	s1,60(sp)
 c9020b64:	afb00038 	sw	s0,56(sp)
@@ -33673,6 +33703,8 @@ c9020da8:	0e408a1c 	jal	0xc9022870 <printf>
 c9020dac:	00403021 	move	a2,v0
 c9020db0:	1000ff97 	b	0xc9020c10
 c9020db4:	2404ffff 	li	a0,-1
+
+c9020db8 <freetype_createfont>:
 c9020db8:	27bdfba8 	addiu	sp,sp,-1112
 c9020dbc:	3c02c902 	lui	v0,0xc902
 c9020dc0:	afb50444 	sw	s5,1092(sp)
@@ -33813,7 +33845,7 @@ c9020fd8:	8dcd0000 	lw	t5,0(t6)
 c9020fdc:	3c10c902 	lui	s0,0xc902
 c9020fe0:	ae0d50cc 	sw	t5,20684(s0)
 c9020fe4:	02802021 	move	a0,s4
-c9020fe8:	0e4082d7 	jal	0xc9020b5c
+c9020fe8:	0e4082d7 	jal	0xc9020b5c <freetype_setfontsize>
 c9020fec:	02c02821 	move	a1,s6
 c9020ff0:	8e1450cc 	lw	s4,20684(s0)
 c9020ff4:	1000ff95 	b	0xc9020e4c
@@ -33827,11 +33859,11 @@ c9021010:	ae8a042c 	sw	t2,1068(s4)
 c9021014:	3c17c902 	lui	s7,0xc902
 c9021018:	02802021 	move	a0,s4
 c902101c:	ae820420 	sw	v0,1056(s4)
-c9021020:	0e4082d7 	jal	0xc9020b5c
+c9021020:	0e4082d7 	jal	0xc9020b5c <freetype_setfontsize>
 c9021024:	aee650cc 	sw	a2,20684(s7)
 c9021028:	02802021 	move	a0,s4
 c902102c:	00002821 	move	a1,zero
-c9021030:	0e408294 	jal	0xc9020a50
+c9021030:	0e408294 	jal	0xc9020a50 <freetype_setfontattr>
 c9021034:	00003021 	move	a2,zero
 c9021038:	8e890428 	lw	t1,1064(s4)
 c902103c:	8ef650cc 	lw	s6,20684(s7)
@@ -34113,6 +34145,8 @@ c9021488:	0e408a1c 	jal	0xc9022870 <printf>
 c902148c:	24060267 	li	a2,615
 c9021490:	1000fff1 	b	0xc9021458
 c9021494:	2402ffff 	li	v0,-1
+
+c9021498 <freetype_gettextbits>:
 c9021498:	27bdffc0 	addiu	sp,sp,-64
 c902149c:	afb50034 	sw	s5,52(sp)
 c90214a0:	afb3002c 	sw	s3,44(sp)
@@ -34412,6 +34446,8 @@ c9021934:	00000000 	nop
 c9021938:	2405ffff 	li	a1,-1
 c902193c:	1000fff6 	b	0xc9021918
 c9021940:	ae200000 	sw	zero,0(s1)
+
+c9021944 <freetype_getcharsize>:
 c9021944:	27bdffc0 	addiu	sp,sp,-64
 c9021948:	afb50034 	sw	s5,52(sp)
 c902194c:	afb40030 	sw	s4,48(sp)
@@ -34578,6 +34614,8 @@ c9021bcc:	0e408a1c 	jal	0xc9022870 <printf>
 c9021bd0:	24070449 	li	a3,1097
 c9021bd4:	1000ffef 	b	0xc9021b94
 c9021bd8:	2404ffff 	li	a0,-1
+
+c9021bdc <freetype_destroyfont>:
 c9021bdc:	3c02c902 	lui	v0,0xc902
 c9021be0:	27bdffe0 	addiu	sp,sp,-32
 c9021be4:	244750dc 	addiu	a3,v0,20700
@@ -34602,7 +34640,7 @@ c9021c2c:	24843e68 	addiu	a0,a0,15976
 c9021c30:	24060485 	li	a2,1157
 c9021c34:	0e408a1c 	jal	0xc9022870 <printf>
 c9021c38:	24e537cc 	addiu	a1,a3,14284
-c9021c3c:	0e408a19 	jal	0xc9022864 <libc_sys_api_24>
+c9021c3c:	0e408a19 	jal	0xc9022864 <__errno>
 c9021c40:	00000000 	nop
 c9021c44:	24060bbd 	li	a2,3005
 c9021c48:	2404ffff 	li	a0,-1
@@ -34692,6 +34730,8 @@ c9021d94:	1000ffae 	b	0xc9021c50
 c9021d98:	2404ffff 	li	a0,-1
 c9021d9c:	03e00008 	jr	ra
 c9021da0:	00000000 	nop
+
+c9021da4 <freetype_setfontface>:
 c9021da4:	27bdffe8 	addiu	sp,sp,-24
 c9021da8:	afbf0010 	sw	ra,16(sp)
 c9021dac:	3c08c902 	lui	t0,0xc902
@@ -34728,7 +34768,7 @@ c9021e24:	27e43ee8 	addiu	a0,ra,16104
 c9021e28:	25a537e4 	addiu	a1,t5,14308
 c9021e2c:	0e408a1c 	jal	0xc9022870 <printf>
 c9021e30:	24060517 	li	a2,1303
-c9021e34:	0e408a19 	jal	0xc9022864 <libc_sys_api_24>
+c9021e34:	0e408a19 	jal	0xc9022864 <__errno>
 c9021e38:	00000000 	nop
 c9021e3c:	24070bbd 	li	a3,3005
 c9021e40:	ac470000 	sw	a3,0(v0)
@@ -34794,6 +34834,8 @@ c9021f2c:	afa90010 	sw	t1,16(sp)
 c9021f30:	8fbf0018 	lw	ra,24(sp)
 c9021f34:	03e00008 	jr	ra
 c9021f38:	27bd0020 	addiu	sp,sp,32
+
+c9021f3c <freetype_cacheconfig>:
 c9021f3c:	27bdffe8 	addiu	sp,sp,-24
 c9021f40:	afbf0010 	sw	ra,16(sp)
 c9021f44:	00801821 	move	v1,a0
@@ -34842,7 +34884,7 @@ c9021fec:	34848000 	ori	a0,a0,0x8000
 c9021ff0:	2403ffff 	li	v1,-1
 c9021ff4:	10430056 	beq	v0,v1,0xc9022150
 c9021ff8:	3c12c902 	lui	s2,0xc902
-c9021ffc:	0e4025fd 	jal	0xc90097f4
+c9021ffc:	0e4025fd 	jal	0xc90097f4 <FT_Init_FreeType>
 c9022000:	264450c4 	addiu	a0,s2,20676
 c9022004:	14400028 	bnez	v0,0xc90220a8
 c9022008:	8e4450c4 	lw	a0,20676(s2)
@@ -34950,7 +34992,7 @@ c902219c:	14400016 	bnez	v0,0xc90221f8
 c90221a0:	2610ffff 	addiu	s0,s0,-1
 c90221a4:	0601fffc 	bgez	s0,0xc9022198
 c90221a8:	2631fffc 	addiu	s1,s1,-4
-c90221ac:	0e408155 	jal	0xc9020554
+c90221ac:	0e408155 	jal	0xc9020554 <freetype_disablememoryfont>
 c90221b0:	00000000 	nop
 c90221b4:	3c05c902 	lui	a1,0xc902
 c90221b8:	0e4028bf 	jal	0xc900a2fc
@@ -34969,7 +35011,7 @@ c90221e8:	8fb00010 	lw	s0,16(sp)
 c90221ec:	00601021 	move	v0,v1
 c90221f0:	03e00008 	jr	ra
 c90221f4:	27bd0020 	addiu	sp,sp,32
-c90221f8:	0e4086f7 	jal	0xc9021bdc
+c90221f8:	0e4086f7 	jal	0xc9021bdc <freetype_destroyfont>
 c90221fc:	8c440400 	lw	a0,1024(v0)
 c9022200:	1000ffe8 	b	0xc90221a4
 c9022204:	ae200000 	sw	zero,0(s1)
@@ -34978,6 +35020,8 @@ c902220c:	0e408a1c 	jal	0xc9022870 <printf>
 c9022210:	00402821 	move	a1,v0
 c9022214:	1000fff1 	b	0xc90221dc
 c9022218:	2403ffff 	li	v1,-1
+
+c902221c <freetype_memoryconfig>:
 c902221c:	27bdffd0 	addiu	sp,sp,-48
 c9022220:	afb00020 	sw	s0,32(sp)
 c9022224:	00808021 	move	s0,a0
@@ -34989,7 +35033,7 @@ c9022238:	00102280 	sll	a0,s0,0xa
 c902223c:	2403ffff 	li	v1,-1
 c9022240:	10430056 	beq	v0,v1,0xc902239c
 c9022244:	3c11c902 	lui	s1,0xc902
-c9022248:	0e4025fd 	jal	0xc90097f4
+c9022248:	0e4025fd 	jal	0xc90097f4 <FT_Init_FreeType>
 c902224c:	262450c4 	addiu	a0,s1,20676
 c9022250:	14400024 	bnez	v0,0xc90222e4
 c9022254:	8e2450c4 	lw	a0,20676(s1)
@@ -35382,7 +35426,7 @@ c902285c:	03e00008 	jr	ra
 c9022860:	0083100a 	movz	v0,a0,v1
 c9022864:	3c030007 	lui	v1,0x7
 c9022868:	34630024 	ori	v1,v1,0x24
-c902286c:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+c902286c:	0000000c 	syscall	# syscall 0x00070024 __errno
 c9022870:	3c030001 	lui	v1,0x1
 c9022874:	34630032 	ori	v1,v1,0x32
 c9022878:	0000000c 	syscall	# syscall 0x00010032 printf
@@ -35424,6 +35468,8 @@ c9022904:	00000000 	nop
 c9022908:	c90085cc 	lwc2	$0,-31284(t0)
 c902290c:	00000000 	nop
 c9022910:	00000000 	nop
+
+c9022914 <ft_default_modules>:
 c9022914:	c9022b60 	lwc2	$2,11104(t0)
 c9022918:	c9022bb4 	lwc2	$2,11188(t0)
 c902291c:	c902317c 	lwc2	$2,12668(t0)

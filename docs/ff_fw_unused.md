@@ -190,6 +190,80 @@ Details are in [`ff_fw_audio_plugins.md`](ff_fw_audio_plugins.md) and
 | Debug dumpers in `vd_xvid.so` (to `/mnt/disk0/strm.raw` and `227a.yuv`) and `id_jpg.so` | Confirmed never called | no code or data refers to them |
 | Scaler in `ipp.so` | Confirmed never called | a copy of the live one in `libmmmvp.so` |
 
+### Emulator cores
+
+Details are in [`ff_fw_emulator_cores.md`](ff_fw_emulator_cores.md).
+
+| Item | Status | Why |
+|---|---|---|
+| Core control commands 8, 18 and 19 | Confirmed never sent | `libemu.so` has no path that sends them |
+| `game.cfg` reader in `libsfc.so` | Confirmed never called | |
+| Video-mode functions in `libg1.so` and `libp1.so` | Confirmed never called | |
+| gnuboy's "SuperMario" test `main` in `libgb1.so` | Confirmed never called | |
+| "psxGetAudioEnable" message in `libsfc.so` | Confirmed copy-paste leftover | the SNES wrapper was copied from the PlayStation one |
+| `SG1_SO_VERSION` exported by `libsg2.so` and `libsg3.so` | Confirmed odd | all three arcade cores report the same version name |
+| Windows plugin names (`*.dll`) in `libp1.so`; `c:\5002*_cache.bin` paths in `libg1.so` | Confirmed leftovers | Likely from PC builds of the same code |
+| Cheat engine | Confirmed absent | no core has one |
+
+### Kernel drivers
+
+Details are in [`ff_fw_drivers_io.md`](ff_fw_drivers_io.md) and
+[`ff_fw_drivers_av.md`](ff_fw_drivers_av.md).
+
+| Item | Status | Why |
+|---|---|---|
+| `gsensor.ko` (MMA8452Q tilt sensor), `gpu.ko`, `shutoff.ko`, `tp.ko` (GSL1680 touch panel) | Confirmed never loaded | no program or script loads them, and nothing creates `/dev/tp` |
+| Nine identical copies of the touch-controller firmware in `tp.ko` (about 366 KB) | Confirmed wasteful | each C file that includes the firmware header got its own copy |
+| Two-gamepad, I²C and remote-control paths in `key.ko` | Confirmed never set up | |
+| `hdmi_mot.ko` | Confirmed duplicate | a full copy of `hdmi.ko` plus hot-plug handling |
+| HDMI info packet "Vienna" / "DTV SetTop Box" | Confirmed leftover | product strings from a set-top box |
+| Charger monitor and charge LED in `charge.ko` | Likely never active | the GPIO names they need aren't in `gpio_cfg.bin` |
+| `set_extpa_state` in `snd_cfg.ko` | Confirmed broken | ignores its argument |
+| Camera sensor ID in `video_in.ko` | Confirmed never checked | read, then ignored |
+| Debug log to `/mnt/udisk/debug_log.txt` in `umonitor.ko` | Confirmed unreachable | the switch bit is never set |
+| Pop-up event `0x0400000A` from `umonitor.ko` | Confirmed unhandled | `msg_serv.app` has no case for it |
+| Password-protected hidden-disk commands in `msc.ko` | Likely unused | no caller found |
+| Chip-ID reader and file operations in `oem.ko` | Confirmed never called or registered | |
+| Four time/date exports in `rtc.ko`; DRM time get/set | Confirmed stubs | they only print that they're unusable, or do nothing |
+| `/dev/udc` (major 12) | Confirmed dead node | created, but no driver registers major 12 |
+| DSP clock functions in `pm.ko` | Confirmed stubs | print "api not support" |
+
+### System libraries
+
+Details are in [`ff_fw_syslibs.md`](ff_fw_syslibs.md).
+
+| Item | Status | Why |
+|---|---|---|
+| `oem.so` | Likely never loaded | nothing names it; its `rmmod` name is built as `` oe`m.ko `` because one byte is never set |
+| `font2.so` (bitmap fonts from `/mnt/sdisk/<n>.BIN`) | Likely unused | no such fonts ship; the default font is TrueType |
+| `attfvc.ttf` font | Confirmed missing | named by `fft.ko`, not shipped |
+| SQLite temporary folder `/mnt/remotedisk/` | Confirmed leftover | the debug remote disk, only mounted in USB debug mode |
+| Arabic, Thai, Danish and Polish entries in `mullang.xml` | Confirmed broken | missing or misnamed code-page tables, or the wrong language's table |
+| SPX, ALAC and AA in `libminfo.so` | Confirmed unsupported | detected, but no parser exists |
+| Unused API entries: `gui.so` 85 of 146, `sqlite.so` 54, `libc_fs.so` 28, `playlist.so` 15, `applib.so` 38 | Confirmed | no stub for them in any module |
+
+### Hidden-disk apps
+
+Details are in [`ff_fw_apps_media.md`](ff_fw_apps_media.md),
+[`ff_fw_apps_tools.md`](ff_fw_apps_tools.md) and [`ff_fw_apps_small.md`](ff_fw_apps_small.md).
+
+| Item | Status | Why |
+|---|---|---|
+| `radio.app` (with `fmengine.app`) and `camera.app` | Likely unreachable | no home-screen tile starts them; camera's shortcut message is never sent |
+| `dict.app` | Confirmed unreachable, no data | only the unused `launcher.ui1` starts it; `/mnt/diska/res/dict` is missing |
+| Spare launchers `launcher_F15`, `_RK`, `_nor`, `_s480272`, `_style_59`, `_flashgame` | Confirmed never started | `launcher.app`'s path is fixed. `_flashgame` is a byte copy of it; `_nor` and `_s480272` are identical; the others expect a different `desktop.so` |
+| E-book text-to-speech (engine and its 4 MB `Resource.irf`) | Confirmed unreachable | the menu item is never made visible |
+| Hidden build date in Settings | Confirmed | OK on "Firmware Version" shows `Nov  9 2017 13:45:43` |
+| MTP mode in `usb.app` | Confirmed broken | `amtp.ko` and `tunnel.ko` aren't shipped, and the item is hidden |
+| `fwimage.upg` / `AUTOUPG_FW_FLAG` written by `usb.app` | Unknown reader | nothing found reads them |
+| Flash in `video.app` | Confirmed stub | its player pointers are never set; `flash.app` plays SWF instead |
+| Flash app menus and settings; `flash_audio_mode`, `flash_key_map*` | Confirmed dead | only the file list is reachable; nothing reads the keys |
+| Music "Record List" sub-menu, fade, A-B repeat helpers | Confirmed never built or called | |
+| Camera face masks, motion detection | Confirmed never called | their data files aren't on the hidden disk either |
+| Touch-screen calibration (`calibrat.app`) | Confirmed not started | it would fail anyway: `/dev/tp` is never created. Its layout is the only one made for 480×272 |
+| Power-on/off GIF animations | Likely unused | the shipped start mode plays `.res` frames |
+| Touch handlers in the clock, calendar, calculator and TV-offset apps | Likely dead | no touch events reach them |
+
 ### `1234.txt`: Confirmed unreferenced
 
 A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files
@@ -240,4 +314,3 @@ tool. Details are in [`ff_fw_boot.md`](ff_fw_boot.md#usb-debug-mode).
 - Which `.res` pictures no layout (`.sty`) or code refers to. The `.sty` record format is only
   partly understood (`{u8 kind, u32 name hash, u32 size, s16 x, y, w, h, …, u16 picture id}`).
 - Strings in the 29 language files (`*.str`) that nothing uses.
-- The alternative launchers' behaviour (they could be run in an emulator later).

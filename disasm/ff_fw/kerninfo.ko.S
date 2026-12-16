@@ -102,6 +102,8 @@ c6c0010c:	00001021 	move	v0,zero
 c6c00110:	27bd0018 	addiu	sp,sp,24
 c6c00114:	03e00008 	jr	ra
 c6c00118:	acc311b0 	sw	v1,4528(a2)
+
+c6c0011c <kerninfo_put_msg>:
 c6c0011c:	27bdffe0 	addiu	sp,sp,-32
 c6c00120:	afb10014 	sw	s1,20(sp)
 c6c00124:	afb00010 	sw	s0,16(sp)
@@ -243,6 +245,8 @@ c6c00340:	24030002 	li	v1,2
 c6c00344:	3c18c6c0 	lui	t8,0xc6c0
 c6c00348:	1000ffbf 	b	0xc6c00248
 c6c0034c:	af0311a8 	sw	v1,4520(t8)
+
+c6c00350 <kerninfo_get_msg>:
 c6c00350:	27bdffe8 	addiu	sp,sp,-24
 c6c00354:	3c05c6c0 	lui	a1,0xc6c0
 c6c00358:	00804821 	move	t1,a0
@@ -292,10 +296,16 @@ c6c00404:	8fbf0010 	lw	ra,16(sp)
 c6c00408:	00e01021 	move	v0,a3
 c6c0040c:	03e00008 	jr	ra
 c6c00410:	27bd0018 	addiu	sp,sp,24
+
+c6c00414 <kerninfo_open>:
 c6c00414:	03e00008 	jr	ra
 c6c00418:	00001021 	move	v0,zero
+
+c6c0041c <kerninfo_release>:
 c6c0041c:	03e00008 	jr	ra
 c6c00420:	00001021 	move	v0,zero
+
+c6c00424 <kerninfo_ioctl>:
 c6c00424:	27bdffe8 	addiu	sp,sp,-24
 c6c00428:	24020001 	li	v0,1
 c6c0042c:	afbf0010 	sw	ra,16(sp)
@@ -310,7 +320,7 @@ c6c0044c:	8fbf0010 	lw	ra,16(sp)
 c6c00450:	00601021 	move	v0,v1
 c6c00454:	03e00008 	jr	ra
 c6c00458:	27bd0018 	addiu	sp,sp,24
-c6c0045c:	0db00047 	jal	0xc6c0011c
+c6c0045c:	0db00047 	jal	0xc6c0011c <kerninfo_put_msg>
 c6c00460:	8ce40000 	lw	a0,0(a3)
 c6c00464:	00401821 	move	v1,v0
 c6c00468:	8fbf0010 	lw	ra,16(sp)
@@ -324,7 +334,7 @@ c6c00484:	0db00000 	jal	0xc6c00000
 c6c00488:	8ce40000 	lw	a0,0(a3)
 c6c0048c:	1000fff6 	b	0xc6c00468
 c6c00490:	00401821 	move	v1,v0
-c6c00494:	0db000d4 	jal	0xc6c00350
+c6c00494:	0db000d4 	jal	0xc6c00350 <kerninfo_get_msg>
 c6c00498:	00000000 	nop
 c6c0049c:	1000fff2 	b	0xc6c00468
 c6c004a0:	00401821 	move	v1,v0

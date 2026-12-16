@@ -29,11 +29,17 @@ Disassembly of section .text:
 c2400000 <.text>:
 c2400000:	03e00008 	jr	ra
 c2400004:	00001021 	move	v0,zero
+
+c2400008 <tvout_release>:
 c2400008:	03e00008 	jr	ra
 c240000c:	00001021 	move	v0,zero
+
+c2400010 <tvout_ioctl>:
 c2400010:	00c02021 	move	a0,a2
-c2400014:	089004f9 	j	0xc24013e4
+c2400014:	089004f9 	j	0xc24013e4 <tvout_dummy_ioctl>
 c2400018:	00e02821 	move	a1,a3
+
+c240001c <_tvout_recfg_clk_freq>:
 c240001c:	27bdffe0 	addiu	sp,sp,-32
 c2400020:	2ca20008 	sltiu	v0,a1,8
 c2400024:	afbf0018 	sw	ra,24(sp)
@@ -151,11 +157,11 @@ c24001e0:	0c9005df 	jal	0xc240177c <enable_module_clk>
 c24001e4:	a0eb218d 	sb	t3,8589(a3)
 c24001e8:	0c9005df 	jal	0xc240177c <enable_module_clk>
 c24001ec:	24040018 	li	a0,24
-c24001f0:	0c9005e5 	jal	0xc2401794 <syscall_001a0006>
+c24001f0:	0c9005e5 	jal	0xc2401794 <mfp_module_reset>
 c24001f4:	2404000c 	li	a0,12
 c24001f8:	8fbf0010 	lw	ra,16(sp)
 c24001fc:	24040018 	li	a0,24
-c2400200:	089005e5 	j	0xc2401794 <syscall_001a0006>
+c2400200:	089005e5 	j	0xc2401794 <mfp_module_reset>
 c2400204:	27bd0018 	addiu	sp,sp,24
 c2400208:	38830001 	xori	v1,a0,0x1
 c240020c:	2c640001 	sltiu	a0,v1,1
@@ -300,7 +306,7 @@ c2400434:	37280020 	ori	t0,t9,0x20
 c2400438:	ad060000 	sw	a2,0(t0)
 c240043c:	3c0ac240 	lui	t2,0xc240
 c2400440:	312400ff 	andi	a0,t1,0xff
-c2400444:	0c900007 	jal	0xc240001c
+c2400444:	0c900007 	jal	0xc240001c <_tvout_recfg_clk_freq>
 c2400448:	ad492194 	sw	t1,8596(t2)
 c240044c:	8fbf0010 	lw	ra,16(sp)
 c2400450:	00001021 	move	v0,zero
@@ -430,7 +436,7 @@ c240063c:	90a42194 	lbu	a0,8596(a1)
 c2400640:	ae030014 	sw	v1,20(s0)
 c2400644:	322500ff 	andi	a1,s1,0xff
 c2400648:	3c10c240 	lui	s0,0xc240
-c240064c:	0c900007 	jal	0xc240001c
+c240064c:	0c900007 	jal	0xc240001c <_tvout_recfg_clk_freq>
 c2400650:	ae112198 	sw	s1,8600(s0)
 c2400654:	00002021 	move	a0,zero
 c2400658:	8fbf0028 	lw	ra,40(sp)
@@ -581,7 +587,7 @@ c2400898:	3c0dc240 	lui	t5,0xc240
 c240089c:	00002021 	move	a0,zero
 c24008a0:	00002821 	move	a1,zero
 c24008a4:	adcf2194 	sw	t7,8596(t6)
-c24008a8:	0c900007 	jal	0xc240001c
+c24008a8:	0c900007 	jal	0xc240001c <_tvout_recfg_clk_freq>
 c24008ac:	ada02198 	sw	zero,8600(t5)
 c24008b0:	3c05b02b 	lui	a1,0xb02b
 c24008b4:	34a60074 	ori	a2,a1,0x74
@@ -930,6 +936,8 @@ c2400e0c:	8fb10014 	lw	s1,20(sp)
 c2400e10:	8fb00010 	lw	s0,16(sp)
 c2400e14:	089005d6 	j	0xc2401758 <add_timer_lo>
 c2400e18:	27bd0020 	addiu	sp,sp,32
+
+c2400e1c <cvbs_open>:
 c2400e1c:	27bdffd8 	addiu	sp,sp,-40
 c2400e20:	afb20020 	sw	s2,32(sp)
 c2400e24:	afb00018 	sw	s0,24(sp)
@@ -986,6 +994,8 @@ c2400eec:	0c9005bb 	jal	0xc24016ec <OSSemPost>
 c2400ef0:	8e4421e8 	lw	a0,8680(s2)
 c2400ef4:	1000ffef 	b	0xc2400eb4
 c2400ef8:	02202021 	move	a0,s1
+
+c2400efc <ypbpr_open>:
 c2400efc:	27bdffd8 	addiu	sp,sp,-40
 c2400f00:	afb20020 	sw	s2,32(sp)
 c2400f04:	afb00018 	sw	s0,24(sp)
@@ -1042,6 +1052,8 @@ c2400fcc:	0c9005bb 	jal	0xc24016ec <OSSemPost>
 c2400fd0:	8e4421e8 	lw	a0,8680(s2)
 c2400fd4:	1000ffef 	b	0xc2400f94
 c2400fd8:	02202021 	move	a0,s1
+
+c2400fdc <cvbs_close>:
 c2400fdc:	27bdffd8 	addiu	sp,sp,-40
 c2400fe0:	afb00018 	sw	s0,24(sp)
 c2400fe4:	3c10c240 	lui	s0,0xc240
@@ -1082,6 +1094,8 @@ c240106c:	0c900241 	jal	0xc2400904
 c2401070:	a10521bb 	sb	a1,8635(t0)
 c2401074:	1000fff0 	b	0xc2401038
 c2401078:	00408821 	move	s1,v0
+
+c240107c <ypbpr_close>:
 c240107c:	27bdffd8 	addiu	sp,sp,-40
 c2401080:	afb00018 	sw	s0,24(sp)
 c2401084:	3c10c240 	lui	s0,0xc240
@@ -1122,6 +1136,8 @@ c240110c:	0c900241 	jal	0xc2400904
 c2401110:	a10521bb 	sb	a1,8635(t0)
 c2401114:	1000fff0 	b	0xc24010d8
 c2401118:	00408821 	move	s1,v0
+
+c240111c <cvbs_ioctl>:
 c240111c:	27bdffd0 	addiu	sp,sp,-48
 c2401120:	afb20020 	sw	s2,32(sp)
 c2401124:	afb00018 	sw	s0,24(sp)
@@ -1211,6 +1227,8 @@ c2401270:	0c9005c4 	jal	0xc2401710 <memcpy>
 c2401274:	2406002c 	li	a2,44
 c2401278:	1000ffca 	b	0xc24011a4
 c240127c:	00000000 	nop
+
+c2401280 <ypbpr_ioctl>:
 c2401280:	27bdffd0 	addiu	sp,sp,-48
 c2401284:	afb20020 	sw	s2,32(sp)
 c2401288:	afb00018 	sw	s0,24(sp)
@@ -1300,6 +1318,8 @@ c24013d4:	0c9005c4 	jal	0xc2401710 <memcpy>
 c24013d8:	2406002c 	li	a2,44
 c24013dc:	1000ffca 	b	0xc2401308
 c24013e0:	00000000 	nop
+
+c24013e4 <tvout_dummy_ioctl>:
 c24013e4:	27bdffd0 	addiu	sp,sp,-48
 c24013e8:	3c03c240 	lui	v1,0xc240
 c24013ec:	afb20020 	sw	s2,32(sp)
@@ -1538,7 +1558,7 @@ c240178c:	34630005 	ori	v1,v1,0x5
 c2401790:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
 c2401794:	3c03001a 	lui	v1,0x1a
 c2401798:	34630006 	ori	v1,v1,0x6
-c240179c:	0000000c 	syscall	# syscall 0x001a0006
+c240179c:	0000000c 	syscall	# syscall 0x001a0006 mfp_module_reset
 c24017a0:	01010000 	.word	0x1010000
 c24017a4:	02020202 	.word	0x2020202
 c24017a8:	00000003 	sra	zero,zero,0x0

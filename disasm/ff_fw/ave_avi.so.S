@@ -146,7 +146,7 @@ Disassembly of section .text:
 52c00198:	1040fff7 	beqz	v0,0x52c00178
 52c0019c:	02001021 	move	v0,s0
 52c001a0:	3c0652c0 	lui	a2,0x52c0
-52c001a4:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c001a4:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c001a8:	24c454f0 	addiu	a0,a2,21744
 52c001ac:	02001021 	move	v0,s0
 52c001b0:	8fbf0014 	lw	ra,20(sp)
@@ -381,7 +381,7 @@ Disassembly of section .text:
 52c00544:	8fb00010 	lw	s0,16(sp)
 52c00548:	03e00008 	jr	ra
 52c0054c:	27bd0020 	addiu	sp,sp,32
-52c00550:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c00550:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c00554:	00000000 	nop
 52c00558:	8e290000 	lw	t1,0(s1)
 52c0055c:	8e2a0004 	lw	t2,4(s1)
@@ -475,7 +475,7 @@ Disassembly of section .text:
 52c006bc:	8fb00010 	lw	s0,16(sp)
 52c006c0:	03e00008 	jr	ra
 52c006c4:	27bd0020 	addiu	sp,sp,32
-52c006c8:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c006c8:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c006cc:	00000000 	nop
 52c006d0:	8e250018 	lw	a1,24(s1)
 52c006d4:	8e040028 	lw	a0,40(s0)
@@ -1170,7 +1170,7 @@ Disassembly of section .text:
 52c01198:	26650010 	addiu	a1,s3,16
 52c0119c:	1000feca 	b	0x52c00cc8
 52c011a0:	8e290024 	lw	t1,36(s1)
-52c011a4:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c011a4:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c011a8:	24845568 	addiu	a0,a0,21864
 52c011ac:	1000fec6 	b	0x52c00cc8
 52c011b0:	8e290024 	lw	t1,36(s1)
@@ -1512,7 +1512,7 @@ Disassembly of section .text:
 52c016f0:	ad8d0004 	sw	t5,4(t4)
 52c016f4:	1000fee0 	b	0x52c01278
 52c016f8:	8e380024 	lw	t8,36(s1)
-52c016fc:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c016fc:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c01700:	24845568 	addiu	a0,a0,21864
 52c01704:	1000fedc 	b	0x52c01278
 52c01708:	8e380024 	lw	t8,36(s1)
@@ -2049,7 +2049,7 @@ Disassembly of section .text:
 52c01f54:	00000000 	nop
 52c01f58:	3c1f52c0 	lui	ra,0x52c0
 52c01f5c:	27e455f4 	addiu	a0,ra,22004
-52c01f60:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c01f60:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c01f64:	00000000 	nop
 52c01f68:	1000fea2 	b	0x52c019f4
 52c01f6c:	8ea90040 	lw	t1,64(s5)
@@ -2173,7 +2173,7 @@ Disassembly of section .text:
 52c02144:	1000fe52 	b	0x52c01a90
 52c02148:	8c64000c 	lw	a0,12(v1)
 52c0214c:	00000000 	nop
-52c02150:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c02150:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c02154:	270455c0 	addiu	a0,t8,21952
 52c02158:	1000fea8 	b	0x52c01bfc
 52c0215c:	8e510004 	lw	s1,4(s2)
@@ -3391,7 +3391,7 @@ Disassembly of section .text:
 52c0344c:	1000ff09 	b	0x52c03074
 52c03450:	24040010 	li	a0,16
 52c03454:	3c0a52c0 	lui	t2,0x52c0
-52c03458:	0cb0120c 	jal	0x52c04830 <syscall_0016000c>
+52c03458:	0cb0120c 	jal	0x52c04830 <alc_dummy_0c>
 52c0345c:	2544560c 	addiu	a0,t2,22028
 52c03460:	36853030 	ori	a1,s4,0x3030
 52c03464:	afa50010 	sw	a1,16(sp)
@@ -3914,7 +3914,7 @@ Disassembly of section .text:
 52c03c78:	3c0452c0 	lui	a0,0x52c0
 52c03c7c:	2484564c 	addiu	a0,a0,22092
 52c03c80:	02402821 	move	a1,s2
-52c03c84:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c03c84:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c03c88:	24060a2c 	li	a2,2604
 52c03c8c:	02202021 	move	a0,s1
 52c03c90:	00002821 	move	a1,zero
@@ -3929,7 +3929,7 @@ Disassembly of section .text:
 52c03cb4:	24060a33 	li	a2,2611
 52c03cb8:	240700cc 	li	a3,204
 52c03cbc:	27045654 	addiu	a0,t8,22100
-52c03cc0:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c03cc0:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c03cc4:	afb00010 	sw	s0,16(sp)
 52c03cc8:	ae300000 	sw	s0,0(s1)
 52c03ccc:	3c0e52c0 	lui	t6,0x52c0
@@ -3960,11 +3960,13 @@ Disassembly of section .text:
 52c03d30:	03e00008 	jr	ra
 52c03d34:	27bd0030 	addiu	sp,sp,48
 52c03d38:	3c0352c0 	lui	v1,0x52c0
-52c03d3c:	0cb0120f 	jal	0x52c0483c <syscall_00160011>
+52c03d3c:	0cb0120f 	jal	0x52c0483c <alc_printf>
 52c03d40:	24645664 	addiu	a0,v1,22116
 52c03d44:	1000fff5 	b	0x52c03d1c
 52c03d48:	00001021 	move	v0,zero
 52c03d4c:	00000000 	nop
+
+52c03d50 <get_plugin_info>:
 52c03d50:	3c0252c0 	lui	v0,0x52c0
 52c03d54:	03e00008 	jr	ra
 52c03d58:	24426018 	addiu	v0,v0,24600
@@ -4663,10 +4665,10 @@ Disassembly of section .text:
 52c0482c:	00001821 	move	v1,zero
 52c04830:	3c030016 	lui	v1,0x16
 52c04834:	3463000c 	ori	v1,v1,0xc
-52c04838:	0000000c 	syscall	# syscall 0x0016000c
+52c04838:	0000000c 	syscall	# syscall 0x0016000c alc_dummy_0c
 52c0483c:	3c030016 	lui	v1,0x16
 52c04840:	34630011 	ori	v1,v1,0x11
-52c04844:	0000000c 	syscall	# syscall 0x00160011
+52c04844:	0000000c 	syscall	# syscall 0x00160011 alc_printf
 52c04848:	90820000 	lbu	v0,0(a0)
 52c0484c:	90a30000 	lbu	v1,0(a1)
 52c04850:	24840001 	addiu	a0,a0,1

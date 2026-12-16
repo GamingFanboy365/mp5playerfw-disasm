@@ -45,7 +45,7 @@ cb400048:	8c432000 	lw	v1,8192(v0)
 cb40004c:	24021391 	li	v0,5009
 cb400050:	14620007 	bne	v1,v0,0xcb400070
 cb400054:	00000000 	nop
-cb400058:	0ed0034a 	jal	0xcb400d28 <syscall_001a0006>
+cb400058:	0ed0034a 	jal	0xcb400d28 <mfp_module_reset>
 cb40005c:	2404001d 	li	a0,29
 cb400060:	0ed00344 	jal	0xcb400d10 <enable_module_clk>
 cb400064:	2404001d 	li	a0,29
@@ -100,6 +100,8 @@ cb400124:	8fbf0024 	lw	ra,36(sp)
 cb400128:	8fbe0020 	lw	s8,32(sp)
 cb40012c:	03e00008 	jr	ra
 cb400130:	27bd0028 	addiu	sp,sp,40
+
+cb400134 <hantro_clk_off>:
 cb400134:	27bdffe0 	addiu	sp,sp,-32
 cb400138:	afbf001c 	sw	ra,28(sp)
 cb40013c:	afbe0018 	sw	s8,24(sp)
@@ -166,6 +168,8 @@ cb40022c:	8fbe0018 	lw	s8,24(sp)
 cb400230:	27bd0020 	addiu	sp,sp,32
 cb400234:	03e00008 	jr	ra
 cb400238:	00000000 	nop
+
+cb40023c <hantro_irq_mask>:
 cb40023c:	27bdfff0 	addiu	sp,sp,-16
 cb400240:	afbe0008 	sw	s8,8(sp)
 cb400244:	03a0f021 	move	s8,sp
@@ -186,13 +190,15 @@ cb40027c:	8fbe0008 	lw	s8,8(sp)
 cb400280:	27bd0010 	addiu	sp,sp,16
 cb400284:	03e00008 	jr	ra
 cb400288:	00000000 	nop
+
+cb40028c <hantro_isr>:
 cb40028c:	27bdffe8 	addiu	sp,sp,-24
 cb400290:	afbf0014 	sw	ra,20(sp)
 cb400294:	afbe0010 	sw	s8,16(sp)
 cb400298:	03a0f021 	move	s8,sp
 cb40029c:	afc40018 	sw	a0,24(s8)
 cb4002a0:	afc5001c 	sw	a1,28(s8)
-cb4002a4:	0ed0008f 	jal	0xcb40023c
+cb4002a4:	0ed0008f 	jal	0xcb40023c <hantro_irq_mask>
 cb4002a8:	00000000 	nop
 cb4002ac:	3c02cb40 	lui	v0,0xcb40
 cb4002b0:	8c4420d4 	lw	a0,8404(v0)
@@ -205,6 +211,8 @@ cb4002c8:	8fbe0010 	lw	s8,16(sp)
 cb4002cc:	27bd0018 	addiu	sp,sp,24
 cb4002d0:	03e00008 	jr	ra
 cb4002d4:	00000000 	nop
+
+cb4002d8 <hantro_open>:
 cb4002d8:	27bdffe0 	addiu	sp,sp,-32
 cb4002dc:	afbf001c 	sw	ra,28(sp)
 cb4002e0:	afbe0018 	sw	s8,24(sp)
@@ -243,7 +251,7 @@ cb400360:	2402fff2 	li	v0,-14
 cb400364:	afc20010 	sw	v0,16(s8)
 cb400368:	10000004 	b	0xcb40037c
 cb40036c:	00000000 	nop
-cb400370:	0ed0008f 	jal	0xcb40023c
+cb400370:	0ed0008f 	jal	0xcb40023c <hantro_irq_mask>
 cb400374:	00000000 	nop
 cb400378:	afc00010 	sw	zero,16(s8)
 cb40037c:	8fc20010 	lw	v0,16(s8)
@@ -253,6 +261,8 @@ cb400388:	8fbe0018 	lw	s8,24(sp)
 cb40038c:	27bd0020 	addiu	sp,sp,32
 cb400390:	03e00008 	jr	ra
 cb400394:	00000000 	nop
+
+cb400398 <hantro_release>:
 cb400398:	27bdffe0 	addiu	sp,sp,-32
 cb40039c:	afbf001c 	sw	ra,28(sp)
 cb4003a0:	afbe0018 	sw	s8,24(sp)
@@ -307,6 +317,8 @@ cb400460:	8fbe0018 	lw	s8,24(sp)
 cb400464:	27bd0020 	addiu	sp,sp,32
 cb400468:	03e00008 	jr	ra
 cb40046c:	00000000 	nop
+
+cb400470 <hantro_wait>:
 cb400470:	27bdffe0 	addiu	sp,sp,-32
 cb400474:	afbf001c 	sw	ra,28(sp)
 cb400478:	afbe0018 	sw	s8,24(sp)
@@ -329,7 +341,7 @@ cb4004b8:	24050032 	li	a1,50
 cb4004bc:	8fc60020 	lw	a2,32(s8)
 cb4004c0:	0ed00329 	jal	0xcb400ca4 <OSSemPend>
 cb4004c4:	00000000 	nop
-cb4004c8:	0ed0008f 	jal	0xcb40023c
+cb4004c8:	0ed0008f 	jal	0xcb40023c <hantro_irq_mask>
 cb4004cc:	00000000 	nop
 cb4004d0:	03c0e821 	move	sp,s8
 cb4004d4:	8fbf001c 	lw	ra,28(sp)
@@ -337,6 +349,8 @@ cb4004d8:	8fbe0018 	lw	s8,24(sp)
 cb4004dc:	27bd0020 	addiu	sp,sp,32
 cb4004e0:	03e00008 	jr	ra
 cb4004e4:	00000000 	nop
+
+cb4004e8 <hantro_check_reg>:
 cb4004e8:	27bdfff0 	addiu	sp,sp,-16
 cb4004ec:	afbe0008 	sw	s8,8(sp)
 cb4004f0:	03a0f021 	move	s8,sp
@@ -367,6 +381,8 @@ cb400550:	8fbe0008 	lw	s8,8(sp)
 cb400554:	27bd0010 	addiu	sp,sp,16
 cb400558:	03e00008 	jr	ra
 cb40055c:	00000000 	nop
+
+cb400560 <hantro_check_reg2>:
 cb400560:	27bdffd8 	addiu	sp,sp,-40
 cb400564:	afbf0024 	sw	ra,36(sp)
 cb400568:	afbe0020 	sw	s8,32(sp)
@@ -454,6 +470,8 @@ cb4006ac:	8fbf0024 	lw	ra,36(sp)
 cb4006b0:	8fbe0020 	lw	s8,32(sp)
 cb4006b4:	03e00008 	jr	ra
 cb4006b8:	27bd0028 	addiu	sp,sp,40
+
+cb4006bc <hantro_reset>:
 cb4006bc:	27bdffe0 	addiu	sp,sp,-32
 cb4006c0:	afbf001c 	sw	ra,28(sp)
 cb4006c4:	afbe0018 	sw	s8,24(sp)
@@ -474,13 +492,13 @@ cb4006fc:	1440000b 	bnez	v0,0xcb40072c
 cb400700:	00000000 	nop
 cb400704:	3c02cb40 	lui	v0,0xcb40
 cb400708:	ac4020d8 	sw	zero,8408(v0)
-cb40070c:	0ed0013a 	jal	0xcb4004e8
+cb40070c:	0ed0013a 	jal	0xcb4004e8 <hantro_check_reg>
 cb400710:	00000000 	nop
-cb400714:	0ed0004d 	jal	0xcb400134
+cb400714:	0ed0004d 	jal	0xcb400134 <hantro_clk_off>
 cb400718:	00000000 	nop
-cb40071c:	0ed00000 	jal	0xcb400000
+cb40071c:	0ed00000 	jal	0xcb400000 <hantro_clk_on>
 cb400720:	00000000 	nop
-cb400724:	0ed00158 	jal	0xcb400560
+cb400724:	0ed00158 	jal	0xcb400560 <hantro_check_reg2>
 cb400728:	00000000 	nop
 cb40072c:	3c03cb40 	lui	v1,0xcb40
 cb400730:	3c02cb40 	lui	v0,0xcb40
@@ -493,6 +511,8 @@ cb400748:	8fbe0018 	lw	s8,24(sp)
 cb40074c:	27bd0020 	addiu	sp,sp,32
 cb400750:	03e00008 	jr	ra
 cb400754:	00000000 	nop
+
+cb400758 <hantro_ioctl>:
 cb400758:	27bdffd8 	addiu	sp,sp,-40
 cb40075c:	afbf0024 	sw	ra,36(sp)
 cb400760:	afbe0020 	sw	s8,32(sp)
@@ -564,7 +584,7 @@ cb400864:	00000000 	nop
 cb400868:	10000041 	b	0xcb400970
 cb40086c:	00000000 	nop
 cb400870:	27c40010 	addiu	a0,s8,16
-cb400874:	0ed0011c 	jal	0xcb400470
+cb400874:	0ed0011c 	jal	0xcb400470 <hantro_wait>
 cb400878:	00000000 	nop
 cb40087c:	3c02b02d 	lui	v0,0xb02d
 cb400880:	34420004 	ori	v0,v0,0x4
@@ -613,11 +633,11 @@ cb400928:	0ed00341 	jal	0xcb400d04 <printk>
 cb40092c:	00000000 	nop
 cb400930:	10000018 	b	0xcb400994
 cb400934:	00000000 	nop
-cb400938:	0ed0004d 	jal	0xcb400134
+cb400938:	0ed0004d 	jal	0xcb400134 <hantro_clk_off>
 cb40093c:	00000000 	nop
 cb400940:	1000000b 	b	0xcb400970
 cb400944:	00000000 	nop
-cb400948:	0ed00000 	jal	0xcb400000
+cb400948:	0ed00000 	jal	0xcb400000 <hantro_clk_on>
 cb40094c:	00000000 	nop
 cb400950:	10000007 	b	0xcb400970
 cb400954:	00000000 	nop
@@ -631,12 +651,12 @@ cb400970:	8fc30030 	lw	v1,48(s8)
 cb400974:	24020102 	li	v0,258
 cb400978:	10620003 	beq	v1,v0,0xcb400988
 cb40097c:	00000000 	nop
-cb400980:	0ed001af 	jal	0xcb4006bc
+cb400980:	0ed001af 	jal	0xcb4006bc <hantro_reset>
 cb400984:	00000000 	nop
 cb400988:	afc00018 	sw	zero,24(s8)
 cb40098c:	10000005 	b	0xcb4009a4
 cb400990:	00000000 	nop
-cb400994:	0ed001af 	jal	0xcb4006bc
+cb400994:	0ed001af 	jal	0xcb4006bc <hantro_reset>
 cb400998:	00000000 	nop
 cb40099c:	2402fffb 	li	v0,-5
 cb4009a0:	afc20018 	sw	v0,24(s8)
@@ -647,6 +667,8 @@ cb4009b0:	8fbe0020 	lw	s8,32(sp)
 cb4009b4:	27bd0028 	addiu	sp,sp,40
 cb4009b8:	03e00008 	jr	ra
 cb4009bc:	00000000 	nop
+
+cb4009c0 <hantro_suspend>:
 cb4009c0:	27bdffe8 	addiu	sp,sp,-24
 cb4009c4:	afbf0014 	sw	ra,20(sp)
 cb4009c8:	afbe0010 	sw	s8,16(sp)
@@ -654,9 +676,9 @@ cb4009cc:	03a0f021 	move	s8,sp
 cb4009d0:	afc40018 	sw	a0,24(s8)
 cb4009d4:	afc5001c 	sw	a1,28(s8)
 cb4009d8:	afc60020 	sw	a2,32(s8)
-cb4009dc:	0ed0008f 	jal	0xcb40023c
+cb4009dc:	0ed0008f 	jal	0xcb40023c <hantro_irq_mask>
 cb4009e0:	00000000 	nop
-cb4009e4:	0ed0004d 	jal	0xcb400134
+cb4009e4:	0ed0004d 	jal	0xcb400134 <hantro_clk_off>
 cb4009e8:	00000000 	nop
 cb4009ec:	3c02cb40 	lui	v0,0xcb40
 cb4009f0:	24440f24 	addiu	a0,v0,3876
@@ -669,13 +691,15 @@ cb400a08:	8fbe0010 	lw	s8,16(sp)
 cb400a0c:	27bd0018 	addiu	sp,sp,24
 cb400a10:	03e00008 	jr	ra
 cb400a14:	00000000 	nop
+
+cb400a18 <hantro_resume>:
 cb400a18:	27bdffe8 	addiu	sp,sp,-24
 cb400a1c:	afbf0014 	sw	ra,20(sp)
 cb400a20:	afbe0010 	sw	s8,16(sp)
 cb400a24:	03a0f021 	move	s8,sp
 cb400a28:	afc40018 	sw	a0,24(s8)
 cb400a2c:	afc5001c 	sw	a1,28(s8)
-cb400a30:	0ed00000 	jal	0xcb400000
+cb400a30:	0ed00000 	jal	0xcb400000 <hantro_clk_on>
 cb400a34:	00000000 	nop
 cb400a38:	3c02cb40 	lui	v0,0xcb40
 cb400a3c:	24440f44 	addiu	a0,v0,3908
@@ -688,6 +712,8 @@ cb400a54:	8fbe0010 	lw	s8,16(sp)
 cb400a58:	27bd0018 	addiu	sp,sp,24
 cb400a5c:	03e00008 	jr	ra
 cb400a60:	00000000 	nop
+
+cb400a64 <hantro_shutdown>:
 cb400a64:	27bdfff8 	addiu	sp,sp,-8
 cb400a68:	afbe0000 	sw	s8,0(sp)
 cb400a6c:	03a0f021 	move	s8,sp
@@ -697,6 +723,8 @@ cb400a78:	8fbe0000 	lw	s8,0(sp)
 cb400a7c:	27bd0008 	addiu	sp,sp,8
 cb400a80:	03e00008 	jr	ra
 cb400a84:	00000000 	nop
+
+cb400a88 <hantro_module_init>:
 cb400a88:	27bdffd8 	addiu	sp,sp,-40
 cb400a8c:	afbf0024 	sw	ra,36(sp)
 cb400a90:	afbe0020 	sw	s8,32(sp)
@@ -807,6 +835,8 @@ cb400c30:	8fbe0020 	lw	s8,32(sp)
 cb400c34:	27bd0028 	addiu	sp,sp,40
 cb400c38:	03e00008 	jr	ra
 cb400c3c:	00000000 	nop
+
+cb400c40 <hantro_module_exit>:
 cb400c40:	27bdffe8 	addiu	sp,sp,-24
 cb400c44:	afbf0014 	sw	ra,20(sp)
 cb400c48:	afbe0010 	sw	s8,16(sp)
@@ -867,7 +897,7 @@ cb400d20:	34630005 	ori	v1,v1,0x5
 cb400d24:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
 cb400d28:	3c03001a 	lui	v1,0x1a
 cb400d2c:	34630006 	ori	v1,v1,0x6
-cb400d30:	0000000c 	syscall	# syscall 0x001a0006
+cb400d30:	0000000c 	syscall	# syscall 0x001a0006 mfp_module_reset
 cb400d34:	3d3d3d3d 	.word	0x3d3d3d3d
 cb400d38:	56454420 	bnel	s2,a1,0xcb411dbc
 cb400d3c:	4444415f 	.word	0x4444415f

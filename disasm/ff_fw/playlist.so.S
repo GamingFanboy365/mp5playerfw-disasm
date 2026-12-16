@@ -162,7 +162,7 @@ Disassembly of section .text:
 428001f8:	00003821 	move	a3,zero
 428001fc:	0ca06101 	jal	0x42818404 <sqlite3_exec>
 42800200:	afa00010 	sw	zero,16(sp)
-42800204:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800204:	0ca060c2 	jal	0x42818308 <__errno>
 42800208:	00000000 	nop
 4280020c:	ac500000 	sw	s0,0(v0)
 42800210:	2404ffff 	li	a0,-1
@@ -215,12 +215,14 @@ Disassembly of section .text:
 428002cc:	3c064282 	lui	a2,0x4282
 428002d0:	1000ff6c 	b	0x42800084
 428002d4:	24c6a0a4 	addiu	a2,a2,-24412
-428002d8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428002d8:	0ca060c2 	jal	0x42818308 <__errno>
 428002dc:	00000000 	nop
 428002e0:	240a61aa 	li	t2,25002
 428002e4:	2404ffff 	li	a0,-1
 428002e8:	1000ffa4 	b	0x4280017c
 428002ec:	ac4a0000 	sw	t2,0(v0)
+
+428002f0 <plist_table_exist>:
 428002f0:	27bdffc8 	addiu	sp,sp,-56
 428002f4:	afb3002c 	sw	s3,44(sp)
 428002f8:	afb20028 	sw	s2,40(sp)
@@ -257,7 +259,7 @@ Disassembly of section .text:
 42800374:	00403021 	move	a2,v0
 42800378:	02202821 	move	a1,s1
 4280037c:	27a70018 	addiu	a3,sp,24
-42800380:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42800380:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42800384:	afa00010 	sw	zero,16(sp)
 42800388:	1440002b 	bnez	v0,0x42800438
 4280038c:	00408021 	move	s0,v0
@@ -303,7 +305,7 @@ Disassembly of section .text:
 4280042c:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42800430:	8fa40018 	lw	a0,24(sp)
 42800434:	afa00018 	sw	zero,24(sp)
-42800438:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800438:	0ca060c2 	jal	0x42818308 <__errno>
 4280043c:	00000000 	nop
 42800440:	ac500000 	sw	s0,0(v0)
 42800444:	0ca0614e 	jal	0x42818538 <free>
@@ -318,7 +320,7 @@ Disassembly of section .text:
 42800468:	8fb00020 	lw	s0,32(sp)
 4280046c:	03e00008 	jr	ra
 42800470:	27bd0038 	addiu	sp,sp,56
-42800474:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800474:	0ca060c2 	jal	0x42818308 <__errno>
 42800478:	00000000 	nop
 4280047c:	240361ac 	li	v1,25004
 42800480:	ac430000 	sw	v1,0(v0)
@@ -326,7 +328,7 @@ Disassembly of section .text:
 42800488:	8e64f948 	lw	a0,-1720(s3)
 4280048c:	1000fff2 	b	0x42800458
 42800490:	2402ffff 	li	v0,-1
-42800494:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800494:	0ca060c2 	jal	0x42818308 <__errno>
 42800498:	00000000 	nop
 4280049c:	240361a9 	li	v1,25001
 428004a0:	1000fff8 	b	0x42800484
@@ -337,6 +339,8 @@ Disassembly of section .text:
 428004b4:	8e64f948 	lw	a0,-1720(s3)
 428004b8:	1000ffca 	b	0x428003e4
 428004bc:	00001021 	move	v0,zero
+
+428004c0 <plist_set_table_invalid>:
 428004c0:	27bdffd0 	addiu	sp,sp,-48
 428004c4:	afb30024 	sw	s3,36(sp)
 428004c8:	3c134282 	lui	s3,0x4282
@@ -391,7 +395,7 @@ Disassembly of section .text:
 4280058c:	00001021 	move	v0,zero
 42800590:	03e00008 	jr	ra
 42800594:	27bd0030 	addiu	sp,sp,48
-42800598:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800598:	0ca060c2 	jal	0x42818308 <__errno>
 4280059c:	00000000 	nop
 428005a0:	ac500000 	sw	s0,0(v0)
 428005a4:	0ca0614e 	jal	0x42818538 <free>
@@ -406,7 +410,7 @@ Disassembly of section .text:
 428005c8:	8fb00018 	lw	s0,24(sp)
 428005cc:	03e00008 	jr	ra
 428005d0:	27bd0030 	addiu	sp,sp,48
-428005d4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428005d4:	0ca060c2 	jal	0x42818308 <__errno>
 428005d8:	00000000 	nop
 428005dc:	240361ac 	li	v1,25004
 428005e0:	ac430000 	sw	v1,0(v0)
@@ -414,12 +418,12 @@ Disassembly of section .text:
 428005e8:	8e64f948 	lw	a0,-1720(s3)
 428005ec:	1000fff2 	b	0x428005b8
 428005f0:	2402ffff 	li	v0,-1
-428005f4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428005f4:	0ca060c2 	jal	0x42818308 <__errno>
 428005f8:	00000000 	nop
 428005fc:	240361a9 	li	v1,25001
 42800600:	1000fff8 	b	0x428005e4
 42800604:	ac430000 	sw	v1,0(v0)
-42800608:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42800608:	0ca060c2 	jal	0x42818308 <__errno>
 4280060c:	00000000 	nop
 42800610:	240361aa 	li	v1,25002
 42800614:	1000fff3 	b	0x428005e4
@@ -961,7 +965,7 @@ Disassembly of section .text:
 42800e74:	00403021 	move	a2,v0
 42800e78:	27a70418 	addiu	a3,sp,1048
 42800e7c:	27a50018 	addiu	a1,sp,24
-42800e80:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42800e80:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42800e84:	afa00010 	sw	zero,16(sp)
 42800e88:	1440001d 	bnez	v0,0x42800f00
 42800e8c:	3c054282 	lui	a1,0x4282
@@ -1020,7 +1024,7 @@ Disassembly of section .text:
 42800f60:	00403021 	move	a2,v0
 42800f64:	27a70418 	addiu	a3,sp,1048
 42800f68:	27a50018 	addiu	a1,sp,24
-42800f6c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42800f6c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42800f70:	afa00010 	sw	zero,16(sp)
 42800f74:	1440000d 	bnez	v0,0x42800fac
 42800f78:	8fa20418 	lw	v0,1048(sp)
@@ -1073,7 +1077,7 @@ Disassembly of section .text:
 42801034:	00403021 	move	a2,v0
 42801038:	27a50018 	addiu	a1,sp,24
 4280103c:	27a70418 	addiu	a3,sp,1048
-42801040:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42801040:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42801044:	afa00010 	sw	zero,16(sp)
 42801048:	14400046 	bnez	v0,0x42801164
 4280104c:	00000000 	nop
@@ -1175,7 +1179,7 @@ Disassembly of section .text:
 428011cc:	00403021 	move	a2,v0
 428011d0:	27a50018 	addiu	a1,sp,24
 428011d4:	27a70418 	addiu	a3,sp,1048
-428011d8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428011d8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428011dc:	afa00010 	sw	zero,16(sp)
 428011e0:	1440000c 	bnez	v0,0x42801214
 428011e4:	2403ffff 	li	v1,-1
@@ -2224,7 +2228,7 @@ Disassembly of section .text:
 42802230:	27a50018 	addiu	a1,sp,24
 42802234:	2406ffff 	li	a2,-1
 42802238:	27a70c98 	addiu	a3,sp,3224
-4280223c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280223c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42802240:	afa00010 	sw	zero,16(sp)
 42802244:	14400132 	bnez	v0,0x42802710
 42802248:	00408021 	move	s0,v0
@@ -2258,9 +2262,9 @@ Disassembly of section .text:
 428022b8:	8e030008 	lw	v1,8(s0)
 428022bc:	02602021 	move	a0,s3
 428022c0:	00603021 	move	a2,v1
-428022c4:	0ca060ad 	jal	0x428182b4 <syscall_0006002d>
+428022c4:	0ca060ad 	jal	0x428182b4 <seekdir>
 428022c8:	00033fc3 	sra	a3,v1,0x1f
-428022cc:	0ca060aa 	jal	0x428182a8 <syscall_0006002c>
+428022cc:	0ca060aa 	jal	0x428182a8 <prevdir>
 428022d0:	02602021 	move	a0,s3
 428022d4:	104000ad 	beqz	v0,0x4280258c
 428022d8:	0040a021 	move	s4,v0
@@ -2294,13 +2298,13 @@ Disassembly of section .text:
 42802348:	24050005 	li	a1,5
 4280234c:	27a60418 	addiu	a2,sp,1048
 42802350:	2407ffff 	li	a3,-1
-42802354:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802354:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802358:	afa00010 	sw	zero,16(sp)
 4280235c:	8fa40c98 	lw	a0,3224(sp)
 42802360:	24050006 	li	a1,6
 42802364:	02203021 	move	a2,s1
 42802368:	2407ffff 	li	a3,-1
-4280236c:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280236c:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802370:	afa00010 	sw	zero,16(sp)
 42802374:	8fa70ca0 	lw	a3,3232(sp)
 42802378:	27a40898 	addiu	a0,sp,2200
@@ -2318,7 +2322,7 @@ Disassembly of section .text:
 428023a8:	8fa60868 	lw	a2,2152(sp)
 428023ac:	24050007 	li	a1,7
 428023b0:	2407ffff 	li	a3,-1
-428023b4:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428023b4:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428023b8:	afa00010 	sw	zero,16(sp)
 428023bc:	8fa50840 	lw	a1,2112(sp)
 428023c0:	18a00081 	blez	a1,0x428025c8
@@ -2327,7 +2331,7 @@ Disassembly of section .text:
 428023cc:	8fa60844 	lw	a2,2116(sp)
 428023d0:	24050008 	li	a1,8
 428023d4:	2407ffff 	li	a3,-1
-428023d8:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428023d8:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428023dc:	afa00010 	sw	zero,16(sp)
 428023e0:	8fa9081c 	lw	t1,2076(sp)
 428023e4:	19200082 	blez	t1,0x428025f0
@@ -2336,7 +2340,7 @@ Disassembly of section .text:
 428023f0:	8fa60820 	lw	a2,2080(sp)
 428023f4:	24050009 	li	a1,9
 428023f8:	2407ffff 	li	a3,-1
-428023fc:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428023fc:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802400:	afa00010 	sw	zero,16(sp)
 42802404:	8fab0834 	lw	t3,2100(sp)
 42802408:	19600083 	blez	t3,0x42802618
@@ -2345,7 +2349,7 @@ Disassembly of section .text:
 42802414:	8fa60838 	lw	a2,2104(sp)
 42802418:	2405000a 	li	a1,10
 4280241c:	2407ffff 	li	a3,-1
-42802420:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802420:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802424:	afa00010 	sw	zero,16(sp)
 42802428:	8fa40c98 	lw	a0,3224(sp)
 4280242c:	8fa60890 	lw	a2,2192(sp)
@@ -2358,7 +2362,7 @@ Disassembly of section .text:
 42802448:	8fa6085c 	lw	a2,2140(sp)
 4280244c:	2407ffff 	li	a3,-1
 42802450:	2405000c 	li	a1,12
-42802454:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802454:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802458:	afa00010 	sw	zero,16(sp)
 4280245c:	8fa40c98 	lw	a0,3224(sp)
 42802460:	8fa60878 	lw	a2,2168(sp)
@@ -2380,7 +2384,7 @@ Disassembly of section .text:
 428024a0:	8fa60850 	lw	a2,2128(sp)
 428024a4:	24050010 	li	a1,16
 428024a8:	2407ffff 	li	a3,-1
-428024ac:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428024ac:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428024b0:	afa00010 	sw	zero,16(sp)
 428024b4:	8e860008 	lw	a2,8(s4)
 428024b8:	8fa40c98 	lw	a0,3224(sp)
@@ -2445,7 +2449,7 @@ Disassembly of section .text:
 428025a4:	24050007 	li	a1,7
 428025a8:	02203021 	move	a2,s1
 428025ac:	2407ffff 	li	a3,-1
-428025b0:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428025b0:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428025b4:	afa00010 	sw	zero,16(sp)
 428025b8:	8fa50840 	lw	a1,2112(sp)
 428025bc:	1ca0ff83 	bgtz	a1,0x428023cc
@@ -2455,7 +2459,7 @@ Disassembly of section .text:
 428025cc:	24050008 	li	a1,8
 428025d0:	2506a2b0 	addiu	a2,t0,-23888
 428025d4:	2407ffff 	li	a3,-1
-428025d8:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428025d8:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428025dc:	afa00010 	sw	zero,16(sp)
 428025e0:	8fa9081c 	lw	t1,2076(sp)
 428025e4:	1d20ff82 	bgtz	t1,0x428023f0
@@ -2465,7 +2469,7 @@ Disassembly of section .text:
 428025f4:	24050009 	li	a1,9
 428025f8:	2546a2b0 	addiu	a2,t2,-23888
 428025fc:	2407ffff 	li	a3,-1
-42802600:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802600:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802604:	afa00010 	sw	zero,16(sp)
 42802608:	8fab0834 	lw	t3,2100(sp)
 4280260c:	1d60ff81 	bgtz	t3,0x42802414
@@ -2475,7 +2479,7 @@ Disassembly of section .text:
 4280261c:	2586a2b0 	addiu	a2,t4,-23888
 42802620:	2405000a 	li	a1,10
 42802624:	2407ffff 	li	a3,-1
-42802628:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802628:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280262c:	afa00010 	sw	zero,16(sp)
 42802630:	8fa40c98 	lw	a0,3224(sp)
 42802634:	8fa60890 	lw	a2,2192(sp)
@@ -2489,7 +2493,7 @@ Disassembly of section .text:
 42802654:	25c6a2b0 	addiu	a2,t6,-23888
 42802658:	2407ffff 	li	a3,-1
 4280265c:	2405000c 	li	a1,12
-42802660:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802660:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802664:	afa00010 	sw	zero,16(sp)
 42802668:	8fa40c98 	lw	a0,3224(sp)
 4280266c:	8fa60878 	lw	a2,2168(sp)
@@ -2666,7 +2670,7 @@ Disassembly of section .text:
 42802918:	00403021 	move	a2,v0
 4280291c:	27a50018 	addiu	a1,sp,24
 42802920:	27a70418 	addiu	a3,sp,1048
-42802924:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42802924:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42802928:	afa00010 	sw	zero,16(sp)
 4280292c:	00408021 	move	s0,v0
 42802930:	144000cd 	bnez	v0,0x42802c68
@@ -2916,7 +2920,7 @@ Disassembly of section .text:
 42802d00:	27a50018 	addiu	a1,sp,24
 42802d04:	2406ffff 	li	a2,-1
 42802d08:	27a70418 	addiu	a3,sp,1048
-42802d0c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42802d0c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42802d10:	afa00010 	sw	zero,16(sp)
 42802d14:	14400069 	bnez	v0,0x42802ebc
 42802d18:	00408021 	move	s0,v0
@@ -2946,13 +2950,13 @@ Disassembly of section .text:
 42802d78:	24050005 	li	a1,5
 42802d7c:	2407ffff 	li	a3,-1
 42802d80:	00408021 	move	s0,v0
-42802d84:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802d84:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802d88:	afa00010 	sw	zero,16(sp)
 42802d8c:	8fa40418 	lw	a0,1048(sp)
 42802d90:	2407ffff 	li	a3,-1
 42802d94:	26060001 	addiu	a2,s0,1
 42802d98:	24050006 	li	a1,6
-42802d9c:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42802d9c:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42802da0:	afa00010 	sw	zero,16(sp)
 42802da4:	3c084282 	lui	t0,0x4282
 42802da8:	8d06e018 	lw	a2,-8168(t0)
@@ -3057,7 +3061,7 @@ Disassembly of section .text:
 42802f34:	27a70418 	addiu	a3,sp,1048
 42802f38:	27a50018 	addiu	a1,sp,24
 42802f3c:	2406ffff 	li	a2,-1
-42802f40:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42802f40:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42802f44:	afa00010 	sw	zero,16(sp)
 42802f48:	1440002f 	bnez	v0,0x42803008
 42802f4c:	8fa20418 	lw	v0,1048(sp)
@@ -3592,7 +3596,7 @@ Disassembly of section .text:
 42803790:	27a50018 	addiu	a1,sp,24
 42803794:	2406ffff 	li	a2,-1
 42803798:	27a70818 	addiu	a3,sp,2072
-4280379c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280379c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428037a0:	afa00010 	sw	zero,16(sp)
 428037a4:	144000ab 	bnez	v0,0x42803a54
 428037a8:	0040b021 	move	s6,v0
@@ -3872,7 +3876,7 @@ Disassembly of section .text:
 42803bf0:	8c646988 	lw	a0,27016(v1)
 42803bf4:	2406ffff 	li	a2,-1
 42803bf8:	27a70818 	addiu	a3,sp,2072
-42803bfc:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42803bfc:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42803c00:	afa00010 	sw	zero,16(sp)
 42803c04:	144000b6 	bnez	v0,0x42803ee0
 42803c08:	00408021 	move	s0,v0
@@ -4069,7 +4073,7 @@ Disassembly of section .text:
 42803f04:	8fa40818 	lw	a0,2072(sp)
 42803f08:	1000ff8a 	b	0x42803d34
 42803f0c:	2405ffff 	li	a1,-1
-42803f10:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42803f10:	0ca060c2 	jal	0x42818308 <__errno>
 42803f14:	241e61a9 	li	s8,25001
 42803f18:	2405ffff 	li	a1,-1
 42803f1c:	1000ff85 	b	0x42803d34
@@ -4297,6 +4301,8 @@ Disassembly of section .text:
 42804294:	2484a864 	addiu	a0,a0,-22428
 42804298:	1000ffaa 	b	0x42804144
 4280429c:	8fa50018 	lw	a1,24(sp)
+
+428042a0 <plist_api_30>:
 428042a0:	27bdfb98 	addiu	sp,sp,-1128
 428042a4:	afb3044c 	sw	s3,1100(sp)
 428042a8:	3c134282 	lui	s3,0x4282
@@ -4399,7 +4405,7 @@ Disassembly of section .text:
 4280442c:	8e64f948 	lw	a0,-1720(s3)
 42804430:	1000ffdd 	b	0x428043a8
 42804434:	2402ffff 	li	v0,-1
-42804438:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42804438:	0ca060c2 	jal	0x42818308 <__errno>
 4280443c:	00000000 	nop
 42804440:	240361aa 	li	v1,25002
 42804444:	8e64f948 	lw	a0,-1720(s3)
@@ -4407,6 +4413,8 @@ Disassembly of section .text:
 4280444c:	ac430000 	sw	v1,0(v0)
 42804450:	1000ffd5 	b	0x428043a8
 42804454:	2402ffff 	li	v0,-1
+
+42804458 <plist_generate_medialib>:
 42804458:	27bdfb98 	addiu	sp,sp,-1128
 4280445c:	afb3044c 	sw	s3,1100(sp)
 42804460:	3c134282 	lui	s3,0x4282
@@ -4507,7 +4515,7 @@ Disassembly of section .text:
 428045dc:	8e64f948 	lw	a0,-1720(s3)
 428045e0:	1000ffde 	b	0x4280455c
 428045e4:	2402ffff 	li	v0,-1
-428045e8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428045e8:	0ca060c2 	jal	0x42818308 <__errno>
 428045ec:	00000000 	nop
 428045f0:	240361aa 	li	v1,25002
 428045f4:	8e64f948 	lw	a0,-1720(s3)
@@ -4918,6 +4926,8 @@ Disassembly of section .text:
 42804c48:	00601021 	move	v0,v1
 42804c4c:	03e00008 	jr	ra
 42804c50:	27bd0238 	addiu	sp,sp,568
+
+42804c54 <plist_init_detail_info_struct>:
 42804c54:	00051080 	sll	v0,a1,0x2
 42804c58:	27bdffe0 	addiu	sp,sp,-32
 42804c5c:	00453021 	addu	a2,v0,a1
@@ -5039,7 +5049,7 @@ Disassembly of section .text:
 42804e2c:	00403021 	move	a2,v0
 42804e30:	27a50018 	addiu	a1,sp,24
 42804e34:	27a70418 	addiu	a3,sp,1048
-42804e38:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42804e38:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42804e3c:	afa00010 	sw	zero,16(sp)
 42804e40:	00408021 	move	s0,v0
 42804e44:	144000d2 	bnez	v0,0x42805190
@@ -5068,7 +5078,7 @@ Disassembly of section .text:
 42804ea0:	00403021 	move	a2,v0
 42804ea4:	27a50018 	addiu	a1,sp,24
 42804ea8:	27a70418 	addiu	a3,sp,1048
-42804eac:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42804eac:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42804eb0:	afa00010 	sw	zero,16(sp)
 42804eb4:	144000c1 	bnez	v0,0x428051bc
 42804eb8:	00408021 	move	s0,v0
@@ -5093,7 +5103,7 @@ Disassembly of section .text:
 42804f04:	00403021 	move	a2,v0
 42804f08:	27a50018 	addiu	a1,sp,24
 42804f0c:	27a70418 	addiu	a3,sp,1048
-42804f10:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42804f10:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42804f14:	afa00010 	sw	zero,16(sp)
 42804f18:	144000b3 	bnez	v0,0x428051e8
 42804f1c:	00408021 	move	s0,v0
@@ -5122,7 +5132,7 @@ Disassembly of section .text:
 42804f78:	00403021 	move	a2,v0
 42804f7c:	27a50018 	addiu	a1,sp,24
 42804f80:	27a70418 	addiu	a3,sp,1048
-42804f84:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42804f84:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42804f88:	afa00010 	sw	zero,16(sp)
 42804f8c:	144000a1 	bnez	v0,0x42805214
 42804f90:	00408021 	move	s0,v0
@@ -5152,7 +5162,7 @@ Disassembly of section .text:
 42804ff0:	00403021 	move	a2,v0
 42804ff4:	27a50018 	addiu	a1,sp,24
 42804ff8:	27a70418 	addiu	a3,sp,1048
-42804ffc:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42804ffc:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42805000:	afa00010 	sw	zero,16(sp)
 42805004:	1440008e 	bnez	v0,0x42805240
 42805008:	00408021 	move	s0,v0
@@ -5233,7 +5243,7 @@ Disassembly of section .text:
 42805134:	24a4ae38 	addiu	a0,a1,-20936
 42805138:	0ca06148 	jal	0x42818520 <printf>
 4280513c:	00402821 	move	a1,v0
-42805140:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805140:	0ca060c2 	jal	0x42818308 <__errno>
 42805144:	00000000 	nop
 42805148:	8fa40418 	lw	a0,1048(sp)
 4280514c:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -5308,6 +5318,8 @@ Disassembly of section .text:
 42805260:	240728ee 	li	a3,10478
 42805264:	1000ffb6 	b	0x42805140
 42805268:	00000000 	nop
+
+4280526c <plist_init>:
 4280526c:	27bdf5d8 	addiu	sp,sp,-2600
 42805270:	24040800 	li	a0,2048
 42805274:	afb30a0c 	sw	s3,2572(sp)
@@ -5404,7 +5416,7 @@ Disassembly of section .text:
 428053e0:	00403021 	move	a2,v0
 428053e4:	27a50018 	addiu	a1,sp,24
 428053e8:	27a709f8 	addiu	a3,sp,2552
-428053ec:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428053ec:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428053f0:	afa00010 	sw	zero,16(sp)
 428053f4:	14400052 	bnez	v0,0x42805540
 428053f8:	8fa409f8 	lw	a0,2552(sp)
@@ -5573,7 +5585,7 @@ Disassembly of section .text:
 42805684:	00403821 	move	a3,v0
 42805688:	0ca06148 	jal	0x42818520 <printf>
 4280568c:	afa00010 	sw	zero,16(sp)
-42805690:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805690:	0ca060c2 	jal	0x42818308 <__errno>
 42805694:	00000000 	nop
 42805698:	8fa409f8 	lw	a0,2552(sp)
 4280569c:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -5586,7 +5598,7 @@ Disassembly of section .text:
 428056b8:	24d5ad44 	addiu	s5,a2,-21180
 428056bc:	1000ffa4 	b	0x42805550
 428056c0:	245194d0 	addiu	s1,v0,-27440
-428056c4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428056c4:	0ca060c2 	jal	0x42818308 <__errno>
 428056c8:	00000000 	nop
 428056cc:	3c0d4282 	lui	t5,0x4282
 428056d0:	3c0c4282 	lui	t4,0x4282
@@ -5607,7 +5619,7 @@ Disassembly of section .text:
 4280570c:	afb20010 	sw	s2,16(sp)
 42805710:	0ca06148 	jal	0x42818520 <printf>
 42805714:	afa20014 	sw	v0,20(sp)
-42805718:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805718:	0ca060c2 	jal	0x42818308 <__errno>
 4280571c:	00000000 	nop
 42805720:	8fa409f8 	lw	a0,2552(sp)
 42805724:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -5625,7 +5637,7 @@ Disassembly of section .text:
 42805754:	240701dd 	li	a3,477
 42805758:	0ca06148 	jal	0x42818520 <printf>
 4280575c:	afa20010 	sw	v0,16(sp)
-42805760:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805760:	0ca060c2 	jal	0x42818308 <__errno>
 42805764:	00000000 	nop
 42805768:	1000ff79 	b	0x42805550
 4280576c:	ac500000 	sw	s0,0(v0)
@@ -5644,7 +5656,7 @@ Disassembly of section .text:
 428057a0:	257194d0 	addiu	s1,t3,-27440
 428057a4:	1000ff6a 	b	0x42805550
 428057a8:	ae806988 	sw	zero,27016(s4)
-428057ac:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428057ac:	0ca060c2 	jal	0x42818308 <__errno>
 428057b0:	00000000 	nop
 428057b4:	240361a9 	li	v1,25001
 428057b8:	2404ffff 	li	a0,-1
@@ -5655,6 +5667,8 @@ Disassembly of section .text:
 428057cc:	ace06988 	sw	zero,27016(a3)
 428057d0:	1000ff6f 	b	0x42805590
 428057d4:	2404ffff 	li	a0,-1
+
+428057d8 <plist_quit>:
 428057d8:	27bdffe0 	addiu	sp,sp,-32
 428057dc:	afb00010 	sw	s0,16(sp)
 428057e0:	3c104282 	lui	s0,0x4282
@@ -5684,7 +5698,7 @@ Disassembly of section .text:
 42805840:	8e04f948 	lw	a0,-1720(s0)
 42805844:	1000fff1 	b	0x4280580c
 42805848:	ae406988 	sw	zero,27016(s2)
-4280584c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280584c:	0ca060c2 	jal	0x42818308 <__errno>
 42805850:	00000000 	nop
 42805854:	8e04f948 	lw	a0,-1720(s0)
 42805858:	0ca060bf 	jal	0x428182fc <sem_post>
@@ -5767,6 +5781,8 @@ Disassembly of section .text:
 4280598c:	01301821 	addu	v1,t1,s0
 42805990:	1000ffd6 	b	0x428058ec
 42805994:	24420001 	addiu	v0,v0,1
+
+42805998 <plist_close>:
 42805998:	27bdffe0 	addiu	sp,sp,-32
 4280599c:	afb10014 	sw	s1,20(sp)
 428059a0:	afb00010 	sw	s0,16(sp)
@@ -5802,6 +5818,8 @@ Disassembly of section .text:
 42805a18:	8fb00010 	lw	s0,16(sp)
 42805a1c:	08a05182 	j	0x42814608
 42805a20:	27bd0020 	addiu	sp,sp,32
+
+42805a24 <plist_open>:
 42805a24:	27bdffb0 	addiu	sp,sp,-80
 42805a28:	afbe0048 	sw	s8,72(sp)
 42805a2c:	afb60040 	sw	s6,64(sp)
@@ -5870,7 +5888,7 @@ Disassembly of section .text:
 42805b28:	2d6a0020 	sltiu	t2,t3,32
 42805b2c:	1540ffe2 	bnez	t2,0x42805ab8
 42805b30:	00000000 	nop
-42805b34:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805b34:	0ca060c2 	jal	0x42818308 <__errno>
 42805b38:	00000000 	nop
 42805b3c:	3c0f4282 	lui	t7,0x4282
 42805b40:	3c0e4282 	lui	t6,0x4282
@@ -5885,7 +5903,7 @@ Disassembly of section .text:
 42805b64:	240702ef 	li	a3,751
 42805b68:	0ca06148 	jal	0x42818520 <printf>
 42805b6c:	00000000 	nop
-42805b70:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805b70:	0ca060c2 	jal	0x42818308 <__errno>
 42805b74:	00000000 	nop
 42805b78:	8c590000 	lw	t9,0(v0)
 42805b7c:	3c1f4282 	lui	ra,0x4282
@@ -5898,7 +5916,7 @@ Disassembly of section .text:
 42805b98:	8fa40018 	lw	a0,24(sp)
 42805b9c:	148000ef 	bnez	a0,0x42805f5c
 42805ba0:	00000000 	nop
-42805ba4:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42805ba4:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42805ba8:	8ec46988 	lw	a0,27016(s6)
 42805bac:	104000f2 	beqz	v0,0x42805f78
 42805bb0:	8ec46988 	lw	a0,27016(s6)
@@ -5909,7 +5927,7 @@ Disassembly of section .text:
 42805bc4:	8e240000 	lw	a0,0(s1)
 42805bc8:	148000b6 	bnez	a0,0x42805ea4
 42805bcc:	00000000 	nop
-42805bd0:	0ca01666 	jal	0x42805998
+42805bd0:	0ca01666 	jal	0x42805998 <plist_close>
 42805bd4:	02202021 	move	a0,s1
 42805bd8:	8fa4001c 	lw	a0,28(sp)
 42805bdc:	148000ab 	bnez	a0,0x42805e8c
@@ -6012,7 +6030,7 @@ Disassembly of section .text:
 42805d60:	8e650004 	lw	a1,4(s3)
 42805d64:	1000ff64 	b	0x42805af8
 42805d68:	00402021 	move	a0,v0
-42805d6c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805d6c:	0ca060c2 	jal	0x42818308 <__errno>
 42805d70:	00000000 	nop
 42805d74:	8fc4f948 	lw	a0,-1720(s8)
 42805d78:	240561a9 	li	a1,25001
@@ -6041,7 +6059,7 @@ Disassembly of section .text:
 42805dd4:	2466affc 	addiu	a2,v1,-20484
 42805dd8:	02402821 	move	a1,s2
 42805ddc:	afbf0010 	sw	ra,16(sp)
-42805de0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42805de0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42805de4:	24040800 	li	a0,2048
 42805de8:	0ca060ef 	jal	0x428183bc <strlen>
 42805dec:	02402021 	move	a0,s2
@@ -6049,7 +6067,7 @@ Disassembly of section .text:
 42805df4:	00403021 	move	a2,v0
 42805df8:	02402821 	move	a1,s2
 42805dfc:	27a70018 	addiu	a3,sp,24
-42805e00:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42805e00:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42805e04:	afa00010 	sw	zero,16(sp)
 42805e08:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42805e0c:	8fa40018 	lw	a0,24(sp)
@@ -6070,7 +6088,7 @@ Disassembly of section .text:
 42805e48:	8ea80100 	lw	t0,256(s5)
 42805e4c:	55000095 	bnezl	t0,0x428060a4
 42805e50:	02a02821 	move	a1,s5
-42805e54:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805e54:	0ca060c2 	jal	0x42818308 <__errno>
 42805e58:	00000000 	nop
 42805e5c:	3c0c4282 	lui	t4,0x4282
 42805e60:	3c0b4282 	lui	t3,0x4282
@@ -6096,7 +6114,7 @@ Disassembly of section .text:
 42805eb0:	ae200000 	sw	zero,0(s1)
 42805eb4:	1204fefe 	beq	s0,a0,0x42805ab0
 42805eb8:	00000000 	nop
-42805ebc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805ebc:	0ca060c2 	jal	0x42818308 <__errno>
 42805ec0:	00000000 	nop
 42805ec4:	3c094282 	lui	t1,0x4282
 42805ec8:	3c084282 	lui	t0,0x4282
@@ -6120,10 +6138,10 @@ Disassembly of section .text:
 42805f10:	02603021 	move	a2,s3
 42805f14:	0ca06148 	jal	0x42818520 <printf>
 42805f18:	24070308 	li	a3,776
-42805f1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805f1c:	0ca060c2 	jal	0x42818308 <__errno>
 42805f20:	00000000 	nop
 42805f24:	241961a9 	li	t9,25001
-42805f28:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42805f28:	0ca060c2 	jal	0x42818308 <__errno>
 42805f2c:	ac590000 	sw	t9,0(v0)
 42805f30:	8c590000 	lw	t9,0(v0)
 42805f34:	3c1f4282 	lui	ra,0x4282
@@ -6139,7 +6157,7 @@ Disassembly of section .text:
 42805f5c:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42805f60:	00000000 	nop
 42805f64:	8ec46988 	lw	a0,27016(s6)
-42805f68:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42805f68:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42805f6c:	afa00018 	sw	zero,24(sp)
 42805f70:	1440ff10 	bnez	v0,0x42805bb4
 42805f74:	8ec46988 	lw	a0,27016(s6)
@@ -6181,7 +6199,7 @@ Disassembly of section .text:
 42806004:	8fc4f948 	lw	a0,-1720(s8)
 42806008:	1000fef9 	b	0x42805bf0
 4280600c:	00001021 	move	v0,zero
-42806010:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806010:	0ca060c2 	jal	0x42818308 <__errno>
 42806014:	00000000 	nop
 42806018:	3c074282 	lui	a3,0x4282
 4280601c:	3c084282 	lui	t0,0x4282
@@ -6316,7 +6334,7 @@ Disassembly of section .text:
 42806220:	2402ffff 	li	v0,-1
 42806224:	1000fea6 	b	0x42805cc0
 42806228:	ae220114 	sw	v0,276(s1)
-4280622c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280622c:	0ca060c2 	jal	0x42818308 <__errno>
 42806230:	3c134282 	lui	s3,0x4282
 42806234:	3c0f4282 	lui	t7,0x4282
 42806238:	2674ad44 	addiu	s4,s3,-21180
@@ -6327,7 +6345,7 @@ Disassembly of section .text:
 4280624c:	3c174282 	lui	s7,0x4282
 42806250:	2674ad44 	addiu	s4,s3,-21180
 42806254:	3c104282 	lui	s0,0x4282
-42806258:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806258:	0ca060c2 	jal	0x42818308 <__errno>
 4280625c:	26f3952c 	addiu	s3,s7,-27348
 42806260:	241561a9 	li	s5,25001
 42806264:	2604afd4 	addiu	a0,s0,-20524
@@ -6351,7 +6369,7 @@ Disassembly of section .text:
 428062ac:	02402821 	move	a1,s2
 428062b0:	24040800 	li	a0,2048
 428062b4:	afb00014 	sw	s0,20(sp)
-428062b8:	0ca06133 	jal	0x428184cc <syscall_00090056>
+428062b8:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 428062bc:	afb70010 	sw	s7,16(sp)
 428062c0:	0ca060ef 	jal	0x428183bc <strlen>
 428062c4:	02402021 	move	a0,s2
@@ -6359,7 +6377,7 @@ Disassembly of section .text:
 428062cc:	00403021 	move	a2,v0
 428062d0:	02402821 	move	a1,s2
 428062d4:	27a70018 	addiu	a3,sp,24
-428062d8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428062d8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428062dc:	afa00010 	sw	zero,16(sp)
 428062e0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 428062e4:	8fa40018 	lw	a0,24(sp)
@@ -6370,7 +6388,7 @@ Disassembly of section .text:
 428062f8:	00000000 	nop
 428062fc:	12130021 	beq	s0,s3,0x42806384
 42806300:	afa00018 	sw	zero,24(sp)
-42806304:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806304:	0ca060c2 	jal	0x42818308 <__errno>
 42806308:	00000000 	nop
 4280630c:	3c064282 	lui	a2,0x4282
 42806310:	3c054282 	lui	a1,0x4282
@@ -6386,7 +6404,7 @@ Disassembly of section .text:
 42806338:	ac430000 	sw	v1,0(v0)
 4280633c:	1000feba 	b	0x42805e28
 42806340:	8fa40018 	lw	a0,24(sp)
-42806344:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806344:	0ca060c2 	jal	0x42818308 <__errno>
 42806348:	00000000 	nop
 4280634c:	8ec46988 	lw	a0,27016(s6)
 42806350:	0ca06107 	jal	0x4281841c <sqlite3_errmsg>
@@ -6443,7 +6461,7 @@ Disassembly of section .text:
 4280641c:	2609fbdc 	addiu	t1,s0,-1060
 42806420:	1000fe14 	b	0x42805c74
 42806424:	24020020 	li	v0,32
-42806428:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806428:	0ca060c2 	jal	0x42818308 <__errno>
 4280642c:	3c174282 	lui	s7,0x4282
 42806430:	ac500000 	sw	s0,0(v0)
 42806434:	0ca0127d 	jal	0x428049f4
@@ -6472,7 +6490,7 @@ Disassembly of section .text:
 42806490:	00003821 	move	a3,zero
 42806494:	0ca06101 	jal	0x42818404 <sqlite3_exec>
 42806498:	afb70010 	sw	s7,16(sp)
-4280649c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280649c:	0ca060c2 	jal	0x42818308 <__errno>
 428064a0:	00000000 	nop
 428064a4:	3c0d4282 	lui	t5,0x4282
 428064a8:	3c0c4282 	lui	t4,0x4282
@@ -6493,7 +6511,7 @@ Disassembly of section .text:
 428064e4:	2564b158 	addiu	a0,t3,-20136
 428064e8:	0ca06148 	jal	0x42818520 <printf>
 428064ec:	01003021 	move	a2,t0
-428064f0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428064f0:	0ca060c2 	jal	0x42818308 <__errno>
 428064f4:	3c134282 	lui	s3,0x4282
 428064f8:	3c0f4282 	lui	t7,0x4282
 428064fc:	2674ad44 	addiu	s4,s3,-21180
@@ -6527,11 +6545,11 @@ Disassembly of section .text:
 4280656c:	02603021 	move	a2,s3
 42806570:	0ca06148 	jal	0x42818520 <printf>
 42806574:	2407042d 	li	a3,1069
-42806578:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806578:	0ca060c2 	jal	0x42818308 <__errno>
 4280657c:	00000000 	nop
 42806580:	1000fd7b 	b	0x42805b70
 42806584:	ac500000 	sw	s0,0(v0)
-42806588:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806588:	0ca060c2 	jal	0x42818308 <__errno>
 4280658c:	3c104282 	lui	s0,0x4282
 42806590:	3c0f4282 	lui	t7,0x4282
 42806594:	3c0e4282 	lui	t6,0x4282
@@ -6544,6 +6562,8 @@ Disassembly of section .text:
 428065b0:	2407036d 	li	a3,877
 428065b4:	1000fd6c 	b	0x42805b68
 428065b8:	ac550000 	sw	s5,0(v0)
+
+428065bc <plist_clear>:
 428065bc:	27bdffd0 	addiu	sp,sp,-48
 428065c0:	afb30024 	sw	s3,36(sp)
 428065c4:	3c134282 	lui	s3,0x4282
@@ -6598,7 +6618,7 @@ Disassembly of section .text:
 42806688:	00001021 	move	v0,zero
 4280668c:	03e00008 	jr	ra
 42806690:	27bd0030 	addiu	sp,sp,48
-42806694:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806694:	0ca060c2 	jal	0x42818308 <__errno>
 42806698:	00000000 	nop
 4280669c:	ac500000 	sw	s0,0(v0)
 428066a0:	0ca0614e 	jal	0x42818538 <free>
@@ -6613,7 +6633,7 @@ Disassembly of section .text:
 428066c4:	8fb00018 	lw	s0,24(sp)
 428066c8:	03e00008 	jr	ra
 428066cc:	27bd0030 	addiu	sp,sp,48
-428066d0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428066d0:	0ca060c2 	jal	0x42818308 <__errno>
 428066d4:	00000000 	nop
 428066d8:	240361ac 	li	v1,25004
 428066dc:	ac430000 	sw	v1,0(v0)
@@ -6621,12 +6641,12 @@ Disassembly of section .text:
 428066e4:	8e64f948 	lw	a0,-1720(s3)
 428066e8:	1000fff2 	b	0x428066b4
 428066ec:	2402ffff 	li	v0,-1
-428066f0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428066f0:	0ca060c2 	jal	0x42818308 <__errno>
 428066f4:	00000000 	nop
 428066f8:	240361a9 	li	v1,25001
 428066fc:	1000fff8 	b	0x428066e0
 42806700:	ac430000 	sw	v1,0(v0)
-42806704:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806704:	0ca060c2 	jal	0x42818308 <__errno>
 42806708:	00000000 	nop
 4280670c:	240361aa 	li	v1,25002
 42806710:	1000fff3 	b	0x428066e0
@@ -6727,19 +6747,21 @@ Disassembly of section .text:
 4280688c:	8e446988 	lw	a0,27016(s2)
 42806890:	0ca06101 	jal	0x42818404 <sqlite3_exec>
 42806894:	afa00010 	sw	zero,16(sp)
-42806898:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806898:	0ca060c2 	jal	0x42818308 <__errno>
 4280689c:	00000000 	nop
 428068a0:	ac510000 	sw	s1,0(v0)
 428068a4:	0ca0614e 	jal	0x42818538 <free>
 428068a8:	02002021 	move	a0,s0
 428068ac:	1000ffea 	b	0x42806858
 428068b0:	2404ffff 	li	a0,-1
-428068b4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428068b4:	0ca060c2 	jal	0x42818308 <__errno>
 428068b8:	00000000 	nop
 428068bc:	240761a9 	li	a3,25001
 428068c0:	2404ffff 	li	a0,-1
 428068c4:	1000ffe4 	b	0x42806858
 428068c8:	ac470000 	sw	a3,0(v0)
+
+428068cc <plist_delete_by_handle>:
 428068cc:	27bdffe0 	addiu	sp,sp,-32
 428068d0:	afb10014 	sw	s1,20(sp)
 428068d4:	3c114282 	lui	s1,0x4282
@@ -6758,7 +6780,7 @@ Disassembly of section .text:
 42806908:	8e040004 	lw	a0,4(s0)
 4280690c:	1480000d 	bnez	a0,0x42806944
 42806910:	00000000 	nop
-42806914:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806914:	0ca060c2 	jal	0x42818308 <__errno>
 42806918:	00000000 	nop
 4280691c:	240561ac 	li	a1,25004
 42806920:	ac450000 	sw	a1,0(v0)
@@ -6787,6 +6809,8 @@ Disassembly of section .text:
 4280697c:	00001021 	move	v0,zero
 42806980:	03e00008 	jr	ra
 42806984:	27bd0018 	addiu	sp,sp,24
+
+42806988 <plist_api_06>:
 42806988:	27bdffb8 	addiu	sp,sp,-72
 4280698c:	3c024282 	lui	v0,0x4282
 42806990:	afbe0040 	sw	s8,64(sp)
@@ -6870,7 +6894,7 @@ Disassembly of section .text:
 42806ac8:	afa00010 	sw	zero,16(sp)
 42806acc:	1040ffe3 	beqz	v0,0x42806a5c
 42806ad0:	00408021 	move	s0,v0
-42806ad4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806ad4:	0ca060c2 	jal	0x42818308 <__errno>
 42806ad8:	00000000 	nop
 42806adc:	ac500000 	sw	s0,0(v0)
 42806ae0:	0ca0614e 	jal	0x42818538 <free>
@@ -6913,12 +6937,12 @@ Disassembly of section .text:
 42806b74:	8fb00020 	lw	s0,32(sp)
 42806b78:	03e00008 	jr	ra
 42806b7c:	27bd0048 	addiu	sp,sp,72
-42806b80:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806b80:	0ca060c2 	jal	0x42818308 <__errno>
 42806b84:	00000000 	nop
 42806b88:	240461a9 	li	a0,25001
 42806b8c:	1000ffd8 	b	0x42806af0
 42806b90:	ac440000 	sw	a0,0(v0)
-42806b94:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42806b94:	0ca060c2 	jal	0x42818308 <__errno>
 42806b98:	00000000 	nop
 42806b9c:	240561a9 	li	a1,25001
 42806ba0:	ac450000 	sw	a1,0(v0)
@@ -7048,7 +7072,7 @@ Disassembly of section .text:
 42806d90:	8d446988 	lw	a0,27016(t2)
 42806d94:	2406ffff 	li	a2,-1
 42806d98:	27a70fc0 	addiu	a3,sp,4032
-42806d9c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42806d9c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42806da0:	afa00010 	sw	zero,16(sp)
 42806da4:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42806da8:	8fa40fc0 	lw	a0,4032(sp)
@@ -7140,7 +7164,7 @@ Disassembly of section .text:
 42806f00:	8e846988 	lw	a0,27016(s4)
 42806f04:	2406ffff 	li	a2,-1
 42806f08:	27a70fc0 	addiu	a3,sp,4032
-42806f0c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42806f0c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42806f10:	afa00010 	sw	zero,16(sp)
 42806f14:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42806f18:	8fa40fc0 	lw	a0,4032(sp)
@@ -7234,7 +7258,7 @@ Disassembly of section .text:
 42807078:	24060633 	li	a2,1587
 4280707c:	1000ff4e 	b	0x42806db8
 42807080:	8fa30fc0 	lw	v1,4032(sp)
-42807084:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807084:	0ca060c2 	jal	0x42818308 <__errno>
 42807088:	00000000 	nop
 4280708c:	ac500000 	sw	s0,0(v0)
 42807090:	0ca0614e 	jal	0x42818538 <free>
@@ -7245,7 +7269,7 @@ Disassembly of section .text:
 428070a4:	8fa40fc4 	lw	a0,4036(sp)
 428070a8:	1000ffc9 	b	0x42806fd0
 428070ac:	2404ffff 	li	a0,-1
-428070b0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428070b0:	0ca060c2 	jal	0x42818308 <__errno>
 428070b4:	00000000 	nop
 428070b8:	240561a9 	li	a1,25001
 428070bc:	ac450000 	sw	a1,0(v0)
@@ -7255,7 +7279,7 @@ Disassembly of section .text:
 428070cc:	02a02021 	move	a0,s5
 428070d0:	1000ffbf 	b	0x42806fd0
 428070d4:	2404ffff 	li	a0,-1
-428070d8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428070d8:	0ca060c2 	jal	0x42818308 <__errno>
 428070dc:	00000000 	nop
 428070e0:	240461a9 	li	a0,25001
 428070e4:	ac440000 	sw	a0,0(v0)
@@ -7263,7 +7287,7 @@ Disassembly of section .text:
 428070ec:	03c02021 	move	a0,s8
 428070f0:	1000ffb7 	b	0x42806fd0
 428070f4:	2404ffff 	li	a0,-1
-428070f8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428070f8:	0ca060c2 	jal	0x42818308 <__errno>
 428070fc:	00000000 	nop
 42807100:	240361a9 	li	v1,25001
 42807104:	2404ffff 	li	a0,-1
@@ -7280,6 +7304,8 @@ Disassembly of section .text:
 42807130:	27bd0018 	addiu	sp,sp,24
 42807134:	03e00008 	jr	ra
 42807138:	00001021 	move	v0,zero
+
+4280713c <plist_set_rootdir>:
 4280713c:	27bdf9f8 	addiu	sp,sp,-1544
 42807140:	afb305fc 	sw	s3,1532(sp)
 42807144:	afb105f4 	sw	s1,1524(sp)
@@ -7339,7 +7365,7 @@ Disassembly of section .text:
 4280721c:	00408821 	move	s1,v0
 42807220:	10400007 	beqz	v0,0x42807240
 42807224:	02402021 	move	a0,s2
-42807228:	0ca06127 	jal	0x4281849c <syscall_00090051>
+42807228:	0ca06127 	jal	0x4281849c <sqlite_set_temp_directory>
 4280722c:	00000000 	nop
 42807230:	0ca06095 	jal	0x42818254 <fclose>
 42807234:	02202021 	move	a0,s1
@@ -7361,6 +7387,8 @@ Disassembly of section .text:
 42807274:	27bd0608 	addiu	sp,sp,1544
 42807278:	1000ffde 	b	0x428071f4
 4280727c:	a24003ff 	sb	zero,1023(s2)
+
+42807280 <plist_sync_mtp>:
 42807280:	27bdffe0 	addiu	sp,sp,-32
 42807284:	afb10014 	sw	s1,20(sp)
 42807288:	3c114282 	lui	s1,0x4282
@@ -7397,6 +7425,8 @@ Disassembly of section .text:
 42807304:	8e24f948 	lw	a0,-1720(s1)
 42807308:	1000fff3 	b	0x428072d8
 4280730c:	2402ffff 	li	v0,-1
+
+42807310 <plist_get_listnum_by_type>:
 42807310:	27bdffc8 	addiu	sp,sp,-56
 42807314:	afb40030 	sw	s4,48(sp)
 42807318:	afb3002c 	sw	s3,44(sp)
@@ -7448,7 +7478,7 @@ Disassembly of section .text:
 428073d0:	00403021 	move	a2,v0
 428073d4:	02002821 	move	a1,s0
 428073d8:	27a70018 	addiu	a3,sp,24
-428073dc:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428073dc:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428073e0:	afa00010 	sw	zero,16(sp)
 428073e4:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 428073e8:	8fa40018 	lw	a0,24(sp)
@@ -7533,7 +7563,7 @@ Disassembly of section .text:
 42807524:	24050800 	li	a1,2048
 42807528:	1000ffa4 	b	0x428073bc
 4280752c:	afb10010 	sw	s1,16(sp)
-42807530:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807530:	0ca060c2 	jal	0x42818308 <__errno>
 42807534:	00000000 	nop
 42807538:	240461a9 	li	a0,25001
 4280753c:	ac440000 	sw	a0,0(v0)
@@ -7548,6 +7578,8 @@ Disassembly of section .text:
 42807560:	2402ffff 	li	v0,-1
 42807564:	03e00008 	jr	ra
 42807568:	27bd0038 	addiu	sp,sp,56
+
+4280756c <plist_get_listname_by_type>:
 4280756c:	27bdffb0 	addiu	sp,sp,-80
 42807570:	afb70044 	sw	s7,68(sp)
 42807574:	afb60040 	sw	s6,64(sp)
@@ -7606,7 +7638,7 @@ Disassembly of section .text:
 42807648:	00403021 	move	a2,v0
 4280764c:	02402821 	move	a1,s2
 42807650:	27a70020 	addiu	a3,sp,32
-42807654:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42807654:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42807658:	afa00010 	sw	zero,16(sp)
 4280765c:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42807660:	8fa40020 	lw	a0,32(sp)
@@ -7711,7 +7743,7 @@ Disassembly of section .text:
 428077ec:	24050800 	li	a1,2048
 428077f0:	1000ff8f 	b	0x42807630
 428077f4:	afb00010 	sw	s0,16(sp)
-428077f8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428077f8:	0ca060c2 	jal	0x42818308 <__errno>
 428077fc:	00000000 	nop
 42807800:	240461a9 	li	a0,25001
 42807804:	ac440000 	sw	a0,0(v0)
@@ -7729,6 +7761,8 @@ Disassembly of section .text:
 42807834:	2402ffff 	li	v0,-1
 42807838:	03e00008 	jr	ra
 4280783c:	27bd0050 	addiu	sp,sp,80
+
+42807840 <plist_api_0a>:
 42807840:	27bdffc8 	addiu	sp,sp,-56
 42807844:	afb3002c 	sw	s3,44(sp)
 42807848:	3c134282 	lui	s3,0x4282
@@ -7770,7 +7804,7 @@ Disassembly of section .text:
 428078d8:	00403021 	move	a2,v0
 428078dc:	02402821 	move	a1,s2
 428078e0:	27a70018 	addiu	a3,sp,24
-428078e4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428078e4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428078e8:	afa00010 	sw	zero,16(sp)
 428078ec:	14400026 	bnez	v0,0x42807988
 428078f0:	00408021 	move	s0,v0
@@ -7811,7 +7845,7 @@ Disassembly of section .text:
 4280797c:	00001021 	move	v0,zero
 42807980:	03e00008 	jr	ra
 42807984:	27bd0038 	addiu	sp,sp,56
-42807988:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807988:	0ca060c2 	jal	0x42818308 <__errno>
 4280798c:	00000000 	nop
 42807990:	ac500000 	sw	s0,0(v0)
 42807994:	0ca060bf 	jal	0x428182fc <sem_post>
@@ -7833,7 +7867,7 @@ Disassembly of section .text:
 428079d4:	2406086d 	li	a2,2157
 428079d8:	1000ffcb 	b	0x42807908
 428079dc:	8fa40018 	lw	a0,24(sp)
-428079e0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428079e0:	0ca060c2 	jal	0x42818308 <__errno>
 428079e4:	00000000 	nop
 428079e8:	240361ac 	li	v1,25004
 428079ec:	1000ffe9 	b	0x42807994
@@ -7843,12 +7877,12 @@ Disassembly of section .text:
 428079fc:	8fa40018 	lw	a0,24(sp)
 42807a00:	1000ffc4 	b	0x42807914
 42807a04:	ae8200c8 	sw	v0,200(s4)
-42807a08:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807a08:	0ca060c2 	jal	0x42818308 <__errno>
 42807a0c:	00000000 	nop
 42807a10:	240361a9 	li	v1,25001
 42807a14:	1000ffdf 	b	0x42807994
 42807a18:	ac430000 	sw	v1,0(v0)
-42807a1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807a1c:	0ca060c2 	jal	0x42818308 <__errno>
 42807a20:	00000000 	nop
 42807a24:	240361aa 	li	v1,25002
 42807a28:	1000ffda 	b	0x42807994
@@ -7891,6 +7925,8 @@ Disassembly of section .text:
 42807abc:	00601021 	move	v0,v1
 42807ac0:	03e00008 	jr	ra
 42807ac4:	00000000 	nop
+
+42807ac8 <plist_api_2e>:
 42807ac8:	27bde6c8 	addiu	sp,sp,-6456
 42807acc:	3c054282 	lui	a1,0x4282
 42807ad0:	afbf1934 	sw	ra,6452(sp)
@@ -7966,7 +8002,7 @@ Disassembly of section .text:
 42807be8:	02402821 	move	a1,s2
 42807bec:	2406ffff 	li	a2,-1
 42807bf0:	27a718e0 	addiu	a3,sp,6368
-42807bf4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42807bf4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42807bf8:	afa00010 	sw	zero,16(sp)
 42807bfc:	144001a6 	bnez	v0,0x42808298
 42807c00:	00408021 	move	s0,v0
@@ -8008,7 +8044,7 @@ Disassembly of section .text:
 42807c90:	02402821 	move	a1,s2
 42807c94:	2406ffff 	li	a2,-1
 42807c98:	27a718e0 	addiu	a3,sp,6368
-42807c9c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42807c9c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42807ca0:	afa00010 	sw	zero,16(sp)
 42807ca4:	00408021 	move	s0,v0
 42807ca8:	14400201 	bnez	v0,0x428084b0
@@ -8106,11 +8142,11 @@ Disassembly of section .text:
 42807e18:	02002821 	move	a1,s0
 42807e1c:	0ca06148 	jal	0x42818520 <printf>
 42807e20:	afa20010 	sw	v0,16(sp)
-42807e24:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807e24:	0ca060c2 	jal	0x42818308 <__errno>
 42807e28:	00000000 	nop
 42807e2c:	10000005 	b	0x42807e44
 42807e30:	ac500000 	sw	s0,0(v0)
-42807e34:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42807e34:	0ca060c2 	jal	0x42818308 <__errno>
 42807e38:	00000000 	nop
 42807e3c:	240361a9 	li	v1,25001
 42807e40:	ac430000 	sw	v1,0(v0)
@@ -8155,7 +8191,7 @@ Disassembly of section .text:
 42807edc:	02002821 	move	a1,s0
 42807ee0:	00403021 	move	a2,v0
 42807ee4:	27a718e0 	addiu	a3,sp,6368
-42807ee8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42807ee8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42807eec:	afa00010 	sw	zero,16(sp)
 42807ef0:	8e870000 	lw	a3,0(s4)
 42807ef4:	3c094282 	lui	t1,0x4282
@@ -8167,14 +8203,14 @@ Disassembly of section .text:
 42807f0c:	0ca0615c 	jal	0x42818570
 42807f10:	afb30014 	sw	s3,20(sp)
 42807f14:	8fa418e0 	lw	a0,6368(sp)
-42807f18:	0ca0610a 	jal	0x42818428 <syscall_00090022>
+42807f18:	0ca0610a 	jal	0x42818428 <sqlite3_column_count>
 42807f1c:	00008021 	move	s0,zero
 42807f20:	2451ffff 	addiu	s1,v0,-1
 42807f24:	1a200012 	blez	s1,0x42807f70
 42807f28:	3c0b4282 	lui	t3,0x4282
 42807f2c:	2573c7ec 	addiu	s3,t3,-14356
 42807f30:	8fa418e0 	lw	a0,6368(sp)
-42807f34:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42807f34:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42807f38:	02002821 	move	a1,s0
 42807f3c:	26100001 	addiu	s0,s0,1
 42807f40:	00402821 	move	a1,v0
@@ -8190,7 +8226,7 @@ Disassembly of section .text:
 42807f68:	1580fff2 	bnez	t4,0x42807f34
 42807f6c:	8fa418e0 	lw	a0,6368(sp)
 42807f70:	8fa418e0 	lw	a0,6368(sp)
-42807f74:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42807f74:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42807f78:	02002821 	move	a1,s0
 42807f7c:	10400004 	beqz	v0,0x42807f90
 42807f80:	00402821 	move	a1,v0
@@ -8271,7 +8307,7 @@ Disassembly of section .text:
 428080ac:	8d04f948 	lw	a0,-1720(t0)
 428080b0:	1000fff0 	b	0x42808074
 428080b4:	00001021 	move	v0,zero
-428080b8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428080b8:	0ca060c2 	jal	0x42818308 <__errno>
 428080bc:	00000000 	nop
 428080c0:	240361ac 	li	v1,25004
 428080c4:	1000ff6c 	b	0x42807e78
@@ -8379,14 +8415,14 @@ Disassembly of section .text:
 4280825c:	001128c0 	sll	a1,s1,0x3
 42808260:	1440ffef 	bnez	v0,0x42808220
 42808264:	afa218e8 	sw	v0,6376(sp)
-42808268:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808268:	0ca060c2 	jal	0x42818308 <__errno>
 4280826c:	241e61a9 	li	s8,25001
 42808270:	8fa418e0 	lw	a0,6368(sp)
 42808274:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42808278:	ac5e0000 	sw	s8,0(v0)
 4280827c:	1000fef1 	b	0x42807e44
 42808280:	afa018e0 	sw	zero,6368(sp)
-42808284:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808284:	0ca060c2 	jal	0x42818308 <__errno>
 42808288:	00000000 	nop
 4280828c:	240361a9 	li	v1,25001
 42808290:	1000fef9 	b	0x42807e78
@@ -8423,7 +8459,7 @@ Disassembly of section .text:
 4280830c:	27a718e0 	addiu	a3,sp,6368
 42808310:	02402821 	move	a1,s2
 42808314:	2406ffff 	li	a2,-1
-42808318:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42808318:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280831c:	afa00010 	sw	zero,16(sp)
 42808320:	3c074282 	lui	a3,0x4282
 42808324:	0040b021 	move	s6,v0
@@ -8461,7 +8497,7 @@ Disassembly of section .text:
 428083a4:	8e046988 	lw	a0,27016(s0)
 428083a8:	2406ffff 	li	a2,-1
 428083ac:	27a718e0 	addiu	a3,sp,6368
-428083b0:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428083b0:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428083b4:	afa00010 	sw	zero,16(sp)
 428083b8:	14400064 	bnez	v0,0x4280854c
 428083bc:	00408021 	move	s0,v0
@@ -8503,7 +8539,7 @@ Disassembly of section .text:
 4280844c:	26b50001 	addiu	s5,s5,1
 42808450:	1000fe47 	b	0x42807d70
 42808454:	afa018e0 	sw	zero,6368(sp)
-42808458:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808458:	0ca060c2 	jal	0x42818308 <__errno>
 4280845c:	00000000 	nop
 42808460:	240361aa 	li	v1,25002
 42808464:	1000fe84 	b	0x42807e78
@@ -8521,7 +8557,7 @@ Disassembly of section .text:
 42808494:	2525ad44 	addiu	a1,t1,-21180
 42808498:	0ca06148 	jal	0x42818520 <printf>
 4280849c:	24060918 	li	a2,2328
-428084a0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428084a0:	0ca060c2 	jal	0x42818308 <__errno>
 428084a4:	00000000 	nop
 428084a8:	1000fe65 	b	0x42807e40
 428084ac:	240361af 	li	v1,25007
@@ -8589,7 +8625,7 @@ Disassembly of section .text:
 428085a4:	24020974 	li	v0,2420
 428085a8:	0ca06148 	jal	0x42818520 <printf>
 428085ac:	afa20010 	sw	v0,16(sp)
-428085b0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428085b0:	0ca060c2 	jal	0x42818308 <__errno>
 428085b4:	00000000 	nop
 428085b8:	1000fe22 	b	0x42807e44
 428085bc:	ac560000 	sw	s6,0(v0)
@@ -8607,6 +8643,8 @@ Disassembly of section .text:
 428085ec:	afa20010 	sw	v0,16(sp)
 428085f0:	1000fe0c 	b	0x42807e24
 428085f4:	00000000 	nop
+
+428085f8 <plist_verify_list>:
 428085f8:	27bdfeb0 	addiu	sp,sp,-336
 428085fc:	afb70144 	sw	s7,324(sp)
 42808600:	3c174282 	lui	s7,0x4282
@@ -8672,7 +8710,7 @@ Disassembly of section .text:
 428086f0:	27a70120 	addiu	a3,sp,288
 428086f4:	3c1e4282 	lui	s8,0x4282
 428086f8:	afbe0124 	sw	s8,292(sp)
-428086fc:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428086fc:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42808700:	afa00010 	sw	zero,16(sp)
 42808704:	8fb90124 	lw	t9,292(sp)
 42808708:	8e670000 	lw	a3,0(s3)
@@ -8687,14 +8725,14 @@ Disassembly of section .text:
 4280872c:	0ca0615c 	jal	0x42818570
 42808730:	afb00014 	sw	s0,20(sp)
 42808734:	8fa40120 	lw	a0,288(sp)
-42808738:	0ca0610a 	jal	0x42818428 <syscall_00090022>
+42808738:	0ca0610a 	jal	0x42818428 <sqlite3_column_count>
 4280873c:	00008021 	move	s0,zero
 42808740:	2452ffff 	addiu	s2,v0,-1
 42808744:	1a400012 	blez	s2,0x42808790
 42808748:	3c034282 	lui	v1,0x4282
 4280874c:	2474c7ec 	addiu	s4,v1,-14356
 42808750:	8fa40120 	lw	a0,288(sp)
-42808754:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42808754:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42808758:	02002821 	move	a1,s0
 4280875c:	26100001 	addiu	s0,s0,1
 42808760:	00402821 	move	a1,v0
@@ -8710,7 +8748,7 @@ Disassembly of section .text:
 42808788:	1440fff2 	bnez	v0,0x42808754
 4280878c:	8fa40120 	lw	a0,288(sp)
 42808790:	8fa40120 	lw	a0,288(sp)
-42808794:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42808794:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42808798:	02002821 	move	a1,s0
 4280879c:	10400004 	beqz	v0,0x428087b0
 428087a0:	00402821 	move	a1,v0
@@ -8852,7 +8890,7 @@ Disassembly of section .text:
 428089c0:	02a02021 	move	a0,s5
 428089c4:	1000ffad 	b	0x4280887c
 428089c8:	00000000 	nop
-428089cc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428089cc:	0ca060c2 	jal	0x42818308 <__errno>
 428089d0:	00000000 	nop
 428089d4:	240661a9 	li	a2,25001
 428089d8:	ac460000 	sw	a2,0(v0)
@@ -8873,7 +8911,7 @@ Disassembly of section .text:
 42808a14:	8fb00128 	lw	s0,296(sp)
 42808a18:	03e00008 	jr	ra
 42808a1c:	27bd0150 	addiu	sp,sp,336
-42808a20:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808a20:	0ca060c2 	jal	0x42818308 <__errno>
 42808a24:	00000000 	nop
 42808a28:	ac500000 	sw	s0,0(v0)
 42808a2c:	0ca0614e 	jal	0x42818538 <free>
@@ -8882,7 +8920,7 @@ Disassembly of section .text:
 42808a38:	02a02021 	move	a0,s5
 42808a3c:	1000ffe9 	b	0x428089e4
 42808a40:	00000000 	nop
-42808a44:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808a44:	0ca060c2 	jal	0x42818308 <__errno>
 42808a48:	00000000 	nop
 42808a4c:	240361ac 	li	v1,25004
 42808a50:	8ee4f948 	lw	a0,-1720(s7)
@@ -8891,18 +8929,20 @@ Disassembly of section .text:
 42808a5c:	00000000 	nop
 42808a60:	1000ffe3 	b	0x428089f0
 42808a64:	2402ffff 	li	v0,-1
-42808a68:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808a68:	0ca060c2 	jal	0x42818308 <__errno>
 42808a6c:	00000000 	nop
 42808a70:	8ee4f948 	lw	a0,-1720(s7)
 42808a74:	240361a9 	li	v1,25001
 42808a78:	1000fff7 	b	0x42808a58
 42808a7c:	ac430000 	sw	v1,0(v0)
-42808a80:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808a80:	0ca060c2 	jal	0x42818308 <__errno>
 42808a84:	00000000 	nop
 42808a88:	8ee4f948 	lw	a0,-1720(s7)
 42808a8c:	240361aa 	li	v1,25002
 42808a90:	1000fff1 	b	0x42808a58
 42808a94:	ac430000 	sw	v1,0(v0)
+
+42808a98 <plist_api_0c>:
 42808a98:	27bdffc8 	addiu	sp,sp,-56
 42808a9c:	afb5002c 	sw	s5,44(sp)
 42808aa0:	3c154282 	lui	s5,0x4282
@@ -9019,22 +9059,22 @@ Disassembly of section .text:
 42808c5c:	2402ffff 	li	v0,-1
 42808c60:	03e00008 	jr	ra
 42808c64:	27bd0038 	addiu	sp,sp,56
-42808c68:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808c68:	0ca060c2 	jal	0x42818308 <__errno>
 42808c6c:	00000000 	nop
 42808c70:	240361ac 	li	v1,25004
 42808c74:	1000fff0 	b	0x42808c38
 42808c78:	ac430000 	sw	v1,0(v0)
-42808c7c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808c7c:	0ca060c2 	jal	0x42818308 <__errno>
 42808c80:	00000000 	nop
 42808c84:	240361b5 	li	v1,25013
 42808c88:	1000ffeb 	b	0x42808c38
 42808c8c:	ac430000 	sw	v1,0(v0)
-42808c90:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808c90:	0ca060c2 	jal	0x42818308 <__errno>
 42808c94:	00000000 	nop
 42808c98:	240361a9 	li	v1,25001
 42808c9c:	1000ffe6 	b	0x42808c38
 42808ca0:	ac430000 	sw	v1,0(v0)
-42808ca4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42808ca4:	0ca060c2 	jal	0x42818308 <__errno>
 42808ca8:	00000000 	nop
 42808cac:	240361aa 	li	v1,25002
 42808cb0:	1000ffe1 	b	0x42808c38
@@ -9066,7 +9106,7 @@ Disassembly of section .text:
 42808d18:	00403021 	move	a2,v0
 42808d1c:	27a70418 	addiu	a3,sp,1048
 42808d20:	27a50018 	addiu	a1,sp,24
-42808d24:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42808d24:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42808d28:	afa00010 	sw	zero,16(sp)
 42808d2c:	1440000e 	bnez	v0,0x42808d68
 42808d30:	2410ffff 	li	s0,-1
@@ -9211,7 +9251,7 @@ Disassembly of section .text:
 42808f5c:	02004821 	move	t1,s0
 42808f60:	02a02021 	move	a0,s5
 42808f64:	27a50218 	addiu	a1,sp,536
-42808f68:	0ca00008 	jal	0x42800020
+42808f68:	0ca00008 	jal	0x42800020 <plist_api_25>
 42808f6c:	24060001 	li	a2,1
 42808f70:	8fa90418 	lw	t1,1048(sp)
 42808f74:	1920000a 	blez	t1,0x42808fa0
@@ -9339,6 +9379,8 @@ Disassembly of section .text:
 4280915c:	00601021 	move	v0,v1
 42809160:	03e00008 	jr	ra
 42809164:	27bd0228 	addiu	sp,sp,552
+
+42809168 <plist_add_query>:
 42809168:	27bdea38 	addiu	sp,sp,-5576
 4280916c:	afb015a0 	sw	s0,5536(sp)
 42809170:	00a08021 	move	s0,a1
@@ -9382,7 +9424,7 @@ Disassembly of section .text:
 42809208:	8dcd0004 	lw	t5,4(t6)
 4280920c:	15a00016 	bnez	t5,0x42809268
 42809210:	00000000 	nop
-42809214:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42809214:	0ca060c2 	jal	0x42818308 <__errno>
 42809218:	00000000 	nop
 4280921c:	8faf1594 	lw	t7,5524(sp)
 42809220:	240361ac 	li	v1,25004
@@ -9434,10 +9476,10 @@ Disassembly of section .text:
 428092d8:	8f046988 	lw	a0,27016(t8)
 428092dc:	27a71530 	addiu	a3,sp,5424
 428092e0:	00403021 	move	a2,v0
-428092e4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428092e4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428092e8:	afa00010 	sw	zero,16(sp)
 428092ec:	8fa41530 	lw	a0,5424(sp)
-428092f0:	0ca0610a 	jal	0x42818428 <syscall_00090022>
+428092f0:	0ca0610a 	jal	0x42818428 <sqlite3_column_count>
 428092f4:	00008021 	move	s0,zero
 428092f8:	0040a821 	move	s5,v0
 428092fc:	27a40930 	addiu	a0,sp,2352
@@ -9452,7 +9494,7 @@ Disassembly of section .text:
 42809320:	1a200010 	blez	s1,0x42809364
 42809324:	8fa41530 	lw	a0,5424(sp)
 42809328:	3c124282 	lui	s2,0x4282
-4280932c:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+4280932c:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42809330:	02002821 	move	a1,s0
 42809334:	10400007 	beqz	v0,0x42809354
 42809338:	00402821 	move	a1,v0
@@ -9466,7 +9508,7 @@ Disassembly of section .text:
 42809358:	0211f82a 	slt	ra,s0,s1
 4280935c:	17e0fff3 	bnez	ra,0x4280932c
 42809360:	8fa41530 	lw	a0,5424(sp)
-42809364:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42809364:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42809368:	02002821 	move	a1,s0
 4280936c:	10400004 	beqz	v0,0x42809380
 42809370:	00402821 	move	a1,v0
@@ -9685,7 +9727,7 @@ Disassembly of section .text:
 428096c4:	14400330 	bnez	v0,0x4280a388
 428096c8:	00408021 	move	s0,v0
 428096cc:	3c0c0003 	lui	t4,0x3
-428096d0:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+428096d0:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 428096d4:	3584e800 	ori	a0,t4,0xe800
 428096d8:	0ca0614e 	jal	0x42818538 <free>
 428096dc:	8fa41538 	lw	a0,5432(sp)
@@ -9829,7 +9871,7 @@ Disassembly of section .text:
 42809904:	3c104282 	lui	s0,0x4282
 42809908:	2606bab0 	addiu	a2,s0,-17744
 4280990c:	02802821 	move	a1,s4
-42809910:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42809910:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42809914:	24040800 	li	a0,2048
 42809918:	02c02021 	move	a0,s6
 4280991c:	02802821 	move	a1,s4
@@ -9862,7 +9904,7 @@ Disassembly of section .text:
 42809988:	8e070000 	lw	a3,0(s0)
 4280998c:	25c6bae8 	addiu	a2,t6,-17688
 42809990:	02802821 	move	a1,s4
-42809994:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42809994:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42809998:	24040800 	li	a0,2048
 4280999c:	02c02021 	move	a0,s6
 428099a0:	02802821 	move	a1,s4
@@ -9900,7 +9942,7 @@ Disassembly of section .text:
 42809a20:	8e070000 	lw	a3,0(s0)
 42809a24:	02802821 	move	a1,s4
 42809a28:	24040800 	li	a0,2048
-42809a2c:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42809a2c:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42809a30:	26a6bab0 	addiu	a2,s5,-17744
 42809a34:	02c02021 	move	a0,s6
 42809a38:	1000ff74 	b	0x4280980c
@@ -9997,7 +10039,7 @@ Disassembly of section .text:
 42809ba4:	8fe46988 	lw	a0,27016(ra)
 42809ba8:	00403021 	move	a2,v0
 42809bac:	27a71534 	addiu	a3,sp,5428
-42809bb0:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42809bb0:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42809bb4:	afa00010 	sw	zero,16(sp)
 42809bb8:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42809bbc:	8fa41534 	lw	a0,5428(sp)
@@ -10203,7 +10245,7 @@ Disassembly of section .text:
 42809edc:	3c104282 	lui	s0,0x4282
 42809ee0:	1000fee1 	b	0x42809a68
 42809ee4:	3c1e4282 	lui	s8,0x4282
-42809ee8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42809ee8:	0ca060c2 	jal	0x42818308 <__errno>
 42809eec:	241261a9 	li	s2,25001
 42809ef0:	8fa41538 	lw	a0,5432(sp)
 42809ef4:	0ca0614e 	jal	0x42818538 <free>
@@ -10219,7 +10261,7 @@ Disassembly of section .text:
 42809f1c:	3c104282 	lui	s0,0x4282
 42809f20:	2606bab0 	addiu	a2,s0,-17744
 42809f24:	02802821 	move	a1,s4
-42809f28:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42809f28:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42809f2c:	24040800 	li	a0,2048
 42809f30:	02c02021 	move	a0,s6
 42809f34:	02802821 	move	a1,s4
@@ -10231,7 +10273,7 @@ Disassembly of section .text:
 42809f4c:	02c02021 	move	a0,s6
 42809f50:	1000fd49 	b	0x42809478
 42809f54:	8ee3000c 	lw	v1,12(s7)
-42809f58:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42809f58:	0ca060c2 	jal	0x42818308 <__errno>
 42809f5c:	00000000 	nop
 42809f60:	8fab1594 	lw	t3,5524(sp)
 42809f64:	240361aa 	li	v1,25002
@@ -10485,7 +10527,7 @@ Disassembly of section .text:
 4280a344:	3c104282 	lui	s0,0x4282
 4280a348:	1000fdc7 	b	0x42809a68
 4280a34c:	3c1e4282 	lui	s8,0x4282
-4280a350:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280a350:	0ca060c2 	jal	0x42818308 <__errno>
 4280a354:	00000000 	nop
 4280a358:	240761bf 	li	a3,25023
 4280a35c:	8fa41534 	lw	a0,5428(sp)
@@ -10508,7 +10550,7 @@ Disassembly of section .text:
 4280a3a0:	2524bd8c 	addiu	a0,t1,-17012
 4280a3a4:	0ca06148 	jal	0x42818520 <printf>
 4280a3a8:	00402821 	move	a1,v0
-4280a3ac:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280a3ac:	0ca060c2 	jal	0x42818308 <__errno>
 4280a3b0:	00000000 	nop
 4280a3b4:	8fa41538 	lw	a0,5432(sp)
 4280a3b8:	0ca0614e 	jal	0x42818538 <free>
@@ -10869,7 +10911,7 @@ Disassembly of section .text:
 4280a944:	3c104282 	lui	s0,0x4282
 4280a948:	1000fc47 	b	0x42809a68
 4280a94c:	3c1e4282 	lui	s8,0x4282
-4280a950:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280a950:	0ca060c2 	jal	0x42818308 <__errno>
 4280a954:	00000000 	nop
 4280a958:	8fb11594 	lw	s1,5524(sp)
 4280a95c:	240361a9 	li	v1,25001
@@ -11060,6 +11102,8 @@ Disassembly of section .text:
 4280ac40:	2403ffff 	li	v1,-1
 4280ac44:	03e00008 	jr	ra
 4280ac48:	00601021 	move	v0,v1
+
+4280ac4c <plist_api_0e>:
 4280ac4c:	27bdffb8 	addiu	sp,sp,-72
 4280ac50:	afb00020 	sw	s0,32(sp)
 4280ac54:	00a08021 	move	s0,a1
@@ -11176,7 +11220,7 @@ Disassembly of section .text:
 4280ae10:	00001021 	move	v0,zero
 4280ae14:	03e00008 	jr	ra
 4280ae18:	27bd0048 	addiu	sp,sp,72
-4280ae1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ae1c:	0ca060c2 	jal	0x42818308 <__errno>
 4280ae20:	00000000 	nop
 4280ae24:	240361ac 	li	v1,25004
 4280ae28:	ac430000 	sw	v1,0(v0)
@@ -11218,24 +11262,24 @@ Disassembly of section .text:
 4280aeb8:	02202021 	move	a0,s1
 4280aebc:	1000fff2 	b	0x4280ae88
 4280aec0:	0246102a 	slt	v0,s2,a2
-4280aec4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280aec4:	0ca060c2 	jal	0x42818308 <__errno>
 4280aec8:	00000000 	nop
 4280aecc:	240361aa 	li	v1,25002
 4280aed0:	1000ffd6 	b	0x4280ae2c
 4280aed4:	ac430000 	sw	v1,0(v0)
-4280aed8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280aed8:	0ca060c2 	jal	0x42818308 <__errno>
 4280aedc:	00000000 	nop
 4280aee0:	240361ad 	li	v1,25005
 4280aee4:	1000ffd1 	b	0x4280ae2c
 4280aee8:	ac430000 	sw	v1,0(v0)
-4280aeec:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280aeec:	0ca060c2 	jal	0x42818308 <__errno>
 4280aef0:	00000000 	nop
 4280aef4:	ac500000 	sw	s0,0(v0)
 4280aef8:	0ca0614e 	jal	0x42818538 <free>
 4280aefc:	02202021 	move	a0,s1
 4280af00:	1000ffca 	b	0x4280ae2c
 4280af04:	00000000 	nop
-4280af08:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280af08:	0ca060c2 	jal	0x42818308 <__errno>
 4280af0c:	00000000 	nop
 4280af10:	240361a9 	li	v1,25001
 4280af14:	1000ffc5 	b	0x4280ae2c
@@ -11266,7 +11310,7 @@ Disassembly of section .text:
 4280af78:	00403021 	move	a2,v0
 4280af7c:	27a50018 	addiu	a1,sp,24
 4280af80:	27a70418 	addiu	a3,sp,1048
-4280af84:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280af84:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280af88:	afa00010 	sw	zero,16(sp)
 4280af8c:	14400013 	bnez	v0,0x4280afdc
 4280af90:	2403ffff 	li	v1,-1
@@ -11326,6 +11370,8 @@ Disassembly of section .text:
 4280b068:	02403021 	move	a2,s2
 4280b06c:	1000ffd8 	b	0x4280afd0
 4280b070:	ae300000 	sw	s0,0(s1)
+
+4280b074 <plist_get_items_to_mallocbuf>:
 4280b074:	27bdfb88 	addiu	sp,sp,-1144
 4280b078:	3c024282 	lui	v0,0x4282
 4280b07c:	afb7046c 	sw	s7,1132(sp)
@@ -11370,7 +11416,7 @@ Disassembly of section .text:
 4280b118:	8e4c0114 	lw	t4,276(s2)
 4280b11c:	02802021 	move	a0,s4
 4280b120:	02c02821 	move	a1,s6
-4280b124:	0ca01315 	jal	0x42804c54
+4280b124:	0ca01315 	jal	0x42804c54 <plist_init_detail_info_struct>
 4280b128:	afac0440 	sw	t4,1088(sp)
 4280b12c:	27a40028 	addiu	a0,sp,40
 4280b130:	00002821 	move	a1,zero
@@ -11454,7 +11500,7 @@ Disassembly of section .text:
 4280b268:	8ec46988 	lw	a0,27016(s6)
 4280b26c:	03c02821 	move	a1,s8
 4280b270:	27a70438 	addiu	a3,sp,1080
-4280b274:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280b274:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280b278:	afa00010 	sw	zero,16(sp)
 4280b27c:	8fa40438 	lw	a0,1080(sp)
 4280b280:	10800076 	beqz	a0,0x4280b45c
@@ -11485,7 +11531,7 @@ Disassembly of section .text:
 4280b2e4:	8fb00450 	lw	s0,1104(sp)
 4280b2e8:	03e00008 	jr	ra
 4280b2ec:	27bd0478 	addiu	sp,sp,1144
-4280b2f0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280b2f0:	0ca060c2 	jal	0x42818308 <__errno>
 4280b2f4:	00000000 	nop
 4280b2f8:	240361ac 	li	v1,25004
 4280b2fc:	ac430000 	sw	v1,0(v0)
@@ -11571,7 +11617,7 @@ Disassembly of section .text:
 4280b43c:	2406107c 	li	a2,4220
 4280b440:	1000fff4 	b	0x4280b414
 4280b444:	8fa50438 	lw	a1,1080(sp)
-4280b448:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280b448:	0ca060c2 	jal	0x42818308 <__errno>
 4280b44c:	00000000 	nop
 4280b450:	240361aa 	li	v1,25002
 4280b454:	1000ffaa 	b	0x4280b300
@@ -11823,7 +11869,7 @@ Disassembly of section .text:
 4280b82c:	24060005 	li	a2,5
 4280b830:	1000fe77 	b	0x4280b210
 4280b834:	8faa0440 	lw	t2,1088(sp)
-4280b838:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280b838:	0ca060c2 	jal	0x42818308 <__errno>
 4280b83c:	00000000 	nop
 4280b840:	240361a9 	li	v1,25001
 4280b844:	1000feae 	b	0x4280b300
@@ -11832,6 +11878,8 @@ Disassembly of section .text:
 4280b850:	00000000 	nop
 4280b854:	1000fedd 	b	0x4280b3cc
 4280b858:	ae800034 	sw	zero,52(s4)
+
+4280b85c <plist_api_27>:
 4280b85c:	27bdfb88 	addiu	sp,sp,-1144
 4280b860:	3c024282 	lui	v0,0x4282
 4280b864:	afb7046c 	sw	s7,1132(sp)
@@ -11877,7 +11925,7 @@ Disassembly of section .text:
 4280b904:	00002821 	move	a1,zero
 4280b908:	02602021 	move	a0,s3
 4280b90c:	02e02821 	move	a1,s7
-4280b910:	0ca01315 	jal	0x42804c54
+4280b910:	0ca01315 	jal	0x42804c54 <plist_init_detail_info_struct>
 4280b914:	8ed50114 	lw	s5,276(s6)
 4280b918:	27a40030 	addiu	a0,sp,48
 4280b91c:	00002821 	move	a1,zero
@@ -11979,7 +12027,7 @@ Disassembly of section .text:
 4280ba9c:	8cc46988 	lw	a0,27016(a2)
 4280baa0:	27a70440 	addiu	a3,sp,1088
 4280baa4:	00403021 	move	a2,v0
-4280baa8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280baa8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280baac:	afa00010 	sw	zero,16(sp)
 4280bab0:	8fa40440 	lw	a0,1088(sp)
 4280bab4:	10800097 	beqz	a0,0x4280bd14
@@ -12010,7 +12058,7 @@ Disassembly of section .text:
 4280bb18:	8fb00450 	lw	s0,1104(sp)
 4280bb1c:	03e00008 	jr	ra
 4280bb20:	27bd0478 	addiu	sp,sp,1144
-4280bb24:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280bb24:	0ca060c2 	jal	0x42818308 <__errno>
 4280bb28:	00000000 	nop
 4280bb2c:	240361ac 	li	v1,25004
 4280bb30:	ac430000 	sw	v1,0(v0)
@@ -12100,7 +12148,7 @@ Disassembly of section .text:
 4280bc80:	24061229 	li	a2,4649
 4280bc84:	1000fff0 	b	0x4280bc48
 4280bc88:	8fa50440 	lw	a1,1088(sp)
-4280bc8c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280bc8c:	0ca060c2 	jal	0x42818308 <__errno>
 4280bc90:	00000000 	nop
 4280bc94:	240361aa 	li	v1,25002
 4280bc98:	1000ffa6 	b	0x4280bb34
@@ -12164,7 +12212,7 @@ Disassembly of section .text:
 4280bd80:	afa8001c 	sw	t0,28(sp)
 4280bd84:	afb00020 	sw	s0,32(sp)
 4280bd88:	afb70024 	sw	s7,36(sp)
-4280bd8c:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280bd8c:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280bd90:	afb50028 	sw	s5,40(sp)
 4280bd94:	1000ff3a 	b	0x4280ba80
 4280bd98:	00000000 	nop
@@ -12400,7 +12448,7 @@ Disassembly of section .text:
 4280c130:	24060005 	li	a2,5
 4280c134:	1000fe36 	b	0x4280ba10
 4280c138:	2411ffff 	li	s1,-1
-4280c13c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c13c:	0ca060c2 	jal	0x42818308 <__errno>
 4280c140:	00000000 	nop
 4280c144:	240361a9 	li	v1,25001
 4280c148:	1000fe7a 	b	0x4280bb34
@@ -12409,6 +12457,8 @@ Disassembly of section .text:
 4280c154:	00000000 	nop
 4280c158:	1000feaa 	b	0x4280bc04
 4280c15c:	ae600034 	sw	zero,52(s3)
+
+4280c160 <plist_free_buf>:
 4280c160:	27bdffe0 	addiu	sp,sp,-32
 4280c164:	afb00010 	sw	s0,16(sp)
 4280c168:	28a30001 	slti	v1,a1,1
@@ -12501,6 +12551,8 @@ Disassembly of section .text:
 4280c2c4:	00000000 	nop
 4280c2c8:	1000ffb5 	b	0x4280c1a0
 4280c2cc:	ae000014 	sw	zero,20(s0)
+
+4280c2d0 <plist_get_item_num_filter>:
 4280c2d0:	27bdffc8 	addiu	sp,sp,-56
 4280c2d4:	afb40030 	sw	s4,48(sp)
 4280c2d8:	3c144282 	lui	s4,0x4282
@@ -12557,11 +12609,11 @@ Disassembly of section .text:
 4280c3a4:	24040800 	li	a0,2048
 4280c3a8:	02202821 	move	a1,s1
 4280c3ac:	afaf0010 	sw	t7,16(sp)
-4280c3b0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280c3b0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280c3b4:	afae0014 	sw	t6,20(sp)
 4280c3b8:	10000024 	b	0x4280c44c
 4280c3bc:	00000000 	nop
-4280c3c0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c3c0:	0ca060c2 	jal	0x42818308 <__errno>
 4280c3c4:	00000000 	nop
 4280c3c8:	8fa40018 	lw	a0,24(sp)
 4280c3cc:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -12579,7 +12631,7 @@ Disassembly of section .text:
 4280c3fc:	2402ffff 	li	v0,-1
 4280c400:	03e00008 	jr	ra
 4280c404:	27bd0038 	addiu	sp,sp,56
-4280c408:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c408:	0ca060c2 	jal	0x42818308 <__errno>
 4280c40c:	00000000 	nop
 4280c410:	240361ac 	li	v1,25004
 4280c414:	1000fff1 	b	0x4280c3dc
@@ -12602,7 +12654,7 @@ Disassembly of section .text:
 4280c458:	00403021 	move	a2,v0
 4280c45c:	02202821 	move	a1,s1
 4280c460:	27a70018 	addiu	a3,sp,24
-4280c464:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280c464:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280c468:	afa00010 	sw	zero,16(sp)
 4280c46c:	1440ffd4 	bnez	v0,0x4280c3c0
 4280c470:	00408021 	move	s0,v0
@@ -12622,7 +12674,7 @@ Disassembly of section .text:
 4280c4a8:	00403021 	move	a2,v0
 4280c4ac:	02202821 	move	a1,s1
 4280c4b0:	27a70018 	addiu	a3,sp,24
-4280c4b4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280c4b4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280c4b8:	afa00010 	sw	zero,16(sp)
 4280c4bc:	14400043 	bnez	v0,0x4280c5cc
 4280c4c0:	00408021 	move	s0,v0
@@ -12635,7 +12687,7 @@ Disassembly of section .text:
 4280c4dc:	00000000 	nop
 4280c4e0:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 4280c4e4:	00000000 	nop
-4280c4e8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c4e8:	0ca060c2 	jal	0x42818308 <__errno>
 4280c4ec:	00000000 	nop
 4280c4f0:	ac500000 	sw	s0,0(v0)
 4280c4f4:	0ca0614e 	jal	0x42818538 <free>
@@ -12681,7 +12733,7 @@ Disassembly of section .text:
 4280c594:	24c6bfc8 	addiu	a2,a2,-16440
 4280c598:	24040800 	li	a0,2048
 4280c59c:	02202821 	move	a1,s1
-4280c5a0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280c5a0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280c5a4:	afad0010 	sw	t5,16(sp)
 4280c5a8:	1000ffa8 	b	0x4280c44c
 4280c5ac:	00000000 	nop
@@ -12694,21 +12746,23 @@ Disassembly of section .text:
 4280c5c8:	8fa40018 	lw	a0,24(sp)
 4280c5cc:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 4280c5d0:	8fa40018 	lw	a0,24(sp)
-4280c5d4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c5d4:	0ca060c2 	jal	0x42818308 <__errno>
 4280c5d8:	00000000 	nop
 4280c5dc:	1000ffc5 	b	0x4280c4f4
 4280c5e0:	ac500000 	sw	s0,0(v0)
-4280c5e4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c5e4:	0ca060c2 	jal	0x42818308 <__errno>
 4280c5e8:	00000000 	nop
 4280c5ec:	240361a9 	li	v1,25001
 4280c5f0:	1000ff7a 	b	0x4280c3dc
 4280c5f4:	ac430000 	sw	v1,0(v0)
-4280c5f8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c5f8:	0ca060c2 	jal	0x42818308 <__errno>
 4280c5fc:	00000000 	nop
 4280c600:	240361aa 	li	v1,25002
 4280c604:	1000ff75 	b	0x4280c3dc
 4280c608:	ac430000 	sw	v1,0(v0)
-4280c60c:	08a030b4 	j	0x4280c2d0
+
+4280c60c <plist_get_item_num>:
+4280c60c:	08a030b4 	j	0x4280c2d0 <plist_get_item_num_filter>
 4280c610:	00002821 	move	a1,zero
 4280c614:	27bdffd8 	addiu	sp,sp,-40
 4280c618:	afb00018 	sw	s0,24(sp)
@@ -12833,7 +12887,7 @@ Disassembly of section .text:
 4280c7f4:	afa30014 	sw	v1,20(sp)
 4280c7f8:	1000ffd5 	b	0x4280c750
 4280c7fc:	3c104282 	lui	s0,0x4282
-4280c800:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280c800:	0ca060c2 	jal	0x42818308 <__errno>
 4280c804:	00000000 	nop
 4280c808:	8fbf0020 	lw	ra,32(sp)
 4280c80c:	8fb1001c 	lw	s1,28(sp)
@@ -12932,6 +12986,8 @@ Disassembly of section .text:
 4280c980:	afa30014 	sw	v1,20(sp)
 4280c984:	1000ff72 	b	0x4280c750
 4280c988:	3c104282 	lui	s0,0x4282
+
+4280c98c <plist_filter_del_item>:
 4280c98c:	27bdfbb8 	addiu	sp,sp,-1096
 4280c990:	afb7043c 	sw	s7,1084(sp)
 4280c994:	3c174282 	lui	s7,0x4282
@@ -12999,7 +13055,7 @@ Disassembly of section .text:
 4280ca8c:	00403021 	move	a2,v0
 4280ca90:	02c02821 	move	a1,s6
 4280ca94:	27a70418 	addiu	a3,sp,1048
-4280ca98:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280ca98:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280ca9c:	afa00010 	sw	zero,16(sp)
 4280caa0:	8fa40418 	lw	a0,1048(sp)
 4280caa4:	10800053 	beqz	a0,0x4280cbf4
@@ -13009,7 +13065,7 @@ Disassembly of section .text:
 4280cab4:	240c0064 	li	t4,100
 4280cab8:	104c0020 	beq	v0,t4,0x4280cb3c
 4280cabc:	00408021 	move	s0,v0
-4280cac0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cac0:	0ca060c2 	jal	0x42818308 <__errno>
 4280cac4:	00000000 	nop
 4280cac8:	8fa40418 	lw	a0,1048(sp)
 4280cacc:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -13035,7 +13091,7 @@ Disassembly of section .text:
 4280cb1c:	2402ffff 	li	v0,-1
 4280cb20:	03e00008 	jr	ra
 4280cb24:	27bd0448 	addiu	sp,sp,1096
-4280cb28:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cb28:	0ca060c2 	jal	0x42818308 <__errno>
 4280cb2c:	00000000 	nop
 4280cb30:	240361aa 	li	v1,25002
 4280cb34:	1000ffed 	b	0x4280caec
@@ -13081,7 +13137,7 @@ Disassembly of section .text:
 4280cbd4:	8ca40000 	lw	a0,0(a1)
 4280cbd8:	00800008 	jr	a0
 4280cbdc:	00000000 	nop
-4280cbe0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cbe0:	0ca060c2 	jal	0x42818308 <__errno>
 4280cbe4:	00000000 	nop
 4280cbe8:	240361ac 	li	v1,25004
 4280cbec:	1000ffbf 	b	0x4280caec
@@ -13121,7 +13177,7 @@ Disassembly of section .text:
 4280cc74:	02c02021 	move	a0,s6
 4280cc78:	0ca0614e 	jal	0x42818538 <free>
 4280cc7c:	02a02021 	move	a0,s5
-4280cc80:	0ca0612a 	jal	0x428184a8 <syscall_00090052>
+4280cc80:	0ca0612a 	jal	0x428184a8 <sqlite3_changes>
 4280cc84:	8fc46988 	lw	a0,27016(s8)
 4280cc88:	8ee4f948 	lw	a0,-1720(s7)
 4280cc8c:	0ca060bf 	jal	0x428182fc <sem_post>
@@ -13139,7 +13195,7 @@ Disassembly of section .text:
 4280ccbc:	8fb00420 	lw	s0,1056(sp)
 4280ccc0:	03e00008 	jr	ra
 4280ccc4:	27bd0448 	addiu	sp,sp,1096
-4280ccc8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ccc8:	0ca060c2 	jal	0x42818308 <__errno>
 4280cccc:	00000000 	nop
 4280ccd0:	240361a9 	li	v1,25001
 4280ccd4:	1000ff85 	b	0x4280caec
@@ -13232,7 +13288,7 @@ Disassembly of section .text:
 4280ce30:	1440005b 	bnez	v0,0x4280cfa0
 4280ce34:	00408021 	move	s0,v0
 4280ce38:	3c094282 	lui	t1,0x4282
-4280ce3c:	0ca0612a 	jal	0x428184a8 <syscall_00090052>
+4280ce3c:	0ca0612a 	jal	0x428184a8 <sqlite3_changes>
 4280ce40:	8d246988 	lw	a0,27016(t1)
 4280ce44:	18400005 	blez	v0,0x4280ce5c
 4280ce48:	00408021 	move	s0,v0
@@ -13258,7 +13314,7 @@ Disassembly of section .text:
 4280ce98:	3c104282 	lui	s0,0x4282
 4280ce9c:	2606bab0 	addiu	a2,s0,-17744
 4280cea0:	02a02821 	move	a1,s5
-4280cea4:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280cea4:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280cea8:	24040800 	li	a0,2048
 4280ceac:	02202021 	move	a0,s1
 4280ceb0:	02a02821 	move	a1,s5
@@ -13278,7 +13334,7 @@ Disassembly of section .text:
 4280cee8:	8e070000 	lw	a3,0(s0)
 4280ceec:	2586bae8 	addiu	a2,t4,-17688
 4280cef0:	02a02821 	move	a1,s5
-4280cef4:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280cef4:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280cef8:	24040800 	li	a0,2048
 4280cefc:	02202021 	move	a0,s1
 4280cf00:	02a02821 	move	a1,s5
@@ -13298,7 +13354,7 @@ Disassembly of section .text:
 4280cf38:	8e070000 	lw	a3,0(s0)
 4280cf3c:	1000ffd8 	b	0x4280cea0
 4280cf40:	2526bb08 	addiu	a2,t1,-17656
-4280cf44:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cf44:	0ca060c2 	jal	0x42818308 <__errno>
 4280cf48:	00000000 	nop
 4280cf4c:	240461a9 	li	a0,25001
 4280cf50:	ac440000 	sw	a0,0(v0)
@@ -13306,12 +13362,12 @@ Disassembly of section .text:
 4280cf58:	02202021 	move	a0,s1
 4280cf5c:	1000fee3 	b	0x4280caec
 4280cf60:	00000000 	nop
-4280cf64:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cf64:	0ca060c2 	jal	0x42818308 <__errno>
 4280cf68:	00000000 	nop
 4280cf6c:	240c61ad 	li	t4,25005
 4280cf70:	1000fed8 	b	0x4280cad4
 4280cf74:	ac4c0000 	sw	t4,0(v0)
-4280cf78:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cf78:	0ca060c2 	jal	0x42818308 <__errno>
 4280cf7c:	00000000 	nop
 4280cf80:	240561a9 	li	a1,25001
 4280cf84:	02202021 	move	a0,s1
@@ -13321,7 +13377,7 @@ Disassembly of section .text:
 4280cf94:	02c02021 	move	a0,s6
 4280cf98:	1000fed4 	b	0x4280caec
 4280cf9c:	00000000 	nop
-4280cfa0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280cfa0:	0ca060c2 	jal	0x42818308 <__errno>
 4280cfa4:	3c134282 	lui	s3,0x4282
 4280cfa8:	ac500000 	sw	s0,0(v0)
 4280cfac:	0ca0127d 	jal	0x428049f4
@@ -13387,14 +13443,14 @@ Disassembly of section .text:
 4280d09c:	8e070000 	lw	a3,0(s0)
 4280d0a0:	2686bab0 	addiu	a2,s4,-17744
 4280d0a4:	02a02821 	move	a1,s5
-4280d0a8:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280d0a8:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280d0ac:	24040800 	li	a0,2048
 4280d0b0:	02202021 	move	a0,s1
 4280d0b4:	0ca060e0 	jal	0x42818380 <strcat>
 4280d0b8:	02a02821 	move	a1,s5
 4280d0bc:	1000ff57 	b	0x4280ce1c
 4280d0c0:	8fc46988 	lw	a0,27016(s8)
-4280d0c4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280d0c4:	0ca060c2 	jal	0x42818308 <__errno>
 4280d0c8:	00000000 	nop
 4280d0cc:	1000fe81 	b	0x4280cad4
 4280d0d0:	ac500000 	sw	s0,0(v0)
@@ -13402,7 +13458,7 @@ Disassembly of section .text:
 4280d0d8:	3c104282 	lui	s0,0x4282
 4280d0dc:	02a02821 	move	a1,s5
 4280d0e0:	24040800 	li	a0,2048
-4280d0e4:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280d0e4:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280d0e8:	2606bab0 	addiu	a2,s0,-17744
 4280d0ec:	02202021 	move	a0,s1
 4280d0f0:	1000ff47 	b	0x4280ce10
@@ -13429,7 +13485,7 @@ Disassembly of section .text:
 4280d144:	8e070000 	lw	a3,0(s0)
 4280d148:	2686c130 	addiu	a2,s4,-16080
 4280d14c:	02a02821 	move	a1,s5
-4280d150:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280d150:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280d154:	24040800 	li	a0,2048
 4280d158:	1000ffd6 	b	0x4280d0b4
 4280d15c:	02202021 	move	a0,s1
@@ -13497,6 +13553,8 @@ Disassembly of section .text:
 4280d254:	8fb00010 	lw	s0,16(sp)
 4280d258:	03e00008 	jr	ra
 4280d25c:	27bd0030 	addiu	sp,sp,48
+
+4280d260 <plist_add_dirlist>:
 4280d260:	27bdfb90 	addiu	sp,sp,-1136
 4280d264:	afbe0468 	sw	s8,1128(sp)
 4280d268:	afb20450 	sw	s2,1104(sp)
@@ -13548,7 +13606,7 @@ Disassembly of section .text:
 4280d320:	00002821 	move	a1,zero
 4280d324:	0ca060d4 	jal	0x42818350 <memset>
 4280d328:	24060800 	li	a2,2048
-4280d32c:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+4280d32c:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 4280d330:	8ee46988 	lw	a0,27016(s7)
 4280d334:	144000d6 	bnez	v0,0x4280d690
 4280d338:	8ee46988 	lw	a0,27016(s7)
@@ -13557,7 +13615,7 @@ Disassembly of section .text:
 4280d344:	8fc70000 	lw	a3,0(s8)
 4280d348:	8d660000 	lw	a2,0(t3)
 4280d34c:	02802821 	move	a1,s4
-4280d350:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280d350:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280d354:	24040800 	li	a0,2048
 4280d358:	0ca060ef 	jal	0x428183bc <strlen>
 4280d35c:	02802021 	move	a0,s4
@@ -13565,7 +13623,7 @@ Disassembly of section .text:
 4280d364:	00403021 	move	a2,v0
 4280d368:	02802821 	move	a1,s4
 4280d36c:	27a70420 	addiu	a3,sp,1056
-4280d370:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280d370:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280d374:	afa00010 	sw	zero,16(sp)
 4280d378:	14400154 	bnez	v0,0x4280d8cc
 4280d37c:	8fb00420 	lw	s0,1056(sp)
@@ -13618,19 +13676,19 @@ Disassembly of section .text:
 4280d438:	8faa042c 	lw	t2,1068(sp)
 4280d43c:	0ca060fe 	jal	0x428183f8 <sqlite3_reset>
 4280d440:	26310001 	addiu	s1,s1,1
-4280d444:	0ca060f5 	jal	0x428183d4 <syscall_00090012>
+4280d444:	0ca060f5 	jal	0x428183d4 <sqlite3_clear_bindings>
 4280d448:	8fa40420 	lw	a0,1056(sp)
 4280d44c:	8fa40420 	lw	a0,1056(sp)
 4280d450:	24050001 	li	a1,1
 4280d454:	02c03021 	move	a2,s6
 4280d458:	2407ffff 	li	a3,-1
-4280d45c:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280d45c:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280d460:	afa00010 	sw	zero,16(sp)
 4280d464:	8fa40420 	lw	a0,1056(sp)
 4280d468:	24050002 	li	a1,2
 4280d46c:	27a6001c 	addiu	a2,sp,28
 4280d470:	2407ffff 	li	a3,-1
-4280d474:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280d474:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280d478:	afa00010 	sw	zero,16(sp)
 4280d47c:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280d480:	8fa40420 	lw	a0,1056(sp)
@@ -13638,7 +13696,7 @@ Disassembly of section .text:
 4280d488:	8faf0424 	lw	t7,1060(sp)
 4280d48c:	2f380001 	sltiu	t8,t9,1
 4280d490:	01f87021 	addu	t6,t7,t8
-4280d494:	0ca06124 	jal	0x42818490 <syscall_0009004e>
+4280d494:	0ca06124 	jal	0x42818490 <sqlite3_memory_used>
 4280d498:	afae0424 	sw	t6,1060(sp)
 4280d49c:	3c0d0003 	lui	t5,0x3
 4280d4a0:	35ace800 	ori	t4,t5,0xe800
@@ -13648,14 +13706,14 @@ Disassembly of section .text:
 4280d4b0:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 4280d4b4:	8fa40420 	lw	a0,1056(sp)
 4280d4b8:	8ee46988 	lw	a0,27016(s7)
-4280d4bc:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+4280d4bc:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 4280d4c0:	afa00420 	sw	zero,1056(sp)
 4280d4c4:	10400061 	beqz	v0,0x4280d64c
 4280d4c8:	8fbf0434 	lw	ra,1076(sp)
 4280d4cc:	3c020003 	lui	v0,0x3
-4280d4d0:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+4280d4d0:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 4280d4d4:	3444e800 	ori	a0,v0,0xe800
-4280d4d8:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+4280d4d8:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 4280d4dc:	8ee46988 	lw	a0,27016(s7)
 4280d4e0:	14400052 	bnez	v0,0x4280d62c
 4280d4e4:	8fa6043c 	lw	a2,1084(sp)
@@ -13664,7 +13722,7 @@ Disassembly of section .text:
 4280d4f0:	8c860000 	lw	a2,0(a0)
 4280d4f4:	8fc70000 	lw	a3,0(s8)
 4280d4f8:	02802821 	move	a1,s4
-4280d4fc:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280d4fc:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280d500:	24040800 	li	a0,2048
 4280d504:	0ca060ef 	jal	0x428183bc <strlen>
 4280d508:	02802021 	move	a0,s4
@@ -13673,7 +13731,7 @@ Disassembly of section .text:
 4280d514:	00403021 	move	a2,v0
 4280d518:	02802821 	move	a1,s4
 4280d51c:	27a70420 	addiu	a3,sp,1056
-4280d520:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280d520:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280d524:	afa00010 	sw	zero,16(sp)
 4280d528:	144000b6 	bnez	v0,0x4280d804
 4280d52c:	8fa70420 	lw	a3,1056(sp)
@@ -13698,12 +13756,12 @@ Disassembly of section .text:
 4280d578:	8fa40420 	lw	a0,1056(sp)
 4280d57c:	14800068 	bnez	a0,0x4280d720
 4280d580:	00000000 	nop
-4280d584:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+4280d584:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 4280d588:	8ee46988 	lw	a0,27016(s7)
 4280d58c:	10400053 	beqz	v0,0x4280d6dc
 4280d590:	8ee46988 	lw	a0,27016(s7)
 4280d594:	3c0d0003 	lui	t5,0x3
-4280d598:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+4280d598:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 4280d59c:	35a4e800 	ori	a0,t5,0xe800
 4280d5a0:	8fcb000c 	lw	t3,12(s8)
 4280d5a4:	8fac0424 	lw	t4,1060(sp)
@@ -13805,7 +13863,7 @@ Disassembly of section .text:
 4280d724:	00000000 	nop
 4280d728:	1000ff96 	b	0x4280d584
 4280d72c:	afa00420 	sw	zero,1056(sp)
-4280d730:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280d730:	0ca060c2 	jal	0x42818308 <__errno>
 4280d734:	00000000 	nop
 4280d738:	240961a9 	li	t1,25001
 4280d73c:	ac490000 	sw	t1,0(v0)
@@ -13838,14 +13896,14 @@ Disassembly of section .text:
 4280d7a8:	8fa40420 	lw	a0,1056(sp)
 4280d7ac:	1480003a 	bnez	a0,0x4280d898
 4280d7b0:	00000000 	nop
-4280d7b4:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+4280d7b4:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 4280d7b8:	8ee46988 	lw	a0,27016(s7)
 4280d7bc:	10400025 	beqz	v0,0x4280d854
 4280d7c0:	8ee46988 	lw	a0,27016(s7)
 4280d7c4:	3c020003 	lui	v0,0x3
-4280d7c8:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+4280d7c8:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 4280d7cc:	3444e800 	ori	a0,v0,0xe800
-4280d7d0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280d7d0:	0ca060c2 	jal	0x42818308 <__errno>
 4280d7d4:	00000000 	nop
 4280d7d8:	8c430000 	lw	v1,0(v0)
 4280d7dc:	241f000d 	li	ra,13
@@ -13899,7 +13957,7 @@ Disassembly of section .text:
 4280d89c:	00000000 	nop
 4280d8a0:	1000ffc4 	b	0x4280d7b4
 4280d8a4:	afa00420 	sw	zero,1056(sp)
-4280d8a8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280d8a8:	0ca060c2 	jal	0x42818308 <__errno>
 4280d8ac:	00000000 	nop
 4280d8b0:	8fa80440 	lw	t0,1088(sp)
 4280d8b4:	240761a9 	li	a3,25001
@@ -13920,6 +13978,8 @@ Disassembly of section .text:
 4280d8f0:	02802021 	move	a0,s4
 4280d8f4:	1000ffad 	b	0x4280d7ac
 4280d8f8:	8fa40420 	lw	a0,1056(sp)
+
+4280d8fc <plist_add_item>:
 4280d8fc:	27bdfb30 	addiu	sp,sp,-1232
 4280d900:	3c074282 	lui	a3,0x4282
 4280d904:	afbf04cc 	sw	ra,1228(sp)
@@ -14092,7 +14152,7 @@ Disassembly of section .text:
 4280dba0:	8e246988 	lw	a0,27016(s1)
 4280dba4:	00403021 	move	a2,v0
 4280dba8:	27a70488 	addiu	a3,sp,1160
-4280dbac:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280dbac:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280dbb0:	afa00010 	sw	zero,16(sp)
 4280dbb4:	1440007c 	bnez	v0,0x4280dda8
 4280dbb8:	00408021 	move	s0,v0
@@ -14115,7 +14175,7 @@ Disassembly of section .text:
 4280dbfc:	8ca30000 	lw	v1,0(a1)
 4280dc00:	00600008 	jr	v1
 4280dc04:	00000000 	nop
-4280dc08:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280dc08:	0ca060c2 	jal	0x42818308 <__errno>
 4280dc0c:	00000000 	nop
 4280dc10:	ac500000 	sw	s0,0(v0)
 4280dc14:	0ca0614e 	jal	0x42818538 <free>
@@ -14140,7 +14200,7 @@ Disassembly of section .text:
 4280dc60:	2402ffff 	li	v0,-1
 4280dc64:	03e00008 	jr	ra
 4280dc68:	27bd04d0 	addiu	sp,sp,1232
-4280dc6c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280dc6c:	0ca060c2 	jal	0x42818308 <__errno>
 4280dc70:	00000000 	nop
 4280dc74:	240361ac 	li	v1,25004
 4280dc78:	1000ffec 	b	0x4280dc2c
@@ -14196,7 +14256,7 @@ Disassembly of section .text:
 4280dd40:	27a40020 	addiu	a0,sp,32
 4280dd44:	1000ff53 	b	0x4280da94
 4280dd48:	2725c1c8 	addiu	a1,t9,-15928
-4280dd4c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280dd4c:	0ca060c2 	jal	0x42818308 <__errno>
 4280dd50:	00000000 	nop
 4280dd54:	240361aa 	li	v1,25002
 4280dd58:	1000ffb4 	b	0x4280dc2c
@@ -14219,7 +14279,7 @@ Disassembly of section .text:
 4280dd9c:	240617c7 	li	a2,6087
 4280dda0:	1000ff8a 	b	0x4280dbcc
 4280dda4:	8e580110 	lw	t8,272(s2)
-4280dda8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280dda8:	0ca060c2 	jal	0x42818308 <__errno>
 4280ddac:	3c134282 	lui	s3,0x4282
 4280ddb0:	3c1e4282 	lui	s8,0x4282
 4280ddb4:	3c124282 	lui	s2,0x4282
@@ -14262,7 +14322,7 @@ Disassembly of section .text:
 4280de48:	afb50010 	sw	s5,16(sp)
 4280de4c:	1000ff50 	b	0x4280db90
 4280de50:	00000000 	nop
-4280de54:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280de54:	0ca060c2 	jal	0x42818308 <__errno>
 4280de58:	00000000 	nop
 4280de5c:	240361af 	li	v1,25007
 4280de60:	1000ff72 	b	0x4280dc2c
@@ -14298,7 +14358,7 @@ Disassembly of section .text:
 4280ded8:	8fc7003c 	lw	a3,60(s8)
 4280dedc:	8fa40488 	lw	a0,1160(sp)
 4280dee0:	02002821 	move	a1,s0
-4280dee4:	0ca06136 	jal	0x428184d8 <syscall_00090008>
+4280dee4:	0ca06136 	jal	0x428184d8 <sqlite3_bind_blob>
 4280dee8:	afa00010 	sw	zero,16(sp)
 4280deec:	1000ff6d 	b	0x4280dca4
 4280def0:	8e4d0110 	lw	t5,272(s2)
@@ -14327,7 +14387,7 @@ Disassembly of section .text:
 4280df4c:	8fa40488 	lw	a0,1160(sp)
 4280df50:	02002821 	move	a1,s0
 4280df54:	2407ffff 	li	a3,-1
-4280df58:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280df58:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280df5c:	afa00010 	sw	zero,16(sp)
 4280df60:	1000ff50 	b	0x4280dca4
 4280df64:	8e4d0110 	lw	t5,272(s2)
@@ -14339,7 +14399,7 @@ Disassembly of section .text:
 4280df7c:	2526c240 	addiu	a2,t1,-15808
 4280df80:	02002821 	move	a1,s0
 4280df84:	2407ffff 	li	a3,-1
-4280df88:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280df88:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280df8c:	afa00010 	sw	zero,16(sp)
 4280df90:	1000ff44 	b	0x4280dca4
 4280df94:	8e4d0110 	lw	t5,272(s2)
@@ -14363,7 +14423,7 @@ Disassembly of section .text:
 4280dfdc:	8e4d0110 	lw	t5,272(s2)
 4280dfe0:	1000ffd8 	b	0x4280df44
 4280dfe4:	8fc60018 	lw	a2,24(s8)
-4280dfe8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280dfe8:	0ca060c2 	jal	0x42818308 <__errno>
 4280dfec:	00000000 	nop
 4280dff0:	240361a9 	li	v1,25001
 4280dff4:	1000ff0d 	b	0x4280dc2c
@@ -14372,11 +14432,11 @@ Disassembly of section .text:
 4280e000:	02202821 	move	a1,s1
 4280e004:	2407ffff 	li	a3,-1
 4280e008:	afa00010 	sw	zero,16(sp)
-4280e00c:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280e00c:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280e010:	02208021 	move	s0,s1
 4280e014:	1000ff23 	b	0x4280dca4
 4280e018:	8e4d0110 	lw	t5,272(s2)
-4280e01c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e01c:	0ca060c2 	jal	0x42818308 <__errno>
 4280e020:	00000000 	nop
 4280e024:	240b61a9 	li	t3,25001
 4280e028:	8fa4048c 	lw	a0,1164(sp)
@@ -14384,7 +14444,7 @@ Disassembly of section .text:
 4280e030:	ac4b0000 	sw	t3,0(v0)
 4280e034:	1000fefe 	b	0x4280dc30
 4280e038:	8fb204a0 	lw	s2,1184(sp)
-4280e03c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e03c:	0ca060c2 	jal	0x42818308 <__errno>
 4280e040:	00000000 	nop
 4280e044:	240c61a9 	li	t4,25001
 4280e048:	8fa4048c 	lw	a0,1164(sp)
@@ -14396,7 +14456,7 @@ Disassembly of section .text:
 4280e060:	8fb204a0 	lw	s2,1184(sp)
 4280e064:	02002821 	move	a1,s0
 4280e068:	2407ffff 	li	a3,-1
-4280e06c:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+4280e06c:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 4280e070:	afa00010 	sw	zero,16(sp)
 4280e074:	1000ffae 	b	0x4280df30
 4280e078:	8fc60024 	lw	a2,36(s8)
@@ -14434,7 +14494,7 @@ Disassembly of section .text:
 4280e0f8:	02002821 	move	a1,s0
 4280e0fc:	2406ffff 	li	a2,-1
 4280e100:	27a70018 	addiu	a3,sp,24
-4280e104:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280e104:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280e108:	afa00010 	sw	zero,16(sp)
 4280e10c:	8fa20018 	lw	v0,24(sp)
 4280e110:	3c054282 	lui	a1,0x4282
@@ -14472,12 +14532,14 @@ Disassembly of section .text:
 4280e190:	8fa40018 	lw	a0,24(sp)
 4280e194:	1000ffe9 	b	0x4280e13c
 4280e198:	00409021 	move	s2,v0
-4280e19c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e19c:	0ca060c2 	jal	0x42818308 <__errno>
 4280e1a0:	00000000 	nop
 4280e1a4:	240361a9 	li	v1,25001
 4280e1a8:	2404ffff 	li	a0,-1
 4280e1ac:	1000ffe8 	b	0x4280e150
 4280e1b0:	ac430000 	sw	v1,0(v0)
+
+4280e1b4 <plist_api_2f>:
 4280e1b4:	27bdfb98 	addiu	sp,sp,-1128
 4280e1b8:	afb00440 	sw	s0,1088(sp)
 4280e1bc:	00a08021 	move	s0,a1
@@ -14519,7 +14581,7 @@ Disassembly of section .text:
 4280e24c:	8e090004 	lw	t1,4(s0)
 4280e250:	55200014 	bnezl	t1,0x4280e2a4
 4280e254:	8e0a0114 	lw	t2,276(s0)
-4280e258:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e258:	0ca060c2 	jal	0x42818308 <__errno>
 4280e25c:	00000000 	nop
 4280e260:	240361ac 	li	v1,25004
 4280e264:	ac430000 	sw	v1,0(v0)
@@ -14541,7 +14603,7 @@ Disassembly of section .text:
 4280e2a4:	2412ffff 	li	s2,-1
 4280e2a8:	11520006 	beq	t2,s2,0x4280e2c4
 4280e2ac:	02fe6025 	or	t4,s7,s8
-4280e2b0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e2b0:	0ca060c2 	jal	0x42818308 <__errno>
 4280e2b4:	00000000 	nop
 4280e2b8:	240b61ac 	li	t3,25004
 4280e2bc:	ac4b0000 	sw	t3,0(v0)
@@ -14648,7 +14710,7 @@ Disassembly of section .text:
 4280e450:	8fb00440 	lw	s0,1088(sp)
 4280e454:	03e00008 	jr	ra
 4280e458:	27bd0468 	addiu	sp,sp,1128
-4280e45c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e45c:	0ca060c2 	jal	0x42818308 <__errno>
 4280e460:	00000000 	nop
 4280e464:	240361aa 	li	v1,25002
 4280e468:	1000ff7f 	b	0x4280e268
@@ -14694,7 +14756,7 @@ Disassembly of section .text:
 4280e508:	00402821 	move	a1,v0
 4280e50c:	0ca06148 	jal	0x42818520 <printf>
 4280e510:	2604c2f4 	addiu	a0,s0,-15628
-4280e514:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e514:	0ca060c2 	jal	0x42818308 <__errno>
 4280e518:	00000000 	nop
 4280e51c:	ac510000 	sw	s1,0(v0)
 4280e520:	0ca0614e 	jal	0x42818538 <free>
@@ -14725,7 +14787,7 @@ Disassembly of section .text:
 4280e584:	26a6bab0 	addiu	a2,s5,-17744
 4280e588:	02402821 	move	a1,s2
 4280e58c:	24040800 	li	a0,2048
-4280e590:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280e590:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280e594:	00000000 	nop
 4280e598:	27a40030 	addiu	a0,sp,48
 4280e59c:	02402821 	move	a1,s2
@@ -14754,7 +14816,7 @@ Disassembly of section .text:
 4280e5f8:	24130002 	li	s3,2
 4280e5fc:	1000ff3b 	b	0x4280e2ec
 4280e600:	0242980b 	movn	s3,s2,v0
-4280e604:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e604:	0ca060c2 	jal	0x42818308 <__errno>
 4280e608:	00000000 	nop
 4280e60c:	240361ad 	li	v1,25005
 4280e610:	1000ff15 	b	0x4280e268
@@ -14799,7 +14861,7 @@ Disassembly of section .text:
 4280e6ac:	afbe001c 	sw	s8,28(sp)
 4280e6b0:	1000ff47 	b	0x4280e3d0
 4280e6b4:	8e040000 	lw	a0,0(s0)
-4280e6b8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e6b8:	0ca060c2 	jal	0x42818308 <__errno>
 4280e6bc:	00000000 	nop
 4280e6c0:	240361a9 	li	v1,25001
 4280e6c4:	1000fee8 	b	0x4280e268
@@ -14816,7 +14878,7 @@ Disassembly of section .text:
 4280e6f0:	24040800 	li	a0,2048
 4280e6f4:	1000ffa6 	b	0x4280e590
 4280e6f8:	02402821 	move	a1,s2
-4280e6fc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e6fc:	0ca060c2 	jal	0x42818308 <__errno>
 4280e700:	241161a9 	li	s1,25001
 4280e704:	ac510000 	sw	s1,0(v0)
 4280e708:	0ca0614e 	jal	0x42818538 <free>
@@ -14829,17 +14891,21 @@ Disassembly of section .text:
 4280e724:	24050400 	li	a1,1024
 4280e728:	1000ffc5 	b	0x4280e640
 4280e72c:	02202021 	move	a0,s1
+
+4280e730 <plist_transfer_items>:
 4280e730:	27bdffe0 	addiu	sp,sp,-32
 4280e734:	8fa20030 	lw	v0,48(sp)
 4280e738:	afa70010 	sw	a3,16(sp)
 4280e73c:	00c03821 	move	a3,a2
 4280e740:	00003021 	move	a2,zero
 4280e744:	afbf0018 	sw	ra,24(sp)
-4280e748:	0ca0386d 	jal	0x4280e1b4
+4280e748:	0ca0386d 	jal	0x4280e1b4 <plist_api_2f>
 4280e74c:	afa20014 	sw	v0,20(sp)
 4280e750:	8fbf0018 	lw	ra,24(sp)
 4280e754:	03e00008 	jr	ra
 4280e758:	27bd0020 	addiu	sp,sp,32
+
+4280e75c <plist_del_items>:
 4280e75c:	27bdffb8 	addiu	sp,sp,-72
 4280e760:	afb60038 	sw	s6,56(sp)
 4280e764:	3c164282 	lui	s6,0x4282
@@ -14899,7 +14965,7 @@ Disassembly of section .text:
 4280e83c:	00403021 	move	a2,v0
 4280e840:	02402821 	move	a1,s2
 4280e844:	27a70018 	addiu	a3,sp,24
-4280e848:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280e848:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280e84c:	afa00010 	sw	zero,16(sp)
 4280e850:	14400044 	bnez	v0,0x4280e964
 4280e854:	00408021 	move	s0,v0
@@ -14948,7 +15014,7 @@ Disassembly of section .text:
 4280e900:	00408021 	move	s0,v0
 4280e904:	3c064282 	lui	a2,0x4282
 4280e908:	8cc46988 	lw	a0,27016(a2)
-4280e90c:	0ca0612a 	jal	0x428184a8 <syscall_00090052>
+4280e90c:	0ca0612a 	jal	0x428184a8 <sqlite3_changes>
 4280e910:	24150001 	li	s5,1
 4280e914:	8e28000c 	lw	t0,12(s1)
 4280e918:	11150074 	beq	t0,s5,0x4280eaec
@@ -14970,7 +15036,7 @@ Disassembly of section .text:
 4280e958:	8fb00020 	lw	s0,32(sp)
 4280e95c:	03e00008 	jr	ra
 4280e960:	27bd0048 	addiu	sp,sp,72
-4280e964:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e964:	0ca060c2 	jal	0x42818308 <__errno>
 4280e968:	00000000 	nop
 4280e96c:	8ea46988 	lw	a0,27016(s5)
 4280e970:	0ca06107 	jal	0x4281841c <sqlite3_errmsg>
@@ -15006,12 +15072,12 @@ Disassembly of section .text:
 4280e9e8:	24061a1e 	li	a2,6686
 4280e9ec:	1000ff9d 	b	0x4280e864
 4280e9f0:	8fa40018 	lw	a0,24(sp)
-4280e9f4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280e9f4:	0ca060c2 	jal	0x42818308 <__errno>
 4280e9f8:	00000000 	nop
 4280e9fc:	240361ac 	li	v1,25004
 4280ea00:	1000ffe6 	b	0x4280e99c
 4280ea04:	ac430000 	sw	v1,0(v0)
-4280ea08:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ea08:	0ca060c2 	jal	0x42818308 <__errno>
 4280ea0c:	00000000 	nop
 4280ea10:	240361aa 	li	v1,25002
 4280ea14:	1000ffe1 	b	0x4280e99c
@@ -15024,7 +15090,7 @@ Disassembly of section .text:
 4280ea30:	24050800 	li	a1,2048
 4280ea34:	1000ff7e 	b	0x4280e830
 4280ea38:	00000000 	nop
-4280ea3c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ea3c:	0ca060c2 	jal	0x42818308 <__errno>
 4280ea40:	00000000 	nop
 4280ea44:	ac500000 	sw	s0,0(v0)
 4280ea48:	0ca0614e 	jal	0x42818538 <free>
@@ -15044,7 +15110,7 @@ Disassembly of section .text:
 4280ea80:	8fa40018 	lw	a0,24(sp)
 4280ea84:	0ca060fe 	jal	0x428183f8 <sqlite3_reset>
 4280ea88:	00408021 	move	s0,v0
-4280ea8c:	0ca060f5 	jal	0x428183d4 <syscall_00090012>
+4280ea8c:	0ca060f5 	jal	0x428183d4 <sqlite3_clear_bindings>
 4280ea90:	8fa40018 	lw	a0,24(sp)
 4280ea94:	0277c821 	addu	t9,s3,s7
 4280ea98:	8fa40018 	lw	a0,24(sp)
@@ -15063,7 +15129,7 @@ Disassembly of section .text:
 4280eacc:	8fa40018 	lw	a0,24(sp)
 4280ead0:	1000ff77 	b	0x4280e8b0
 4280ead4:	0040f021 	move	s8,v0
-4280ead8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ead8:	0ca060c2 	jal	0x42818308 <__errno>
 4280eadc:	00000000 	nop
 4280eae0:	240361a9 	li	v1,25001
 4280eae4:	1000ffad 	b	0x4280e99c
@@ -15080,6 +15146,8 @@ Disassembly of section .text:
 4280eb10:	24061a2a 	li	a2,6698
 4280eb14:	1000ffe9 	b	0x4280eabc
 4280eb18:	8fa40018 	lw	a0,24(sp)
+
+4280eb1c <plist_modify_item>:
 4280eb1c:	27bdffb8 	addiu	sp,sp,-72
 4280eb20:	afb7003c 	sw	s7,60(sp)
 4280eb24:	3c174282 	lui	s7,0x4282
@@ -15190,7 +15258,7 @@ Disassembly of section .text:
 4280ecc8:	00403021 	move	a2,v0
 4280eccc:	02602821 	move	a1,s3
 4280ecd0:	27a70018 	addiu	a3,sp,24
-4280ecd4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280ecd4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280ecd8:	afa00010 	sw	zero,16(sp)
 4280ecdc:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280ece0:	8fa40018 	lw	a0,24(sp)
@@ -15272,7 +15340,7 @@ Disassembly of section .text:
 4280ee10:	00001021 	move	v0,zero
 4280ee14:	03e00008 	jr	ra
 4280ee18:	27bd0048 	addiu	sp,sp,72
-4280ee1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ee1c:	0ca060c2 	jal	0x42818308 <__errno>
 4280ee20:	00000000 	nop
 4280ee24:	240361ac 	li	v1,25004
 4280ee28:	ac430000 	sw	v1,0(v0)
@@ -15327,7 +15395,7 @@ Disassembly of section .text:
 4280eeec:	2566c58c 	addiu	a2,t3,-14964
 4280eef0:	02802821 	move	a1,s4
 4280eef4:	24040800 	li	a0,2048
-4280eef8:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280eef8:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280eefc:	afa20010 	sw	v0,16(sp)
 4280ef00:	02402021 	move	a0,s2
 4280ef04:	02802821 	move	a1,s4
@@ -15335,7 +15403,7 @@ Disassembly of section .text:
 4280ef0c:	24060800 	li	a2,2048
 4280ef10:	1000ff98 	b	0x4280ed74
 4280ef14:	26100001 	addiu	s0,s0,1
-4280ef18:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ef18:	0ca060c2 	jal	0x42818308 <__errno>
 4280ef1c:	241061ae 	li	s0,25006
 4280ef20:	ac500000 	sw	s0,0(v0)
 4280ef24:	0ca0614e 	jal	0x42818538 <free>
@@ -15358,7 +15426,7 @@ Disassembly of section .text:
 4280ef68:	8fc70038 	lw	a3,56(s8)
 4280ef6c:	2466c5a8 	addiu	a2,v1,-14936
 4280ef70:	02802821 	move	a1,s4
-4280ef74:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280ef74:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280ef78:	24040800 	li	a0,2048
 4280ef7c:	02402021 	move	a0,s2
 4280ef80:	02802821 	move	a1,s4
@@ -15366,12 +15434,12 @@ Disassembly of section .text:
 4280ef88:	24060800 	li	a2,2048
 4280ef8c:	1000ff79 	b	0x4280ed74
 4280ef90:	26100001 	addiu	s0,s0,1
-4280ef94:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280ef94:	0ca060c2 	jal	0x42818308 <__errno>
 4280ef98:	00000000 	nop
 4280ef9c:	240361b7 	li	v1,25015
 4280efa0:	1000ffa2 	b	0x4280ee2c
 4280efa4:	ac430000 	sw	v1,0(v0)
-4280efa8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280efa8:	0ca060c2 	jal	0x42818308 <__errno>
 4280efac:	00000000 	nop
 4280efb0:	240361b8 	li	v1,25016
 4280efb4:	1000ff9d 	b	0x4280ee2c
@@ -15383,21 +15451,21 @@ Disassembly of section .text:
 4280efcc:	24050800 	li	a1,2048
 4280efd0:	1000ff38 	b	0x4280ecb4
 4280efd4:	afb00010 	sw	s0,16(sp)
-4280efd8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280efd8:	0ca060c2 	jal	0x42818308 <__errno>
 4280efdc:	00000000 	nop
 4280efe0:	1000ffd0 	b	0x4280ef24
 4280efe4:	ac500000 	sw	s0,0(v0)
-4280efe8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280efe8:	0ca060c2 	jal	0x42818308 <__errno>
 4280efec:	00000000 	nop
 4280eff0:	240361aa 	li	v1,25002
 4280eff4:	1000ff8d 	b	0x4280ee2c
 4280eff8:	ac430000 	sw	v1,0(v0)
-4280effc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280effc:	0ca060c2 	jal	0x42818308 <__errno>
 4280f000:	00000000 	nop
 4280f004:	240361a9 	li	v1,25001
 4280f008:	1000ff88 	b	0x4280ee2c
 4280f00c:	ac430000 	sw	v1,0(v0)
-4280f010:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f010:	0ca060c2 	jal	0x42818308 <__errno>
 4280f014:	00000000 	nop
 4280f018:	240761a9 	li	a3,25001
 4280f01c:	ac470000 	sw	a3,0(v0)
@@ -15405,7 +15473,7 @@ Disassembly of section .text:
 4280f024:	02602021 	move	a0,s3
 4280f028:	1000ff80 	b	0x4280ee2c
 4280f02c:	00000000 	nop
-4280f030:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f030:	0ca060c2 	jal	0x42818308 <__errno>
 4280f034:	00000000 	nop
 4280f038:	240861a9 	li	t0,25001
 4280f03c:	02602021 	move	a0,s3
@@ -15415,6 +15483,8 @@ Disassembly of section .text:
 4280f04c:	02402021 	move	a0,s2
 4280f050:	1000ff76 	b	0x4280ee2c
 4280f054:	00000000 	nop
+
+4280f058 <plist_name_to_index>:
 4280f058:	27bdfbb8 	addiu	sp,sp,-1096
 4280f05c:	afb3042c 	sw	s3,1068(sp)
 4280f060:	3c134282 	lui	s3,0x4282
@@ -15495,7 +15565,7 @@ Disassembly of section .text:
 4280f18c:	2546c630 	addiu	a2,t2,-14800
 4280f190:	02202821 	move	a1,s1
 4280f194:	24040800 	li	a0,2048
-4280f198:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280f198:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280f19c:	afa90010 	sw	t1,16(sp)
 4280f1a0:	0ca060ef 	jal	0x428183bc <strlen>
 4280f1a4:	02202021 	move	a0,s1
@@ -15503,7 +15573,7 @@ Disassembly of section .text:
 4280f1ac:	00403021 	move	a2,v0
 4280f1b0:	02202821 	move	a1,s1
 4280f1b4:	27a70418 	addiu	a3,sp,1048
-4280f1b8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280f1b8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280f1bc:	afa00010 	sw	zero,16(sp)
 4280f1c0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280f1c4:	8fa40418 	lw	a0,1048(sp)
@@ -15538,7 +15608,7 @@ Disassembly of section .text:
 4280f238:	00403021 	move	a2,v0
 4280f23c:	02202821 	move	a1,s1
 4280f240:	27a70418 	addiu	a3,sp,1048
-4280f244:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280f244:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280f248:	afa00010 	sw	zero,16(sp)
 4280f24c:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280f250:	8fa40418 	lw	a0,1048(sp)
@@ -15553,7 +15623,7 @@ Disassembly of section .text:
 4280f274:	02d4202a 	slt	a0,s6,s4
 4280f278:	5080ffb8 	beqzl	a0,0x4280f15c
 4280f27c:	8e06000c 	lw	a2,12(s0)
-4280f280:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f280:	0ca060c2 	jal	0x42818308 <__errno>
 4280f284:	241061b9 	li	s0,25017
 4280f288:	ac500000 	sw	s0,0(v0)
 4280f28c:	0ca0614e 	jal	0x42818538 <free>
@@ -15573,12 +15643,12 @@ Disassembly of section .text:
 4280f2c4:	2402ffff 	li	v0,-1
 4280f2c8:	03e00008 	jr	ra
 4280f2cc:	27bd0448 	addiu	sp,sp,1096
-4280f2d0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f2d0:	0ca060c2 	jal	0x42818308 <__errno>
 4280f2d4:	00000000 	nop
 4280f2d8:	240361ac 	li	v1,25004
 4280f2dc:	1000ffed 	b	0x4280f294
 4280f2e0:	ac430000 	sw	v1,0(v0)
-4280f2e4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f2e4:	0ca060c2 	jal	0x42818308 <__errno>
 4280f2e8:	00000000 	nop
 4280f2ec:	240361af 	li	v1,25007
 4280f2f0:	1000ffe8 	b	0x4280f294
@@ -15614,7 +15684,7 @@ Disassembly of section .text:
 4280f368:	24c6c660 	addiu	a2,a2,-14752
 4280f36c:	24040800 	li	a0,2048
 4280f370:	02202821 	move	a1,s1
-4280f374:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280f374:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280f378:	afbe0010 	sw	s8,16(sp)
 4280f37c:	1000ff69 	b	0x4280f124
 4280f380:	8e030114 	lw	v1,276(s0)
@@ -15632,7 +15702,7 @@ Disassembly of section .text:
 4280f3b0:	24040800 	li	a0,2048
 4280f3b4:	02202821 	move	a1,s1
 4280f3b8:	afa80014 	sw	t0,20(sp)
-4280f3bc:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4280f3bc:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4280f3c0:	afbe0010 	sw	s8,16(sp)
 4280f3c4:	1000ff57 	b	0x4280f124
 4280f3c8:	8e030114 	lw	v1,276(s0)
@@ -15642,7 +15712,7 @@ Disassembly of section .text:
 4280f3d8:	00403021 	move	a2,v0
 4280f3dc:	02202821 	move	a1,s1
 4280f3e0:	27a70418 	addiu	a3,sp,1048
-4280f3e4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280f3e4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280f3e8:	afa00010 	sw	zero,16(sp)
 4280f3ec:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280f3f0:	8fa40418 	lw	a0,1048(sp)
@@ -15671,12 +15741,12 @@ Disassembly of section .text:
 4280f44c:	8e070000 	lw	a3,0(s0)
 4280f450:	1000fff8 	b	0x4280f434
 4280f454:	2706c600 	addiu	a2,t8,-14848
-4280f458:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f458:	0ca060c2 	jal	0x42818308 <__errno>
 4280f45c:	00000000 	nop
 4280f460:	240361aa 	li	v1,25002
 4280f464:	1000ff8b 	b	0x4280f294
 4280f468:	ac430000 	sw	v1,0(v0)
-4280f46c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f46c:	0ca060c2 	jal	0x42818308 <__errno>
 4280f470:	00000000 	nop
 4280f474:	240361a9 	li	v1,25001
 4280f478:	1000ff86 	b	0x4280f294
@@ -15891,6 +15961,8 @@ Disassembly of section .text:
 4280f7bc:	8e250050 	lw	a1,80(s1)
 4280f7c0:	1000ffa0 	b	0x4280f644
 4280f7c4:	00402021 	move	a0,v0
+
+4280f7c8 <plist_get_ID3_by_name>:
 4280f7c8:	27bdff60 	addiu	sp,sp,-160
 4280f7cc:	afb20098 	sw	s2,152(sp)
 4280f7d0:	00a09021 	move	s2,a1
@@ -15947,12 +16019,14 @@ Disassembly of section .text:
 4280f89c:	00000000 	nop
 4280f8a0:	1000ffea 	b	0x4280f84c
 4280f8a4:	02202021 	move	a0,s1
-4280f8a8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f8a8:	0ca060c2 	jal	0x42818308 <__errno>
 4280f8ac:	00000000 	nop
 4280f8b0:	240661aa 	li	a2,25002
 4280f8b4:	2404ffff 	li	a0,-1
 4280f8b8:	1000ffec 	b	0x4280f86c
 4280f8bc:	ac460000 	sw	a2,0(v0)
+
+4280f8c0 <plist_api_2d>:
 4280f8c0:	27bdffc8 	addiu	sp,sp,-56
 4280f8c4:	afb40030 	sw	s4,48(sp)
 4280f8c8:	afb3002c 	sw	s3,44(sp)
@@ -15972,7 +16046,7 @@ Disassembly of section .text:
 4280f900:	02802821 	move	a1,s4
 4280f904:	02603021 	move	a2,s3
 4280f908:	24070001 	li	a3,1
-4280f90c:	0ca02c1d 	jal	0x4280b074
+4280f90c:	0ca02c1d 	jal	0x4280b074 <plist_get_items_to_mallocbuf>
 4280f910:	afa00010 	sw	zero,16(sp)
 4280f914:	24030001 	li	v1,1
 4280f918:	10430039 	beq	v0,v1,0x4280fa00
@@ -16011,7 +16085,7 @@ Disassembly of section .text:
 4280f99c:	00403021 	move	a2,v0
 4280f9a0:	02402821 	move	a1,s2
 4280f9a4:	27a70018 	addiu	a3,sp,24
-4280f9a8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280f9a8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280f9ac:	afa00010 	sw	zero,16(sp)
 4280f9b0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280f9b4:	8fa40018 	lw	a0,24(sp)
@@ -16021,7 +16095,7 @@ Disassembly of section .text:
 4280f9c4:	24110064 	li	s1,100
 4280f9c8:	52110017 	beql	s0,s1,0x4280fa28
 4280f9cc:	8fa40018 	lw	a0,24(sp)
-4280f9d0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280f9d0:	0ca060c2 	jal	0x42818308 <__errno>
 4280f9d4:	00000000 	nop
 4280f9d8:	8fa40018 	lw	a0,24(sp)
 4280f9dc:	ac500000 	sw	s0,0(v0)
@@ -16063,7 +16137,7 @@ Disassembly of section .text:
 4280fa6c:	0ca060bf 	jal	0x428182fc <sem_post>
 4280fa70:	8e64f948 	lw	a0,-1720(s3)
 4280fa74:	02002021 	move	a0,s0
-4280fa78:	0ca03df2 	jal	0x4280f7c8
+4280fa78:	0ca03df2 	jal	0x4280f7c8 <plist_get_ID3_by_name>
 4280fa7c:	02802821 	move	a1,s4
 4280fa80:	1000ffdb 	b	0x4280f9f0
 4280fa84:	00408821 	move	s1,v0
@@ -16084,7 +16158,7 @@ Disassembly of section .text:
 4280fac0:	00403021 	move	a2,v0
 4280fac4:	02402821 	move	a1,s2
 4280fac8:	27a70018 	addiu	a3,sp,24
-4280facc:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4280facc:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4280fad0:	afa00010 	sw	zero,16(sp)
 4280fad4:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 4280fad8:	8fa40018 	lw	a0,24(sp)
@@ -16099,12 +16173,12 @@ Disassembly of section .text:
 4280fafc:	24061e39 	li	a2,7737
 4280fb00:	1000ffb1 	b	0x4280f9c8
 4280fb04:	24110064 	li	s1,100
-4280fb08:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280fb08:	0ca060c2 	jal	0x42818308 <__errno>
 4280fb0c:	241061ba 	li	s0,25018
 4280fb10:	8fa40018 	lw	a0,24(sp)
 4280fb14:	1000ffb2 	b	0x4280f9e0
 4280fb18:	ac500000 	sw	s0,0(v0)
-4280fb1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4280fb1c:	0ca060c2 	jal	0x42818308 <__errno>
 4280fb20:	00000000 	nop
 4280fb24:	240561a9 	li	a1,25001
 4280fb28:	2404ffff 	li	a0,-1
@@ -16702,7 +16776,7 @@ Disassembly of section .text:
 42810468:	26100001 	addiu	s0,s0,1
 4281046c:	1000fe3b 	b	0x4280fd5c
 42810470:	8e230004 	lw	v1,4(s1)
-42810474:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810474:	0ca060c2 	jal	0x42818308 <__errno>
 42810478:	00000000 	nop
 4281047c:	ac500000 	sw	s0,0(v0)
 42810480:	0ca0614e 	jal	0x42818538 <free>
@@ -16716,7 +16790,7 @@ Disassembly of section .text:
 428104a0:	8fe7ea74 	lw	a3,-5516(ra)
 428104a4:	1000fe44 	b	0x4280fdb8
 428104a8:	27c6c81c 	addiu	a2,s8,-14308
-428104ac:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428104ac:	0ca060c2 	jal	0x42818308 <__errno>
 428104b0:	00000000 	nop
 428104b4:	240461a9 	li	a0,25001
 428104b8:	ac440000 	sw	a0,0(v0)
@@ -16724,7 +16798,7 @@ Disassembly of section .text:
 428104c0:	02602021 	move	a0,s3
 428104c4:	1000fdfb 	b	0x4280fcb4
 428104c8:	2404ffff 	li	a0,-1
-428104cc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428104cc:	0ca060c2 	jal	0x42818308 <__errno>
 428104d0:	00000000 	nop
 428104d4:	240361a9 	li	v1,25001
 428104d8:	2404ffff 	li	a0,-1
@@ -16763,13 +16837,15 @@ Disassembly of section .text:
 4281055c:	afa20010 	sw	v0,16(sp)
 42810560:	1000fe37 	b	0x4280fe40
 42810564:	8ea50110 	lw	a1,272(s5)
-42810568:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810568:	0ca060c2 	jal	0x42818308 <__errno>
 4281056c:	241661af 	li	s6,25007
 42810570:	02602021 	move	a0,s3
 42810574:	0ca0614e 	jal	0x42818538 <free>
 42810578:	ac560000 	sw	s6,0(v0)
 4281057c:	1000ffc3 	b	0x4281048c
 42810580:	02802021 	move	a0,s4
+
+42810584 <plist_api_1a>:
 42810584:	27bdf728 	addiu	sp,sp,-2264
 42810588:	3c024282 	lui	v0,0x4282
 4281058c:	afbe08d0 	sw	s8,2256(sp)
@@ -16846,7 +16922,7 @@ Disassembly of section .text:
 428106a8:	8e046988 	lw	a0,27016(s0)
 428106ac:	02602821 	move	a1,s3
 428106b0:	27a708a0 	addiu	a3,sp,2208
-428106b4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428106b4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428106b8:	afa00010 	sw	zero,16(sp)
 428106bc:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 428106c0:	8fa408a0 	lw	a0,2208(sp)
@@ -16856,7 +16932,7 @@ Disassembly of section .text:
 428106d0:	24180064 	li	t8,100
 428106d4:	1218003b 	beq	s0,t8,0x428107c4
 428106d8:	8fa408a0 	lw	a0,2208(sp)
-428106dc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428106dc:	0ca060c2 	jal	0x42818308 <__errno>
 428106e0:	24120001 	li	s2,1
 428106e4:	8fa408a0 	lw	a0,2208(sp)
 428106e8:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -16896,12 +16972,12 @@ Disassembly of section .text:
 42810770:	24050800 	li	a1,2048
 42810774:	1000ffc6 	b	0x42810690
 42810778:	afb60010 	sw	s6,16(sp)
-4281077c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4281077c:	0ca060c2 	jal	0x42818308 <__errno>
 42810780:	00000000 	nop
 42810784:	240361ac 	li	v1,25004
 42810788:	1000ffe5 	b	0x42810720
 4281078c:	ac430000 	sw	v1,0(v0)
-42810790:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810790:	0ca060c2 	jal	0x42818308 <__errno>
 42810794:	00000000 	nop
 42810798:	240361af 	li	v1,25007
 4281079c:	1000ffe0 	b	0x42810720
@@ -16934,7 +17010,7 @@ Disassembly of section .text:
 42810808:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 4281080c:	2411000d 	li	s1,13
 42810810:	03c02021 	move	a0,s8
-42810814:	0ca01315 	jal	0x42804c54
+42810814:	0ca01315 	jal	0x42804c54 <plist_init_detail_info_struct>
 42810818:	24050001 	li	a1,1
 4281081c:	02602021 	move	a0,s3
 42810820:	00002821 	move	a1,zero
@@ -16995,7 +17071,7 @@ Disassembly of section .text:
 428108fc:	24040800 	li	a0,2048
 42810900:	02e02821 	move	a1,s7
 42810904:	afac0014 	sw	t4,20(sp)
-42810908:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42810908:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4281090c:	afa20010 	sw	v0,16(sp)
 42810910:	02e02821 	move	a1,s7
 42810914:	0ca060e0 	jal	0x42818380 <strcat>
@@ -17007,7 +17083,7 @@ Disassembly of section .text:
 4281092c:	8d646988 	lw	a0,27016(t3)
 42810930:	02602821 	move	a1,s3
 42810934:	27a708a0 	addiu	a3,sp,2208
-42810938:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42810938:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 4281093c:	afa00010 	sw	zero,16(sp)
 42810940:	144000b9 	bnez	v0,0x42810c28
 42810944:	00408021 	move	s0,v0
@@ -17024,14 +17100,14 @@ Disassembly of section .text:
 42810970:	00000000 	nop
 42810974:	0ca0614e 	jal	0x42818538 <free>
 42810978:	8fa408a4 	lw	a0,2212(sp)
-4281097c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4281097c:	0ca060c2 	jal	0x42818308 <__errno>
 42810980:	00000000 	nop
 42810984:	8fa408a0 	lw	a0,2208(sp)
 42810988:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 4281098c:	ac500000 	sw	s0,0(v0)
 42810990:	1000ff5b 	b	0x42810700
 42810994:	00000000 	nop
-42810998:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810998:	0ca060c2 	jal	0x42818308 <__errno>
 4281099c:	241e61ba 	li	s8,25018
 428109a0:	8fa408a0 	lw	a0,2208(sp)
 428109a4:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
@@ -17087,17 +17163,17 @@ Disassembly of section .text:
 42810a6c:	8e64f948 	lw	a0,-1720(s3)
 42810a70:	1000ff2f 	b	0x42810730
 42810a74:	00001021 	move	v0,zero
-42810a78:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810a78:	0ca060c2 	jal	0x42818308 <__errno>
 42810a7c:	00000000 	nop
 42810a80:	240361aa 	li	v1,25002
 42810a84:	1000ff26 	b	0x42810720
 42810a88:	ac430000 	sw	v1,0(v0)
-42810a8c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810a8c:	0ca060c2 	jal	0x42818308 <__errno>
 42810a90:	00000000 	nop
 42810a94:	240361a9 	li	v1,25001
 42810a98:	1000ff21 	b	0x42810720
 42810a9c:	ac430000 	sw	v1,0(v0)
-42810aa0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810aa0:	0ca060c2 	jal	0x42818308 <__errno>
 42810aa4:	00000000 	nop
 42810aa8:	240761a9 	li	a3,25001
 42810aac:	ac470000 	sw	a3,0(v0)
@@ -17126,13 +17202,13 @@ Disassembly of section .text:
 42810b08:	26100001 	addiu	s0,s0,1
 42810b0c:	02402021 	move	a0,s2
 42810b10:	02802821 	move	a1,s4
-42810b14:	0ca0607e 	jal	0x428181f8 <syscall_000a000f>
+42810b14:	0ca0607e 	jal	0x428181f8 <fsel_next_file_tree>
 42810b18:	24060001 	li	a2,1
 42810b1c:	56d0fffb 	bnel	s6,s0,0x42810b0c
 42810b20:	26100001 	addiu	s0,s0,1
 42810b24:	02802821 	move	a1,s4
 42810b28:	02402021 	move	a0,s2
-42810b2c:	0ca0607e 	jal	0x428181f8 <syscall_000a000f>
+42810b2c:	0ca0607e 	jal	0x428181f8 <fsel_next_file_tree>
 42810b30:	24060001 	li	a2,1
 42810b34:	8fa5081c 	lw	a1,2076(sp)
 42810b38:	0ca060d7 	jal	0x4281835c <strcpy>
@@ -17159,7 +17235,7 @@ Disassembly of section .text:
 42810b8c:	24061d05 	li	a2,7429
 42810b90:	1000ff70 	b	0x42810954
 42810b94:	8fa408a0 	lw	a0,2208(sp)
-42810b98:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810b98:	0ca060c2 	jal	0x42818308 <__errno>
 42810b9c:	00000000 	nop
 42810ba0:	240361a9 	li	v1,25001
 42810ba4:	1000fed6 	b	0x42810700
@@ -17204,7 +17280,7 @@ Disassembly of section .text:
 42810c40:	24071d01 	li	a3,7425
 42810c44:	0ca06148 	jal	0x42818520 <printf>
 42810c48:	afa20010 	sw	v0,16(sp)
-42810c4c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810c4c:	0ca060c2 	jal	0x42818308 <__errno>
 42810c50:	00000000 	nop
 42810c54:	1000feaa 	b	0x42810700
 42810c58:	ac500000 	sw	s0,0(v0)
@@ -17299,7 +17375,7 @@ Disassembly of section .text:
 42810dbc:	8f246988 	lw	a0,27016(t9)
 42810dc0:	02602821 	move	a1,s3
 42810dc4:	27a708a0 	addiu	a3,sp,2208
-42810dc8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42810dc8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42810dcc:	afa00010 	sw	zero,16(sp)
 42810dd0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42810dd4:	8fa408a0 	lw	a0,2208(sp)
@@ -17311,9 +17387,9 @@ Disassembly of section .text:
 42810dec:	00000000 	nop
 42810df0:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42810df4:	3c1e4282 	lui	s8,0x4282
-42810df8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810df8:	0ca060c2 	jal	0x42818308 <__errno>
 42810dfc:	00000000 	nop
-42810e00:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810e00:	0ca060c2 	jal	0x42818308 <__errno>
 42810e04:	ac500000 	sw	s0,0(v0)
 42810e08:	8c430000 	lw	v1,0(v0)
 42810e0c:	3c064282 	lui	a2,0x4282
@@ -17333,7 +17409,7 @@ Disassembly of section .text:
 42810e44:	24062517 	li	a2,9495
 42810e48:	1000fef4 	b	0x42810a1c
 42810e4c:	24060800 	li	a2,2048
-42810e50:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42810e50:	0ca060c2 	jal	0x42818308 <__errno>
 42810e54:	00000000 	nop
 42810e58:	240361ba 	li	v1,25018
 42810e5c:	1000fe28 	b	0x42810700
@@ -17361,7 +17437,7 @@ Disassembly of section .text:
 42810eb4:	8ce46988 	lw	a0,27016(a3)
 42810eb8:	02602821 	move	a1,s3
 42810ebc:	27a708a0 	addiu	a3,sp,2208
-42810ec0:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42810ec0:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42810ec4:	afa00010 	sw	zero,16(sp)
 42810ec8:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42810ecc:	8fa408a0 	lw	a0,2208(sp)
@@ -17502,9 +17578,9 @@ Disassembly of section .text:
 428110e8:	8fa408a0 	lw	a0,2208(sp)
 428110ec:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 428110f0:	00000000 	nop
-428110f4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428110f4:	0ca060c2 	jal	0x42818308 <__errno>
 428110f8:	00000000 	nop
-428110fc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428110fc:	0ca060c2 	jal	0x42818308 <__errno>
 42811100:	ac500000 	sw	s0,0(v0)
 42811104:	8c430000 	lw	v1,0(v0)
 42811108:	3c0e4282 	lui	t6,0x4282
@@ -17526,6 +17602,8 @@ Disassembly of section .text:
 42811148:	24061dcd 	li	a2,7629
 4281114c:	1000ff63 	b	0x42810edc
 42811150:	8fa408a0 	lw	a0,2208(sp)
+
+42811154 <plist_api_1b>:
 42811154:	27bdfaa8 	addiu	sp,sp,-1368
 42811158:	afb60548 	sw	s6,1352(sp)
 4281115c:	afb20538 	sw	s2,1336(sp)
@@ -17615,7 +17693,7 @@ Disassembly of section .text:
 428112ac:	8d646988 	lw	a0,27016(t3)
 428112b0:	02e02821 	move	a1,s7
 428112b4:	27a70510 	addiu	a3,sp,1296
-428112b8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428112b8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428112bc:	afa00010 	sw	zero,16(sp)
 428112c0:	8faa0510 	lw	t2,1296(sp)
 428112c4:	11400165 	beqz	t2,0x4281185c
@@ -17630,7 +17708,7 @@ Disassembly of section .text:
 428112e8:	afa30518 	sw	v1,1304(sp)
 428112ec:	0ca060fe 	jal	0x428183f8 <sqlite3_reset>
 428112f0:	00000000 	nop
-428112f4:	0ca060f5 	jal	0x428183d4 <syscall_00090012>
+428112f4:	0ca060f5 	jal	0x428183d4 <sqlite3_clear_bindings>
 428112f8:	8fa40510 	lw	a0,1296(sp)
 428112fc:	0ca01182 	jal	0x42804608
 42811300:	02202021 	move	a0,s1
@@ -17642,7 +17720,7 @@ Disassembly of section .text:
 42811318:	24050002 	li	a1,2
 4281131c:	02203021 	move	a2,s1
 42811320:	2407ffff 	li	a3,-1
-42811324:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42811324:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42811328:	afa00010 	sw	zero,16(sp)
 4281132c:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42811330:	8fa40510 	lw	a0,1296(sp)
@@ -17654,7 +17732,7 @@ Disassembly of section .text:
 42811348:	8fa40510 	lw	a0,1296(sp)
 4281134c:	02402021 	move	a0,s2
 42811350:	27a50108 	addiu	a1,sp,264
-42811354:	0ca0607e 	jal	0x428181f8 <syscall_000a000f>
+42811354:	0ca0607e 	jal	0x428181f8 <fsel_next_file_tree>
 42811358:	24060001 	li	a2,1
 4281135c:	144000d4 	bnez	v0,0x428116b0
 42811360:	8faa0518 	lw	t2,1304(sp)
@@ -17675,7 +17753,7 @@ Disassembly of section .text:
 4281139c:	24062090 	li	a2,8336
 428113a0:	0ca060fe 	jal	0x428183f8 <sqlite3_reset>
 428113a4:	8fa40510 	lw	a0,1296(sp)
-428113a8:	0ca060f5 	jal	0x428183d4 <syscall_00090012>
+428113a8:	0ca060f5 	jal	0x428183d4 <sqlite3_clear_bindings>
 428113ac:	8fa40510 	lw	a0,1296(sp)
 428113b0:	0ca01182 	jal	0x42804608
 428113b4:	02202021 	move	a0,s1
@@ -17687,7 +17765,7 @@ Disassembly of section .text:
 428113cc:	24050002 	li	a1,2
 428113d0:	02203021 	move	a2,s1
 428113d4:	2407ffff 	li	a3,-1
-428113d8:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+428113d8:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 428113dc:	afa00010 	sw	zero,16(sp)
 428113e0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 428113e4:	8fa40510 	lw	a0,1296(sp)
@@ -17770,7 +17848,7 @@ Disassembly of section .text:
 42811518:	afaa0024 	sw	t2,36(sp)
 4281151c:	afa9002c 	sw	t1,44(sp)
 42811520:	afa80030 	sw	t0,48(sp)
-42811524:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42811524:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42811528:	afa20028 	sw	v0,40(sp)
 4281152c:	8fa30524 	lw	v1,1316(sp)
 42811530:	02a02821 	move	a1,s5
@@ -17801,7 +17879,7 @@ Disassembly of section .text:
 42811594:	afa00010 	sw	zero,16(sp)
 42811598:	544000c9 	bnezl	v0,0x428118c0
 4281159c:	8fb40524 	lw	s4,1316(sp)
-428115a0:	0ca06124 	jal	0x42818490 <syscall_0009004e>
+428115a0:	0ca06124 	jal	0x42818490 <sqlite3_memory_used>
 428115a4:	3c100003 	lui	s0,0x3
 428115a8:	3619e7ff 	ori	t9,s0,0xe7ff
 428115ac:	0322c02a 	slt	t8,t9,v0
@@ -17825,7 +17903,7 @@ Disassembly of section .text:
 428115f4:	00403021 	move	a2,v0
 428115f8:	02e02821 	move	a1,s7
 428115fc:	27a70510 	addiu	a3,sp,1296
-42811600:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42811600:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42811604:	afa00010 	sw	zero,16(sp)
 42811608:	8fbe0510 	lw	s8,1296(sp)
 4281160c:	00408021 	move	s0,v0
@@ -17833,7 +17911,7 @@ Disassembly of section .text:
 42811614:	0000b021 	move	s6,zero
 42811618:	5200ff4d 	beqzl	s0,0x42811350
 4281161c:	02402021 	move	a0,s2
-42811620:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42811620:	0ca060c2 	jal	0x42818308 <__errno>
 42811624:	00000000 	nop
 42811628:	ac500000 	sw	s0,0(v0)
 4281162c:	02402021 	move	a0,s2
@@ -17861,7 +17939,7 @@ Disassembly of section .text:
 42811684:	8fb00530 	lw	s0,1328(sp)
 42811688:	03e00008 	jr	ra
 4281168c:	27bd0558 	addiu	sp,sp,1368
-42811690:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42811690:	0ca060c2 	jal	0x42818308 <__errno>
 42811694:	00000000 	nop
 42811698:	240661a9 	li	a2,25001
 4281169c:	ac460000 	sw	a2,0(v0)
@@ -17921,7 +17999,7 @@ Disassembly of section .text:
 42811774:	afbf0028 	sw	ra,40(sp)
 42811778:	afb9002c 	sw	t9,44(sp)
 4281177c:	afb80030 	sw	t8,48(sp)
-42811780:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42811780:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42811784:	afa20018 	sw	v0,24(sp)
 42811788:	8fa70524 	lw	a3,1316(sp)
 4281178c:	02a02821 	move	a1,s5
@@ -17963,7 +18041,7 @@ Disassembly of section .text:
 4281181c:	14400017 	bnez	v0,0x4281187c
 42811820:	00000000 	nop
 42811824:	3c1e0003 	lui	s8,0x3
-42811828:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+42811828:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 4281182c:	37c4e800 	ori	a0,s8,0xe800
 42811830:	0ca0614e 	jal	0x42818538 <free>
 42811834:	02e02021 	move	a0,s7
@@ -17984,7 +18062,7 @@ Disassembly of section .text:
 42811870:	2406207f 	li	a2,8319
 42811874:	1000fe95 	b	0x428112cc
 42811878:	00000000 	nop
-4281187c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4281187c:	0ca060c2 	jal	0x42818308 <__errno>
 42811880:	00000000 	nop
 42811884:	00002021 	move	a0,zero
 42811888:	1000ff69 	b	0x42811630
@@ -17997,7 +18075,7 @@ Disassembly of section .text:
 428118a4:	240620fb 	li	a2,8443
 428118a8:	1000ff5b 	b	0x42811618
 428118ac:	00000000 	nop
-428118b0:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+428118b0:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 428118b4:	3604e800 	ori	a0,s0,0xe800
 428118b8:	1000ff40 	b	0x428115bc
 428118bc:	3c0a4282 	lui	t2,0x4282
@@ -18014,7 +18092,7 @@ Disassembly of section .text:
 428118e8:	27a40088 	addiu	a0,sp,136
 428118ec:	1000ff50 	b	0x42811630
 428118f0:	02402021 	move	a0,s2
-428118f4:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428118f4:	0ca060c2 	jal	0x42818308 <__errno>
 428118f8:	00000000 	nop
 428118fc:	240761a9 	li	a3,25001
 42811900:	ac470000 	sw	a3,0(v0)
@@ -18028,7 +18106,7 @@ Disassembly of section .text:
 42811920:	02802021 	move	a0,s4
 42811924:	1000ff42 	b	0x42811630
 42811928:	00002021 	move	a0,zero
-4281192c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+4281192c:	0ca060c2 	jal	0x42818308 <__errno>
 42811930:	00000000 	nop
 42811934:	240861a9 	li	t0,25001
 42811938:	02e02021 	move	a0,s7
@@ -18038,6 +18116,8 @@ Disassembly of section .text:
 42811948:	02a02021 	move	a0,s5
 4281194c:	1000ffef 	b	0x4281190c
 42811950:	00000000 	nop
+
+42811954 <plist_add_dir>:
 42811954:	3c064283 	lui	a2,0x4283
 42811958:	24c284e4 	addiu	v0,a2,-31516
 4281195c:	27bdfad0 	addiu	sp,sp,-1328
@@ -18135,7 +18215,7 @@ Disassembly of section .text:
 42811acc:	00002821 	move	a1,zero
 42811ad0:	0ca060d4 	jal	0x42818350 <memset>
 42811ad4:	24060800 	li	a2,2048
-42811ad8:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42811ad8:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42811adc:	8ea46988 	lw	a0,27016(s5)
 42811ae0:	144000bb 	bnez	v0,0x42811dd0
 42811ae4:	8ea46988 	lw	a0,27016(s5)
@@ -18145,7 +18225,7 @@ Disassembly of section .text:
 42811af4:	8c470000 	lw	a3,0(v0)
 42811af8:	8fe60000 	lw	a2,0(ra)
 42811afc:	02202821 	move	a1,s1
-42811b00:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42811b00:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42811b04:	24040800 	li	a0,2048
 42811b08:	3c1e4282 	lui	s8,0x4282
 42811b0c:	0ca060ef 	jal	0x428183bc <strlen>
@@ -18154,7 +18234,7 @@ Disassembly of section .text:
 42811b18:	00403021 	move	a2,v0
 42811b1c:	02202821 	move	a1,s1
 42811b20:	27a704e8 	addiu	a3,sp,1256
-42811b24:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42811b24:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42811b28:	afa00010 	sw	zero,16(sp)
 42811b2c:	14400128 	bnez	v0,0x42811fd0
 42811b30:	3c064282 	lui	a2,0x4282
@@ -18172,7 +18252,7 @@ Disassembly of section .text:
 42811b60:	afa904f8 	sw	t1,1272(sp)
 42811b64:	02402021 	move	a0,s2
 42811b68:	03c02821 	move	a1,s8
-42811b6c:	0ca0607e 	jal	0x428181f8 <syscall_000a000f>
+42811b6c:	0ca0607e 	jal	0x428181f8 <fsel_next_file_tree>
 42811b70:	24060002 	li	a2,2
 42811b74:	24050800 	li	a1,2048
 42811b78:	26e6c16c 	addiu	a2,s7,-16020
@@ -18189,25 +18269,25 @@ Disassembly of section .text:
 42811ba4:	24062206 	li	a2,8710
 42811ba8:	0ca060fe 	jal	0x428183f8 <sqlite3_reset>
 42811bac:	00402021 	move	a0,v0
-42811bb0:	0ca060f5 	jal	0x428183d4 <syscall_00090012>
+42811bb0:	0ca060f5 	jal	0x428183d4 <sqlite3_clear_bindings>
 42811bb4:	8fa404e8 	lw	a0,1256(sp)
 42811bb8:	8fa404e8 	lw	a0,1256(sp)
 42811bbc:	24050001 	li	a1,1
 42811bc0:	02003021 	move	a2,s0
 42811bc4:	2407ffff 	li	a3,-1
-42811bc8:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42811bc8:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42811bcc:	afa00010 	sw	zero,16(sp)
 42811bd0:	8fa404e8 	lw	a0,1256(sp)
 42811bd4:	24050002 	li	a1,2
 42811bd8:	02603021 	move	a2,s3
 42811bdc:	2407ffff 	li	a3,-1
-42811be0:	0ca0613f 	jal	0x428184fc <syscall_0009000b>
+42811be0:	0ca0613f 	jal	0x428184fc <sqlite3_bind_text>
 42811be4:	afa00010 	sw	zero,16(sp)
 42811be8:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 42811bec:	8fa404e8 	lw	a0,1256(sp)
 42811bf0:	38590065 	xori	t9,v0,0x65
 42811bf4:	2f380001 	sltiu	t8,t9,1
-42811bf8:	0ca06124 	jal	0x42818490 <syscall_0009004e>
+42811bf8:	0ca06124 	jal	0x42818490 <sqlite3_memory_used>
 42811bfc:	0298a021 	addu	s4,s4,t8
 42811c00:	3c0f0003 	lui	t7,0x3
 42811c04:	35eee800 	ori	t6,t7,0xe800
@@ -18217,7 +18297,7 @@ Disassembly of section .text:
 42811c14:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42811c18:	8fa404e8 	lw	a0,1256(sp)
 42811c1c:	8ea46988 	lw	a0,27016(s5)
-42811c20:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42811c20:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42811c24:	afa004e8 	sw	zero,1256(sp)
 42811c28:	8fbf04f0 	lw	ra,1264(sp)
 42811c2c:	00003021 	move	a2,zero
@@ -18225,9 +18305,9 @@ Disassembly of section .text:
 42811c34:	10400059 	beqz	v0,0x42811d9c
 42811c38:	00003821 	move	a3,zero
 42811c3c:	3c020003 	lui	v0,0x3
-42811c40:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+42811c40:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 42811c44:	3444e800 	ori	a0,v0,0xe800
-42811c48:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42811c48:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42811c4c:	8ea46988 	lw	a0,27016(s5)
 42811c50:	8fa704f8 	lw	a3,1272(sp)
 42811c54:	00003021 	move	a2,zero
@@ -18240,7 +18320,7 @@ Disassembly of section .text:
 42811c70:	8ca70000 	lw	a3,0(a1)
 42811c74:	8c860000 	lw	a2,0(a0)
 42811c78:	02202821 	move	a1,s1
-42811c7c:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42811c7c:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42811c80:	24040800 	li	a0,2048
 42811c84:	0ca060ef 	jal	0x428183bc <strlen>
 42811c88:	02202021 	move	a0,s1
@@ -18249,7 +18329,7 @@ Disassembly of section .text:
 42811c94:	02202821 	move	a1,s1
 42811c98:	00403021 	move	a2,v0
 42811c9c:	27a704e8 	addiu	a3,sp,1256
-42811ca0:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42811ca0:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42811ca4:	afa00010 	sw	zero,16(sp)
 42811ca8:	5040ffaf 	beqzl	v0,0x42811b68
 42811cac:	02402021 	move	a0,s2
@@ -18267,14 +18347,14 @@ Disassembly of section .text:
 42811cdc:	8fa404e8 	lw	a0,1256(sp)
 42811ce0:	148000aa 	bnez	a0,0x42811f8c
 42811ce4:	00000000 	nop
-42811ce8:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42811ce8:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42811cec:	8ea46988 	lw	a0,27016(s5)
 42811cf0:	10400095 	beqz	v0,0x42811f48
 42811cf4:	8ea46988 	lw	a0,27016(s5)
 42811cf8:	3c070003 	lui	a3,0x3
-42811cfc:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+42811cfc:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 42811d00:	34e4e800 	ori	a0,a3,0xe800
-42811d04:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42811d04:	0ca060c2 	jal	0x42818308 <__errno>
 42811d08:	00000000 	nop
 42811d0c:	8c430000 	lw	v1,0(v0)
 42811d10:	241f000d 	li	ra,13
@@ -18342,12 +18422,12 @@ Disassembly of section .text:
 42811e08:	8fa404e8 	lw	a0,1256(sp)
 42811e0c:	1480003d 	bnez	a0,0x42811f04
 42811e10:	00000000 	nop
-42811e14:	0ca0611c 	jal	0x42818470 <syscall_00090041>
+42811e14:	0ca0611c 	jal	0x42818470 <sqlite3_get_autocommit>
 42811e18:	8ea46988 	lw	a0,27016(s5)
 42811e1c:	10400028 	beqz	v0,0x42811ec0
 42811e20:	8ea46988 	lw	a0,27016(s5)
 42811e24:	3c0c0003 	lui	t4,0x3
-42811e28:	0ca06104 	jal	0x42818410 <syscall_0009001c>
+42811e28:	0ca06104 	jal	0x42818410 <sqlite3_release_memory>
 42811e2c:	3584e800 	ori	a0,t4,0xe800
 42811e30:	8fab04ec 	lw	t3,1260(sp)
 42811e34:	0014f02a 	slt	s8,zero,s4
@@ -18409,7 +18489,7 @@ Disassembly of section .text:
 42811f14:	3c0d4282 	lui	t5,0x4282
 42811f18:	1000fec4 	b	0x42811a2c
 42811f1c:	25b6ad44 	addiu	s6,t5,-21180
-42811f20:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42811f20:	0ca060c2 	jal	0x42818308 <__errno>
 42811f24:	241561a9 	li	s5,25001
 42811f28:	ac550000 	sw	s5,0(v0)
 42811f2c:	0ca06081 	jal	0x42818204 <fsel_close>
@@ -18443,7 +18523,7 @@ Disassembly of section .text:
 42811f9c:	24020001 	li	v0,1
 42811fa0:	1000ff5e 	b	0x42811d1c
 42811fa4:	a0c284e4 	sb	v0,-31516(a2)
-42811fa8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42811fa8:	0ca060c2 	jal	0x42818308 <__errno>
 42811fac:	241661a9 	li	s6,25001
 42811fb0:	ac560000 	sw	s6,0(v0)
 42811fb4:	0ca0614e 	jal	0x42818538 <free>
@@ -18460,6 +18540,8 @@ Disassembly of section .text:
 42811fe0:	02c02821 	move	a1,s6
 42811fe4:	1000ff39 	b	0x42811ccc
 42811fe8:	240721f8 	li	a3,8696
+
+42811fec <plist_set_filetype_ext>:
 42811fec:	27bdffb0 	addiu	sp,sp,-80
 42811ff0:	afb60040 	sw	s6,64(sp)
 42811ff4:	afb30034 	sw	s3,52(sp)
@@ -18624,6 +18706,8 @@ Disassembly of section .text:
 42812270:	27bd0050 	addiu	sp,sp,80
 42812274:	1000ffb9 	b	0x4281215c
 42812278:	24023000 	li	v0,12288
+
+4281227c <plist_get_change_sign>:
 4281227c:	27bdffc8 	addiu	sp,sp,-56
 42812280:	afb3002c 	sw	s3,44(sp)
 42812284:	3c134282 	lui	s3,0x4282
@@ -18668,7 +18752,7 @@ Disassembly of section .text:
 42812320:	00403021 	move	a2,v0
 42812324:	02202821 	move	a1,s1
 42812328:	27a70018 	addiu	a3,sp,24
-4281232c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4281232c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42812330:	afa00010 	sw	zero,16(sp)
 42812334:	1440000c 	bnez	v0,0x42812368
 42812338:	00408021 	move	s0,v0
@@ -18683,7 +18767,7 @@ Disassembly of section .text:
 4281235c:	0ca060fb 	jal	0x428183ec <sqlite3_finalize>
 42812360:	8fa40018 	lw	a0,24(sp)
 42812364:	afa00018 	sw	zero,24(sp)
-42812368:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812368:	0ca060c2 	jal	0x42818308 <__errno>
 4281236c:	00000000 	nop
 42812370:	ac500000 	sw	s0,0(v0)
 42812374:	0ca0614e 	jal	0x42818538 <free>
@@ -18717,7 +18801,7 @@ Disassembly of section .text:
 428123e4:	8fb00020 	lw	s0,32(sp)
 428123e8:	03e00008 	jr	ra
 428123ec:	27bd0038 	addiu	sp,sp,56
-428123f0:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428123f0:	0ca060c2 	jal	0x42818308 <__errno>
 428123f4:	00000000 	nop
 428123f8:	240361ac 	li	v1,25004
 428123fc:	1000ffdf 	b	0x4281237c
@@ -18729,16 +18813,18 @@ Disassembly of section .text:
 42812414:	24062393 	li	a2,9107
 42812418:	1000ffcb 	b	0x42812348
 4281241c:	8fa40018 	lw	a0,24(sp)
-42812420:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812420:	0ca060c2 	jal	0x42818308 <__errno>
 42812424:	00000000 	nop
 42812428:	240361a9 	li	v1,25001
 4281242c:	1000ffd3 	b	0x4281237c
 42812430:	ac430000 	sw	v1,0(v0)
-42812434:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812434:	0ca060c2 	jal	0x42818308 <__errno>
 42812438:	00000000 	nop
 4281243c:	240361aa 	li	v1,25002
 42812440:	1000ffce 	b	0x4281237c
 42812444:	ac430000 	sw	v1,0(v0)
+
+42812448 <plist_add_file>:
 42812448:	27bdf310 	addiu	sp,sp,-3312
 4281244c:	3c074282 	lui	a3,0x4282
 42812450:	afbf0cec 	sw	ra,3308(sp)
@@ -18884,7 +18970,7 @@ Disassembly of section .text:
 42812680:	8e670000 	lw	a3,0(s3)
 42812684:	2726caf4 	addiu	a2,t9,-13580
 42812688:	24040800 	li	a0,2048
-4281268c:	0ca06133 	jal	0x428184cc <syscall_00090056>
+4281268c:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812690:	02802821 	move	a1,s4
 42812694:	27b700a0 	addiu	s7,sp,160
 42812698:	02602021 	move	a0,s3
@@ -18927,7 +19013,7 @@ Disassembly of section .text:
 4281272c:	8c440000 	lw	a0,0(v0)
 42812730:	00800008 	jr	a0
 42812734:	00000000 	nop
-42812738:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812738:	0ca060c2 	jal	0x42818308 <__errno>
 4281273c:	00000000 	nop
 42812740:	240b61a9 	li	t3,25001
 42812744:	ac4b0000 	sw	t3,0(v0)
@@ -18949,7 +19035,7 @@ Disassembly of section .text:
 42812784:	8fb00cc8 	lw	s0,3272(sp)
 42812788:	03e00008 	jr	ra
 4281278c:	27bd0cf0 	addiu	sp,sp,3312
-42812790:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812790:	0ca060c2 	jal	0x42818308 <__errno>
 42812794:	00000000 	nop
 42812798:	240361af 	li	v1,25007
 4281279c:	1000ffec 	b	0x42812750
@@ -19030,7 +19116,7 @@ Disassembly of section .text:
 428128c8:	24040800 	li	a0,2048
 428128cc:	afa20010 	sw	v0,16(sp)
 428128d0:	afb70014 	sw	s7,20(sp)
-428128d4:	0ca06133 	jal	0x428184cc <syscall_00090056>
+428128d4:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 428128d8:	afb60018 	sw	s6,24(sp)
 428128dc:	0ca060ef 	jal	0x428183bc <strlen>
 428128e0:	02802021 	move	a0,s4
@@ -19038,7 +19124,7 @@ Disassembly of section .text:
 428128e8:	00403021 	move	a2,v0
 428128ec:	02802821 	move	a1,s4
 428128f0:	27a70cbc 	addiu	a3,sp,3260
-428128f4:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428128f4:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428128f8:	afa00010 	sw	zero,16(sp)
 428128fc:	14400144 	bnez	v0,0x42812e10
 42812900:	00408021 	move	s0,v0
@@ -19085,7 +19171,7 @@ Disassembly of section .text:
 428129a4:	02802821 	move	a1,s4
 428129a8:	afb10010 	sw	s1,16(sp)
 428129ac:	afb60014 	sw	s6,20(sp)
-428129b0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+428129b0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 428129b4:	afb70018 	sw	s7,24(sp)
 428129b8:	8fc46988 	lw	a0,27016(s8)
 428129bc:	02802821 	move	a1,s4
@@ -19112,7 +19198,7 @@ Disassembly of section .text:
 42812a10:	afa20014 	sw	v0,20(sp)
 42812a14:	0ca06148 	jal	0x42818520 <printf>
 42812a18:	afb00010 	sw	s0,16(sp)
-42812a1c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812a1c:	0ca060c2 	jal	0x42818308 <__errno>
 42812a20:	00000000 	nop
 42812a24:	ac500000 	sw	s0,0(v0)
 42812a28:	0ca0614e 	jal	0x42818538 <free>
@@ -19134,7 +19220,7 @@ Disassembly of section .text:
 42812a68:	02802821 	move	a1,s4
 42812a6c:	afb10010 	sw	s1,16(sp)
 42812a70:	afb60014 	sw	s6,20(sp)
-42812a74:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812a74:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812a78:	afb70018 	sw	s7,24(sp)
 42812a7c:	8fc46988 	lw	a0,27016(s8)
 42812a80:	02802821 	move	a1,s4
@@ -19144,7 +19230,7 @@ Disassembly of section .text:
 42812a90:	afa00010 	sw	zero,16(sp)
 42812a94:	1040ff53 	beqz	v0,0x428127e4
 42812a98:	00408021 	move	s0,v0
-42812a9c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812a9c:	0ca060c2 	jal	0x42818308 <__errno>
 42812aa0:	00000000 	nop
 42812aa4:	1000ffe0 	b	0x42812a28
 42812aa8:	ac500000 	sw	s0,0(v0)
@@ -19157,7 +19243,7 @@ Disassembly of section .text:
 42812ac4:	02802821 	move	a1,s4
 42812ac8:	afa20010 	sw	v0,16(sp)
 42812acc:	afb70014 	sw	s7,20(sp)
-42812ad0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812ad0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812ad4:	afb60018 	sw	s6,24(sp)
 42812ad8:	8fc46988 	lw	a0,27016(s8)
 42812adc:	3c0d4280 	lui	t5,0x4280
@@ -19194,7 +19280,7 @@ Disassembly of section .text:
 42812b58:	24020200 	li	v0,512
 42812b5c:	1000ff18 	b	0x428127c0
 42812b60:	00000000 	nop
-42812b64:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812b64:	0ca060c2 	jal	0x42818308 <__errno>
 42812b68:	00000000 	nop
 42812b6c:	240361a9 	li	v1,25001
 42812b70:	1000fef7 	b	0x42812750
@@ -19264,7 +19350,7 @@ Disassembly of section .text:
 42812c70:	02c03821 	move	a3,s6
 42812c74:	24040c80 	li	a0,3200
 42812c78:	02e02821 	move	a1,s7
-42812c7c:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812c7c:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812c80:	00408821 	move	s1,v0
 42812c84:	02a02021 	move	a0,s5
 42812c88:	0ca060e0 	jal	0x42818380 <strcat>
@@ -19277,7 +19363,7 @@ Disassembly of section .text:
 42812ca4:	02003021 	move	a2,s0
 42812ca8:	02203821 	move	a3,s1
 42812cac:	24040c80 	li	a0,3200
-42812cb0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812cb0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812cb4:	02e02821 	move	a1,s7
 42812cb8:	02e02821 	move	a1,s7
 42812cbc:	0ca060e0 	jal	0x42818380 <strcat>
@@ -19295,7 +19381,7 @@ Disassembly of section .text:
 42812cec:	3c0a4282 	lui	t2,0x4282
 42812cf0:	02e02821 	move	a1,s7
 42812cf4:	24040c80 	li	a0,3200
-42812cf8:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812cf8:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812cfc:	2546bab0 	addiu	a2,t2,-17744
 42812d00:	02a02021 	move	a0,s5
 42812d04:	1000ffac 	b	0x42812bb8
@@ -19357,7 +19443,7 @@ Disassembly of section .text:
 42812de4:	2526bab0 	addiu	a2,t1,-17744
 42812de8:	02e02821 	move	a1,s7
 42812dec:	00403821 	move	a3,v0
-42812df0:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42812df0:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 42812df4:	24040c80 	li	a0,3200
 42812df8:	02a02021 	move	a0,s5
 42812dfc:	02e02821 	move	a1,s7
@@ -19365,7 +19451,7 @@ Disassembly of section .text:
 42812e04:	24060400 	li	a2,1024
 42812e08:	1000ff6e 	b	0x42812bc4
 42812e0c:	8e650110 	lw	a1,272(s3)
-42812e10:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812e10:	0ca060c2 	jal	0x42818308 <__errno>
 42812e14:	3c174282 	lui	s7,0x4282
 42812e18:	8fc46988 	lw	a0,27016(s8)
 42812e1c:	0ca06107 	jal	0x4281841c <sqlite3_errmsg>
@@ -19388,7 +19474,7 @@ Disassembly of section .text:
 42812e60:	02c03821 	move	a3,s6
 42812e64:	0ca06148 	jal	0x42818520 <printf>
 42812e68:	24061542 	li	a2,5442
-42812e6c:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812e6c:	0ca060c2 	jal	0x42818308 <__errno>
 42812e70:	241061b1 	li	s0,25009
 42812e74:	ac500000 	sw	s0,0(v0)
 42812e78:	0ca0614e 	jal	0x42818538 <free>
@@ -19398,10 +19484,12 @@ Disassembly of section .text:
 42812e88:	2565c808 	addiu	a1,t3,-14328
 42812e8c:	1000ff4a 	b	0x42812bb8
 42812e90:	02a02021 	move	a0,s5
-42812e94:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42812e94:	0ca060c2 	jal	0x42818308 <__errno>
 42812e98:	241361a9 	li	s3,25001
 42812e9c:	1000ff57 	b	0x42812bfc
 42812ea0:	ac530000 	sw	s3,0(v0)
+
+42812ea4 <plist_delete_by_tblname>:
 42812ea4:	27bdffe0 	addiu	sp,sp,-32
 42812ea8:	afb00010 	sw	s0,16(sp)
 42812eac:	3c104282 	lui	s0,0x4282
@@ -19498,7 +19586,7 @@ Disassembly of section .text:
 42813018:	240227fc 	li	v0,10236
 4281301c:	0ca06148 	jal	0x42818520 <printf>
 42813020:	afa20010 	sw	v0,16(sp)
-42813024:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42813024:	0ca060c2 	jal	0x42818308 <__errno>
 42813028:	00000000 	nop
 4281302c:	2403ffff 	li	v1,-1
 42813030:	1000ffe1 	b	0x42812fb8
@@ -19531,11 +19619,13 @@ Disassembly of section .text:
 4281309c:	00003821 	move	a3,zero
 428130a0:	0ca06101 	jal	0x42818404 <sqlite3_exec>
 428130a4:	afa00010 	sw	zero,16(sp)
-428130a8:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428130a8:	0ca060c2 	jal	0x42818308 <__errno>
 428130ac:	00000000 	nop
 428130b0:	2403ffff 	li	v1,-1
 428130b4:	1000ffc0 	b	0x42812fb8
 428130b8:	ac500000 	sw	s0,0(v0)
+
+428130bc <plist_erase_invalid_data>:
 428130bc:	27bdffe0 	addiu	sp,sp,-32
 428130c0:	afb10014 	sw	s1,20(sp)
 428130c4:	afb00010 	sw	s0,16(sp)
@@ -19561,11 +19651,13 @@ Disassembly of section .text:
 42813114:	8fb00010 	lw	s0,16(sp)
 42813118:	03e00008 	jr	ra
 4281311c:	27bd0020 	addiu	sp,sp,32
-42813120:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42813120:	0ca060c2 	jal	0x42818308 <__errno>
 42813124:	2410ffff 	li	s0,-1
 42813128:	240361aa 	li	v1,25002
 4281312c:	1000fff5 	b	0x42813104
 42813130:	ac430000 	sw	v1,0(v0)
+
+42813134 <plist_api_2a>:
 42813134:	27bdffe0 	addiu	sp,sp,-32
 42813138:	afb00010 	sw	s0,16(sp)
 4281313c:	3c104282 	lui	s0,0x4282
@@ -19580,7 +19672,7 @@ Disassembly of section .text:
 42813160:	2484ccbc 	addiu	a0,a0,-13124
 42813164:	0ca06148 	jal	0x42818520 <printf>
 42813168:	00000000 	nop
-4281316c:	0ca06139 	jal	0x428184e4 <syscall_00090057>
+4281316c:	0ca06139 	jal	0x428184e4 <sqlite3_interrupt>
 42813170:	8e246988 	lw	a0,27016(s1)
 42813174:	3c034282 	lui	v1,0x4282
 42813178:	0ca06148 	jal	0x42818520 <printf>
@@ -19597,6 +19689,8 @@ Disassembly of section .text:
 428131a4:	8e04f948 	lw	a0,-1720(s0)
 428131a8:	1000fff8 	b	0x4281318c
 428131ac:	2402ffff 	li	v0,-1
+
+428131b0 <plist_api_2b>:
 428131b0:	27bdeb80 	addiu	sp,sp,-5248
 428131b4:	3c064282 	lui	a2,0x4282
 428131b8:	afbf147c 	sw	ra,5244(sp)
@@ -19748,7 +19842,7 @@ Disassembly of section .text:
 42813400:	8ea46988 	lw	a0,27016(s5)
 42813404:	27a50030 	addiu	a1,sp,48
 42813408:	27a71430 	addiu	a3,sp,5168
-4281340c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4281340c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42813410:	afa00010 	sw	zero,16(sp)
 42813414:	14400276 	bnez	v0,0x42813df0
 42813418:	8fa81450 	lw	t0,5200(sp)
@@ -19788,7 +19882,7 @@ Disassembly of section .text:
 428134a0:	00000000 	nop
 428134a4:	1000ffe9 	b	0x4281344c
 428134a8:	24092710 	li	t1,10000
-428134ac:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428134ac:	0ca060c2 	jal	0x42818308 <__errno>
 428134b0:	00000000 	nop
 428134b4:	240361aa 	li	v1,25002
 428134b8:	ac430000 	sw	v1,0(v0)
@@ -19975,7 +20069,7 @@ Disassembly of section .text:
 4281378c:	3c104282 	lui	s0,0x4282
 42813790:	1000fefc 	b	0x42813384
 42813794:	3c124282 	lui	s2,0x4282
-42813798:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42813798:	0ca060c2 	jal	0x42818308 <__errno>
 4281379c:	00000000 	nop
 428137a0:	240361ac 	li	v1,25004
 428137a4:	1000ff45 	b	0x428134bc
@@ -19984,7 +20078,7 @@ Disassembly of section .text:
 428137b0:	8fa41440 	lw	a0,5184(sp)
 428137b4:	0ca0614e 	jal	0x42818538 <free>
 428137b8:	02802021 	move	a0,s4
-428137bc:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+428137bc:	0ca060c2 	jal	0x42818308 <__errno>
 428137c0:	00000000 	nop
 428137c4:	240361a9 	li	v1,25001
 428137c8:	1000ff3c 	b	0x428134bc
@@ -20067,7 +20161,7 @@ Disassembly of section .text:
 428138fc:	3c104282 	lui	s0,0x4282
 42813900:	1000fea0 	b	0x42813384
 42813904:	3c124282 	lui	s2,0x4282
-42813908:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42813908:	0ca060c2 	jal	0x42818308 <__errno>
 4281390c:	00000000 	nop
 42813910:	240b61a9 	li	t3,25001
 42813914:	8fa41440 	lw	a0,5184(sp)
@@ -20231,10 +20325,10 @@ Disassembly of section .text:
 42813b8c:	8d846988 	lw	a0,27016(t4)
 42813b90:	27a71434 	addiu	a3,sp,5172
 42813b94:	00403021 	move	a2,v0
-42813b98:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42813b98:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42813b9c:	afa00010 	sw	zero,16(sp)
 42813ba0:	8fa41434 	lw	a0,5172(sp)
-42813ba4:	0ca0610a 	jal	0x42818428 <syscall_00090022>
+42813ba4:	0ca0610a 	jal	0x42818428 <sqlite3_column_count>
 42813ba8:	00008021 	move	s0,zero
 42813bac:	02202021 	move	a0,s1
 42813bb0:	00002821 	move	a1,zero
@@ -20250,7 +20344,7 @@ Disassembly of section .text:
 42813bd8:	1a400011 	blez	s2,0x42813c20
 42813bdc:	8fa41434 	lw	a0,5172(sp)
 42813be0:	3c154282 	lui	s5,0x4282
-42813be4:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42813be4:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42813be8:	02002821 	move	a1,s0
 42813bec:	26100001 	addiu	s0,s0,1
 42813bf0:	00402821 	move	a1,v0
@@ -20265,7 +20359,7 @@ Disassembly of section .text:
 42813c14:	0212702a 	slt	t6,s0,s2
 42813c18:	15c0fff2 	bnez	t6,0x42813be4
 42813c1c:	8fa41434 	lw	a0,5172(sp)
-42813c20:	0ca0610d 	jal	0x42818434 <syscall_00090023>
+42813c20:	0ca0610d 	jal	0x42818434 <sqlite3_column_name>
 42813c24:	02002821 	move	a1,s0
 42813c28:	10400004 	beqz	v0,0x42813c3c
 42813c2c:	00402821 	move	a1,v0
@@ -20301,7 +20395,7 @@ Disassembly of section .text:
 42813ca4:	27a50030 	addiu	a1,sp,48
 42813ca8:	2406ffff 	li	a2,-1
 42813cac:	27a71430 	addiu	a3,sp,5168
-42813cb0:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+42813cb0:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42813cb4:	afa00010 	sw	zero,16(sp)
 42813cb8:	144000b8 	bnez	v0,0x42813f9c
 42813cbc:	00408021 	move	s0,v0
@@ -20516,6 +20610,8 @@ Disassembly of section .text:
 42814000:	2417ffff 	li	s7,-1
 42814004:	1000ff4d 	b	0x42813d3c
 42814008:	afb71438 	sw	s7,5176(sp)
+
+4281400c <plist_api_2c>:
 4281400c:	27bdffc8 	addiu	sp,sp,-56
 42814010:	afb40030 	sw	s4,48(sp)
 42814014:	3c144282 	lui	s4,0x4282
@@ -20547,7 +20643,7 @@ Disassembly of section .text:
 4281407c:	02202821 	move	a1,s1
 42814080:	24040800 	li	a0,2048
 42814084:	afa20010 	sw	v0,16(sp)
-42814088:	0ca06133 	jal	0x428184cc <syscall_00090056>
+42814088:	0ca06133 	jal	0x428184cc <sqlite3_snprintf>
 4281408c:	3c134282 	lui	s3,0x4282
 42814090:	0ca060ef 	jal	0x428183bc <strlen>
 42814094:	02202021 	move	a0,s1
@@ -20555,7 +20651,7 @@ Disassembly of section .text:
 4281409c:	00403021 	move	a2,v0
 428140a0:	02202821 	move	a1,s1
 428140a4:	27a70018 	addiu	a3,sp,24
-428140a8:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+428140a8:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 428140ac:	afa00010 	sw	zero,16(sp)
 428140b0:	0ca060f8 	jal	0x428183e0 <sqlite3_step>
 428140b4:	8fa40018 	lw	a0,24(sp)
@@ -20604,7 +20700,7 @@ Disassembly of section .text:
 42814160:	00403021 	move	a2,v0
 42814164:	02202821 	move	a1,s1
 42814168:	27a70018 	addiu	a3,sp,24
-4281416c:	0ca06130 	jal	0x428184c0 <syscall_00090055>
+4281416c:	0ca06130 	jal	0x428184c0 <sqlite3_prepare_v2>
 42814170:	afa00010 	sw	zero,16(sp)
 42814174:	14400034 	bnez	v0,0x42814248
 42814178:	00000000 	nop
@@ -20654,7 +20750,7 @@ Disassembly of section .text:
 42814228:	24062b94 	li	a2,11156
 4281422c:	1000ffd6 	b	0x42814188
 42814230:	8fa40018 	lw	a0,24(sp)
-42814234:	0ca060c2 	jal	0x42818308 <libc_sys_api_24>
+42814234:	0ca060c2 	jal	0x42818308 <__errno>
 42814238:	00000000 	nop
 4281423c:	240361a9 	li	v1,25001
 42814240:	1000ffaf 	b	0x42814100
@@ -24737,7 +24833,7 @@ Disassembly of section .text:
 428181f4:	0000000c 	syscall	# syscall 0x000a000e fsel_getfullpath
 428181f8:	3c03000a 	lui	v1,0xa
 428181fc:	3463000f 	ori	v1,v1,0xf
-42818200:	0000000c 	syscall	# syscall 0x000a000f
+42818200:	0000000c 	syscall	# syscall 0x000a000f fsel_next_file_tree
 42818204:	3c03000a 	lui	v1,0xa
 42818208:	34630001 	ori	v1,v1,0x1
 4281820c:	0000000c 	syscall	# syscall 0x000a0001 fsel_close
@@ -24781,10 +24877,10 @@ Disassembly of section .text:
 428182a4:	0000000c 	syscall	# syscall 0x0006002b readdir
 428182a8:	3c030006 	lui	v1,0x6
 428182ac:	3463002c 	ori	v1,v1,0x2c
-428182b0:	0000000c 	syscall	# syscall 0x0006002c
+428182b0:	0000000c 	syscall	# syscall 0x0006002c prevdir
 428182b4:	3c030006 	lui	v1,0x6
 428182b8:	3463002d 	ori	v1,v1,0x2d
-428182bc:	0000000c 	syscall	# syscall 0x0006002d
+428182bc:	0000000c 	syscall	# syscall 0x0006002d seekdir
 428182c0:	3c030006 	lui	v1,0x6
 428182c4:	34630030 	ori	v1,v1,0x30
 428182c8:	0000000c 	syscall	# syscall 0x00060030 closedir
@@ -24805,7 +24901,7 @@ Disassembly of section .text:
 42818304:	0000000c 	syscall	# syscall 0x000700a9 sem_post
 42818308:	3c030007 	lui	v1,0x7
 4281830c:	34630024 	ori	v1,v1,0x24
-42818310:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+42818310:	0000000c 	syscall	# syscall 0x00070024 __errno
 42818314:	3c030007 	lui	v1,0x7
 42818318:	346300a0 	ori	v1,v1,0xa0
 4281831c:	0000000c 	syscall	# syscall 0x000700a0 sem_open
@@ -24856,7 +24952,7 @@ Disassembly of section .text:
 428183d0:	0000000c 	syscall	# syscall 0x00090001 sqlite3_close
 428183d4:	3c030009 	lui	v1,0x9
 428183d8:	34630012 	ori	v1,v1,0x12
-428183dc:	0000000c 	syscall	# syscall 0x00090012
+428183dc:	0000000c 	syscall	# syscall 0x00090012 sqlite3_clear_bindings
 428183e0:	3c030009 	lui	v1,0x9
 428183e4:	34630013 	ori	v1,v1,0x13
 428183e8:	0000000c 	syscall	# syscall 0x00090013 sqlite3_step
@@ -24871,16 +24967,16 @@ Disassembly of section .text:
 4281840c:	0000000c 	syscall	# syscall 0x00090002 sqlite3_exec
 42818410:	3c030009 	lui	v1,0x9
 42818414:	3463001c 	ori	v1,v1,0x1c
-42818418:	0000000c 	syscall	# syscall 0x0009001c
+42818418:	0000000c 	syscall	# syscall 0x0009001c sqlite3_release_memory
 4281841c:	3c030009 	lui	v1,0x9
 42818420:	3463001f 	ori	v1,v1,0x1f
 42818424:	0000000c 	syscall	# syscall 0x0009001f sqlite3_errmsg
 42818428:	3c030009 	lui	v1,0x9
 4281842c:	34630022 	ori	v1,v1,0x22
-42818430:	0000000c 	syscall	# syscall 0x00090022
+42818430:	0000000c 	syscall	# syscall 0x00090022 sqlite3_column_count
 42818434:	3c030009 	lui	v1,0x9
 42818438:	34630023 	ori	v1,v1,0x23
-4281843c:	0000000c 	syscall	# syscall 0x00090023
+4281843c:	0000000c 	syscall	# syscall 0x00090023 sqlite3_column_name
 42818440:	3c030009 	lui	v1,0x9
 42818444:	34630026 	ori	v1,v1,0x26
 42818448:	0000000c 	syscall	# syscall 0x00090026 sqlite3_column_blob
@@ -24895,7 +24991,7 @@ Disassembly of section .text:
 4281846c:	0000000c 	syscall	# syscall 0x0009002a sqlite3_column_text
 42818470:	3c030009 	lui	v1,0x9
 42818474:	34630041 	ori	v1,v1,0x41
-42818478:	0000000c 	syscall	# syscall 0x00090041
+42818478:	0000000c 	syscall	# syscall 0x00090041 sqlite3_get_autocommit
 4281847c:	3c030009 	lui	v1,0x9
 42818480:	0000000c 	syscall	# syscall 0x00090000 sqlite3_open
 42818484:	3c030009 	lui	v1,0x9
@@ -24903,34 +24999,34 @@ Disassembly of section .text:
 4281848c:	0000000c 	syscall	# syscall 0x0009004d sqlite3_soft_heap_limit
 42818490:	3c030009 	lui	v1,0x9
 42818494:	3463004e 	ori	v1,v1,0x4e
-42818498:	0000000c 	syscall	# syscall 0x0009004e
+42818498:	0000000c 	syscall	# syscall 0x0009004e sqlite3_memory_used
 4281849c:	3c030009 	lui	v1,0x9
 428184a0:	34630051 	ori	v1,v1,0x51
-428184a4:	0000000c 	syscall	# syscall 0x00090051
+428184a4:	0000000c 	syscall	# syscall 0x00090051 sqlite_set_temp_directory
 428184a8:	3c030009 	lui	v1,0x9
 428184ac:	34630052 	ori	v1,v1,0x52
-428184b0:	0000000c 	syscall	# syscall 0x00090052
+428184b0:	0000000c 	syscall	# syscall 0x00090052 sqlite3_changes
 428184b4:	3c030009 	lui	v1,0x9
 428184b8:	34630053 	ori	v1,v1,0x53
 428184bc:	0000000c 	syscall	# syscall 0x00090053 sqlite3_last_insert_rowid
 428184c0:	3c030009 	lui	v1,0x9
 428184c4:	34630055 	ori	v1,v1,0x55
-428184c8:	0000000c 	syscall	# syscall 0x00090055
+428184c8:	0000000c 	syscall	# syscall 0x00090055 sqlite3_prepare_v2
 428184cc:	3c030009 	lui	v1,0x9
 428184d0:	34630056 	ori	v1,v1,0x56
-428184d4:	0000000c 	syscall	# syscall 0x00090056
+428184d4:	0000000c 	syscall	# syscall 0x00090056 sqlite3_snprintf
 428184d8:	3c030009 	lui	v1,0x9
 428184dc:	34630008 	ori	v1,v1,0x8
-428184e0:	0000000c 	syscall	# syscall 0x00090008
+428184e0:	0000000c 	syscall	# syscall 0x00090008 sqlite3_bind_blob
 428184e4:	3c030009 	lui	v1,0x9
 428184e8:	34630057 	ori	v1,v1,0x57
-428184ec:	0000000c 	syscall	# syscall 0x00090057
+428184ec:	0000000c 	syscall	# syscall 0x00090057 sqlite3_interrupt
 428184f0:	3c030009 	lui	v1,0x9
 428184f4:	34630009 	ori	v1,v1,0x9
 428184f8:	0000000c 	syscall	# syscall 0x00090009 sqlite3_bind_int
 428184fc:	3c030009 	lui	v1,0x9
 42818500:	3463000b 	ori	v1,v1,0xb
-42818504:	0000000c 	syscall	# syscall 0x0009000b
+42818504:	0000000c 	syscall	# syscall 0x0009000b sqlite3_bind_text
 42818508:	3c030001 	lui	v1,0x1
 4281850c:	34630028 	ori	v1,v1,0x28
 42818510:	0000000c 	syscall	# syscall 0x00010028 api_install
@@ -26278,6 +26374,8 @@ Disassembly of section .text:
 42819a08:	42812b94 	c0	0x812b94
 42819a0c:	42812b94 	c0	0x812b94
 42819a10:	42812b94 	c0	0x812b94
+
+42819a14 <playlist_api_table>:
 42819a14:	4280526c 	c0	0x80526c
 42819a18:	428057d8 	c0	0x8057d8
 42819a1c:	42805a24 	c0	0x805a24

@@ -84,7 +84,7 @@ Disassembly of section .text:
 528000a8:	afbf0014 	sw	ra,20(sp)
 528000ac:	12000007 	beqz	s0,0x528000cc
 528000b0:	248485d4 	addiu	a0,a0,-31276
-528000b4:	0ca0202c 	jal	0x528080b0 <syscall_00160001>
+528000b4:	0ca0202c 	jal	0x528080b0 <alc_free>
 528000b8:	02002021 	move	a0,s0
 528000bc:	8fbf0014 	lw	ra,20(sp)
 528000c0:	8fb00010 	lw	s0,16(sp)
@@ -7867,7 +7867,7 @@ Disassembly of section .text:
 52807a04:	00000000 	nop
 52807a08:	27bdffe8 	addiu	sp,sp,-24
 52807a0c:	afbf0010 	sw	ra,16(sp)
-52807a10:	0ca02031 	jal	0x528080c4 <syscall_0016000b>
+52807a10:	0ca02031 	jal	0x528080c4 <alc_get_chip_id>
 52807a14:	00000000 	nop
 52807a18:	304500ff 	andi	a1,v0,0xff
 52807a1c:	38a20003 	xori	v0,a1,0x3
@@ -7881,7 +7881,7 @@ Disassembly of section .text:
 52807a3c:	00000000 	nop
 52807a40:	27bdffe8 	addiu	sp,sp,-24
 52807a44:	afbf0010 	sw	ra,16(sp)
-52807a48:	0ca02031 	jal	0x528080c4 <syscall_0016000b>
+52807a48:	0ca02031 	jal	0x528080c4 <alc_get_chip_id>
 52807a4c:	00000000 	nop
 52807a50:	8fbf0010 	lw	ra,16(sp)
 52807a54:	00021203 	sra	v0,v0,0x8
@@ -8293,12 +8293,12 @@ Disassembly of section .text:
 528080ac:	00000000 	nop
 528080b0:	3c030016 	lui	v1,0x16
 528080b4:	34630001 	ori	v1,v1,0x1
-528080b8:	0000000c 	syscall	# syscall 0x00160001
+528080b8:	0000000c 	syscall	# syscall 0x00160001 alc_free
 528080bc:	3c030016 	lui	v1,0x16
-528080c0:	0000000c 	syscall	# syscall 0x00160000
+528080c0:	0000000c 	syscall	# syscall 0x00160000 alc_malloc
 528080c4:	3c030016 	lui	v1,0x16
 528080c8:	3463000b 	ori	v1,v1,0xb
-528080cc:	0000000c 	syscall	# syscall 0x0016000b
+528080cc:	0000000c 	syscall	# syscall 0x0016000b alc_get_chip_id
 528080d0:	00001021 	move	v0,zero
 528080d4:	10c00008 	beqz	a2,0x528080f8
 528080d8:	00000000 	nop

@@ -2878,7 +2878,7 @@ Disassembly of section .text:
 54c02c30:	0d300a88 	jal	0x54c02a20
 54c02c34:	02002021 	move	a0,s0
 54c02c38:	8e24b02c 	lw	a0,-20436(s1)
-54c02c3c:	0d30243a 	jal	0x54c090e8 <syscall_00160001>
+54c02c3c:	0d30243a 	jal	0x54c090e8 <alc_free>
 54c02c40:	00408021 	move	s0,v0
 54c02c44:	2403ffff 	li	v1,-1
 54c02c48:	0210180a 	movz	v1,s0,s0
@@ -9337,9 +9337,9 @@ Disassembly of section .text:
 54c090e4:	00001821 	move	v1,zero
 54c090e8:	3c030016 	lui	v1,0x16
 54c090ec:	34630001 	ori	v1,v1,0x1
-54c090f0:	0000000c 	syscall	# syscall 0x00160001
+54c090f0:	0000000c 	syscall	# syscall 0x00160001 alc_free
 54c090f4:	3c030016 	lui	v1,0x16
-54c090f8:	0000000c 	syscall	# syscall 0x00160000
+54c090f8:	0000000c 	syscall	# syscall 0x00160000 alc_malloc
 54c090fc:	00001021 	move	v0,zero
 54c09100:	10c00008 	beqz	a2,0x54c09124
 54c09104:	00000000 	nop

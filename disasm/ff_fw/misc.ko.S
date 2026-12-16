@@ -31,12 +31,12 @@
 Disassembly of section .text:
 
 c5c00000 <.text>:
-c5c00000:	09700093 	j	0xc5c0024c
+c5c00000:	09700093 	j	0xc5c0024c <act_misc_open>
 c5c00004:	00000000 	nop
-c5c00008:	0970011a 	j	0xc5c00468
+c5c00008:	0970011a 	j	0xc5c00468 <act_misc_release>
 c5c0000c:	00000000 	nop
 c5c00010:	00c02021 	move	a0,a2
-c5c00014:	097000c0 	j	0xc5c00300
+c5c00014:	097000c0 	j	0xc5c00300 <act_misc_ioctl>
 c5c00018:	00e02821 	move	a1,a3
 c5c0001c:	3c09b02e 	lui	t1,0xb02e
 c5c00020:	8d280000 	lw	t0,0(t1)
@@ -62,6 +62,8 @@ c5c0006c:	3c02b02e 	lui	v0,0xb02e
 c5c00070:	ac430000 	sw	v1,0(v0)
 c5c00074:	03e00008 	jr	ra
 c5c00078:	00001021 	move	v0,zero
+
+c5c0007c <misc_clk7_on>:
 c5c0007c:	27bdffe8 	addiu	sp,sp,-24
 c5c00080:	afbf0010 	sw	ra,16(sp)
 c5c00084:	3c02c5c0 	lui	v0,0xc5c0
@@ -86,6 +88,8 @@ c5c000cc:	27bd0018 	addiu	sp,sp,24
 c5c000d0:	ac850000 	sw	a1,0(a0)
 c5c000d4:	03e00008 	jr	ra
 c5c000d8:	00000000 	nop
+
+c5c000dc <misc_clk1_on>:
 c5c000dc:	27bdffe0 	addiu	sp,sp,-32
 c5c000e0:	afb10014 	sw	s1,20(sp)
 c5c000e4:	afb00010 	sw	s0,16(sp)
@@ -119,6 +123,8 @@ c5c00150:	00e53025 	or	a2,a3,a1
 c5c00154:	ac860000 	sw	a2,0(a0)
 c5c00158:	03e00008 	jr	ra
 c5c0015c:	00000000 	nop
+
+c5c00160 <misc_clkadjust_cb>:
 c5c00160:	27bdffd8 	addiu	sp,sp,-40
 c5c00164:	afb10014 	sw	s1,20(sp)
 c5c00168:	8fb10038 	lw	s1,56(sp)
@@ -153,9 +159,9 @@ c5c001d8:	00002012 	mflo	a0
 c5c001dc:	0083001b 	divu	zero,a0,v1
 c5c001e0:	006001f4 	teq	v1,zero,0x7
 c5c001e4:	00008012 	mflo	s0
-c5c001e8:	0d70001f 	jal	0xc5c0007c
+c5c001e8:	0d70001f 	jal	0xc5c0007c <misc_clk7_on>
 c5c001ec:	00002812 	mflo	a1
-c5c001f0:	0d700037 	jal	0xc5c000dc
+c5c001f0:	0d700037 	jal	0xc5c000dc <misc_clk1_on>
 c5c001f4:	02002021 	move	a0,s0
 c5c001f8:	1000ffe4 	b	0xc5c0018c
 c5c001fc:	00000000 	nop
@@ -168,7 +174,7 @@ c5c00214:	00002012 	mflo	a0
 c5c00218:	0087001b 	divu	zero,a0,a3
 c5c0021c:	00e001f4 	teq	a3,zero,0x7
 c5c00220:	00008812 	mflo	s1
-c5c00224:	0d70001f 	jal	0xc5c0007c
+c5c00224:	0d70001f 	jal	0xc5c0007c <misc_clk7_on>
 c5c00228:	00002812 	mflo	a1
 c5c0022c:	02202021 	move	a0,s1
 c5c00230:	8fbf0020 	lw	ra,32(sp)
@@ -176,8 +182,10 @@ c5c00234:	8fb3001c 	lw	s3,28(sp)
 c5c00238:	8fb20018 	lw	s2,24(sp)
 c5c0023c:	8fb10014 	lw	s1,20(sp)
 c5c00240:	8fb00010 	lw	s0,16(sp)
-c5c00244:	09700037 	j	0xc5c000dc
+c5c00244:	09700037 	j	0xc5c000dc <misc_clk1_on>
 c5c00248:	27bd0028 	addiu	sp,sp,40
+
+c5c0024c <act_misc_open>:
 c5c0024c:	27bdffe8 	addiu	sp,sp,-24
 c5c00250:	afb00010 	sw	s0,16(sp)
 c5c00254:	3c02c5c0 	lui	v0,0xc5c0
@@ -223,6 +231,8 @@ c5c002f0:	00e0f809 	jalr	a3
 c5c002f4:	00000000 	nop
 c5c002f8:	1000ffe0 	b	0xc5c0027c
 c5c002fc:	8fbf0014 	lw	ra,20(sp)
+
+c5c00300 <act_misc_ioctl>:
 c5c00300:	27bdffd8 	addiu	sp,sp,-40
 c5c00304:	afbf0020 	sw	ra,32(sp)
 c5c00308:	afb1001c 	sw	s1,28(sp)
@@ -277,7 +287,7 @@ c5c003c8:	3c09c5c0 	lui	t1,0xc5c0
 c5c003cc:	8d2b10dc 	lw	t3,4316(t1)
 c5c003d0:	256a0001 	addiu	t2,t3,1
 c5c003d4:	ad2a10dc 	sw	t2,4316(t1)
-c5c003d8:	0d70001f 	jal	0xc5c0007c
+c5c003d8:	0d70001f 	jal	0xc5c0007c <misc_clk7_on>
 c5c003dc:	00003012 	mflo	a2
 c5c003e0:	0d700150 	jal	0xc5c00540 <OSSemPost>
 c5c003e4:	8e0410d0 	lw	a0,4304(s0)
@@ -307,12 +317,14 @@ c5c00440:	3c11c5c0 	lui	s1,0xc5c0
 c5c00444:	8e3910d8 	lw	t9,4312(s1)
 c5c00448:	8fa40010 	lw	a0,16(sp)
 c5c0044c:	27380001 	addiu	t8,t9,1
-c5c00450:	0d700037 	jal	0xc5c000dc
+c5c00450:	0d700037 	jal	0xc5c000dc <misc_clk1_on>
 c5c00454:	ae3810d8 	sw	t8,4312(s1)
 c5c00458:	0d700150 	jal	0xc5c00540 <OSSemPost>
 c5c0045c:	8e0410d0 	lw	a0,4304(s0)
 c5c00460:	1000ffe2 	b	0xc5c003ec
 c5c00464:	00001821 	move	v1,zero
+
+c5c00468 <act_misc_release>:
 c5c00468:	27bdffe0 	addiu	sp,sp,-32
 c5c0046c:	afb00010 	sw	s0,16(sp)
 c5c00470:	3c10c5c0 	lui	s0,0xc5c0
@@ -352,9 +364,13 @@ c5c004f4:	0d700162 	jal	0xc5c00588 <printk>
 c5c004f8:	00000000 	nop
 c5c004fc:	1000ffeb 	b	0xc5c004ac
 c5c00500:	2403ffff 	li	v1,-1
+
+c5c00504 <misc_suspend>:
 c5c00504:	3c04c5c0 	lui	a0,0xc5c0
 c5c00508:	09700007 	j	0xc5c0001c
 c5c0050c:	248410e0 	addiu	a0,a0,4320
+
+c5c00510 <misc_resume>:
 c5c00510:	3c04c5c0 	lui	a0,0xc5c0
 c5c00514:	09700013 	j	0xc5c0004c
 c5c00518:	248410e0 	addiu	a0,a0,4320

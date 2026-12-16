@@ -869,7 +869,7 @@ Disassembly of section .text:
 44000cf4:	ac620468 	sw	v0,1128(v1)
 44000cf8:	10000017 	b	0x44000d58
 44000cfc:	00000000 	nop
-44000d00:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44000d00:	0d000ac5 	jal	0x44002b14 <__errno>
 44000d04:	00000000 	nop
 44000d08:	00401821 	move	v1,v0
 44000d0c:	24020bbb 	li	v0,3003
@@ -900,6 +900,8 @@ Disassembly of section .text:
 44000d70:	27bd04b0 	addiu	sp,sp,1200
 44000d74:	03e00008 	jr	ra
 44000d78:	00000000 	nop
+
+44000d7c <bitmap_createfont>:
 44000d7c:	27bdffc8 	addiu	sp,sp,-56
 44000d80:	afbf0030 	sw	ra,48(sp)
 44000d84:	afbe002c 	sw	s8,44(sp)
@@ -1038,13 +1040,13 @@ Disassembly of section .text:
 44000f98:	8fc20014 	lw	v0,20(s8)
 44000f9c:	0441000d 	bgez	v0,0x44000fd4
 44000fa0:	00000000 	nop
-44000fa4:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44000fa4:	0d000ac5 	jal	0x44002b14 <__errno>
 44000fa8:	00000000 	nop
 44000fac:	24030bbb 	li	v1,3003
 44000fb0:	ac430000 	sw	v1,0(v0)
 44000fb4:	8fc20018 	lw	v0,24(s8)
 44000fb8:	8c440400 	lw	a0,1024(v0)
-44000fbc:	0d00079d 	jal	0x44001e74
+44000fbc:	0d00079d 	jal	0x44001e74 <bitmap_destroyfont>
 44000fc0:	00000000 	nop
 44000fc4:	2402ffff 	li	v0,-1
 44000fc8:	afc20020 	sw	v0,32(s8)
@@ -1063,12 +1065,12 @@ Disassembly of section .text:
 44000ffc:	ac623038 	sw	v0,12344(v1)
 44001000:	8fc4003c 	lw	a0,60(s8)
 44001004:	8fc50040 	lw	a1,64(s8)
-44001008:	0d0008ce 	jal	0x44002338
+44001008:	0d0008ce 	jal	0x44002338 <bitmap_setfontsize>
 4400100c:	00000000 	nop
 44001010:	8fc4003c 	lw	a0,60(s8)
 44001014:	00002821 	move	a1,zero
 44001018:	00003021 	move	a2,zero
-4400101c:	0d0009ae 	jal	0x440026b8
+4400101c:	0d0009ae 	jal	0x440026b8 <bitmap_setfontattr>
 44001020:	00000000 	nop
 44001024:	8fc4003c 	lw	a0,60(s8)
 44001028:	00002821 	move	a1,zero
@@ -1174,6 +1176,8 @@ Disassembly of section .text:
 440011b8:	27bd0020 	addiu	sp,sp,32
 440011bc:	03e00008 	jr	ra
 440011c0:	00000000 	nop
+
+440011c4 <bitmap_gettextbits>:
 440011c4:	27bdffb8 	addiu	sp,sp,-72
 440011c8:	afbf0044 	sw	ra,68(sp)
 440011cc:	afbe0040 	sw	s8,64(sp)
@@ -1614,6 +1618,8 @@ Disassembly of section .text:
 44001898:	27bd0008 	addiu	sp,sp,8
 4400189c:	03e00008 	jr	ra
 440018a0:	00000000 	nop
+
+440018a4 <bitmap_getcharsize>:
 440018a4:	27bdffc0 	addiu	sp,sp,-64
 440018a8:	afbf003c 	sw	ra,60(sp)
 440018ac:	afbe0038 	sw	s8,56(sp)
@@ -1986,6 +1992,8 @@ Disassembly of section .text:
 44001e68:	27bd0040 	addiu	sp,sp,64
 44001e6c:	03e00008 	jr	ra
 44001e70:	00000000 	nop
+
+44001e74 <bitmap_destroyfont>:
 44001e74:	27bdffd8 	addiu	sp,sp,-40
 44001e78:	afbf0024 	sw	ra,36(sp)
 44001e7c:	afbe0020 	sw	s8,32(sp)
@@ -2025,7 +2033,7 @@ Disassembly of section .text:
 44001f04:	28420004 	slti	v0,v0,4
 44001f08:	1440000a 	bnez	v0,0x44001f34
 44001f0c:	00000000 	nop
-44001f10:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44001f10:	0d000ac5 	jal	0x44002b14 <__errno>
 44001f14:	00000000 	nop
 44001f18:	00401821 	move	v1,v0
 44001f1c:	24020bbd 	li	v0,3005
@@ -2218,6 +2226,8 @@ Disassembly of section .text:
 44002208:	27bd0010 	addiu	sp,sp,16
 4400220c:	03e00008 	jr	ra
 44002210:	00000000 	nop
+
+44002214 <bitmap_setfontface>:
 44002214:	27bdffd8 	addiu	sp,sp,-40
 44002218:	afbf0024 	sw	ra,36(sp)
 4400221c:	afbe0020 	sw	s8,32(sp)
@@ -2277,7 +2287,7 @@ Disassembly of section .text:
 440022f4:	afc20010 	sw	v0,16(s8)
 440022f8:	1000ffd6 	b	0x44002254
 440022fc:	00000000 	nop
-44002300:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44002300:	0d000ac5 	jal	0x44002b14 <__errno>
 44002304:	00000000 	nop
 44002308:	00401821 	move	v1,v0
 4400230c:	24020bbd 	li	v0,3005
@@ -2291,6 +2301,8 @@ Disassembly of section .text:
 4400232c:	27bd0028 	addiu	sp,sp,40
 44002330:	03e00008 	jr	ra
 44002334:	00000000 	nop
+
+44002338 <bitmap_setfontsize>:
 44002338:	27bdffd0 	addiu	sp,sp,-48
 4400233c:	afbf002c 	sw	ra,44(sp)
 44002340:	afbe0028 	sw	s8,40(sp)
@@ -2303,7 +2315,7 @@ Disassembly of section .text:
 4400235c:	8fc2001c 	lw	v0,28(s8)
 44002360:	1440000a 	bnez	v0,0x4400238c
 44002364:	00000000 	nop
-44002368:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44002368:	0d000ac5 	jal	0x44002b14 <__errno>
 4400236c:	00000000 	nop
 44002370:	00401821 	move	v1,v0
 44002374:	24020bbd 	li	v0,3005
@@ -2315,7 +2327,7 @@ Disassembly of section .text:
 4400238c:	8fc20034 	lw	v0,52(s8)
 44002390:	1c40000a 	bgtz	v0,0x440023bc
 44002394:	00000000 	nop
-44002398:	0d000ac5 	jal	0x44002b14 <libc_sys_api_24>
+44002398:	0d000ac5 	jal	0x44002b14 <__errno>
 4400239c:	00000000 	nop
 440023a0:	00401821 	move	v1,v0
 440023a4:	24020bbe 	li	v0,3006
@@ -2515,6 +2527,8 @@ Disassembly of section .text:
 440026ac:	27bd0030 	addiu	sp,sp,48
 440026b0:	03e00008 	jr	ra
 440026b4:	00000000 	nop
+
+440026b8 <bitmap_setfontattr>:
 440026b8:	27bdfff0 	addiu	sp,sp,-16
 440026bc:	afbe0008 	sw	s8,8(sp)
 440026c0:	03a0f021 	move	s8,sp
@@ -2796,7 +2810,7 @@ Disassembly of section .text:
 44002b10:	0000000c 	syscall	# syscall 0x0002000b strlen
 44002b14:	3c030007 	lui	v1,0x7
 44002b18:	34630024 	ori	v1,v1,0x24
-44002b1c:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+44002b1c:	0000000c 	syscall	# syscall 0x00070024 __errno
 44002b20:	3c030006 	lui	v1,0x6
 44002b24:	34630014 	ori	v1,v1,0x14
 44002b28:	0000000c 	syscall	# syscall 0x00060014 fopen

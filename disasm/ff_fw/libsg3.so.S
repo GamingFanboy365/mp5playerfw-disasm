@@ -423,6 +423,8 @@ Disassembly of section .text:
 514005e4:	26d5ffff 	addiu	s5,s6,-1
 514005e8:	1000ffe3 	b	0x51400578
 514005ec:	ad35f218 	sw	s5,-3560(t1)
+
+514005f0 <cps2_core_init>:
 514005f0:	27bdffe8 	addiu	sp,sp,-24
 514005f4:	3c05514b 	lui	a1,0x514b
 514005f8:	24a5f020 	addiu	a1,a1,-4064
@@ -601,6 +603,8 @@ Disassembly of section .text:
 514008ac:	00000000 	nop
 514008b0:	1000ffe4 	b	0x51400844
 514008b4:	3c095158 	lui	t1,0x5158
+
+514008b8 <cps2_core_loop>:
 514008b8:	27bdffe8 	addiu	sp,sp,-24
 514008bc:	afbf0010 	sw	ra,16(sp)
 514008c0:	0c514bcc 	jal	0x51452f30
@@ -609,6 +613,8 @@ Disassembly of section .text:
 514008cc:	00001021 	move	v0,zero
 514008d0:	03e00008 	jr	ra
 514008d4:	27bd0018 	addiu	sp,sp,24
+
+514008d8 <cps2_enqueue_key>:
 514008d8:	3c02514c 	lui	v0,0x514c
 514008dc:	8c43f298 	lw	v1,-3432(v0)
 514008e0:	10600005 	beqz	v1,0x514008f8
@@ -635,6 +641,8 @@ Disassembly of section .text:
 51400934:	25080001 	addiu	t0,t0,1
 51400938:	03e00008 	jr	ra
 5140093c:	00000000 	nop
+
+51400940 <cps2_control>:
 51400940:	27bdfd58 	addiu	sp,sp,-680
 51400944:	2c820017 	sltiu	v0,a0,23
 51400948:	afb202a0 	sw	s2,672(sp)
@@ -735,11 +743,11 @@ Disassembly of section .text:
 51400ac4:	2ce40001 	sltiu	a0,a3,1
 51400ac8:	1000ffbe 	b	0x514009c4
 51400acc:	02001021 	move	v0,s0
-51400ad0:	0c511d7e 	jal	0x514475f8
+51400ad0:	0c511d7e 	jal	0x514475f8 <state_load>
 51400ad4:	8e440000 	lw	a0,0(s2)
 51400ad8:	1000ffb9 	b	0x514009c0
 51400adc:	00408021 	move	s0,v0
-51400ae0:	0c511ce6 	jal	0x51447398
+51400ae0:	0c511ce6 	jal	0x51447398 <state_save>
 51400ae4:	8e440000 	lw	a0,0(s2)
 51400ae8:	1000ffb5 	b	0x514009c0
 51400aec:	00408021 	move	s0,v0
@@ -796,7 +804,7 @@ Disassembly of section .text:
 51400bb8:	ad07f0e0 	sw	a3,-3872(t0)
 51400bbc:	0c514a6e 	jal	0x514529b8
 51400bc0:	02202021 	move	a0,s1
-51400bc4:	0c515504 	jal	0x51455410
+51400bc4:	0c515504 	jal	0x51455410 <memory_init>
 51400bc8:	00000000 	nop
 51400bcc:	10400048 	beqz	v0,0x51400cf0
 51400bd0:	3c0b5147 	lui	t3,0x5147
@@ -72977,6 +72985,8 @@ Disassembly of section .text:
 5144738c:	085181f8 	j	0x514607e0 <printf>
 51447390:	27bd0028 	addiu	sp,sp,40
 51447394:	00000000 	nop
+
+51447398 <state_save>:
 51447398:	27bdfbb0 	addiu	sp,sp,-1104
 5144739c:	3c095158 	lui	t1,0x5158
 514473a0:	3c085159 	lui	t0,0x5159
@@ -73129,6 +73139,8 @@ Disassembly of section .text:
 514475ec:	1000ffef 	b	0x514475ac
 514475f0:	2402ffff 	li	v0,-1
 514475f4:	00000000 	nop
+
+514475f8 <state_load>:
 514475f8:	3c0b5146 	lui	t3,0x5146
 514475fc:	27bdfa48 	addiu	sp,sp,-1464
 51447600:	916a5288 	lbu	t2,21128(t3)
@@ -84713,7 +84725,7 @@ Disassembly of section .text:
 51452aec:	02402821 	move	a1,s2
 51452af0:	0c514a8e 	jal	0x51452a38
 51452af4:	24060320 	li	a2,800
-51452af8:	0c516fcc 	jal	0x5145bf30 <syscall_00160010>
+51452af8:	0c516fcc 	jal	0x5145bf30 <alc_msleep>
 51452afc:	2404000a 	li	a0,10
 51452b00:	8e2aeb00 	lw	t2,-5376(s1)
 51452b04:	1540ffe0 	bnez	t2,0x51452a88
@@ -84777,7 +84789,7 @@ Disassembly of section .text:
 51452bec:	24050001 	li	a1,1
 51452bf0:	0c5181ab 	jal	0x514606ac <pthread_attr_setdetachstate>
 51452bf4:	27a40010 	addiu	a0,sp,16
-51452bf8:	0c5181bd 	jal	0x514606f4 <libc_sys_api_91>
+51452bf8:	0c5181bd 	jal	0x514606f4 <sched_get_priority_max>
 51452bfc:	24040002 	li	a0,2
 51452c00:	27a40010 	addiu	a0,sp,16
 51452c04:	27a50038 	addiu	a1,sp,56
@@ -87343,6 +87355,8 @@ Disassembly of section .text:
 51455404:	0002102b 	sltu	v0,zero,v0
 51455408:	03e00008 	jr	ra
 5145540c:	27bd0418 	addiu	sp,sp,1048
+
+51455410 <memory_init>:
 51455410:	27bdf9f8 	addiu	sp,sp,-1544
 51455414:	afb005e0 	sw	s0,1504(sp)
 51455418:	3c10514c 	lui	s0,0x514c
@@ -94179,6 +94193,8 @@ Disassembly of section .text:
 5145bed4:	24840004 	addiu	a0,a0,4
 5145bed8:	03e00008 	jr	ra
 5145bedc:	00000000 	nop
+
+5145bee0 <get_plugin_info>:
 5145bee0:	3c02514c 	lui	v0,0x514c
 5145bee4:	03e00008 	jr	ra
 5145bee8:	2442f248 	addiu	v0,v0,-3512
@@ -94201,7 +94217,7 @@ Disassembly of section .text:
 5145bf2c:	0000000c 	syscall	# syscall 0x00150007 mmm_ao_close
 5145bf30:	3c030016 	lui	v1,0x16
 5145bf34:	34630010 	ori	v1,v1,0x10
-5145bf38:	0000000c 	syscall	# syscall 0x00160010
+5145bf38:	0000000c 	syscall	# syscall 0x00160010 alc_msleep
 5145bf3c:	00000000 	nop
 5145bf40:	27bdffd8 	addiu	sp,sp,-40
 5145bf44:	3c096666 	lui	t1,0x6666
@@ -96382,7 +96398,7 @@ Disassembly of section .text:
 5145e140:	24020058 	li	v0,88
 5145e144:	1000ffe4 	b	0x5145e0d8
 5145e148:	24020078 	li	v0,120
-5145e14c:	0c51818d 	jal	0x51460634 <libc_sys_api_24>
+5145e14c:	0c51818d 	jal	0x51460634 <__errno>
 5145e150:	00000000 	nop
 5145e154:	2404ffff 	li	a0,-1
 5145e158:	240e0022 	li	t6,34
@@ -96495,7 +96511,7 @@ Disassembly of section .text:
 5145e304:	00091023 	negu	v0,t1
 5145e308:	11600009 	beqz	t3,0x5145e330
 5145e30c:	0130100a 	movz	v0,t1,s0
-5145e310:	0c51818d 	jal	0x51460634 <libc_sys_api_24>
+5145e310:	0c51818d 	jal	0x51460634 <__errno>
 5145e314:	00000000 	nop
 5145e318:	24080022 	li	t0,34
 5145e31c:	ac480000 	sw	t0,0(v0)
@@ -98746,7 +98762,7 @@ Disassembly of section .text:
 51460630:	aca90014 	sw	t1,20(a1)
 51460634:	3c030007 	lui	v1,0x7
 51460638:	34630024 	ori	v1,v1,0x24
-5146063c:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+5146063c:	0000000c 	syscall	# syscall 0x00070024 __errno
 51460640:	3c030007 	lui	v1,0x7
 51460644:	34630050 	ori	v1,v1,0x50
 51460648:	0000000c 	syscall	# syscall 0x00070050 pthread_mutex_init
@@ -98794,7 +98810,7 @@ Disassembly of section .text:
 514606f0:	0000000c 	syscall	# syscall 0x00070084 usleep
 514606f4:	3c030007 	lui	v1,0x7
 514606f8:	34630091 	ori	v1,v1,0x91
-514606fc:	0000000c 	syscall	# syscall 0x00070091 libc_sys_api_91
+514606fc:	0000000c 	syscall	# syscall 0x00070091 sched_get_priority_max
 51460700:	3c030006 	lui	v1,0x6
 51460704:	34630001 	ori	v1,v1,0x1
 51460708:	0000000c 	syscall	# syscall 0x00060001 close
@@ -99971,6 +99987,8 @@ Disassembly of section .text:
 51461954:	4c316773 	.word	0x4c316773
 51461958:	5264616f 	beql	s3,a0,0x51479f18
 5146195c:	00006d6f 	.word	0x6d6f
+
+51461960 <cps2_control_table>:
 51461960:	51400c0c 	beqzl	t2,0x51464994
 51461964:	51400bfc 	beqzl	t2,0x51464958
 51461968:	51400b80 	beqzl	t2,0x5146476c

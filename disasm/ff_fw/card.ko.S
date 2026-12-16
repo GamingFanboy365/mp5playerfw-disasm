@@ -27,6 +27,8 @@ Disassembly of section .text:
 d4800000 <.text>:
 d4800000:	03e00008 	jr	ra
 d4800004:	00000000 	nop
+
+d4800008 <card_irq>:
 d4800008:	27bdffe8 	addiu	sp,sp,-24
 d480000c:	3c04b027 	lui	a0,0xb027
 d4800010:	afbf0010 	sw	ra,16(sp)
@@ -250,6 +252,8 @@ d4800374:	3c12d481 	lui	s2,0xd481
 d4800378:	24b07290 	addiu	s0,a1,29328
 d480037c:	1000ff9c 	b	0xd48001f0
 d4800380:	ae549190 	sw	s4,-28272(s2)
+
+d4800384 <act_blk_request>:
 d4800384:	27bdffc0 	addiu	sp,sp,-64
 d4800388:	3c08d481 	lui	t0,0xd481
 d480038c:	afa80010 	sw	t0,16(sp)
@@ -380,8 +384,12 @@ d480057c:	8fb1001c 	lw	s1,28(sp)
 d4800580:	8fb00018 	lw	s0,24(sp)
 d4800584:	03e00008 	jr	ra
 d4800588:	27bd0040 	addiu	sp,sp,64
+
+d480058c <act_open>:
 d480058c:	03e00008 	jr	ra
 d4800590:	00001021 	move	v0,zero
+
+d4800594 <act_release>:
 d4800594:	03e00008 	jr	ra
 d4800598:	00001021 	move	v0,zero
 d480059c:	27bdffb0 	addiu	sp,sp,-80
@@ -495,6 +503,8 @@ d4800748:	39490001 	xori	t1,t2,0x1
 d480074c:	24080004 	li	t0,4
 d4800750:	1000ffd5 	b	0xd48006a8
 d4800754:	0109300b 	movn	a2,t0,t1
+
+d4800758 <card_rw_via_usb>:
 d4800758:	27bdffd8 	addiu	sp,sp,-40
 d480075c:	3c05d481 	lui	a1,0xd481
 d4800760:	afb40020 	sw	s4,32(sp)
@@ -645,6 +655,8 @@ d48009a0:	03e00008 	jr	ra
 d48009a4:	27bd0018 	addiu	sp,sp,24
 d48009a8:	03e00008 	jr	ra
 d48009ac:	2402ffff 	li	v0,-1
+
+d48009b0 <card_init>:
 d48009b0:	27bdffc8 	addiu	sp,sp,-56
 d48009b4:	3c04d480 	lui	a0,0xd480
 d48009b8:	3c03d481 	lui	v1,0xd481
@@ -764,7 +776,7 @@ d4800b7c:	0d201c36 	jal	0xd48070d8 <printf>
 d4800b80:	240705ac 	li	a3,1452
 d4800b84:	1000ffbe 	b	0xd4800a80
 d4800b88:	3c12d481 	lui	s2,0xd481
-d4800b8c:	0d200679 	jal	0xd48019e4
+d4800b8c:	0d200679 	jal	0xd48019e4 <card_get_capacity64>
 d4800b90:	00000000 	nop
 d4800b94:	00403021 	move	a2,v0
 d4800b98:	00603821 	move	a3,v1
@@ -911,6 +923,8 @@ d4800dc8:	0d201c36 	jal	0xd48070d8 <printf>
 d4800dcc:	00000000 	nop
 d4800dd0:	1000ffc8 	b	0xd4800cf4
 d4800dd4:	3c02d481 	lui	v0,0xd481
+
+d4800dd8 <act_blk_register>:
 d4800dd8:	27bdffe0 	addiu	sp,sp,-32
 d4800ddc:	3c02d480 	lui	v0,0xd480
 d4800de0:	afb00018 	sw	s0,24(sp)
@@ -1057,6 +1071,8 @@ d4801010:	8fb00018 	lw	s0,24(sp)
 d4801014:	00001021 	move	v0,zero
 d4801018:	03e00008 	jr	ra
 d480101c:	27bd0028 	addiu	sp,sp,40
+
+d4801020 <act_blk_unregister>:
 d4801020:	27bdffe8 	addiu	sp,sp,-24
 d4801024:	afbf0014 	sw	ra,20(sp)
 d4801028:	afb00010 	sw	s0,16(sp)
@@ -1071,6 +1087,8 @@ d4801048:	8fbf0014 	lw	ra,20(sp)
 d480104c:	8fb00010 	lw	s0,16(sp)
 d4801050:	09201c69 	j	0xd48071a4 <unregister_blkdev>
 d4801054:	27bd0018 	addiu	sp,sp,24
+
+d4801058 <init_blklayer>:
 d4801058:	27bdffe8 	addiu	sp,sp,-24
 d480105c:	2404000f 	li	a0,15
 d4801060:	24050001 	li	a1,1
@@ -1085,7 +1103,7 @@ d4801080:	248478f4 	addiu	a0,a0,30964
 d4801084:	1440000b 	bnez	v0,0xd48010b4
 d4801088:	00402821 	move	a1,v0
 d480108c:	3c08d481 	lui	t0,0xd481
-d4801090:	0d200376 	jal	0xd4800dd8
+d4801090:	0d200376 	jal	0xd4800dd8 <act_blk_register>
 d4801094:	2504900c 	addiu	a0,t0,-28660
 d4801098:	2405ffff 	li	a1,-1
 d480109c:	0002280a 	movz	a1,zero,v0
@@ -1107,7 +1125,7 @@ d48010d8:	3c02d480 	lui	v0,0xd480
 d48010dc:	0d201c36 	jal	0xd48070d8 <printf>
 d48010e0:	2444792c 	addiu	a0,v0,31020
 d48010e4:	3c08d481 	lui	t0,0xd481
-d48010e8:	0d200376 	jal	0xd4800dd8
+d48010e8:	0d200376 	jal	0xd4800dd8 <act_blk_register>
 d48010ec:	2504900c 	addiu	a0,t0,-28660
 d48010f0:	2405ffff 	li	a1,-1
 d48010f4:	0002280a 	movz	a1,zero,v0
@@ -1116,6 +1134,8 @@ d48010fc:	8fb00010 	lw	s0,16(sp)
 d4801100:	00a01021 	move	v0,a1
 d4801104:	03e00008 	jr	ra
 d4801108:	27bd0018 	addiu	sp,sp,24
+
+d480110c <exit_blklayer>:
 d480110c:	3c02d480 	lui	v0,0xd480
 d4801110:	27bdffe8 	addiu	sp,sp,-24
 d4801114:	afbf0010 	sw	ra,16(sp)
@@ -1131,7 +1151,7 @@ d4801138:	24a59000 	addiu	a1,a1,-28672
 d480113c:	3c04d481 	lui	a0,0xd481
 d4801140:	8fbf0010 	lw	ra,16(sp)
 d4801144:	2484900c 	addiu	a0,a0,-28660
-d4801148:	09200408 	j	0xd4801020
+d4801148:	09200408 	j	0xd4801020 <act_blk_unregister>
 d480114c:	27bd0018 	addiu	sp,sp,24
 d4801150:	27bdffe8 	addiu	sp,sp,-24
 d4801154:	afbf0010 	sw	ra,16(sp)
@@ -1223,6 +1243,8 @@ d48012a8:	0d200955 	jal	0xd4802554
 d48012ac:	02202021 	move	a0,s1
 d48012b0:	1000ffde 	b	0xd480122c
 d48012b4:	02001021 	move	v0,s0
+
+d48012b8 <card_dev_ioctl>:
 d48012b8:	27bdffd0 	addiu	sp,sp,-48
 d48012bc:	24020384 	li	v0,900
 d48012c0:	afb00028 	sw	s0,40(sp)
@@ -1378,7 +1400,7 @@ d4801514:	00006021 	move	t4,zero
 d4801518:	afad0018 	sw	t5,24(sp)
 d480151c:	1560ffc7 	bnez	t3,0xd480143c
 d4801520:	afac001c 	sw	t4,28(sp)
-d4801524:	0d200679 	jal	0xd48019e4
+d4801524:	0d200679 	jal	0xd48019e4 <card_get_capacity64>
 d4801528:	00000000 	nop
 d480152c:	afa20018 	sw	v0,24(sp)
 d4801530:	1000ffc2 	b	0xd480143c
@@ -1403,7 +1425,7 @@ d4801578:	3c07d481 	lui	a3,0xd481
 d480157c:	00002021 	move	a0,zero
 d4801580:	00002821 	move	a1,zero
 d4801584:	24060387 	li	a2,903
-d4801588:	0d2004ae 	jal	0xd48012b8
+d4801588:	0d2004ae 	jal	0xd48012b8 <card_dev_ioctl>
 d480158c:	00003821 	move	a3,zero
 d4801590:	8fbf0014 	lw	ra,20(sp)
 d4801594:	8fb00010 	lw	s0,16(sp)
@@ -1413,7 +1435,7 @@ d48015a0:	27bd0018 	addiu	sp,sp,24
 d48015a4:	90e69154 	lbu	a2,-28332(a3)
 d48015a8:	54c0fff5 	bnezl	a2,0xd4801580
 d48015ac:	00002021 	move	a0,zero
-d48015b0:	0d200900 	jal	0xd4802400
+d48015b0:	0d200900 	jal	0xd4802400 <mmc_resume_host>
 d48015b4:	8e040010 	lw	a0,16(s0)
 d48015b8:	1000fff1 	b	0xd4801580
 d48015bc:	00002021 	move	a0,zero
@@ -1429,7 +1451,7 @@ d48015e0:	00a08821 	move	s1,a1
 d48015e4:	00002021 	move	a0,zero
 d48015e8:	00002821 	move	a1,zero
 d48015ec:	24060386 	li	a2,902
-d48015f0:	0d2004ae 	jal	0xd48012b8
+d48015f0:	0d2004ae 	jal	0xd48012b8 <card_dev_ioctl>
 d48015f4:	00003821 	move	a3,zero
 d48015f8:	3c03d481 	lui	v1,0xd481
 d48015fc:	9064914c 	lbu	a0,-28340(v1)
@@ -1445,7 +1467,7 @@ d4801620:	27bd0020 	addiu	sp,sp,32
 d4801624:	90a79154 	lbu	a3,-28332(a1)
 d4801628:	14e0fff8 	bnez	a3,0xd480160c
 d480162c:	02202821 	move	a1,s1
-d4801630:	0d2008c9 	jal	0xd4802324
+d4801630:	0d2008c9 	jal	0xd4802324 <mmc_suspend_host>
 d4801634:	8e040010 	lw	a0,16(s0)
 d4801638:	1000fff5 	b	0xd4801610
 d480163c:	8fbf0018 	lw	ra,24(sp)
@@ -1682,6 +1704,8 @@ d48019d4:	03e00008 	jr	ra
 d48019d8:	00001021 	move	v0,zero
 d48019dc:	03e00008 	jr	ra
 d48019e0:	00001021 	move	v0,zero
+
+d48019e4 <card_get_capacity64>:
 d48019e4:	3c02d481 	lui	v0,0xd481
 d48019e8:	8c4591d8 	lw	a1,-28200(v0)
 d48019ec:	00001821 	move	v1,zero
@@ -2274,6 +2298,8 @@ d4802314:	27bd0018 	addiu	sp,sp,24
 d4802318:	8fb00010 	lw	s0,16(sp)
 d480231c:	09200826 	j	0xd4802098
 d4802320:	27bd0018 	addiu	sp,sp,24
+
+d4802324 <mmc_suspend_host>:
 d4802324:	27bdffe8 	addiu	sp,sp,-24
 d4802328:	afb00010 	sw	s0,16(sp)
 d480232c:	00808021 	move	s0,a0
@@ -2329,6 +2355,8 @@ d48023f0:	0d2008b7 	jal	0xd48022dc
 d48023f4:	02002021 	move	a0,s0
 d48023f8:	1000ffe2 	b	0xd4802384
 d48023fc:	8e03003c 	lw	v1,60(s0)
+
+d4802400 <mmc_resume_host>:
 d4802400:	27bdffe8 	addiu	sp,sp,-24
 d4802404:	afb00010 	sw	s0,16(sp)
 d4802408:	afbf0014 	sw	ra,20(sp)
@@ -3640,6 +3668,8 @@ d480386c:	0d201c98 	jal	0xd4807260 <printk>
 d4803870:	2406023f 	li	a2,575
 d4803874:	1000ffd4 	b	0xd48037c8
 d4803878:	27a40010 	addiu	a0,sp,16
+
+d480387c <mmc_get_info>:
 d480387c:	3c02d481 	lui	v0,0xd481
 d4803880:	03e00008 	jr	ra
 d4803884:	244291f0 	addiu	v0,v0,-28176

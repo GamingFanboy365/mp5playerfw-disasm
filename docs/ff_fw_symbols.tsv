@@ -1388,6 +1388,172 @@ address	name	kind	module	source
 0x50805204	simcomm_dispatch_table	data	libemu.so	Confirmed: 20-entry jump table on msg.type
 0x51000a80	format_check	func	libminfo.so	Confirmed: .dlsym export; source file format_check.c
 0x51001478	mmm_info_getfileinfo	func	libminfo.so	Confirmed: .dlsym export; source file getinfo.c
+0x51400020	md_core_init	func	libm1.so	Confirmed: first .ctors entry; api_install(7)
+0x51400020	psx_default_config	func	libp1.so	Confirmed: fills BIOS SCPH1001.BIN, PCSX Windows plugin names and /mnt/card/memcards paths
+0x51400048	md_core_exit	func	libm1.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x51400068	md_core_loop	func	libm1.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514df020; frame-skip call, pad-bit mapping into 0x514f0bd8, then md_run_frame
+0x514002d0	md_enqueue_key	func	libm1.so	Confirmed: slot 1; copies 22 P1 and 22 P2 button bytes
+0x51400338	md_control	func	libm1.so	Confirmed: slot 2; 23-entry switch (table 0x514dc050)
+0x514005f0	cps1_core_init	func	libsg1.so	Confirmed: first .ctors entry; api_install(7)
+0x514005f0	cps2_core_init	func	libsg3.so	Confirmed: first .ctors entry; api_install(7)
+0x51400618	cps1_core_exit	func	libsg1.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x51400638	cps1_map_keys	func	libsg1.so	Likely: called from input code 0x5145f948; reorders the P1 or P2 button bytes into 0x5159ea70 depending on a player flag
+0x514006a0	mvs_core_init	func	libsg2.so	Confirmed: first .ctors entry; api_install(7)
+0x514006d8	md_mem_init	func	libm1.so	Confirmed: own __func__ string "md_mem_init" (core/md.c); allocates the whole ROM
+0x51400760	sg_split_path	func	libsg1.so	Likely: splits the ROM path into folder and set name, flags ".fba" files, prints "file_name: %s, game_name: %s"
+0x51400820	md_mem_free	func	libm1.so	Likely: frees the ROM buffer from md_mem_init
+0x514008b8	cps1_core_loop	func	libsg1.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514a4020; calls the CPS1 frame 0x51456df8
+0x514008b8	cps2_core_loop	func	libsg3.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514af020
+0x514008d8	cps1_enqueue_key	func	libsg1.so	Confirmed: slot 1; 22+22 button bytes or a raw key word (cmd 18)
+0x514008d8	cps2_enqueue_key	func	libsg3.so	Confirmed: slot 1 of the MOD 0x08 table
+0x51400940	cps1_control	func	libsg1.so	Confirmed: slot 2; 23-entry switch (table 0x5146dd24)
+0x51400940	cps2_control	func	libsg3.so	Confirmed: slot 2; 23-entry switch (table 0x51461960)
+0x51400968	mvs_core_loop	func	libsg2.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514b7024
+0x51400980	OpenPlugins	func	libp1.so	Likely: 8-byte stub returning 0 where psxLoadRom expects PCSX OpenPlugins; "Not all of the Plugins are properly opened!" on failure
+0x51400988	ClosePlugins	func	libp1.so	Confirmed: "Error Closing CDR/GPU/SPU/PAD1/PAD2 Plugin" strings (PCSX plugins.c)
+0x514009b0	mvs_enqueue_key	func	libsg2.so	Confirmed: slot 1 of the MOD 0x08 table
+0x51400a18	mvs_control	func	libsg2.so	Confirmed: slot 2; 23-entry switch (table 0x51474250)
+0x51401770	init_cpu	func	libg1.so	Likely: "init cpu success!"; gpSP init_cpu
+0x51402718	S9xReset	func	libsfc.so	Confirmed: "s9xReset()" with cpu.c
+0x5140ad08	machine_init	func	libf1.so	Confirmed: own __func__ string "machine_init" (main.c); FakeNES mmc/CPU/PPU/APU init messages
+0x5140ae28	nes_reset	func	libf1.so	Likely: control command 1
+0x5140ae60	nes_emu_init	func	libf1.so	Confirmed: control command 0 (Emu_Init); prints FakeNES "Failed to initialize input/video interface" panics
+0x5140aee0	nes_emu_exit	func	libf1.so	Likely: control command 3 (Emu_Exit) calls it after freeing buffers
+0x5140afc8	nes_run_frame	func	libf1.so	Likely: called once per nes_core_loop; result is the frame-drawn flag
+0x51413570	nes_core_init	func	libf1.so	Confirmed: first .ctors entry; api_install(7, 0x5141d178)
+0x51413598	nes_core_exit	func	libf1.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x514135b8	get_time_us	func	libf1.so	Likely: syscall 0x1007e into a two-word struct, returns sec*1000000+usec
+0x514135f0	nes_core_loop	func	libf1.so	Confirmed: slot 0 of the MOD 0x08 table at 0x5141d178; runs one frame (0x5140afc8); if that returns 0 in under 10 ms it sleeps 5 ms
+0x51413660	nes_enqueue_key	func	libf1.so	Confirmed: slot 1 of the MOD 0x08 table; copies 22 P1 and 22 P2 button bytes, same code as gnuboy-wrapper gbcEnqueueKey
+0x514136a8	nes_control	func	libf1.so	Confirmed: slot 2 of the MOD 0x08 table; 23-entry switch on the command (table 0x5141ba48)
+0x51416ec0	load_rom	func	libf1.so	Confirmed: "prepare to load rom", "rom.c", "iskDude!" check and the encrypted-trailer check; FakeNES ROM.c load_rom
+0x51417618	nes_save_state	func	libf1.so	Confirmed: control command 5 (nesSaveState); writes "<rom base><n>.fsv" with the FakeNES "FNSS" tag
+0x51417a50	nes_load_state	func	libf1.so	Confirmed: control command 6 (nesLoadState); checks "FNSS" and the ROM CRCs
+0x51418368	nes_load_rom	func	libf1.so	Confirmed: tail-calls load_rom(name, &global_rom 0x51475844)
+0x51418680	get_plugin_info	func	libf1.so	Confirmed: .dlsym export name
+0x5141ba48	nes_control_table	data	libf1.so	Confirmed: jump table read by nes_control (23 entries)
+0x5141d178	nes_api_table	data	libf1.so	Confirmed: passed to api_install(7) by nes_core_init
+0x5141d184	F1_SO_VERSION	data	libf1.so	Confirmed: .dlsym export; points to "R1.00"
+0x51427b98	LoadCdrom	func	libp1.so	Confirmed: libpcsxcore/misc.c string and psxRegs.GPR.n.sp message
+0x51428638	CheckCdrom	func	libp1.so	Confirmed: SYSTEM.CNF;1, BOOT = cdrom:, PSX.EXE;1, SLUS99999 (PCSX misc.c)
+0x51429b28	SaveState	func	libp1.so	Confirmed: writes "STv3 PCSX v" then "ACTIONS CHECKSAVENAME" (PCSX misc.c SaveState)
+0x51429e38	LoadState	func	libp1.so	Confirmed: compares "STv3 PCSX" and reads the same layout
+0x5142e908	sfc_read_game_cfg	func	libsfc.so	Confirmed: [SF1Config] reader for /mnt/disk0/game.cfg; no caller found (dead)
+0x5142eb10	sfc_read_game_txt	func	libsfc.so	Confirmed: reads /mnt/diska/game.txt keys str_speedlmt, str_autoskip, str_skiplevel, str_framerate
+0x514345a0	psx_load_plugins	func	libp1.so	Confirmed: "Couldn't Load Plugins!" message
+0x51434620	SysReset	func	libp1.so	Likely: 8-byte stub; its failure message is "SysReset error"
+0x514346c0	psx_core_init	func	libp1.so	Confirmed: first .ctors entry; api_install(7)
+0x514346e8	psx_oem_check	func	libp1.so	Confirmed: insmod oem.ko, get_oem_feature(0x1000), result word must be 1
+0x51434780	psx_ic_check	func	libp1.so	Confirmed: get_ic_type/get_ic_version, "ic_type:0x%x"; sets 0x51485114 unless the type is 19
+0x514347e8	psx_Emu_Init	func	libp1.so	Confirmed: control command 0; oem check, dlopens libemub1-3.so, loads "pcsx.cfg" defaults
+0x514349d0	psx_core_loop	func	libp1.so	Confirmed: slot 0 of the MOD 0x08 table at 0x51485120; clears frame and rumble flags, runs 0x51424fa4
+0x514349e8	psx_core_exit	func	libp1.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x51434a08	psxLoadRom	func	libp1.so	Confirmed: control command 2; OpenPlugins, SysReset, CheckCdrom, LoadCdrom with their error strings
+0x51434ae8	psx_Emu_Exit	func	libp1.so	Confirmed: control command 3; frees buffers, dlcloses libemub1-3.so
+0x51434c18	psx_SaveState	func	libp1.so	Confirmed: control command 5; ".psv" name, removes the file on error
+0x51434cd0	psx_LoadState	func	libp1.so	Confirmed: control command 6; ".psv"
+0x51434ed0	psx_enqueue_key	func	libp1.so	Confirmed: slot 1; 22+22 button bytes plus two optional 4-byte analog blocks (+44, +48)
+0x51434fa8	psx_control	func	libp1.so	Confirmed: slot 2; 24-entry switch (table 0x51475010), the only core with command 23
+0x51438018	psx_change_cd	func	libp1.so	Confirmed: control command 23; "flash cache reset", "CDRomFix Failed!"
+0x514382f0	psxReset	func	libp1.so	Likely: control command 1; "psxMemReset error" (libpcsxcore/r3000a.c)
+0x5143ab10	gba_reset	func	libg1.so	Confirmed: control command 1; prints gbainterface.c line 43 then resets
+0x5143ab78	gba_core_init	func	libg1.so	Confirmed: first .ctors entry; api_install(7, 0x514d7b40)
+0x5143aba0	gba_Emu_Init	func	libg1.so	Confirmed: "Emu_Init: %s %d" with gbainterface.c; dlopens libemub1.so
+0x5143ac78	gba_frameskip_tick	func	libg1.so	Likely: get_ab_timer pacing (57 frames per second if the timer counts ms) with up to 6 skipped frames (0x514d7b38)
+0x5143ada0	oem_get_key	func	libg1.so	Confirmed: insmod oem.ko, get_oem_feature(0x301), copies the returned bytes; used for File_Version_No 0x78
+0x5143ae50	gba_core_exit	func	libg1.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x5143ae70	gbaLoadRom	func	libg1.so	Confirmed: own name string "gbaLoadRom %s %d"
+0x5143af30	gbaFreeRom	func	libg1.so	Confirmed: own name string "gbaFreeRom %s %d"
+0x5143af90	gba_Emu_Exit	func	libg1.so	Confirmed: control command 3; gbaFreeRom then dlclose libemub1.so
+0x5143afe8	gba_GetRomStatus	func	libg1.so	Confirmed: own name string "GetRomStatus"; control command 4, returns 0
+0x5143b018	gba_SaveState	func	libg1.so	Confirmed: own name string "SaveState"; "<rom base><n>.svg"
+0x5143b0e8	gba_LoadState	func	libg1.so	Confirmed: own name string "LoadState"
+0x5143b1e8	g1SetVideoMode	func	libg1.so	Confirmed: own name string; no caller (dead)
+0x5143b200	g1GetVideoMode	func	libg1.so	Confirmed: own name string; no caller (dead)
+0x5143b238	gbaSoundStop	func	libg1.so	Confirmed: own name string; control command 11 (only prints)
+0x5143b268	g1SoundPause	func	libg1.so	Confirmed: own name string; control command 10
+0x5143b2a0	g1SoundPlay	func	libg1.so	Confirmed: own name string; control command 12
+0x5143b310	gba_map_keys	func	libg1.so	Confirmed: builds the GBA KEYINPUT bits from the 11 button bytes, drops opposite directions, stores ~bits at 0x51511ec8
+0x5143b460	gba_core_loop	func	libg1.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514d7b40; frame-skip decision, key mapping, then the gpSP frame (0x514bcfe4)
+0x5143b4b0	gba_enqueue_key	func	libg1.so	Confirmed: slot 1; copies 11 button bytes, or a raw 16-bit key word when raw mode (cmd 18) is on
+0x5143b4f8	gba_control	func	libg1.so	Confirmed: slot 2; 23-entry switch (table 0x514d1ad0)
+0x5143ba48	gba_emulater_init	func	libg1.so	Confirmed: "gba_emulater_init" string
+0x5143fea0	load_gamepak	func	libg1.so	Confirmed: "load_gamepak success!", "Game Rom header checksum fail"; gpSP name
+0x51447398	state_save	func	libsg3.so	Confirmed: own __func__ string (common/state.c)
+0x514475f8	state_load	func	libsg3.so	Confirmed: own __func__ string (common/state.c)
+0x514495a0	InitSoundThread	func	libsfc.so	Confirmed: "file:%s line:%d InitSoundThread()" with psp.c
+0x5144a240	init_snes_rom	func	libsfc.so	Likely: called by sfcLoadRom whose failure text names init_snes_rom(); psp.c strings (Snes9xTYL psp.cpp has init_snes_rom)
+0x5144a640	fba_open	func	libsg1.so	Confirmed: "open fba %s failed!", "fba file Mutex init success." (common/loadfba.c)
+0x5144afe0	state_save	func	libsg1.so	Confirmed: own __func__ string (common/state.c); "%s%s.sv%d"
+0x5144b280	state_load	func	libsg1.so	Confirmed: own __func__ string (common/state.c)
+0x51450090	state_save	func	libsg2.so	Confirmed: own __func__ string (common/state.c)
+0x514502d8	state_load	func	libsg2.so	Confirmed: own __func__ string (common/state.c)
+0x51455410	memory_init	func	libsg3.so	Likely: loads rominfo.cps2 ("load rom", "checking rom info"); called where libsg1 calls memory_init
+0x51456320	sg_read_game_list	func	libsg1.so	Confirmed: opens /mnt/diska/sg_list/sg1_list.txt
+0x51456510	sg_find_game	func	libsg1.so	Likely: control command 4 path; looks the set up in the list and the driver table
+0x51456ce8	cps1_init	func	libsg1.so	Confirmed: own __func__ string (cps1/cps1.c)
+0x51456d40	cps1_reset	func	libsg1.so	Likely: control command 1 path
+0x51456d80	cps1_exit	func	libsg1.so	Confirmed: own __func__ string (cps1/cps1.c)
+0x51456df8	cps1_run_frame	func	libsg1.so	Likely: called by cps1_core_loop
+0x5145bee0	get_plugin_info	func	libsg3.so	Confirmed: .dlsym export name
+0x51460a48	memory_init	func	libsg1.so	Confirmed: own __func__ string (cps1/memintrf.c); parses the built-in rominfo.cps1
+0x514618b0	memory_init	func	libsg2.so	Confirmed: own __func__ string (mvs/memintrf.c)
+0x51461960	cps2_control_table	data	libsg3.so	Confirmed: jump table read by cps2_control
+0x51465c18	sfc_core_init	func	libsfc.so	Confirmed: first .ctors entry; api_install(7)
+0x51465c40	sfc_core_exit	func	libsfc.so	Confirmed: first .dtors entry; api_uninstall(7)
+0x51465c60	sfc_Emu_Init	func	libsfc.so	Confirmed: control command 0; "Let's finish initializing the SFC emulator!!!"; sets 256x224
+0x51465d48	sfcReset	func	libsfc.so	Confirmed: own name string "sfcReset %s %d"
+0x51465d78	sfcLoadRom	func	libsfc.so	Confirmed: control command 2; "init_snes_rom() failed", "%s loaded"
+0x51465e50	sfcCoreExit	func	libsfc.so	Confirmed: own name string "sfcCoreExit()"
+0x51465f78	sfc_SaveState	func	libsfc.so	Confirmed: control command 5; "<n>.sfv" name
+0x51466008	sfc_LoadState	func	libsfc.so	Confirmed: control command 6; ".sfv"
+0x514660b8	sfc_GetAudioEnable	func	libsfc.so	Confirmed: control command 8; prints the copied name "psxGetAudioEnable"
+0x51466220	sfc_frameskip_tick	func	libsfc.so	Likely: get_ab_timer pacing (50 frames per second if the timer counts ms), up to 6 skipped frames (0x514b8fe4)
+0x51466348	sfc_core_loop	func	libsfc.so	Confirmed: slot 0 of the MOD 0x08 table at 0x514b8fec; frame-skip call then the Snes9x frame (0x51403988)
+0x51466378	sfc_enqueue_key	func	libsfc.so	Confirmed: slot 1; raw key word when raw mode (cmd 18) is on, else button bytes
+0x514664f0	sfc_control	func	libsfc.so	Confirmed: slot 2; 23-entry switch (table 0x514b303c)
+0x51467c90	get_plugin_info	func	libsg1.so	Confirmed: .dlsym export name
+0x51467d68	sfc_sound_open	func	libsfc.so	Confirmed: dlopen libsound.so, mmm_ao_open, "SampleRate = %dHz"
+0x51468c40	psx_sound_open	func	libp1.so	Confirmed: dlopen libsound.so, mmm_ao_open at 44100 or 22050 Hz, "Open audio output failed"
+0x5146c770	zipfs_init	func	libp1.so	Confirmed: own __func__ string "zipfs_init" (zipfs.c); reads the 76-byte "GGLA" trailer, uses kernel act_uncompress1
+0x5146cc78	init_memory	func	libg1.so	Likely: "init memory success!"; gpSP init_memory
+0x5146d058	get_plugin_info	func	libp1.so	Confirmed: .dlsym export name
+0x5146d510	gba_load_state_file	func	libg1.so	Confirmed: checks the same two headers
+0x5146dbc8	gba_save_state_file	func	libg1.so	Confirmed: writes "ACTIONS GSVHeader!" and "ACTIONS CHECKSAVENAME" headers
+0x5146dd24	cps1_control_table	data	libsg1.so	Confirmed: jump table read by cps1_control
+0x5146e168	get_plugin_info	func	libsg2.so	Confirmed: .dlsym export name
+0x51474250	mvs_control_table	data	libsg2.so	Confirmed: jump table read by mvs_control
+0x51475010	psx_control_table	data	libp1.so	Confirmed: jump table read by psx_control
+0x51475844	global_rom	data	libf1.so	Likely: FakeNES global_rom; its trainer/prg/chr CRC32 fields are printed by the state code
+0x51485120	psx_api_table	data	libp1.so	Confirmed: passed to api_install(7)
+0x5148512c	P1_SO_VERSION	data	libp1.so	Confirmed: .dlsym export; points to "R1.06"
+0x514a4020	cps1_api_table	data	libsg1.so	Confirmed: passed to api_install(7)
+0x514a402c	SG1_SO_VERSION	data	libsg1.so	Confirmed: .dlsym export; points to "R1.03"
+0x514ac318	get_plugin_info	func	libsfc.so	Confirmed: .dlsym export name
+0x514af020	cps2_api_table	data	libsg3.so	Confirmed: passed to api_install(7)
+0x514af02c	SG1_SO_VERSION	data	libsg3.so	Confirmed: .dlsym export (named SG1, not SG3); points to "R1.03"
+0x514b303c	sfc_control_table	data	libsfc.so	Confirmed: jump table read by sfc_control
+0x514b7024	mvs_api_table	data	libsg2.so	Confirmed: passed to api_install(7)
+0x514b7030	SG1_SO_VERSION	data	libsg2.so	Confirmed: .dlsym export (named SG1, not SG2); points to "R1.03"
+0x514b8fe8	SFC_SO_VERSION	data	libsfc.so	Confirmed: .dlsym export; points to "R1.02"
+0x514b8fec	sfc_api_table	data	libsfc.so	Confirmed: passed to api_install(7)
+0x514bcfe4	gba_execute	func	libg1.so	Likely: entry into the dynarec run loop (no .pdr entry, inside a 100 KB block)
+0x514cd3c0	get_plugin_info	func	libg1.so	Confirmed: .dlsym export name
+0x514d1ad0	gba_control_table	data	libg1.so	Confirmed: jump table read by gba_control
+0x514d68b8	md_frameskip_tick	func	libm1.so	Likely: called first in md_core_loop; its result is the frame-drawn flag returned by command 17
+0x514d7b3c	G1_SO_VERSION	data	libg1.so	Confirmed: .dlsym export; points to "R1.01"
+0x514d7b40	gba_api_table	data	libg1.so	Confirmed: passed to api_install(7)
+0x514d8c10	md_state_write	func	libm1.so	Likely: called by mdSaveState; fopen/fwrite
+0x514d8ca8	md_state_read	func	libm1.so	Likely: called by mdLoadState; fopen/fread
+0x514d93e8	md_sound_enable	func	libm1.so	Confirmed: "md_sound_enable: %d"
+0x514d9400	SysInit	func	libm1.so	Confirmed: "SysInit" __func__ in the "fail to init sound" message of mdLoadRom
+0x514d9660	md_load_rom_file	func	libm1.so	Likely: builds the "0.msv" state leaf name, loads the ROM and resets both CPUs
+0x514d9740	md_run_frame	func	libm1.so	Likely: called at the end of md_core_loop; calls the frame loop 0x51400a00
+0x514d9888	get_plugin_info	func	libm1.so	Confirmed: .dlsym export name
+0x514dc050	md_control_table	data	libm1.so	Confirmed: jump table read by md_control
+0x514df020	md_api_table	data	libm1.so	Confirmed: passed to api_install(7)
+0x514df030	M1_SO_VERSION	data	libm1.so	Confirmed: .dlsym export; points to "R1.01"
+0x5156c950	gen_leafname	data	libm1.so	Confirmed: named in "mdLoadState, gen_leafname = %s"; slot digit is patched 4 bytes from the end
 0x528000e0	avd_wmv_parse	func	avd_wmv.so	Confirmed: info struct slot +12, reads the next packet (called in the demuxer loop); "demux stream end.", "demux stream error."
 0x528003c8	avd_wmv_dispose	func	avd_wmv.so	Confirmed: info struct slot +20, called from demuxer_close; slot 5 of the info struct
 0x52800428	avd_wmv_open	func	avd_wmv.so	Confirmed: info struct slot +8, called by demuxer_cmd with the stream-io object and a 1092-byte media-info buffer; returns the handle; "Get file info error", prints audio/video type, total time, size

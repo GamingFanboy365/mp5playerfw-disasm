@@ -159,6 +159,8 @@ ca000200:	8fbe0020 	lw	s8,32(sp)
 ca000204:	27bd0028 	addiu	sp,sp,40
 ca000208:	03e00008 	jr	ra
 ca00020c:	00000000 	nop
+
+ca000210 <wd_force_reset>:
 ca000210:	27bdffe8 	addiu	sp,sp,-24
 ca000214:	afbf0014 	sw	ra,20(sp)
 ca000218:	afbe0010 	sw	s8,16(sp)
@@ -172,6 +174,8 @@ ca000234:	3c02b001 	lui	v0,0xb001
 ca000238:	3445801c 	ori	a1,v0,0x801c
 ca00023c:	0e800093 	jal	0xca00024c
 ca000240:	00000000 	nop
+
+ca000244 <wd_writel>:
 ca000244:	1000ffff 	b	0xca000244
 ca000248:	00000000 	nop
 ca00024c:	27bdfff8 	addiu	sp,sp,-8
@@ -193,7 +197,7 @@ ca000288:	afbe0010 	sw	s8,16(sp)
 ca00028c:	03a0f021 	move	s8,sp
 ca000290:	3c02b001 	lui	v0,0xb001
 ca000294:	3444801c 	ori	a0,v0,0x801c
-ca000298:	0e8000b4 	jal	0xca0002d0
+ca000298:	0e8000b4 	jal	0xca0002d0 <wd_readl>
 ca00029c:	00000000 	nop
 ca0002a0:	34420001 	ori	v0,v0,0x1
 ca0002a4:	00402021 	move	a0,v0
@@ -207,6 +211,8 @@ ca0002c0:	8fbe0010 	lw	s8,16(sp)
 ca0002c4:	27bd0018 	addiu	sp,sp,24
 ca0002c8:	03e00008 	jr	ra
 ca0002cc:	00000000 	nop
+
+ca0002d0 <wd_readl>:
 ca0002d0:	27bdfff8 	addiu	sp,sp,-8
 ca0002d4:	afbe0000 	sw	s8,0(sp)
 ca0002d8:	03a0f021 	move	s8,sp
@@ -218,6 +224,8 @@ ca0002ec:	8fbe0000 	lw	s8,0(sp)
 ca0002f0:	27bd0008 	addiu	sp,sp,8
 ca0002f4:	03e00008 	jr	ra
 ca0002f8:	00000000 	nop
+
+ca0002fc <wd_timer_tick>:
 ca0002fc:	27bdffe0 	addiu	sp,sp,-32
 ca000300:	afbf0018 	sw	ra,24(sp)
 ca000304:	afbe0014 	sw	s8,20(sp)
@@ -232,7 +240,7 @@ ca000324:	3c02ca00 	lui	v0,0xca00
 ca000328:	24440b78 	addiu	a0,v0,2936
 ca00032c:	0e8002b8 	jal	0xca000ae0 <printf>
 ca000330:	00000000 	nop
-ca000334:	0e800084 	jal	0xca000210
+ca000334:	0e800084 	jal	0xca000210 <wd_force_reset>
 ca000338:	00000000 	nop
 ca00033c:	0e8000a0 	jal	0xca000280
 ca000340:	00000000 	nop
@@ -304,6 +312,8 @@ ca000444:	8fbe0000 	lw	s8,0(sp)
 ca000448:	27bd0008 	addiu	sp,sp,8
 ca00044c:	03e00008 	jr	ra
 ca000450:	00000000 	nop
+
+ca000454 <wd_hw_start>:
 ca000454:	27bdffe0 	addiu	sp,sp,-32
 ca000458:	afbf0018 	sw	ra,24(sp)
 ca00045c:	afbe0014 	sw	s8,20(sp)
@@ -381,7 +391,7 @@ ca000578:	0e8002d6 	jal	0xca000b58 <del_timer_sync>
 ca00057c:	00000000 	nop
 ca000580:	3c02b001 	lui	v0,0xb001
 ca000584:	3444801c 	ori	a0,v0,0x801c
-ca000588:	0e8000b4 	jal	0xca0002d0
+ca000588:	0e8000b4 	jal	0xca0002d0 <wd_readl>
 ca00058c:	00000000 	nop
 ca000590:	00401821 	move	v1,v0
 ca000594:	2402ffcf 	li	v0,-49
@@ -463,6 +473,8 @@ ca0006c0:	8fbe0010 	lw	s8,16(sp)
 ca0006c4:	27bd0018 	addiu	sp,sp,24
 ca0006c8:	03e00008 	jr	ra
 ca0006cc:	00000000 	nop
+
+ca0006d0 <watchdog_open>:
 ca0006d0:	27bdffd8 	addiu	sp,sp,-40
 ca0006d4:	afbf0024 	sw	ra,36(sp)
 ca0006d8:	afbe0020 	sw	s8,32(sp)
@@ -555,7 +567,7 @@ ca000830:	ac620000 	sw	v0,0(v1)
 ca000834:	8fc3002c 	lw	v1,44(s8)
 ca000838:	8fc20010 	lw	v0,16(s8)
 ca00083c:	ac620038 	sw	v0,56(v1)
-ca000840:	0e800115 	jal	0xca000454
+ca000840:	0e800115 	jal	0xca000454 <wd_hw_start>
 ca000844:	00000000 	nop
 ca000848:	0e800010 	jal	0xca000040
 ca00084c:	00000000 	nop
@@ -567,6 +579,8 @@ ca000860:	8fbe0020 	lw	s8,32(sp)
 ca000864:	27bd0028 	addiu	sp,sp,40
 ca000868:	03e00008 	jr	ra
 ca00086c:	00000000 	nop
+
+ca000870 <watchdog_ioctl>:
 ca000870:	27bdffd8 	addiu	sp,sp,-40
 ca000874:	afbf0024 	sw	ra,36(sp)
 ca000878:	afbe0020 	sw	s8,32(sp)
@@ -613,6 +627,8 @@ ca000918:	8fbe0020 	lw	s8,32(sp)
 ca00091c:	27bd0028 	addiu	sp,sp,40
 ca000920:	03e00008 	jr	ra
 ca000924:	00000000 	nop
+
+ca000928 <watchdog_release>:
 ca000928:	27bdffe0 	addiu	sp,sp,-32
 ca00092c:	afbf001c 	sw	ra,28(sp)
 ca000930:	afbe0018 	sw	s8,24(sp)
@@ -647,6 +663,8 @@ ca0009a0:	8fbe0018 	lw	s8,24(sp)
 ca0009a4:	27bd0020 	addiu	sp,sp,32
 ca0009a8:	03e00008 	jr	ra
 ca0009ac:	00000000 	nop
+
+ca0009b0 <watchdog_init_module>:
 ca0009b0:	27bdffe0 	addiu	sp,sp,-32
 ca0009b4:	afbf001c 	sw	ra,28(sp)
 ca0009b8:	afbe0018 	sw	s8,24(sp)
@@ -694,6 +712,8 @@ ca000a5c:	8fbe0018 	lw	s8,24(sp)
 ca000a60:	27bd0020 	addiu	sp,sp,32
 ca000a64:	03e00008 	jr	ra
 ca000a68:	00000000 	nop
+
+ca000a6c <watchdog_cleanup_module>:
 ca000a6c:	27bdffe8 	addiu	sp,sp,-24
 ca000a70:	afbf0014 	sw	ra,20(sp)
 ca000a74:	afbe0010 	sw	s8,16(sp)

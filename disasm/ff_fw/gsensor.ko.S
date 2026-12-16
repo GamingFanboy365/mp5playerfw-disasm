@@ -50,6 +50,8 @@ c600005c:	1560ffee 	bnez	t3,0xc6000018
 c6000060:	00000000 	nop
 c6000064:	03e00008 	jr	ra
 c6000068:	27bd0008 	addiu	sp,sp,8
+
+c600006c <read_gsensor_data>:
 c600006c:	27bdffd8 	addiu	sp,sp,-40
 c6000070:	afb3001c 	sw	s3,28(sp)
 c6000074:	3c13c600 	lui	s3,0xc600
@@ -61,7 +63,7 @@ c6000088:	24060006 	li	a2,6
 c600008c:	00808821 	move	s1,a0
 c6000090:	afb20018 	sw	s2,24(sp)
 c6000094:	afbf0020 	sw	ra,32(sp)
-c6000098:	0d8003d4 	jal	0xc6000f50
+c6000098:	0d8003d4 	jal	0xc6000f50 <i2c_read_regs>
 c600009c:	24040001 	li	a0,1
 c60000a0:	3c04c600 	lui	a0,0xc600
 c60000a4:	3c05c600 	lui	a1,0xc600
@@ -120,6 +122,8 @@ c6000174:	8fb10014 	lw	s1,20(sp)
 c6000178:	8fb00010 	lw	s0,16(sp)
 c600017c:	03e00008 	jr	ra
 c6000180:	27bd0028 	addiu	sp,sp,40
+
+c6000184 <gsensor_hw_init>:
 c6000184:	27bdffd8 	addiu	sp,sp,-40
 c6000188:	3c02c600 	lui	v0,0xc600
 c600018c:	3c03c600 	lui	v1,0xc600
@@ -136,16 +140,16 @@ c60001b4:	24060018 	li	a2,24
 c60001b8:	00002021 	move	a0,zero
 c60001bc:	24050064 	li	a1,100
 c60001c0:	ae460024 	sw	a2,36(s2)
-c60001c4:	0d80046d 	jal	0xc60011b4
+c60001c4:	0d80046d 	jal	0xc60011b4 <i2c_init>
 c60001c8:	ae540020 	sw	s4,32(s2)
-c60001cc:	0d800000 	jal	0xc6000000
+c60001cc:	0d800000 	jal	0xc6000000 <gsensor_delay>
 c60001d0:	2404000a 	li	a0,10
 c60001d4:	8e440024 	lw	a0,36(s2)
 c60001d8:	8e500020 	lw	s0,32(s2)
 c60001dc:	1880000c 	blez	a0,0xc6000210
 c60001e0:	00008821 	move	s1,zero
 c60001e4:	02002021 	move	a0,s0
-c60001e8:	0d800429 	jal	0xc60010a4
+c60001e8:	0d800429 	jal	0xc60010a4 <i2c_write>
 c60001ec:	24050002 	li	a1,2
 c60001f0:	26310002 	addiu	s1,s1,2
 c60001f4:	00401821 	move	v1,v0
@@ -155,7 +159,7 @@ c6000200:	8e470024 	lw	a3,36(s2)
 c6000204:	0227282a 	slt	a1,s1,a3
 c6000208:	14a0fff7 	bnez	a1,0xc60001e8
 c600020c:	02002021 	move	a0,s0
-c6000210:	0d800000 	jal	0xc6000000
+c6000210:	0d800000 	jal	0xc6000000 <gsensor_delay>
 c6000214:	24040064 	li	a0,100
 c6000218:	00001821 	move	v1,zero
 c600021c:	00601021 	move	v0,v1
@@ -180,9 +184,11 @@ c6000264:	8fb00010 	lw	s0,16(sp)
 c6000268:	00601021 	move	v0,v1
 c600026c:	03e00008 	jr	ra
 c6000270:	27bd0028 	addiu	sp,sp,40
+
+c6000274 <gsensor_hw_exit>:
 c6000274:	27bdffe8 	addiu	sp,sp,-24
 c6000278:	afbf0010 	sw	ra,16(sp)
-c600027c:	0d8004d0 	jal	0xc6001340
+c600027c:	0d8004d0 	jal	0xc6001340 <i2c_exit>
 c6000280:	00000000 	nop
 c6000284:	0d800508 	jal	0xc6001420 <disable_module_clk>
 c6000288:	24040017 	li	a0,23
@@ -192,6 +198,8 @@ c6000294:	8fbf0010 	lw	ra,16(sp)
 c6000298:	00001021 	move	v0,zero
 c600029c:	03e00008 	jr	ra
 c60002a0:	27bd0018 	addiu	sp,sp,24
+
+c60002a4 <gsensor_sample>:
 c60002a4:	27bdffe0 	addiu	sp,sp,-32
 c60002a8:	afb10014 	sw	s1,20(sp)
 c60002ac:	afb00010 	sw	s0,16(sp)
@@ -203,7 +211,7 @@ c60002c0:	26112214 	addiu	s1,s0,8724
 c60002c4:	02202021 	move	a0,s1
 c60002c8:	1060002a 	beqz	v1,0xc6000374
 c60002cc:	2405ffd2 	li	a1,-46
-c60002d0:	0d80001b 	jal	0xc600006c
+c60002d0:	0d80001b 	jal	0xc600006c <read_gsensor_data>
 c60002d4:	00000000 	nop
 c60002d8:	00402821 	move	a1,v0
 c60002dc:	14400025 	bnez	v0,0xc6000374
@@ -287,6 +295,8 @@ c6000410:	ad6e0004 	sw	t6,4(t3)
 c6000414:	ad6a0008 	sw	t2,8(t3)
 c6000418:	1000ffd6 	b	0xc6000374
 c600041c:	ad60000c 	sw	zero,12(t3)
+
+c6000420 <data_buf_read>:
 c6000420:	27bdffc8 	addiu	sp,sp,-56
 c6000424:	afb3001c 	sw	s3,28(sp)
 c6000428:	3c13c600 	lui	s3,0xc600
@@ -359,6 +369,8 @@ c6000530:	2403ffc3 	li	v1,-61
 c6000534:	aee22064 	sw	v0,8292(s7)
 c6000538:	1000fff2 	b	0xc6000504
 c600053c:	8fbf0030 	lw	ra,48(sp)
+
+c6000540 <data_buf_ioctl>:
 c6000540:	27bdffe8 	addiu	sp,sp,-24
 c6000544:	afbf0010 	sw	ra,16(sp)
 c6000548:	3c07c600 	lui	a3,0xc600
@@ -484,9 +496,11 @@ c6000724:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000728:	240600b0 	li	a2,176
 c600072c:	1000fff3 	b	0xc60006fc
 c6000730:	2404ffff 	li	a0,-1
+
+c6000734 <gsensor_timer_handler>:
 c6000734:	27bdffe8 	addiu	sp,sp,-24
 c6000738:	afbf0010 	sw	ra,16(sp)
-c600073c:	0d8000a9 	jal	0xc60002a4
+c600073c:	0d8000a9 	jal	0xc60002a4 <gsensor_sample>
 c6000740:	00000000 	nop
 c6000744:	3c0bc600 	lui	t3,0xc600
 c6000748:	8d662060 	lw	a2,8288(t3)
@@ -510,18 +524,30 @@ c600078c:	8fbf0010 	lw	ra,16(sp)
 c6000790:	01a22821 	addu	a1,t5,v0
 c6000794:	098004f6 	j	0xc60013d8 <mod_timer>
 c6000798:	27bd0018 	addiu	sp,sp,24
+
+c600079c <gsensor_read>:
 c600079c:	00a02021 	move	a0,a1
-c60007a0:	09800237 	j	0xc60008dc
+c60007a0:	09800237 	j	0xc60008dc <gsensor_read_inner>
 c60007a4:	00c02821 	move	a1,a2
-c60007a8:	09800239 	j	0xc60008e4
+
+c60007a8 <gsensor_write>:
+c60007a8:	09800239 	j	0xc60008e4 <gsensor_write_inner>
 c60007ac:	00000000 	nop
+
+c60007b0 <gsensor_ioctl>:
 c60007b0:	00c02021 	move	a0,a2
-c60007b4:	0980023b 	j	0xc60008ec
+c60007b4:	0980023b 	j	0xc60008ec <gsensor_ioctl_inner>
 c60007b8:	00e02821 	move	a1,a3
-c60007bc:	0980023d 	j	0xc60008f4
+
+c60007bc <gsensor_open>:
+c60007bc:	0980023d 	j	0xc60008f4 <gsensor_open_inner>
 c60007c0:	00000000 	nop
-c60007c4:	09800263 	j	0xc600098c
+
+c60007c4 <gsensor_release>:
+c60007c4:	09800263 	j	0xc600098c <gsensor_release_inner>
 c60007c8:	00000000 	nop
+
+c60007cc <gsensor_module_init>:
 c60007cc:	3c05c600 	lui	a1,0xc600
 c60007d0:	3c06c600 	lui	a2,0xc600
 c60007d4:	27bdffd8 	addiu	sp,sp,-40
@@ -567,6 +593,8 @@ c6000870:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000874:	248415b4 	addiu	a0,a0,5556
 c6000878:	1000ffee 	b	0xc6000834
 c600087c:	2402ffff 	li	v0,-1
+
+c6000880 <gsensor_module_exit>:
 c6000880:	3c04c600 	lui	a0,0xc600
 c6000884:	27bdffe8 	addiu	sp,sp,-24
 c6000888:	afbf0010 	sw	ra,16(sp)
@@ -578,24 +606,38 @@ c600089c:	24a51568 	addiu	a1,a1,5480
 c60008a0:	240400e9 	li	a0,233
 c60008a4:	098004e4 	j	0xc6001390 <unregister_chrdev>
 c60008a8:	27bd0018 	addiu	sp,sp,24
+
+c60008ac <gsensor_suspend>:
 c60008ac:	03e00008 	jr	ra
 c60008b0:	00001021 	move	v0,zero
+
+c60008b4 <gsensor_resume>:
 c60008b4:	27bdffe8 	addiu	sp,sp,-24
 c60008b8:	afbf0010 	sw	ra,16(sp)
-c60008bc:	0d800061 	jal	0xc6000184
+c60008bc:	0d800061 	jal	0xc6000184 <gsensor_hw_init>
 c60008c0:	00000000 	nop
 c60008c4:	8fbf0010 	lw	ra,16(sp)
 c60008c8:	00001021 	move	v0,zero
 c60008cc:	03e00008 	jr	ra
 c60008d0:	27bd0018 	addiu	sp,sp,24
+
+c60008d4 <gsensor_shutdown>:
 c60008d4:	03e00008 	jr	ra
 c60008d8:	00000000 	nop
-c60008dc:	09800108 	j	0xc6000420
+
+c60008dc <gsensor_read_inner>:
+c60008dc:	09800108 	j	0xc6000420 <data_buf_read>
 c60008e0:	00000000 	nop
+
+c60008e4 <gsensor_write_inner>:
 c60008e4:	03e00008 	jr	ra
 c60008e8:	00001021 	move	v0,zero
-c60008ec:	09800150 	j	0xc6000540
+
+c60008ec <gsensor_ioctl_inner>:
+c60008ec:	09800150 	j	0xc6000540 <data_buf_ioctl>
 c60008f0:	00000000 	nop
+
+c60008f4 <gsensor_open_inner>:
 c60008f4:	27bdffe0 	addiu	sp,sp,-32
 c60008f8:	afb00010 	sw	s0,16(sp)
 c60008fc:	3c10c600 	lui	s0,0xc600
@@ -612,7 +654,7 @@ c6000924:	8fb00010 	lw	s0,16(sp)
 c6000928:	00a01021 	move	v0,a1
 c600092c:	03e00008 	jr	ra
 c6000930:	27bd0020 	addiu	sp,sp,32
-c6000934:	0d800061 	jal	0xc6000184
+c6000934:	0d800061 	jal	0xc6000184 <gsensor_hw_init>
 c6000938:	00000000 	nop
 c600093c:	3c03c600 	lui	v1,0xc600
 c6000940:	24712238 	addiu	s1,v1,8760
@@ -634,6 +676,8 @@ c600097c:	00002821 	move	a1,zero
 c6000980:	acc22234 	sw	v0,8756(a2)
 c6000984:	1000ffe5 	b	0xc600091c
 c6000988:	ae042228 	sw	a0,8744(s0)
+
+c600098c <gsensor_release_inner>:
 c600098c:	27bdffe8 	addiu	sp,sp,-24
 c6000990:	afbf0010 	sw	ra,16(sp)
 c6000994:	3c08c600 	lui	t0,0xc600
@@ -662,11 +706,11 @@ c60009ec:	8c832164 	lw	v1,8548(a0)
 c60009f0:	24080001 	li	t0,1
 c60009f4:	10680003 	beq	v1,t0,0xc6000a04
 c60009f8:	8fbf0010 	lw	ra,16(sp)
-c60009fc:	0980009d 	j	0xc6000274
+c60009fc:	0980009d 	j	0xc6000274 <gsensor_hw_exit>
 c6000a00:	27bd0018 	addiu	sp,sp,24
 c6000a04:	27bd0018 	addiu	sp,sp,24
 c6000a08:	ac802164 	sw	zero,8548(a0)
-c6000a0c:	0980009d 	j	0xc6000274
+c6000a0c:	0980009d 	j	0xc6000274 <gsensor_hw_exit>
 c6000a10:	00000000 	nop
 c6000a14:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000a18:	00000000 	nop
@@ -674,6 +718,8 @@ c6000a1c:	8fbf0010 	lw	ra,16(sp)
 c6000a20:	2402ffff 	li	v0,-1
 c6000a24:	03e00008 	jr	ra
 c6000a28:	27bd0018 	addiu	sp,sp,24
+
+c6000a2c <_wait_tcb>:
 c6000a2c:	27bdffe0 	addiu	sp,sp,-32
 c6000a30:	afb10014 	sw	s1,20(sp)
 c6000a34:	afbf0018 	sw	ra,24(sp)
@@ -711,6 +757,8 @@ c6000ab0:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000ab4:	2406005e 	li	a2,94
 c6000ab8:	1000fff2 	b	0xc6000a84
 c6000abc:	2402ffff 	li	v0,-1
+
+c6000ac0 <_wait_ack>:
 c6000ac0:	3c05c600 	lui	a1,0xc600
 c6000ac4:	8ca42264 	lw	a0,8804(a1)
 c6000ac8:	8c820000 	lw	v0,0(a0)
@@ -718,6 +766,8 @@ c6000acc:	30430001 	andi	v1,v0,0x1
 c6000ad0:	2402ffff 	li	v0,-1
 c6000ad4:	03e00008 	jr	ra
 c6000ad8:	0003100b 	movn	v0,zero,v1
+
+c6000adc <i2c_change_clk_div>:
 c6000adc:	3c06c600 	lui	a2,0xc600
 c6000ae0:	8cc52260 	lw	a1,8800(a2)
 c6000ae4:	2c830002 	sltiu	v1,a0,2
@@ -726,6 +776,8 @@ c6000aec:	0083100a 	movz	v0,a0,v1
 c6000af0:	aca20000 	sw	v0,0(a1)
 c6000af4:	03e00008 	jr	ra
 c6000af8:	00000000 	nop
+
+c6000afc <i2c_reset>:
 c6000afc:	27bdffe8 	addiu	sp,sp,-24
 c6000b00:	3c04c600 	lui	a0,0xc600
 c6000b04:	afbf0014 	sw	ra,20(sp)
@@ -744,6 +796,8 @@ c6000b34:	ac620000 	sw	v0,0(v1)
 c6000b38:	24040001 	li	a0,1
 c6000b3c:	098004db 	j	0xc600136c <udelay>
 c6000b40:	27bd0018 	addiu	sp,sp,24
+
+c6000b44 <i2c_start>:
 c6000b44:	27bdffe8 	addiu	sp,sp,-24
 c6000b48:	3c06c600 	lui	a2,0xc600
 c6000b4c:	afbf0010 	sw	ra,16(sp)
@@ -753,17 +807,19 @@ c6000b58:	24030086 	li	v1,134
 c6000b5c:	aca40000 	sw	a0,0(a1)
 c6000b60:	8c44000c 	lw	a0,12(v0)
 c6000b64:	ac830000 	sw	v1,0(a0)
-c6000b68:	0d80028b 	jal	0xc6000a2c
+c6000b68:	0d80028b 	jal	0xc6000a2c <_wait_tcb>
 c6000b6c:	00000000 	nop
 c6000b70:	10400003 	beqz	v0,0xc6000b80
 c6000b74:	8fbf0010 	lw	ra,16(sp)
 c6000b78:	03e00008 	jr	ra
 c6000b7c:	27bd0018 	addiu	sp,sp,24
-c6000b80:	0d8002b0 	jal	0xc6000ac0
+c6000b80:	0d8002b0 	jal	0xc6000ac0 <_wait_ack>
 c6000b84:	00000000 	nop
 c6000b88:	8fbf0010 	lw	ra,16(sp)
 c6000b8c:	03e00008 	jr	ra
 c6000b90:	27bd0018 	addiu	sp,sp,24
+
+c6000b94 <i2c_restart>:
 c6000b94:	27bdffe8 	addiu	sp,sp,-24
 c6000b98:	3c06c600 	lui	a2,0xc600
 c6000b9c:	afbf0010 	sw	ra,16(sp)
@@ -773,17 +829,19 @@ c6000ba8:	2403008e 	li	v1,142
 c6000bac:	aca40000 	sw	a0,0(a1)
 c6000bb0:	8c44000c 	lw	a0,12(v0)
 c6000bb4:	ac830000 	sw	v1,0(a0)
-c6000bb8:	0d80028b 	jal	0xc6000a2c
+c6000bb8:	0d80028b 	jal	0xc6000a2c <_wait_tcb>
 c6000bbc:	00000000 	nop
 c6000bc0:	10400003 	beqz	v0,0xc6000bd0
 c6000bc4:	8fbf0010 	lw	ra,16(sp)
 c6000bc8:	03e00008 	jr	ra
 c6000bcc:	27bd0018 	addiu	sp,sp,24
-c6000bd0:	0d8002b0 	jal	0xc6000ac0
+c6000bd0:	0d8002b0 	jal	0xc6000ac0 <_wait_ack>
 c6000bd4:	00000000 	nop
 c6000bd8:	8fbf0010 	lw	ra,16(sp)
 c6000bdc:	03e00008 	jr	ra
 c6000be0:	27bd0018 	addiu	sp,sp,24
+
+c6000be4 <i2c_stop>:
 c6000be4:	27bdffe0 	addiu	sp,sp,-32
 c6000be8:	3c05c600 	lui	a1,0xc600
 c6000bec:	afb20018 	sw	s2,24(sp)
@@ -836,6 +894,8 @@ c6000ca4:	27bd0020 	addiu	sp,sp,32
 c6000ca8:	adcf0000 	sw	t7,0(t6)
 c6000cac:	03e00008 	jr	ra
 c6000cb0:	00000000 	nop
+
+c6000cb4 <i2c_write_byte>:
 c6000cb4:	27bdffe8 	addiu	sp,sp,-24
 c6000cb8:	3c07c600 	lui	a3,0xc600
 c6000cbc:	afbf0010 	sw	ra,16(sp)
@@ -846,17 +906,19 @@ c6000ccc:	aca60000 	sw	a2,0(a1)
 c6000cd0:	8c44000c 	lw	a0,12(v0)
 c6000cd4:	24030082 	li	v1,130
 c6000cd8:	ac830000 	sw	v1,0(a0)
-c6000cdc:	0d80028b 	jal	0xc6000a2c
+c6000cdc:	0d80028b 	jal	0xc6000a2c <_wait_tcb>
 c6000ce0:	00000000 	nop
 c6000ce4:	10400003 	beqz	v0,0xc6000cf4
 c6000ce8:	8fbf0010 	lw	ra,16(sp)
 c6000cec:	03e00008 	jr	ra
 c6000cf0:	27bd0018 	addiu	sp,sp,24
-c6000cf4:	0d8002b0 	jal	0xc6000ac0
+c6000cf4:	0d8002b0 	jal	0xc6000ac0 <_wait_ack>
 c6000cf8:	00000000 	nop
 c6000cfc:	8fbf0010 	lw	ra,16(sp)
 c6000d00:	03e00008 	jr	ra
 c6000d04:	27bd0018 	addiu	sp,sp,24
+
+c6000d08 <i2c_read_byte>:
 c6000d08:	27bdffe0 	addiu	sp,sp,-32
 c6000d0c:	3c03c600 	lui	v1,0xc600
 c6000d10:	24020001 	li	v0,1
@@ -869,7 +931,7 @@ c6000d28:	00808821 	move	s1,a0
 c6000d2c:	8e03000c 	lw	v1,12(s0)
 c6000d30:	24020083 	li	v0,131
 c6000d34:	ac620000 	sw	v0,0(v1)
-c6000d38:	0d80028b 	jal	0xc6000a2c
+c6000d38:	0d80028b 	jal	0xc6000a2c <_wait_tcb>
 c6000d3c:	00000000 	nop
 c6000d40:	0440000e 	bltz	v0,0xc6000d7c
 c6000d44:	3c04c600 	lui	a0,0xc600
@@ -895,6 +957,8 @@ c6000d90:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000d94:	24e71494 	addiu	a3,a3,5268
 c6000d98:	1000ffef 	b	0xc6000d58
 c6000d9c:	2404ffff 	li	a0,-1
+
+c6000da0 <i2c_puts>:
 c6000da0:	27bdffe0 	addiu	sp,sp,-32
 c6000da4:	afb10014 	sw	s1,20(sp)
 c6000da8:	afb00010 	sw	s0,16(sp)
@@ -904,20 +968,20 @@ c6000db4:	00c08021 	move	s0,a2
 c6000db8:	00a08821 	move	s1,a1
 c6000dbc:	10c00011 	beqz	a2,0xc6000e04
 c6000dc0:	2402ffff 	li	v0,-1
-c6000dc4:	0d8002d1 	jal	0xc6000b44
+c6000dc4:	0d8002d1 	jal	0xc6000b44 <i2c_start>
 c6000dc8:	00000000 	nop
 c6000dcc:	04410008 	bgez	v0,0xc6000df0
 c6000dd0:	00409021 	move	s2,v0
 c6000dd4:	1000001b 	b	0xc6000e44
 c6000dd8:	3c04c600 	lui	a0,0xc600
-c6000ddc:	0d80032d 	jal	0xc6000cb4
+c6000ddc:	0d80032d 	jal	0xc6000cb4 <i2c_write_byte>
 c6000de0:	2610ffff 	addiu	s0,s0,-1
 c6000de4:	00409021 	move	s2,v0
 c6000de8:	0440000c 	bltz	v0,0xc6000e1c
 c6000dec:	26310001 	addiu	s1,s1,1
 c6000df0:	5e00fffa 	bgtzl	s0,0xc6000ddc
 c6000df4:	92240000 	lbu	a0,0(s1)
-c6000df8:	0d8002f9 	jal	0xc6000be4
+c6000df8:	0d8002f9 	jal	0xc6000be4 <i2c_stop>
 c6000dfc:	00000000 	nop
 c6000e00:	02401021 	move	v0,s2
 c6000e04:	8fbf001c 	lw	ra,28(sp)
@@ -945,6 +1009,8 @@ c6000e58:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000e5c:	24060187 	li	a2,391
 c6000e60:	1000ffe5 	b	0xc6000df8
 c6000e64:	00000000 	nop
+
+c6000e68 <i2c_gets>:
 c6000e68:	27bdffd8 	addiu	sp,sp,-40
 c6000e6c:	afb10014 	sw	s1,20(sp)
 c6000e70:	afb00010 	sw	s0,16(sp)
@@ -955,7 +1021,7 @@ c6000e80:	00c08021 	move	s0,a2
 c6000e84:	00a08821 	move	s1,a1
 c6000e88:	10c00016 	beqz	a2,0xc6000ee4
 c6000e8c:	2402ffff 	li	v0,-1
-c6000e90:	0d8002d1 	jal	0xc6000b44
+c6000e90:	0d8002d1 	jal	0xc6000b44 <i2c_start>
 c6000e94:	00000000 	nop
 c6000e98:	04400023 	bltz	v0,0xc6000f28
 c6000e9c:	00409021 	move	s2,v0
@@ -966,14 +1032,14 @@ c6000eac:	12130003 	beq	s0,s3,0xc6000ebc
 c6000eb0:	00002821 	move	a1,zero
 c6000eb4:	02202021 	move	a0,s1
 c6000eb8:	24050001 	li	a1,1
-c6000ebc:	0d800342 	jal	0xc6000d08
+c6000ebc:	0d800342 	jal	0xc6000d08 <i2c_read_byte>
 c6000ec0:	2610ffff 	addiu	s0,s0,-1
 c6000ec4:	00409021 	move	s2,v0
 c6000ec8:	0440000d 	bltz	v0,0xc6000f00
 c6000ecc:	26310001 	addiu	s1,s1,1
 c6000ed0:	1e00fff6 	bgtz	s0,0xc6000eac
 c6000ed4:	02202021 	move	a0,s1
-c6000ed8:	0d8002f9 	jal	0xc6000be4
+c6000ed8:	0d8002f9 	jal	0xc6000be4 <i2c_stop>
 c6000edc:	00000000 	nop
 c6000ee0:	02401021 	move	v0,s2
 c6000ee4:	8fbf0020 	lw	ra,32(sp)
@@ -1003,6 +1069,8 @@ c6000f40:	0d8004fc 	jal	0xc60013f0 <printk>
 c6000f44:	240601b6 	li	a2,438
 c6000f48:	1000ffe3 	b	0xc6000ed8
 c6000f4c:	00000000 	nop
+
+c6000f50 <i2c_read_regs>:
 c6000f50:	27bdffd8 	addiu	sp,sp,-40
 c6000f54:	afb40020 	sw	s4,32(sp)
 c6000f58:	afb20018 	sw	s2,24(sp)
@@ -1024,22 +1092,22 @@ c6000f94:	1440003a 	bnez	v0,0xc6001080
 c6000f98:	3c04c600 	lui	a0,0xc600
 c6000f9c:	0d800505 	jal	0xc6001414 <enable_module_clk>
 c6000fa0:	24040017 	li	a0,23
-c6000fa4:	0d8002bf 	jal	0xc6000afc
+c6000fa4:	0d8002bf 	jal	0xc6000afc <i2c_reset>
 c6000fa8:	00000000 	nop
 c6000fac:	8e630010 	lw	v1,16(s3)
 c6000fb0:	24060020 	li	a2,32
 c6000fb4:	ac660000 	sw	a2,0(v1)
 c6000fb8:	0d8004db 	jal	0xc600136c <udelay>
 c6000fbc:	24040001 	li	a0,1
-c6000fc0:	0d8002d1 	jal	0xc6000b44
+c6000fc0:	0d8002d1 	jal	0xc6000b44 <i2c_start>
 c6000fc4:	8e640008 	lw	a0,8(s3)
 c6000fc8:	1440001a 	bnez	v0,0xc6001034
 c6000fcc:	00408021 	move	s0,v0
-c6000fd0:	0d80032d 	jal	0xc6000cb4
+c6000fd0:	0d80032d 	jal	0xc6000cb4 <i2c_write_byte>
 c6000fd4:	328400ff 	andi	a0,s4,0xff
 c6000fd8:	14400016 	bnez	v0,0xc6001034
 c6000fdc:	00408021 	move	s0,v0
-c6000fe0:	0d8002e5 	jal	0xc6000b94
+c6000fe0:	0d8002e5 	jal	0xc6000b94 <i2c_restart>
 c6000fe4:	8e640004 	lw	a0,4(s3)
 c6000fe8:	14400012 	bnez	v0,0xc6001034
 c6000fec:	00408021 	move	s0,v0
@@ -1047,7 +1115,7 @@ c6000ff0:	12200010 	beqz	s1,0xc6001034
 c6000ff4:	24140001 	li	s4,1
 c6000ff8:	10000009 	b	0xc6001020
 c6000ffc:	02402021 	move	a0,s2
-c6001000:	0d800342 	jal	0xc6000d08
+c6001000:	0d800342 	jal	0xc6000d08 <i2c_read_byte>
 c6001004:	00000000 	nop
 c6001008:	1440000a 	bnez	v0,0xc6001034
 c600100c:	00408021 	move	s0,v0
@@ -1060,7 +1128,7 @@ c6001024:	24050001 	li	a1,1
 c6001028:	02402021 	move	a0,s2
 c600102c:	1000fff4 	b	0xc6001000
 c6001030:	00002821 	move	a1,zero
-c6001034:	0d8002f9 	jal	0xc6000be4
+c6001034:	0d8002f9 	jal	0xc6000be4 <i2c_stop>
 c6001038:	00000000 	nop
 c600103c:	8e68000c 	lw	t0,12(s3)
 c6001040:	24040017 	li	a0,23
@@ -1088,6 +1156,8 @@ c6001094:	0d8004fc 	jal	0xc60013f0 <printk>
 c6001098:	240601ef 	li	a2,495
 c600109c:	1000fff0 	b	0xc6001060
 c60010a0:	2402ffff 	li	v0,-1
+
+c60010a4 <i2c_write>:
 c60010a4:	27bdffd8 	addiu	sp,sp,-40
 c60010a8:	afb20018 	sw	s2,24(sp)
 c60010ac:	afb10014 	sw	s1,20(sp)
@@ -1107,27 +1177,27 @@ c60010e0:	14400022 	bnez	v0,0xc600116c
 c60010e4:	2403ffff 	li	v1,-1
 c60010e8:	0d800505 	jal	0xc6001414 <enable_module_clk>
 c60010ec:	24040017 	li	a0,23
-c60010f0:	0d8002bf 	jal	0xc6000afc
+c60010f0:	0d8002bf 	jal	0xc6000afc <i2c_reset>
 c60010f4:	00000000 	nop
 c60010f8:	8e630010 	lw	v1,16(s3)
 c60010fc:	24060020 	li	a2,32
 c6001100:	ac660000 	sw	a2,0(v1)
 c6001104:	0d8004db 	jal	0xc600136c <udelay>
 c6001108:	24040001 	li	a0,1
-c600110c:	0d8002d1 	jal	0xc6000b44
+c600110c:	0d8002d1 	jal	0xc6000b44 <i2c_start>
 c6001110:	8e640008 	lw	a0,8(s3)
 c6001114:	10400008 	beqz	v0,0xc6001138
 c6001118:	00408021 	move	s0,v0
 c600111c:	10000008 	b	0xc6001140
 c6001120:	00000000 	nop
-c6001124:	0d80032d 	jal	0xc6000cb4
+c6001124:	0d80032d 	jal	0xc6000cb4 <i2c_write_byte>
 c6001128:	2631ffff 	addiu	s1,s1,-1
 c600112c:	00408021 	move	s0,v0
 c6001130:	14400016 	bnez	v0,0xc600118c
 c6001134:	26520004 	addiu	s2,s2,4
 c6001138:	5e20fffa 	bgtzl	s1,0xc6001124
 c600113c:	92440000 	lbu	a0,0(s2)
-c6001140:	0d8002f9 	jal	0xc6000be4
+c6001140:	0d8002f9 	jal	0xc6000be4 <i2c_stop>
 c6001144:	00000000 	nop
 c6001148:	8e68000c 	lw	t0,12(s3)
 c600114c:	24040017 	li	a0,23
@@ -1156,6 +1226,8 @@ c60011a4:	0d8004fc 	jal	0xc60013f0 <printk>
 c60011a8:	24060264 	li	a2,612
 c60011ac:	1000ffe4 	b	0xc6001140
 c60011b0:	00000000 	nop
+
+c60011b4 <i2c_init>:
 c60011b4:	27bdffe0 	addiu	sp,sp,-32
 c60011b8:	afb10014 	sw	s1,20(sp)
 c60011bc:	afb00010 	sw	s0,16(sp)
@@ -1195,7 +1267,7 @@ c6001240:	240d0038 	li	t5,56
 c6001244:	240b0039 	li	t3,57
 c6001248:	ac8d0008 	sw	t5,8(a0)
 c600124c:	ac8b0004 	sw	t3,4(a0)
-c6001250:	0d8002bf 	jal	0xc6000afc
+c6001250:	0d8002bf 	jal	0xc6000afc <i2c_reset>
 c6001254:	ad112250 	sw	s1,8784(t0)
 c6001258:	240b03e8 	li	t3,1000
 c600125c:	0170001b 	divu	zero,t3,s0
@@ -1241,7 +1313,7 @@ c60012f8:	00d0001b 	divu	zero,a2,s0
 c60012fc:	020001f4 	teq	s0,zero,0x7
 c6001300:	00005012 	mflo	t2
 c6001304:	2550000f 	addiu	s0,t2,15
-c6001308:	0d8002b7 	jal	0xc6000adc
+c6001308:	0d8002b7 	jal	0xc6000adc <i2c_change_clk_div>
 c600130c:	00102102 	srl	a0,s0,0x4
 c6001310:	00001021 	move	v0,zero
 c6001314:	8fbf0018 	lw	ra,24(sp)
@@ -1255,6 +1327,8 @@ c6001330:	1000ffee 	b	0xc60012ec
 c6001334:	00005012 	mflo	t2
 c6001338:	1000fff6 	b	0xc6001314
 c600133c:	2402ffff 	li	v0,-1
+
+c6001340 <i2c_exit>:
 c6001340:	3c03c600 	lui	v1,0xc600
 c6001344:	8c652250 	lw	a1,8784(v1)
 c6001348:	24642250 	addiu	a0,v1,8784

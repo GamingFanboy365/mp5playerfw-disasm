@@ -14947,7 +14947,7 @@ Disassembly of section .text:
 53c0e8ac:	00000000 	nop
 53c0e8b0:	27bdffe8 	addiu	sp,sp,-24
 53c0e8b4:	afbf0010 	sw	ra,16(sp)
-53c0e8b8:	0cf03e86 	jal	0x53c0fa18 <syscall_0016000b>
+53c0e8b8:	0cf03e86 	jal	0x53c0fa18 <alc_get_chip_id>
 53c0e8bc:	00000000 	nop
 53c0e8c0:	304500ff 	andi	a1,v0,0xff
 53c0e8c4:	38a20003 	xori	v0,a1,0x3
@@ -14961,7 +14961,7 @@ Disassembly of section .text:
 53c0e8e4:	00000000 	nop
 53c0e8e8:	27bdffe8 	addiu	sp,sp,-24
 53c0e8ec:	afbf0010 	sw	ra,16(sp)
-53c0e8f0:	0cf03e86 	jal	0x53c0fa18 <syscall_0016000b>
+53c0e8f0:	0cf03e86 	jal	0x53c0fa18 <alc_get_chip_id>
 53c0e8f4:	00000000 	nop
 53c0e8f8:	8fbf0010 	lw	ra,16(sp)
 53c0e8fc:	00021203 	sra	v0,v0,0x8
@@ -16065,7 +16065,7 @@ Disassembly of section .text:
 53c0fa14:	00001821 	move	v1,zero
 53c0fa18:	3c030016 	lui	v1,0x16
 53c0fa1c:	3463000b 	ori	v1,v1,0xb
-53c0fa20:	0000000c 	syscall	# syscall 0x0016000b
+53c0fa20:	0000000c 	syscall	# syscall 0x0016000b alc_get_chip_id
 53c0fa24:	00a4102b 	sltu	v0,a1,a0
 53c0fa28:	5440000b 	bnezl	v0,0x53c0fa58
 53c0fa2c:	00a62821 	addu	a1,a1,a2

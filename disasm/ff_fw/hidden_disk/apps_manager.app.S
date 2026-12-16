@@ -1971,7 +1971,7 @@ Disassembly of section .text:
 60001c98 <getpid>:
 60001c98:	3c030007 	lui	v1,0x7
 60001c9c:	34630016 	ori	v1,v1,0x16
-60001ca0:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+60001ca0:	0000000c 	syscall	# syscall 0x00070016 getpid
 
 60001ca4 <waitpid>:
 60001ca4:	3c030007 	lui	v1,0x7
@@ -1981,7 +1981,7 @@ Disassembly of section .text:
 60001cb0 <putenv>:
 60001cb0:	3c030007 	lui	v1,0x7
 60001cb4:	3463001a 	ori	v1,v1,0x1a
-60001cb8:	0000000c 	syscall	# syscall 0x0007001a libc_sys_api_1a
+60001cb8:	0000000c 	syscall	# syscall 0x0007001a putenv
 
 60001cbc <__kernel_set_envp>:
 60001cbc:	3c030007 	lui	v1,0x7
@@ -1991,17 +1991,17 @@ Disassembly of section .text:
 60001cc8 <__kernel_get_process_struct>:
 60001cc8:	3c030007 	lui	v1,0x7
 60001ccc:	34630006 	ori	v1,v1,0x6
-60001cd0:	0000000c 	syscall	# syscall 0x00070006 libc_sys_api_06
+60001cd0:	0000000c 	syscall	# syscall 0x00070006 __kernel_get_process_struct
 
 60001cd4 <__errno>:
 60001cd4:	3c030007 	lui	v1,0x7
 60001cd8:	34630024 	ori	v1,v1,0x24
-60001cdc:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+60001cdc:	0000000c 	syscall	# syscall 0x00070024 __errno
 
 60001ce0 <__current_pid>:
 60001ce0:	3c030007 	lui	v1,0x7
 60001ce4:	34630025 	ori	v1,v1,0x25
-60001ce8:	0000000c 	syscall	# syscall 0x00070025 libc_sys_api_25
+60001ce8:	0000000c 	syscall	# syscall 0x00070025 __current_pid
 
 60001cec <__kernel_insert_sub_to_parent>:
 60001cec:	3c030007 	lui	v1,0x7
@@ -2066,7 +2066,7 @@ Disassembly of section .text:
 60001d7c <_kernel_change_thread_pid>:
 60001d7c:	3c030007 	lui	v1,0x7
 60001d80:	3463000e 	ori	v1,v1,0xe
-60001d84:	0000000c 	syscall	# syscall 0x0007000e libc_sys_api_0e
+60001d84:	0000000c 	syscall	# syscall 0x0007000e _kernel_change_thread_pid
 
 60001d88 <sleep>:
 60001d88:	3c030007 	lui	v1,0x7
@@ -2081,7 +2081,7 @@ Disassembly of section .text:
 60001da0 <sched_get_priority_max>:
 60001da0:	3c030007 	lui	v1,0x7
 60001da4:	34630091 	ori	v1,v1,0x91
-60001da8:	0000000c 	syscall	# syscall 0x00070091 libc_sys_api_91
+60001da8:	0000000c 	syscall	# syscall 0x00070091 sched_get_priority_max
 
 60001dac <close>:
 60001dac:	3c030006 	lui	v1,0x6

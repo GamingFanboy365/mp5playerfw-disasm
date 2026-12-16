@@ -793,7 +793,7 @@ Disassembly of section .text:
 79000bb4:	240dffff 	li	t5,-1
 79000bb8:	11cd008e 	beq	t6,t5,0x79000df4
 79000bbc:	3c1f7900 	lui	ra,0x7900
-79000bc0:	0e4005ea 	jal	0x790017a8 <syscall_00110005>
+79000bc0:	0e4005ea 	jal	0x790017a8 <check_config_bin>
 79000bc4:	00000000 	nop
 79000bc8:	04400080 	bltz	v0,0x79000dcc
 79000bcc:	3c087900 	lui	t0,0x7900
@@ -842,7 +842,7 @@ Disassembly of section .text:
 79000c78:	24060400 	li	a2,1024
 79000c7c:	044000db 	bltz	v0,0x79000fec
 79000c80:	3c1f7900 	lui	ra,0x7900
-79000c84:	0e40056b 	jal	0x790015ac <libc_sys_api_1a>
+79000c84:	0e40056b 	jal	0x790015ac <putenv>
 79000c88:	02002021 	move	a0,s0
 79000c8c:	12000004 	beqz	s0,0x79000ca0
 79000c90:	8e842018 	lw	a0,8216(s4)
@@ -1205,9 +1205,9 @@ Disassembly of section .text:
 79001214:	afbf001c 	sw	ra,28(sp)
 79001218:	afb10014 	sw	s1,20(sp)
 7900121c:	afb20018 	sw	s2,24(sp)
-79001220:	0e400568 	jal	0x790015a0 <libc_sys_api_16>
+79001220:	0e400568 	jal	0x790015a0 <getpid>
 79001224:	afb00010 	sw	s0,16(sp)
-79001228:	0e400571 	jal	0x790015c4 <libc_sys_api_06>
+79001228:	0e400571 	jal	0x790015c4 <__kernel_get_process_struct>
 7900122c:	00402021 	move	a0,v0
 79001230:	1040002b 	beqz	v0,0x790012e0
 79001234:	00008821 	move	s1,zero
@@ -1255,7 +1255,7 @@ Disassembly of section .text:
 790012dc:	02202021 	move	a0,s1
 790012e0:	0e4005d6 	jal	0x79001758
 790012e4:	00000000 	nop
-790012e8:	0e400568 	jal	0x790015a0 <libc_sys_api_16>
+790012e8:	0e400568 	jal	0x790015a0 <getpid>
 790012ec:	00408021 	move	s0,v0
 790012f0:	3c047900 	lui	a0,0x7900
 790012f4:	3c057900 	lui	a1,0x7900
@@ -1286,12 +1286,12 @@ Disassembly of section .text:
 79001350:	27a40038 	addiu	a0,sp,56
 79001354:	14400055 	bnez	v0,0x790014ac
 79001358:	00000000 	nop
-7900135c:	0e400577 	jal	0x790015dc <libc_sys_api_25>
+7900135c:	0e400577 	jal	0x790015dc <__current_pid>
 79001360:	00000000 	nop
 79001364:	8fa40038 	lw	a0,56(sp)
 79001368:	0e40057a 	jal	0x790015e8 <__kernel_insert_sub_to_parent>
 7900136c:	00402821 	move	a1,v0
-79001370:	0e400577 	jal	0x790015dc <libc_sys_api_25>
+79001370:	0e400577 	jal	0x790015dc <__current_pid>
 79001374:	00000000 	nop
 79001378:	8fa40038 	lw	a0,56(sp)
 7900137c:	02202821 	move	a1,s1
@@ -1300,7 +1300,7 @@ Disassembly of section .text:
 79001388:	02403821 	move	a3,s2
 7900138c:	14400026 	bnez	v0,0x79001428
 79001390:	00408821 	move	s1,v0
-79001394:	0e400571 	jal	0x790015c4 <libc_sys_api_06>
+79001394:	0e400571 	jal	0x790015c4 <__kernel_get_process_struct>
 79001398:	8fa40038 	lw	a0,56(sp)
 7900139c:	10400052 	beqz	v0,0x790014e8
 790013a0:	27a40010 	addiu	a0,sp,16
@@ -1314,7 +1314,7 @@ Disassembly of section .text:
 790013c0:	00002821 	move	a1,zero
 790013c4:	0e40058f 	jal	0x7900163c <pthread_attr_setdetachstate>
 790013c8:	27a40010 	addiu	a0,sp,16
-790013cc:	0e400595 	jal	0x79001654 <libc_sys_api_0e>
+790013cc:	0e400595 	jal	0x79001654 <_kernel_change_thread_pid>
 790013d0:	8fa40038 	lw	a0,56(sp)
 790013d4:	3c067900 	lui	a2,0x7900
 790013d8:	00409021 	move	s2,v0
@@ -1324,24 +1324,24 @@ Disassembly of section .text:
 790013e8:	0e400580 	jal	0x79001600 <pthread_create>
 790013ec:	27a4003c 	addiu	a0,sp,60
 790013f0:	02402021 	move	a0,s2
-790013f4:	0e400595 	jal	0x79001654 <libc_sys_api_0e>
+790013f4:	0e400595 	jal	0x79001654 <_kernel_change_thread_pid>
 790013f8:	00408821 	move	s1,v0
 790013fc:	0e400589 	jal	0x79001624 <pthread_attr_destroy>
 79001400:	27a40010 	addiu	a0,sp,16
 79001404:	12200020 	beqz	s1,0x79001488
 79001408:	00000000 	nop
-7900140c:	0e400577 	jal	0x790015dc <libc_sys_api_25>
+7900140c:	0e400577 	jal	0x790015dc <__current_pid>
 79001410:	00000000 	nop
 79001414:	8fa40038 	lw	a0,56(sp)
 79001418:	0e40057d 	jal	0x790015f4 <__kernel_remove_sub_from_parent>
 7900141c:	00402821 	move	a1,v0
 79001420:	0e400565 	jal	0x79001594 <__kernel_release_pid>
 79001424:	8fa40038 	lw	a0,56(sp)
-79001428:	0e400574 	jal	0x790015d0 <libc_sys_api_24>
+79001428:	0e400574 	jal	0x790015d0 <__errno>
 7900142c:	00000000 	nop
 79001430:	0e4005d6 	jal	0x79001758
 79001434:	ac510000 	sw	s1,0(v0)
-79001438:	0e400574 	jal	0x790015d0 <libc_sys_api_24>
+79001438:	0e400574 	jal	0x790015d0 <__errno>
 7900143c:	00408021 	move	s0,v0
 79001440:	8c470000 	lw	a3,0(v0)
 79001444:	3c0a7900 	lui	t2,0x7900
@@ -1433,22 +1433,22 @@ Disassembly of section .text:
 7900159c:	0000000c 	syscall	# syscall 0x00070005 __kernel_release_pid
 790015a0:	3c030007 	lui	v1,0x7
 790015a4:	34630016 	ori	v1,v1,0x16
-790015a8:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+790015a8:	0000000c 	syscall	# syscall 0x00070016 getpid
 790015ac:	3c030007 	lui	v1,0x7
 790015b0:	3463001a 	ori	v1,v1,0x1a
-790015b4:	0000000c 	syscall	# syscall 0x0007001a libc_sys_api_1a
+790015b4:	0000000c 	syscall	# syscall 0x0007001a putenv
 790015b8:	3c030007 	lui	v1,0x7
 790015bc:	3463001d 	ori	v1,v1,0x1d
 790015c0:	0000000c 	syscall	# syscall 0x0007001d __kernel_set_envp
 790015c4:	3c030007 	lui	v1,0x7
 790015c8:	34630006 	ori	v1,v1,0x6
-790015cc:	0000000c 	syscall	# syscall 0x00070006 libc_sys_api_06
+790015cc:	0000000c 	syscall	# syscall 0x00070006 __kernel_get_process_struct
 790015d0:	3c030007 	lui	v1,0x7
 790015d4:	34630024 	ori	v1,v1,0x24
-790015d8:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+790015d8:	0000000c 	syscall	# syscall 0x00070024 __errno
 790015dc:	3c030007 	lui	v1,0x7
 790015e0:	34630025 	ori	v1,v1,0x25
-790015e4:	0000000c 	syscall	# syscall 0x00070025 libc_sys_api_25
+790015e4:	0000000c 	syscall	# syscall 0x00070025 __current_pid
 790015e8:	3c030007 	lui	v1,0x7
 790015ec:	34630027 	ori	v1,v1,0x27
 790015f0:	0000000c 	syscall	# syscall 0x00070027 __kernel_insert_sub_to_parent
@@ -1478,7 +1478,7 @@ Disassembly of section .text:
 79001650:	0000000c 	syscall	# syscall 0x00070082 exit
 79001654:	3c030007 	lui	v1,0x7
 79001658:	3463000e 	ori	v1,v1,0xe
-7900165c:	0000000c 	syscall	# syscall 0x0007000e libc_sys_api_0e
+7900165c:	0000000c 	syscall	# syscall 0x0007000e _kernel_change_thread_pid
 79001660:	3c030007 	lui	v1,0x7
 79001664:	34630083 	ori	v1,v1,0x83
 79001668:	0000000c 	syscall	# syscall 0x00070083 sleep
@@ -1563,7 +1563,7 @@ Disassembly of section .text:
 790017a4:	00000000 	nop
 790017a8:	3c030011 	lui	v1,0x11
 790017ac:	34630005 	ori	v1,v1,0x5
-790017b0:	0000000c 	syscall	# syscall 0x00110005
+790017b0:	0000000c 	syscall	# syscall 0x00110005 check_config_bin
 790017b4:	00000000 	nop
 790017b8:	3c030011 	lui	v1,0x11
 790017bc:	0000000c 	syscall	# syscall 0x00110000 get_config

@@ -32,12 +32,14 @@ Disassembly of section .text:
 
 cac00000 <.text>:
 cac00000:	00c02021 	move	a0,a2
-cac00004:	0ab0006a 	j	0xcac001a8
+cac00004:	0ab0006a 	j	0xcac001a8 <hdmi_monitor_ioctl_inner>
 cac00008:	00e02821 	move	a1,a3
-cac0000c:	0ab00007 	j	0xcac0001c
+cac0000c:	0ab00007 	j	0xcac0001c <hdmi_monitor_open_inner>
 cac00010:	00000000 	nop
-cac00014:	0ab000c1 	j	0xcac00304
+cac00014:	0ab000c1 	j	0xcac00304 <hdmi_monitor_release_inner>
 cac00018:	00000000 	nop
+
+cac0001c <hdmi_monitor_open_inner>:
 cac0001c:	27bdffd8 	addiu	sp,sp,-40
 cac00020:	3c02cac0 	lui	v0,0xcac0
 cac00024:	afbf0020 	sw	ra,32(sp)
@@ -58,7 +60,7 @@ cac0005c:	8fb1001c 	lw	s1,28(sp)
 cac00060:	8fb00018 	lw	s0,24(sp)
 cac00064:	03e00008 	jr	ra
 cac00068:	27bd0028 	addiu	sp,sp,40
-cac0006c:	0eb009cf 	jal	0xcac0273c <syscall_001a0008>
+cac0006c:	0eb009cf 	jal	0xcac0273c <mfp_set_otg_en>
 cac00070:	00000000 	nop
 cac00074:	3c04cac0 	lui	a0,0xcac0
 cac00078:	0eb009ac 	jal	0xcac026b0 <kernel_sym>
@@ -137,6 +139,8 @@ cac00198:	0eb0098e 	jal	0xcac02638 <printf>
 cac0019c:	2504284c 	addiu	a0,t0,10316
 cac001a0:	1000ffad 	b	0xcac00058
 cac001a4:	2402ffff 	li	v0,-1
+
+cac001a8 <hdmi_monitor_ioctl_inner>:
 cac001a8:	27bdffd0 	addiu	sp,sp,-48
 cac001ac:	afb30024 	sw	s3,36(sp)
 cac001b0:	afb20020 	sw	s2,32(sp)
@@ -224,6 +228,8 @@ cac002f4:	0eb0098b 	jal	0xcac0262c <OSSemPost>
 cac002f8:	00409821 	move	s3,v0
 cac002fc:	1000ffd4 	b	0xcac00250
 cac00300:	02601021 	move	v0,s3
+
+cac00304 <hdmi_monitor_release_inner>:
 cac00304:	3c03cac0 	lui	v1,0xcac0
 cac00308:	8c643150 	lw	a0,12624(v1)
 cac0030c:	27bdffd8 	addiu	sp,sp,-40
@@ -255,7 +261,7 @@ cac00370:	0eb001cd 	jal	0xcac00734
 cac00374:	00002021 	move	a0,zero
 cac00378:	3c09cac0 	lui	t1,0xcac0
 cac0037c:	00002021 	move	a0,zero
-cac00380:	0eb009cf 	jal	0xcac0273c <syscall_001a0008>
+cac00380:	0eb009cf 	jal	0xcac0273c <mfp_set_otg_en>
 cac00384:	ad203158 	sw	zero,12632(t1)
 cac00388:	8fbf0020 	lw	ra,32(sp)
 cac0038c:	8fb1001c 	lw	s1,28(sp)
@@ -271,6 +277,8 @@ cac003b0:	0eb009b8 	jal	0xcac026e0 <del_timer>
 cac003b4:	00000000 	nop
 cac003b8:	1000ffe7 	b	0xcac00358
 cac003bc:	ae203044 	sw	zero,12356(s1)
+
+cac003c0 <hdmi_monitor_plug_in>:
 cac003c0:	27bdffe8 	addiu	sp,sp,-24
 cac003c4:	afb00010 	sw	s0,16(sp)
 cac003c8:	afbf0014 	sw	ra,20(sp)
@@ -331,7 +339,7 @@ cac004a0:	1000ffce 	b	0xcac003dc
 cac004a4:	3c1fcac0 	lui	ra,0xcac0
 cac004a8:	27bdffe8 	addiu	sp,sp,-24
 cac004ac:	afbf0010 	sw	ra,16(sp)
-cac004b0:	0eb009cf 	jal	0xcac0273c <syscall_001a0008>
+cac004b0:	0eb009cf 	jal	0xcac0273c <mfp_set_otg_en>
 cac004b4:	00002021 	move	a0,zero
 cac004b8:	3c04cac0 	lui	a0,0xcac0
 cac004bc:	8fbf0010 	lw	ra,16(sp)
@@ -340,7 +348,7 @@ cac004c4:	0ab003d4 	j	0xcac00f50
 cac004c8:	27bd0018 	addiu	sp,sp,24
 cac004cc:	27bdffe8 	addiu	sp,sp,-24
 cac004d0:	afbf0010 	sw	ra,16(sp)
-cac004d4:	0eb009cf 	jal	0xcac0273c <syscall_001a0008>
+cac004d4:	0eb009cf 	jal	0xcac0273c <mfp_set_otg_en>
 cac004d8:	24040001 	li	a0,1
 cac004dc:	3c04cac0 	lui	a0,0xcac0
 cac004e0:	8fbf0010 	lw	ra,16(sp)
@@ -523,6 +531,8 @@ cac007a0:	34830054 	ori	v1,a0,0x54
 cac007a4:	8c620000 	lw	v0,0(v1)
 cac007a8:	03e00008 	jr	ra
 cac007ac:	7c420740 	ext	v0,v0,0x1d,0x1
+
+cac007b0 <hdmi_monitor_plug_out>:
 cac007b0:	27bdffe8 	addiu	sp,sp,-24
 cac007b4:	3c06b02c 	lui	a2,0xb02c
 cac007b8:	afb00010 	sw	s0,16(sp)
@@ -612,7 +622,7 @@ cac00904:	3c07b02c 	lui	a3,0xb02c
 cac00908:	34f10054 	ori	s1,a3,0x54
 cac0090c:	8e260000 	lw	a2,0(s1)
 cac00910:	2404001e 	li	a0,30
-cac00914:	0eb009cc 	jal	0xcac02730 <syscall_001a0006>
+cac00914:	0eb009cc 	jal	0xcac02730 <mfp_module_reset>
 cac00918:	000687c2 	srl	s0,a2,0x1f
 cac0091c:	8e240000 	lw	a0,0(s1)
 cac00920:	3c051f00 	lui	a1,0x1f00
@@ -2541,10 +2551,10 @@ cac02728:	34630005 	ori	v1,v1,0x5
 cac0272c:	0000000c 	syscall	# syscall 0x001a0005 disable_module_clk
 cac02730:	3c03001a 	lui	v1,0x1a
 cac02734:	34630006 	ori	v1,v1,0x6
-cac02738:	0000000c 	syscall	# syscall 0x001a0006
+cac02738:	0000000c 	syscall	# syscall 0x001a0006 mfp_module_reset
 cac0273c:	3c03001a 	lui	v1,0x1a
 cac02740:	34630008 	ori	v1,v1,0x8
-cac02744:	0000000c 	syscall	# syscall 0x001a0008
+cac02744:	0000000c 	syscall	# syscall 0x001a0008 mfp_set_otg_en
 cac02748:	cac00968 	lwc2	$0,2408(s6)
 cac0274c:	cac00dc8 	lwc2	$0,3528(s6)
 cac02750:	cac00b5c 	lwc2	$0,2908(s6)

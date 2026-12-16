@@ -85,6 +85,8 @@ ca4000c8:	8fbe0040 	lw	s8,64(sp)
 ca4000cc:	27bd0048 	addiu	sp,sp,72
 ca4000d0:	03e00008 	jr	ra
 ca4000d4:	00000000 	nop
+
+ca4000d8 <alarm_open>:
 ca4000d8:	27bdfff8 	addiu	sp,sp,-8
 ca4000dc:	afbe0000 	sw	s8,0(sp)
 ca4000e0:	03a0f021 	move	s8,sp
@@ -96,6 +98,8 @@ ca4000f4:	8fbe0000 	lw	s8,0(sp)
 ca4000f8:	27bd0008 	addiu	sp,sp,8
 ca4000fc:	03e00008 	jr	ra
 ca400100:	00000000 	nop
+
+ca400104 <alarm_release>:
 ca400104:	27bdfff8 	addiu	sp,sp,-8
 ca400108:	afbe0000 	sw	s8,0(sp)
 ca40010c:	03a0f021 	move	s8,sp
@@ -107,6 +111,8 @@ ca400120:	8fbe0000 	lw	s8,0(sp)
 ca400124:	27bd0008 	addiu	sp,sp,8
 ca400128:	03e00008 	jr	ra
 ca40012c:	00000000 	nop
+
+ca400130 <alarm_ioctl>:
 ca400130:	27bdffe0 	addiu	sp,sp,-32
 ca400134:	afbf001c 	sw	ra,28(sp)
 ca400138:	afbe0018 	sw	s8,24(sp)
@@ -308,6 +314,8 @@ ca400444:	8fbe0018 	lw	s8,24(sp)
 ca400448:	27bd0020 	addiu	sp,sp,32
 ca40044c:	03e00008 	jr	ra
 ca400450:	00000000 	nop
+
+ca400454 <alarm_load_info_and_init>:
 ca400454:	27bdffe0 	addiu	sp,sp,-32
 ca400458:	afbf001c 	sw	ra,28(sp)
 ca40045c:	afbe0018 	sw	s8,24(sp)
@@ -342,6 +350,8 @@ ca4004cc:	8fbe0018 	lw	s8,24(sp)
 ca4004d0:	27bd0020 	addiu	sp,sp,32
 ca4004d4:	03e00008 	jr	ra
 ca4004d8:	00000000 	nop
+
+ca4004dc <alarm_store_info_and_release>:
 ca4004dc:	27bdffe0 	addiu	sp,sp,-32
 ca4004e0:	afbf001c 	sw	ra,28(sp)
 ca4004e4:	afbe0018 	sw	s8,24(sp)
@@ -366,6 +376,8 @@ ca40052c:	8fbe0018 	lw	s8,24(sp)
 ca400530:	27bd0020 	addiu	sp,sp,32
 ca400534:	03e00008 	jr	ra
 ca400538:	00000000 	nop
+
+ca40053c <alarm_suspend>:
 ca40053c:	27bdffe0 	addiu	sp,sp,-32
 ca400540:	afbf001c 	sw	ra,28(sp)
 ca400544:	afbe0018 	sw	s8,24(sp)
@@ -383,6 +395,8 @@ ca400570:	8fbe0018 	lw	s8,24(sp)
 ca400574:	27bd0020 	addiu	sp,sp,32
 ca400578:	03e00008 	jr	ra
 ca40057c:	00000000 	nop
+
+ca400580 <alarm_resume>:
 ca400580:	27bdfff8 	addiu	sp,sp,-8
 ca400584:	afbe0000 	sw	s8,0(sp)
 ca400588:	03a0f021 	move	s8,sp
@@ -394,6 +408,8 @@ ca40059c:	8fbe0000 	lw	s8,0(sp)
 ca4005a0:	27bd0008 	addiu	sp,sp,8
 ca4005a4:	03e00008 	jr	ra
 ca4005a8:	00000000 	nop
+
+ca4005ac <alarm_shutdown>:
 ca4005ac:	27bdffe8 	addiu	sp,sp,-24
 ca4005b0:	afbf0014 	sw	ra,20(sp)
 ca4005b4:	afbe0010 	sw	s8,16(sp)
@@ -1118,7 +1134,7 @@ ca4010ec:	27bdffe8 	addiu	sp,sp,-24
 ca4010f0:	afbf0014 	sw	ra,20(sp)
 ca4010f4:	afbe0010 	sw	s8,16(sp)
 ca4010f8:	03a0f021 	move	s8,sp
-ca4010fc:	0e9010a8 	jal	0xca4042a0
+ca4010fc:	0e9010a8 	jal	0xca4042a0 <alarm_reset_next>
 ca401100:	00000000 	nop
 ca401104:	03c0e821 	move	sp,s8
 ca401108:	8fbf0014 	lw	ra,20(sp)
@@ -1132,7 +1148,7 @@ ca401124:	afbe0010 	sw	s8,16(sp)
 ca401128:	03a0f021 	move	s8,sp
 ca40112c:	afc40018 	sw	a0,24(s8)
 ca401130:	8fc40018 	lw	a0,24(s8)
-ca401134:	0e900d81 	jal	0xca403604
+ca401134:	0e900d81 	jal	0xca403604 <alarm_delete_mode>
 ca401138:	00000000 	nop
 ca40113c:	00001021 	move	v0,zero
 ca401140:	03c0e821 	move	sp,s8
@@ -2846,6 +2862,8 @@ ca402bec:	8fbe0088 	lw	s8,136(sp)
 ca402bf0:	27bd0090 	addiu	sp,sp,144
 ca402bf4:	03e00008 	jr	ra
 ca402bf8:	00000000 	nop
+
+ca402bfc <alarm_irq>:
 ca402bfc:	27bdffe0 	addiu	sp,sp,-32
 ca402c00:	afbf001c 	sw	ra,28(sp)
 ca402c04:	afbe0018 	sw	s8,24(sp)
@@ -3488,6 +3506,8 @@ ca4035f4:	8fbe0018 	lw	s8,24(sp)
 ca4035f8:	27bd0020 	addiu	sp,sp,32
 ca4035fc:	03e00008 	jr	ra
 ca403600:	00000000 	nop
+
+ca403604 <alarm_delete_mode>:
 ca403604:	27bdffd0 	addiu	sp,sp,-48
 ca403608:	afbf002c 	sw	ra,44(sp)
 ca40360c:	afbe0028 	sw	s8,40(sp)
@@ -4295,6 +4315,8 @@ ca404290:	8fbe0020 	lw	s8,32(sp)
 ca404294:	27bd0028 	addiu	sp,sp,40
 ca404298:	03e00008 	jr	ra
 ca40429c:	00000000 	nop
+
+ca4042a0 <alarm_reset_next>:
 ca4042a0:	27bdffa8 	addiu	sp,sp,-88
 ca4042a4:	afbf0054 	sw	ra,84(sp)
 ca4042a8:	afbe0050 	sw	s8,80(sp)
@@ -4553,6 +4575,8 @@ ca404698:	65736572 	.word	0x65736572
 ca40469c:	6c612074 	.word	0x6c612074
 ca4046a0:	0a6d7261 	j	0xc9b5c984
 ca4046a4:	00000000 	nop
+
+ca4046a8 <alarm_ioctl_table>:
 ca4046a8:	ca40018c 	lwc2	$0,396(s2)
 ca4046ac:	ca400200 	lwc2	$0,512(s2)
 ca4046b0:	ca400280 	lwc2	$0,640(s2)
@@ -4714,7 +4738,7 @@ ca40490c:	8fc20018 	lw	v0,24(s8)
 ca404910:	afc2001c 	sw	v0,28(s8)
 ca404914:	10000004 	b	0xca404928
 ca404918:	00000000 	nop
-ca40491c:	0e900115 	jal	0xca400454
+ca40491c:	0e900115 	jal	0xca400454 <alarm_load_info_and_init>
 ca404920:	00000000 	nop
 ca404924:	afc0001c 	sw	zero,28(s8)
 ca404928:	8fc2001c 	lw	v0,28(s8)
@@ -4741,7 +4765,7 @@ ca404968:	3c02ca40 	lui	v0,0xca40
 ca40496c:	24464784 	addiu	a2,v0,18308
 ca404970:	0e901127 	jal	0xca40449c <printf>
 ca404974:	00000000 	nop
-ca404978:	0e900137 	jal	0xca4004dc
+ca404978:	0e900137 	jal	0xca4004dc <alarm_store_info_and_release>
 ca40497c:	00000000 	nop
 ca404980:	3c02ca40 	lui	v0,0xca40
 ca404984:	24445020 	addiu	a0,v0,20512

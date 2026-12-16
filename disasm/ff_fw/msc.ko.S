@@ -1846,6 +1846,8 @@ c4801c54:	3c080008 	lui	t0,0x8
 c4801c58:	00e83025 	or	a2,a3,t0
 c4801c5c:	1000fff1 	b	0xc4801c24
 c4801c60:	ae060030 	sw	a2,48(s0)
+
+c4801c64 <msc_enter_adfu>:
 c4801c64:	27bdffe0 	addiu	sp,sp,-32
 c4801c68:	24040200 	li	a0,512
 c4801c6c:	240500d0 	li	a1,208
@@ -1915,6 +1917,8 @@ c4801d68:	0d2017b7 	jal	0xc4805edc <printf>
 c4801d6c:	24060ee2 	li	a2,3810
 c4801d70:	1000fff3 	b	0xc4801d40
 c4801d74:	2402ffff 	li	v0,-1
+
+c4801d78 <msc_wdt_reset>:
 c4801d78:	27bdffe0 	addiu	sp,sp,-32
 c4801d7c:	240a0001 	li	t2,1
 c4801d80:	afbf0018 	sw	ra,24(sp)
@@ -1993,9 +1997,9 @@ c4801ea0:	10a0ffdb 	beqz	a1,0xc4801e10
 c4801ea4:	24c464a0 	addiu	a0,a2,25760
 c4801ea8:	0d2017b7 	jal	0xc4805edc <printf>
 c4801eac:	00000000 	nop
-c4801eb0:	0d200719 	jal	0xc4801c64
+c4801eb0:	0d200719 	jal	0xc4801c64 <msc_enter_adfu>
 c4801eb4:	00000000 	nop
-c4801eb8:	0d20075e 	jal	0xc4801d78
+c4801eb8:	0d20075e 	jal	0xc4801d78 <msc_wdt_reset>
 c4801ebc:	00000000 	nop
 c4801ec0:	1000ffd4 	b	0xc4801e14
 c4801ec4:	8e060020 	lw	a2,32(s0)
@@ -3118,6 +3122,8 @@ c4803034:	8fb10014 	lw	s1,20(sp)
 c4803038:	8fb00010 	lw	s0,16(sp)
 c480303c:	03e00008 	jr	ra
 c4803040:	27bd0020 	addiu	sp,sp,32
+
+c4803044 <msc_worker_task>:
 c4803044:	27bdff38 	addiu	sp,sp,-200
 c4803048:	3c05c481 	lui	a1,0xc481
 c480304c:	afb200a8 	sw	s2,168(sp)
@@ -4896,6 +4902,8 @@ c4804bfc:	8fb1001c 	lw	s1,28(sp)
 c4804c00:	8fb00018 	lw	s0,24(sp)
 c4804c04:	03e00008 	jr	ra
 c4804c08:	27bd0030 	addiu	sp,sp,48
+
+c4804c0c <msc_ioctl>:
 c4804c0c:	27bdffd0 	addiu	sp,sp,-48
 c4804c10:	afb00018 	sw	s0,24(sp)
 c4804c14:	3c02c481 	lui	v0,0xc481
@@ -5232,6 +5240,8 @@ c480513c:	02327825 	or	t7,s1,s2
 c4805140:	2403ffea 	li	v1,-22
 c4805144:	1000ffe0 	b	0xc48050c8
 c4805148:	ae0f0030 	sw	t7,48(s0)
+
+c480514c <msc_hidden_disk_cmd_unused>:
 c480514c:	27bdffd0 	addiu	sp,sp,-48
 c4805150:	afb1001c 	sw	s1,28(sp)
 c4805154:	afbf0028 	sw	ra,40(sp)
@@ -6264,6 +6274,8 @@ c480615c:	00004442 	srl	t0,zero,0x11
 c4806160:	00000000 	nop
 c4806164:	00000000 	nop
 c4806168:	00000000 	nop
+
+c480616c <msc_ioctl_table>:
 c480616c:	c4804d70 	lwc1	$f0,19824(a0)
 c4806170:	c4804d00 	lwc1	$f0,19712(a0)
 c4806174:	c4804cf0 	lwc1	$f0,19696(a0)

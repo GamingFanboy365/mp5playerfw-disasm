@@ -378,7 +378,7 @@ The `.desktop` sets in `apps/launcher/` that only these builds could use are als
 | `launcher_nor` = `launcher_s480272` | **Confirmed** identical code and data |
 | `/mnt/disk0/sjgtest/Applications.sjg` in `launcher_style_59` | **Confirmed** a test override file path |
 | Config keys only the spare launchers read (`bigicon_*`, `first_screen_*`, `start_*_from_widget`, …) | **Confirmed** absent from `config.txt` |
-| `usb.app` "loads `tp.ko`" in [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md) | **Confirmed** wrong: the string is `amtp.ko` |
+| `usb.app` "loads `tp.ko`" in [`ff_fw_config_msgserv.md`](ff_fw_config_msgserv.md) | **Confirmed** wrong: the string is `amtp.ko` (that page is now corrected) |
 
 ## Not done yet
 

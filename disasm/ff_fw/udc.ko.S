@@ -5764,6 +5764,8 @@ c4405984:	8fbf0024 	lw	ra,36(sp)
 c4405988:	8fbe0020 	lw	s8,32(sp)
 c440598c:	03e00008 	jr	ra
 c4405990:	27bd0028 	addiu	sp,sp,40
+
+c4405994 <usb_gadget_register_driver>:
 c4405994:	27bdffd8 	addiu	sp,sp,-40
 c4405998:	afbf0024 	sw	ra,36(sp)
 c440599c:	afbe0020 	sw	s8,32(sp)
@@ -5953,6 +5955,8 @@ c4405c78:	8fbe0010 	lw	s8,16(sp)
 c4405c7c:	27bd0018 	addiu	sp,sp,24
 c4405c80:	03e00008 	jr	ra
 c4405c84:	00000000 	nop
+
+c4405c88 <usb_gadget_unregister_driver>:
 c4405c88:	27bdffe0 	addiu	sp,sp,-32
 c4405c8c:	afbf001c 	sw	ra,28(sp)
 c4405c90:	afbe0018 	sw	s8,24(sp)
@@ -6039,6 +6043,8 @@ c4405dd0:	8fbe0018 	lw	s8,24(sp)
 c4405dd4:	27bd0020 	addiu	sp,sp,32
 c4405dd8:	03e00008 	jr	ra
 c4405ddc:	00000000 	nop
+
+c4405de0 <aotg_udc_ctrl>:
 c4405de0:	27bdfff0 	addiu	sp,sp,-16
 c4405de4:	afbe0008 	sw	s8,8(sp)
 c4405de8:	03a0f021 	move	s8,sp
@@ -6623,6 +6629,8 @@ c44066f0:	8fbe0030 	lw	s8,48(sp)
 c44066f4:	27bd0038 	addiu	sp,sp,56
 c44066f8:	03e00008 	jr	ra
 c44066fc:	00000000 	nop
+
+c4406700 <fill_fifo_data>:
 c4406700:	27bdffd0 	addiu	sp,sp,-48
 c4406704:	afbf002c 	sw	ra,44(sp)
 c4406708:	afbe0028 	sw	s8,40(sp)
@@ -6730,6 +6738,8 @@ c440689c:	8fbe0028 	lw	s8,40(sp)
 c44068a0:	27bd0030 	addiu	sp,sp,48
 c44068a4:	03e00008 	jr	ra
 c44068a8:	00000000 	nop
+
+c44068ac <throw_array_fifo_data>:
 c44068ac:	27bdffd8 	addiu	sp,sp,-40
 c44068b0:	afbf0024 	sw	ra,36(sp)
 c44068b4:	afbe0020 	sw	s8,32(sp)
@@ -6962,7 +6972,7 @@ c4406c3c:	0d101b78 	jal	0xc4406de0 <printf>
 c4406c40:	00000000 	nop
 c4406c44:	8fc20010 	lw	v0,16(s8)
 c4406c48:	8c440024 	lw	a0,36(v0)
-c4406c4c:	0d101722 	jal	0xc4405c88
+c4406c4c:	0d101722 	jal	0xc4405c88 <usb_gadget_unregister_driver>
 c4406c50:	00000000 	nop
 c4406c54:	8fc20010 	lw	v0,16(s8)
 c4406c58:	8442021c 	lh	v0,540(v0)

@@ -47,6 +47,8 @@ ca800040:	8fbf0018 	lw	ra,24(sp)
 ca800044:	00021fc3 	sra	v1,v0,0x1f
 ca800048:	03e00008 	jr	ra
 ca80004c:	27bd0020 	addiu	sp,sp,32
+
+ca800050 <gpu_isr>:
 ca800050:	27bdffd8 	addiu	sp,sp,-40
 ca800054:	3c04b02f 	lui	a0,0xb02f
 ca800058:	afb20018 	sw	s2,24(sp)
@@ -115,7 +117,7 @@ ca800150:	00000000 	nop
 ca800154:	24080002 	li	t0,2
 ca800158:	3c07ca80 	lui	a3,0xca80
 ca80015c:	8e711164 	lw	s1,4452(s3)
-ca800160:	0ea00000 	jal	0xca800000
+ca800160:	0ea00000 	jal	0xca800000 <gpu_get_time>
 ca800164:	ace81020 	sw	t0,4128(a3)
 ca800168:	3c18ca80 	lui	t8,0xca80
 ca80016c:	8e6e1164 	lw	t6,4452(s3)
@@ -166,7 +168,7 @@ ca80021c:	ad600000 	sw	zero,0(t3)
 ca800220:	2410ffff 	li	s0,-1
 ca800224:	1000ffe9 	b	0xca8001cc
 ca800228:	ac900000 	sw	s0,0(a0)
-ca80022c:	0ea00000 	jal	0xca800000
+ca80022c:	0ea00000 	jal	0xca800000 <gpu_get_time>
 ca800230:	00000000 	nop
 ca800234:	3c19ca80 	lui	t9,0xca80
 ca800238:	8f2810e8 	lw	t0,4328(t9)
@@ -201,6 +203,8 @@ ca8002a8:	0ea00302 	jal	0xca800c08 <printf>
 ca8002ac:	26040cdc 	addiu	a0,s0,3292
 ca8002b0:	1000ff97 	b	0xca800110
 ca8002b4:	00000000 	nop
+
+ca8002b8 <gpu_open>:
 ca8002b8:	27bdffe0 	addiu	sp,sp,-32
 ca8002bc:	afb10014 	sw	s1,20(sp)
 ca8002c0:	afbf0018 	sw	ra,24(sp)
@@ -305,6 +309,8 @@ ca800448:	0ea0032b 	jal	0xca800cac <printk>
 ca80044c:	24c40d34 	addiu	a0,a2,3380
 ca800450:	1000fff2 	b	0xca80041c
 ca800454:	2402fff4 	li	v0,-12
+
+ca800458 <gpu_release>:
 ca800458:	27bdffe0 	addiu	sp,sp,-32
 ca80045c:	afb00018 	sw	s0,24(sp)
 ca800460:	3c03ca80 	lui	v1,0xca80
@@ -340,6 +346,8 @@ ca8004d4:	8fb00018 	lw	s0,24(sp)
 ca8004d8:	00001021 	move	v0,zero
 ca8004dc:	03e00008 	jr	ra
 ca8004e0:	27bd0020 	addiu	sp,sp,32
+
+ca8004e4 <gpu_ioctl>:
 ca8004e4:	27bdfed0 	addiu	sp,sp,-304
 ca8004e8:	24023000 	li	v0,12288
 ca8004ec:	afb10124 	sw	s1,292(sp)
@@ -516,6 +524,8 @@ ca800794:	40816000 	mtc0	at,c0_status
 ca800798:	000000c0 	ehb
 ca80079c:	1000ffa9 	b	0xca800644
 ca8007a0:	00001021 	move	v0,zero
+
+ca8007a4 <gpu_suspend>:
 ca8007a4:	3c06b001 	lui	a2,0xb001
 ca8007a8:	34c50058 	ori	a1,a2,0x58
 ca8007ac:	8ca40000 	lw	a0,0(a1)
@@ -525,6 +535,8 @@ ca8007b8:	ac401020 	sw	zero,4128(v0)
 ca8007bc:	00001021 	move	v0,zero
 ca8007c0:	03e00008 	jr	ra
 ca8007c4:	ac6410d4 	sw	a0,4308(v1)
+
+ca8007c8 <gpu_resume>:
 ca8007c8:	3c02ca80 	lui	v0,0xca80
 ca8007cc:	8c4410d8 	lw	a0,4312(v0)
 ca8007d0:	3c03ca80 	lui	v1,0xca80
@@ -635,8 +647,12 @@ ca800970:	00001021 	move	v0,zero
 ca800974:	27bd0008 	addiu	sp,sp,8
 ca800978:	03e00008 	jr	ra
 ca80097c:	accd1020 	sw	t5,4128(a2)
+
+ca800980 <gpu_shutdown>:
 ca800980:	03e00008 	jr	ra
 ca800984:	00000000 	nop
+
+ca800988 <gpu_get_busy_time>:
 ca800988:	3c02ca80 	lui	v0,0xca80
 ca80098c:	8c431168 	lw	v1,4456(v0)
 ca800990:	10600002 	beqz	v1,0xca80099c
@@ -644,6 +660,8 @@ ca800994:	00001021 	move	v0,zero
 ca800998:	8c620000 	lw	v0,0(v1)
 ca80099c:	03e00008 	jr	ra
 ca8009a0:	00000000 	nop
+
+ca8009a4 <gpu_is_hw_idle>:
 ca8009a4:	3c05b02f 	lui	a1,0xb02f
 ca8009a8:	34a48000 	ori	a0,a1,0x8000
 ca8009ac:	8c830004 	lw	v1,4(a0)
@@ -682,6 +700,8 @@ ca800a2c:	14e0fffd 	bnez	a3,0xca800a24
 ca800a30:	00000000 	nop
 ca800a34:	0aa00272 	j	0xca8009c8
 ca800a38:	00000000 	nop
+
+ca800a3c <gpu_module_init>:
 ca800a3c:	3c05ca80 	lui	a1,0xca80
 ca800a40:	3c06ca80 	lui	a2,0xca80
 ca800a44:	27bdffd8 	addiu	sp,sp,-40
@@ -756,6 +776,8 @@ ca800b54:	0ea0032b 	jal	0xca800cac <printk>
 ca800b58:	00000000 	nop
 ca800b5c:	1000ffea 	b	0xca800b08
 ca800b60:	02001021 	move	v0,s0
+
+ca800b64 <gpu_module_exit>:
 ca800b64:	3c06ca80 	lui	a2,0xca80
 ca800b68:	27bdffe8 	addiu	sp,sp,-24
 ca800b6c:	afbf0010 	sw	ra,16(sp)

@@ -84,6 +84,10 @@ The launcher folder holds seven launcher programs. Only <code>launcher.app</code
 | <code>launcher_style_59.app</code> || 74,820 || has flash-game support
 |}
 They are builds of the same program (same error messages), probably for other products or themes.
+<code>launcher.app</code>'s path is fixed, so <code>config.txt</code> can't pick another one.
+<code>launcher_nor.app</code> and <code>launcher_s480272.app</code> have identical code. The F15 (media widgets), RK, nor and
+style_59 builds each expect a different layout from the only shipped <code>desktop.so</code>, so they would probably fail if started.
+<code>launcher_style_59.app</code> also checks a test file, <code>/mnt/disk0/sjgtest/Applications.sjg</code>.
 
 === Second menu set ===
 The folder <code>apps/launcher.ui1</code> holds 42 menu entries that nothing refers to. Compared with the
@@ -109,6 +113,34 @@ Pages 2 and 3 of the home screen have tiles for 17 games (setting <code>CUR_APP_
 None of these files or folders are in the firmware: the hidden disk holds only <code>apps</code> and <code>lib</code>. The games were probably copied on at the factory, if at all.
 
 There are also 40 <code>game1.desktop</code>–<code>game40.desktop</code> menu entries, 23 more games than the tiles have (such as <code>18_Tekken_Advance.gba</code> and <code>kf2k3pcb.zip</code>). <code>config.txt</code> leaves <code>GameApplications</code> empty, so none of them are loaded. The flash-game folder <code>/mnt/diska/res/flash/</code> is missing too.
+
+=== Unreachable apps ===
+* '''Radio and camera:''' no home-screen tile starts <code>radio.app</code> (or its background engine <code>fmengine.app</code>) or <code>camera.app</code>. The camera's only other trigger is a shortcut message that <code>msg_serv.app</code> never sends.
+* '''Dictionary:''' <code>dict.app</code> is only started by the unused second menu set, and its dictionary data (<code>/mnt/diska/res/dict</code>) is missing.
+* '''Touch calibration:''' <code>calibrat.app</code> is never started. It would fail anyway, because nothing loads the touch-panel driver or creates <code>/dev/tp</code>. Its layout is the only app layout made for 480×272.
+
+=== App leftovers ===
+* '''E-book text-to-speech:''' the option is never made visible, so its speech engine and 4 MB <code>Resource.irf</code> are never used.
+* '''Hidden build date:''' pressing OK on "Firmware Version" in Settings shows <code>Nov  9 2017 13:45:43</code>.
+* '''MTP mode:''' the USB app's MTP mode can't work: <code>amtp.ko</code> and <code>tunnel.ko</code> aren't shipped, and the item is hidden.
+* '''Flash:''' <code>video.app</code> has a Flash path whose player is never connected. In <code>flash.app</code> only the file list is reachable, and nothing reads <code>flash_audio_mode</code> or <code>flash_key_map0</code>–<code>4</code>.
+* '''Music:''' the "Record List" sub-menu (voice, FM, line-in) is never built, and the fade and A-B repeat helpers are never called.
+* '''Camera:''' the face-mask and motion-detection features are never called, and their data files aren't on the hidden disk.
+
+=== Driver leftovers ===
+* '''Never loaded:''' <code>gsensor.ko</code> (MMA8452Q tilt sensor), <code>gpu.ko</code>, <code>shutoff.ko</code> and <code>tp.ko</code> (Silead GSL1680 touch panel, built for a 7-inch 800×480 screen).
+* '''Wasted space:''' <code>tp.ko</code> holds nine identical copies of the touch controller's firmware, about 366 KB.
+* '''Set-top box strings:''' the HDMI driver's info packet names the product "Vienna", a "DTV SetTop Box". <code>hdmi_mot.ko</code> is a full copy of <code>hdmi.ko</code> with hot-plug handling added.
+* '''Dead input paths:''' <code>key.ko</code> has two-gamepad, I²C and remote-control code that is never set up.
+* '''Debug log:''' the USB monitor can write a debug log to <code>/mnt/udisk/debug_log.txt</code>, but the switch is never set.
+* '''Stubs:''' several clock-chip time functions only print that they can't be used, and the power driver's DSP clock functions print "api not support".
+
+=== Library leftovers ===
+* <code>oem.so</code> is never loaded. When unloading, it would ask to remove a module named <code>oe`m.ko</code>, because one byte of the name is never set.
+* <code>font2.so</code> reads bitmap fonts that don't ship, and the <code>attfvc.ttf</code> font named by the font engine is missing.
+* SQLite's temporary folder is <code>/mnt/remotedisk/</code>, the debug disk that only exists in USB debug mode.
+* The language table <code>mullang.xml</code> has broken entries for Arabic, Thai, Danish and Polish.
+* Many library functions have no caller: 85 of 146 in the GUI library, 54 in SQLite, 28 in the file layer.
 
 === Media engine leftovers ===
 * <code>libmmmdc.so</code> and <code>libmmmdv.so</code>, two older camera engines, ship but nothing loads them.

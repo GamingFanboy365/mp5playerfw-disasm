@@ -1066,7 +1066,7 @@ Disassembly of section .text:
 53c01000:	1000ff62 	b	0x53c00d8c
 53c01004:	02001821 	move	v1,s0
 53c01008:	3c1853c1 	lui	t8,0x53c1
-53c0100c:	0cf02f8c 	jal	0x53c0be30 <syscall_00160011>
+53c0100c:	0cf02f8c 	jal	0x53c0be30 <alc_printf>
 53c01010:	2704c8f8 	addiu	a0,t8,-14088
 53c01014:	1000ffab 	b	0x53c00ec4
 53c01018:	8edf000c 	lw	ra,12(s6)
@@ -1612,7 +1612,7 @@ Disassembly of section .text:
 53c01888:	15400028 	bnez	t2,0x53c0192c
 53c0188c:	00000000 	nop
 53c01890:	3c0653c1 	lui	a2,0x53c1
-53c01894:	0cf02f8c 	jal	0x53c0be30 <syscall_00160011>
+53c01894:	0cf02f8c 	jal	0x53c0be30 <alc_printf>
 53c01898:	24c4c914 	addiu	a0,a2,-14060
 53c0189c:	8fa211a8 	lw	v0,4520(sp)
 53c018a0:	8fb911a8 	lw	t9,4520(sp)
@@ -10891,7 +10891,7 @@ Disassembly of section .text:
 53c0a97c:	3c1153c1 	lui	s1,0x53c1
 53c0a980:	2644c964 	addiu	a0,s2,-13980
 53c0a984:	2625c96c 	addiu	a1,s1,-13972
-53c0a988:	0cf02f8c 	jal	0x53c0be30 <syscall_00160011>
+53c0a988:	0cf02f8c 	jal	0x53c0be30 <alc_printf>
 53c0a98c:	240600b4 	li	a2,180
 53c0a990:	1000ff8e 	b	0x53c0a7cc
 53c0a994:	2403ffff 	li	v1,-1
@@ -11012,7 +11012,7 @@ Disassembly of section .text:
 53c0ab50:	00808021 	move	s0,a0
 53c0ab54:	3c0453c1 	lui	a0,0x53c1
 53c0ab58:	afbf0014 	sw	ra,20(sp)
-53c0ab5c:	0cf02f8c 	jal	0x53c0be30 <syscall_00160011>
+53c0ab5c:	0cf02f8c 	jal	0x53c0be30 <alc_printf>
 53c0ab60:	2484c97c 	addiu	a0,a0,-13956
 53c0ab64:	0cf0002e 	jal	0x53c000b8
 53c0ab68:	02002021 	move	a0,s0
@@ -11113,7 +11113,7 @@ Disassembly of section .text:
 53c0acc4:	00000000 	nop
 53c0acc8:	27bdffe8 	addiu	sp,sp,-24
 53c0accc:	afbf0010 	sw	ra,16(sp)
-53c0acd0:	0cf02f8f 	jal	0x53c0be3c <syscall_0016000b>
+53c0acd0:	0cf02f8f 	jal	0x53c0be3c <alc_get_chip_id>
 53c0acd4:	00000000 	nop
 53c0acd8:	304500ff 	andi	a1,v0,0xff
 53c0acdc:	38a20003 	xori	v0,a1,0x3
@@ -11127,7 +11127,7 @@ Disassembly of section .text:
 53c0acfc:	00000000 	nop
 53c0ad00:	27bdffe8 	addiu	sp,sp,-24
 53c0ad04:	afbf0010 	sw	ra,16(sp)
-53c0ad08:	0cf02f8f 	jal	0x53c0be3c <syscall_0016000b>
+53c0ad08:	0cf02f8f 	jal	0x53c0be3c <alc_get_chip_id>
 53c0ad0c:	00000000 	nop
 53c0ad10:	8fbf0010 	lw	ra,16(sp)
 53c0ad14:	00021203 	sra	v0,v0,0x8
@@ -12231,10 +12231,10 @@ Disassembly of section .text:
 53c0be2c:	00001821 	move	v1,zero
 53c0be30:	3c030016 	lui	v1,0x16
 53c0be34:	34630011 	ori	v1,v1,0x11
-53c0be38:	0000000c 	syscall	# syscall 0x00160011
+53c0be38:	0000000c 	syscall	# syscall 0x00160011 alc_printf
 53c0be3c:	3c030016 	lui	v1,0x16
 53c0be40:	3463000b 	ori	v1,v1,0xb
-53c0be44:	0000000c 	syscall	# syscall 0x0016000b
+53c0be44:	0000000c 	syscall	# syscall 0x0016000b alc_get_chip_id
 53c0be48:	00001021 	move	v0,zero
 53c0be4c:	10c00008 	beqz	a2,0x53c0be70
 53c0be50:	00000000 	nop

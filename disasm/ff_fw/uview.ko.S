@@ -156,6 +156,8 @@ c88001dc:	ae7120e8 	sw	s1,8424(s3)
 c88001e0:	ae0020ac 	sw	zero,8364(s0)
 c88001e4:	1000ffc9 	b	0xc880010c
 c88001e8:	ade02094 	sw	zero,8340(t7)
+
+c88001ec <uview_flush_sync_data>:
 c88001ec:	27bdffe8 	addiu	sp,sp,-24
 c88001f0:	afb00010 	sw	s0,16(sp)
 c88001f4:	afbf0014 	sw	ra,20(sp)
@@ -175,6 +177,8 @@ c8800228:	8fbf0014 	lw	ra,20(sp)
 c880022c:	8fb00010 	lw	s0,16(sp)
 c8800230:	03e00008 	jr	ra
 c8800234:	27bd0018 	addiu	sp,sp,24
+
+c8800238 <uview_flush_invalid_data>:
 c8800238:	3c02c880 	lui	v0,0xc880
 c880023c:	03e00008 	jr	ra
 c8800240:	ac402094 	sw	zero,8340(v0)
@@ -609,6 +613,8 @@ c88008f0:	00002812 	mflo	a1
 c88008f4:	afa50028 	sw	a1,40(sp)
 c88008f8:	03e00008 	jr	ra
 c88008fc:	27bd00a0 	addiu	sp,sp,160
+
+c8800900 <uview_send_date>:
 c8800900:	27bdff58 	addiu	sp,sp,-168
 c8800904:	2c820092 	sltiu	v0,a0,146
 c8800908:	afb10094 	sw	s1,148(sp)
@@ -745,7 +751,7 @@ c8800b10:	26100001 	addiu	s0,s0,1
 c8800b14:	24040080 	li	a0,128
 c8800b18:	1040fff5 	beqz	v0,0xc8800af0
 c8800b1c:	27a50010 	addiu	a1,sp,16
-c8800b20:	0e200240 	jal	0xc8800900
+c8800b20:	0e200240 	jal	0xc8800900 <uview_send_date>
 c8800b24:	00000000 	nop
 c8800b28:	2a060021 	slti	a2,s0,33
 c8800b2c:	14c0fff4 	bnez	a2,0xc8800b00
@@ -767,7 +773,7 @@ c8800b68:	02271021 	addu	v0,s1,a3
 c8800b6c:	90430000 	lbu	v1,0(v0)
 c8800b70:	1472fff6 	bne	v1,s2,0xc8800b4c
 c8800b74:	00402821 	move	a1,v0
-c8800b78:	0e200240 	jal	0xc8800900
+c8800b78:	0e200240 	jal	0xc8800900 <uview_send_date>
 c8800b7c:	2610ffff 	addiu	s0,s0,-1
 c8800b80:	0601fff7 	bgez	s0,0xc8800b60
 c8800b84:	26310024 	addiu	s1,s1,36
@@ -785,7 +791,7 @@ c8800bb0:	90a80000 	lbu	t0,0(a1)
 c8800bb4:	2631001c 	addiu	s1,s1,28
 c8800bb8:	1512fff8 	bne	t0,s2,0xc8800b9c
 c8800bbc:	240400b0 	li	a0,176
-c8800bc0:	0e200240 	jal	0xc8800900
+c8800bc0:	0e200240 	jal	0xc8800900 <uview_send_date>
 c8800bc4:	00000000 	nop
 c8800bc8:	0601fff7 	bgez	s0,0xc8800ba8
 c8800bcc:	8e6920ec 	lw	t1,8428(s3)
@@ -802,7 +808,7 @@ c8800bf4:	3a930001 	xori	s3,s4,0x1
 c8800bf8:	12600020 	beqz	s3,0xc8800c7c
 c8800bfc:	00000000 	nop
 c8800c00:	02202821 	move	a1,s1
-c8800c04:	0e200240 	jal	0xc8800900
+c8800c04:	0e200240 	jal	0xc8800900 <uview_send_date>
 c8800c08:	24040100 	li	a0,256
 c8800c0c:	8fbf0054 	lw	ra,84(sp)
 c8800c10:	8fb40050 	lw	s4,80(sp)
@@ -840,7 +846,7 @@ c8800c8c:	0300f809 	jalr	t8
 c8800c90:	24040001 	li	a0,1
 c8800c94:	02202821 	move	a1,s1
 c8800c98:	24040100 	li	a0,256
-c8800c9c:	0e200240 	jal	0xc8800900
+c8800c9c:	0e200240 	jal	0xc8800900 <uview_send_date>
 c8800ca0:	afa20038 	sw	v0,56(sp)
 c8800ca4:	8fbf0054 	lw	ra,84(sp)
 c8800ca8:	8fb40050 	lw	s4,80(sp)

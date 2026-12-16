@@ -17,7 +17,7 @@ How sure each line is:
 | File | System | Based on | Evidence | Upstream licence |
 |---|---|---|---|---|
 | `libsfc.so` (834 KB) | Super NES / Super Famicom | **Snes9x** (1.43-era port). Confirmed | Save-state magic `#!snes9x` (from `snapshot.h` in 1.43-era ports such as snes9x2002), `SNES-SPC700 Sound File Data v0.30` | Snes9x licence: **non-commercial**; no commercial rights are given |
-| `libp1.so` (596 KB) | PlayStation | **PCSX** family core and the **P.E.Op.S.** DSound driver V1.9. Confirmed | `psxRegs.GPR.n.sp`, P.E.Op.S. version string; needs `/mnt/sdisk/SCPH1001.BIN`, reads `/mnt/card/psxcfg.txt`, opens zip | GPL v2 (PCSX-ReARMed, P.E.Op.S.) |
+| `libp1.so` (596 KB) | PlayStation | **PCSX** family core (PCSX-df, about 2008: save header "STv3 PCSX v"; see [`ff_fw_emulator_cores.md`](ff_fw_emulator_cores.md)) and the **P.E.Op.S.** DSound driver V1.9. Confirmed | `psxRegs.GPR.n.sp`, P.E.Op.S. version string; needs `/mnt/sdisk/SCPH1001.BIN`, reads `/mnt/card/psxcfg.txt`, opens zip | GPL v2 (PCSX-df, P.E.Op.S.) |
 | `libg1.so` (898 KB) | Game Boy Advance | **gpSP**. Confirmed | `Failed to load gamepak %s, exiting.` (gpSP `main.c`), `cpu_threaded.c`; needs the 16 KB `/mnt/sdisk/g1_bios.dat`; cache files `/mnt/disk0/{bios,ram,rom}_cache.bin` | GPL v2+ |
 | `libgb1.so` (188 KB) | Game Boy / Game Boy Color | **gnuboy**. Confirmed | Shipped **with full DWARF and a symbol table**. Its source files are gnuboy's (`cpu.c hw.c lcd.c lcdc.c loader.c mem.c refresh.c sound.c keytable.c rccmds.c rckeys.c emu.c fastmem.c`), plus `hw.ilines` | GPL |
 | `libf1.so` (130 KB) | NES / Famicom | **FakeNES**. Likely | `unsupported mapper?` beside `mmc_init`, `Konami VRC6 + ExSound`; the vendor wrapper is `nes_interface.c` | FakeNES: zlib/libpng-style |
@@ -215,7 +215,12 @@ files: `GameDecrypt.c`, `GetCRCNumber.c`, `ABC_05.c`, `ABC_08.c` and `ABC_23.c`.
 functions inside them were given scrambled names (`XYZ_0nn`). The struct layouts below
 come from its DWARF. All of this is reimplemented in `tools/emu_keyfile.py`.
 
-### Game file header (`struct _GameFileFormat`, 128 bytes)
+### Game file trailer (`struct _GameFileFormat`, 128 bytes)
+
+The struct is named and laid out like a header, but the cores read it from the **last 128
+bytes** of the file (`fseek` to length − 128; Confirmed in `libgb1`'s `rom_load`, see
+[`ff_fw_emulator_cores.md`](ff_fw_emulator_cores.md#game-decryption)). An earlier version
+of this page called it a header at the start of the file.
 
 | Off | Field | Notes |
 |---|---|---|
@@ -254,7 +259,7 @@ come from its DWARF. All of this is reimplemented in `tools/emu_keyfile.py`.
 
 ### What `GameCheckAndDecryptInit` does
 
-1. Copies the 128-byte header and checks the magic. If it's missing, the ROM is used
+1. Copies the 128-byte trailer and checks the magic. If it's missing, the ROM is used
    as it is.
 2. Checks the lengths, `Content_Format`, `Device_Type` and the signature algorithm.
 3. RC4-decrypts header bytes 0x38–0x69 (`DiskSN` to `Key`), using header bytes
@@ -300,7 +305,8 @@ its checksum.
 
 - gpSP: <https://github.com/notaz/gpsp>
 - gnuboy `hw.c`: <https://sources.debian.org/src/gnuboy/1.0.3-6.1/hw.c/>
-- PCSX-ReARMed: <https://github.com/notaz/pcsx_rearmed>
+- PCSX-df 1.816 (`libpcsxcore/misc.c`, save header "STv3 PCSX v"): <https://sources.debian.org/src/pcsx-df/1:1.816-1/libpcsxcore/misc.c/>
+- PCSX-ReARMed (save header "STv4 PCSX", so not the source of `libp1`): <https://github.com/notaz/pcsx_rearmed/blob/master/libpcsxcore/misc.c>
 - P.E.Op.S.: <https://sourceforge.net/projects/peops>
 - Snes9x licence: <https://raw.githubusercontent.com/snes9xgit/snes9x/master/LICENSE>
 - FakeNES: <https://launchpad.net/fakenes>

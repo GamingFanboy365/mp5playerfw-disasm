@@ -9821,12 +9821,12 @@ Disassembly of section .text:
 48009718 <getpid>:
 48009718:	3c030007 	lui	v1,0x7
 4800971c:	34630016 	ori	v1,v1,0x16
-48009720:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+48009720:	0000000c 	syscall	# syscall 0x00070016 getpid
 
 48009724 <__errno>:
 48009724:	3c030007 	lui	v1,0x7
 48009728:	34630024 	ori	v1,v1,0x24
-4800972c:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+4800972c:	0000000c 	syscall	# syscall 0x00070024 __errno
 
 48009730 <close>:
 48009730:	3c030006 	lui	v1,0x6

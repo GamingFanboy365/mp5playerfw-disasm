@@ -32,7 +32,7 @@ cb800004:	3c05cb80 	lui	a1,0xcb80
 cb800008:	24a52c04 	addiu	a1,a1,11268
 cb80000c:	2404000d 	li	a0,13
 cb800010:	afbf0020 	sw	ra,32(sp)
-cb800014:	0ee00833 	jal	0xcb8020cc
+cb800014:	0ee00833 	jal	0xcb8020cc <get_gpio>
 cb800018:	27a60010 	addiu	a2,sp,16
 cb80001c:	1440002d 	bnez	v0,0xcb8000d4
 cb800020:	3c0ccb80 	lui	t4,0xcb80
@@ -55,7 +55,7 @@ cb800060:	ad053000 	sw	a1,12288(t0)
 cb800064:	3c04cb80 	lui	a0,0xcb80
 cb800068:	24852c10 	addiu	a1,a0,11280
 cb80006c:	27a60010 	addiu	a2,sp,16
-cb800070:	0ee00833 	jal	0xcb8020cc
+cb800070:	0ee00833 	jal	0xcb8020cc <get_gpio>
 cb800074:	2404000d 	li	a0,13
 cb800078:	14400034 	bnez	v0,0xcb80014c
 cb80007c:	3c0ecb80 	lui	t6,0xcb80
@@ -105,7 +105,7 @@ cb800128:	af3f30a8 	sw	ra,12456(t9)
 cb80012c:	3c04cb80 	lui	a0,0xcb80
 cb800130:	24852c10 	addiu	a1,a0,11280
 cb800134:	27a60010 	addiu	a2,sp,16
-cb800138:	0ee00833 	jal	0xcb8020cc
+cb800138:	0ee00833 	jal	0xcb8020cc <get_gpio>
 cb80013c:	2404000d 	li	a0,13
 cb800140:	1040ffd0 	beqz	v0,0xcb800084
 cb800144:	8fa70010 	lw	a3,16(sp)
@@ -323,6 +323,8 @@ cb800490:	8c430000 	lw	v1,0(v0)
 cb800494:	01042004 	sllv	a0,a0,t0
 cb800498:	1000fff4 	b	0xcb80046c
 cb80049c:	00641825 	or	v1,v1,a0
+
+cb8004a0 <mfp_drive_usb_pin>:
 cb8004a0:	3c02cb80 	lui	v0,0xcb80
 cb8004a4:	8c4330b0 	lw	v1,12464(v0)
 cb8004a8:	24060001 	li	a2,1
@@ -493,6 +495,8 @@ cb800738:	8c430000 	lw	v1,0(v0)
 cb80073c:	01042004 	sllv	a0,a0,t0
 cb800740:	1000ffe4 	b	0xcb8006d4
 cb800744:	00641825 	or	v1,v1,a0
+
+cb800748 <mfp_set_otg_en>:
 cb800748:	27bdffe8 	addiu	sp,sp,-24
 cb80074c:	afbf0010 	sw	ra,16(sp)
 cb800750:	3c02cb80 	lui	v0,0xcb80
@@ -504,7 +508,7 @@ cb800764:	8fbf0010 	lw	ra,16(sp)
 cb800768:	00001021 	move	v0,zero
 cb80076c:	03e00008 	jr	ra
 cb800770:	27bd0018 	addiu	sp,sp,24
-cb800774:	0ee00128 	jal	0xcb8004a0
+cb800774:	0ee00128 	jal	0xcb8004a0 <mfp_drive_usb_pin>
 cb800778:	00000000 	nop
 cb80077c:	8fbf0010 	lw	ra,16(sp)
 cb800780:	00001021 	move	v0,zero
@@ -687,6 +691,8 @@ cb800a40:	8c430000 	lw	v1,0(v0)
 cb800a44:	01242004 	sllv	a0,a0,t1
 cb800a48:	1000ffb5 	b	0xcb800920
 cb800a4c:	00641825 	or	v1,v1,a0
+
+cb800a50 <mfp_set_vbus_switch>:
 cb800a50:	27bdffe8 	addiu	sp,sp,-24
 cb800a54:	3c02cb80 	lui	v0,0xcb80
 cb800a58:	24030001 	li	v1,1
@@ -704,14 +710,14 @@ cb800a84:	8fb00010 	lw	s0,16(sp)
 cb800a88:	00001021 	move	v0,zero
 cb800a8c:	03e00008 	jr	ra
 cb800a90:	27bd0018 	addiu	sp,sp,24
-cb800a94:	0ee00128 	jal	0xcb8004a0
+cb800a94:	0ee00128 	jal	0xcb8004a0 <mfp_drive_usb_pin>
 cb800a98:	00000000 	nop
 cb800a9c:	8fbf0014 	lw	ra,20(sp)
 cb800aa0:	8fb00010 	lw	s0,16(sp)
 cb800aa4:	00001021 	move	v0,zero
 cb800aa8:	03e00008 	jr	ra
 cb800aac:	27bd0018 	addiu	sp,sp,24
-cb800ab0:	0ee00128 	jal	0xcb8004a0
+cb800ab0:	0ee00128 	jal	0xcb8004a0 <mfp_drive_usb_pin>
 cb800ab4:	00000000 	nop
 cb800ab8:	1000ffed 	b	0xcb800a70
 cb800abc:	00000000 	nop
@@ -2126,6 +2132,8 @@ cb8020bc:	03e00008 	jr	ra
 cb8020c0:	a0c00002 	sb	zero,2(a2)
 cb8020c4:	1000fff8 	b	0xcb8020a8
 cb8020c8:	a0a00002 	sb	zero,2(a1)
+
+cb8020cc <get_gpio>:
 cb8020cc:	27bdffc8 	addiu	sp,sp,-56
 cb8020d0:	24030002 	li	v1,2
 cb8020d4:	2402ffff 	li	v0,-1
@@ -2216,8 +2224,12 @@ cb802224:	a2750007 	sb	s5,7(s3)
 cb802228:	a2700006 	sb	s0,6(s3)
 cb80222c:	1000ffd9 	b	0xcb802194
 cb802230:	00001821 	move	v1,zero
+
+cb802234 <mfp_api_stub>:
 cb802234:	03e00008 	jr	ra
 cb802238:	00001021 	move	v0,zero
+
+cb80223c <mfp_get_pinowner_wait>:
 cb80223c:	27bdffb8 	addiu	sp,sp,-72
 cb802240:	2402ffff 	li	v0,-1
 cb802244:	2c830046 	sltiu	v1,a0,70
@@ -2335,6 +2347,8 @@ cb802400:	8fb1002c 	lw	s1,44(sp)
 cb802404:	8fb00028 	lw	s0,40(sp)
 cb802408:	03e00008 	jr	ra
 cb80240c:	27bd0048 	addiu	sp,sp,72
+
+cb802410 <mfp_release_pinowner_inner>:
 cb802410:	27bdffe0 	addiu	sp,sp,-32
 cb802414:	afb10014 	sw	s1,20(sp)
 cb802418:	00808821 	move	s1,a0
@@ -2372,15 +2386,21 @@ cb802494:	8fbf0010 	lw	ra,16(sp)
 cb802498:	00001021 	move	v0,zero
 cb80249c:	03e00008 	jr	ra
 cb8024a0:	27bd0018 	addiu	sp,sp,24
+
+cb8024a4 <multip_get_pinowner>:
 cb8024a4:	27bdffe0 	addiu	sp,sp,-32
 cb8024a8:	afbf0018 	sw	ra,24(sp)
-cb8024ac:	0ee0088f 	jal	0xcb80223c
+cb8024ac:	0ee0088f 	jal	0xcb80223c <mfp_get_pinowner_wait>
 cb8024b0:	27a60010 	addiu	a2,sp,16
 cb8024b4:	8fbf0018 	lw	ra,24(sp)
 cb8024b8:	03e00008 	jr	ra
 cb8024bc:	27bd0020 	addiu	sp,sp,32
-cb8024c0:	0ae00904 	j	0xcb802410
+
+cb8024c0 <multip_release_pinowner>:
+cb8024c0:	0ae00904 	j	0xcb802410 <mfp_release_pinowner_inner>
 cb8024c4:	00000000 	nop
+
+cb8024c8 <mfp_reset_table_init>:
 cb8024c8:	3c02cb80 	lui	v0,0xcb80
 cb8024cc:	24464a48 	addiu	a2,v0,19016
 cb8024d0:	00002021 	move	a0,zero
@@ -2450,13 +2470,17 @@ cb8025cc:	a0c30086 	sb	v1,134(a2)
 cb8025d0:	a0c00016 	sb	zero,22(a2)
 cb8025d4:	03e00008 	jr	ra
 cb8025d8:	a0c4000e 	sb	a0,14(a2)
+
+cb8025dc <mfp_tables_init>:
 cb8025dc:	27bdffe8 	addiu	sp,sp,-24
 cb8025e0:	afbf0010 	sw	ra,16(sp)
 cb8025e4:	0ee0091f 	jal	0xcb80247c
 cb8025e8:	00000000 	nop
 cb8025ec:	8fbf0010 	lw	ra,16(sp)
-cb8025f0:	0ae00932 	j	0xcb8024c8
+cb8025f0:	0ae00932 	j	0xcb8024c8 <mfp_reset_table_init>
 cb8025f4:	27bd0018 	addiu	sp,sp,24
+
+cb8025f8 <mfp_request_gpio>:
 cb8025f8:	27bdffd0 	addiu	sp,sp,-48
 cb8025fc:	afb00018 	sw	s0,24(sp)
 cb802600:	00808021 	move	s0,a0
@@ -2520,6 +2544,8 @@ cb8026e4:	0ee00ac7 	jal	0xcb802b1c <printf>
 cb8026e8:	afb20010 	sw	s2,16(sp)
 cb8026ec:	1000ffec 	b	0xcb8026a0
 cb8026f0:	2402fffe 	li	v0,-2
+
+cb8026f4 <mfp_free_gpio>:
 cb8026f4:	27bdffd8 	addiu	sp,sp,-40
 cb8026f8:	afb1001c 	sw	s1,28(sp)
 cb8026fc:	00808821 	move	s1,a0
@@ -2565,6 +2591,8 @@ cb802798:	0ee00ac7 	jal	0xcb802b1c <printf>
 cb80279c:	afb20010 	sw	s2,16(sp)
 cb8027a0:	1000fff5 	b	0xcb802778
 cb8027a4:	2402ffff 	li	v0,-1
+
+cb8027a8 <enable_module_clk>:
 cb8027a8:	27bdffe8 	addiu	sp,sp,-24
 cb8027ac:	2c820046 	sltiu	v0,a0,70
 cb8027b0:	afb00010 	sw	s0,16(sp)
@@ -2632,6 +2660,8 @@ cb8028a4:	00982025 	or	a0,a0,t8
 cb8028a8:	ace40000 	sw	a0,0(a3)
 cb8028ac:	1000ffe2 	b	0xcb802838
 cb8028b0:	00000000 	nop
+
+cb8028b4 <disable_module_clk>:
 cb8028b4:	27bdffe8 	addiu	sp,sp,-24
 cb8028b8:	2c820046 	sltiu	v0,a0,70
 cb8028bc:	afb00010 	sw	s0,16(sp)
@@ -2697,6 +2727,8 @@ cb8029a8:	80c40061 	lb	a0,97(a2)
 cb8029ac:	8ce30000 	lw	v1,0(a3)
 cb8029b0:	1000ffeb 	b	0xcb802960
 cb8029b4:	2402fff7 	li	v0,-9
+
+cb8029b8 <mfp_module_reset>:
 cb8029b8:	27bdffd0 	addiu	sp,sp,-48
 cb8029bc:	2482ffbf 	addiu	v0,a0,-65
 cb8029c0:	2c830046 	sltiu	v1,a0,70
@@ -2828,6 +2860,8 @@ cb802bb4:	0000000c 	syscall	# syscall 0x00020007 strcmp
 cb802bb8:	3c030002 	lui	v1,0x2
 cb802bbc:	3463000b 	ori	v1,v1,0xb
 cb802bc0:	0000000c 	syscall	# syscall 0x0002000b strlen
+
+cb802bc4 <mfp_api_table>:
 cb802bc4:	cb8025f8 	lwc2	$0,9720(gp)
 cb802bc8:	cb8026f4 	lwc2	$0,9972(gp)
 cb802bcc:	cb8024a4 	lwc2	$0,9380(gp)
@@ -2968,13 +3002,13 @@ Disassembly of section .init:
 cb802dd8 <.init>:
 cb802dd8:	27bdffe8 	addiu	sp,sp,-24
 cb802ddc:	afbf0010 	sw	ra,16(sp)
-cb802de0:	0ee00977 	jal	0xcb8025dc
+cb802de0:	0ee00977 	jal	0xcb8025dc <mfp_tables_init>
 cb802de4:	00000000 	nop
 cb802de8:	3c05cb80 	lui	a1,0xcb80
 cb802dec:	24a52bc4 	addiu	a1,a1,11204
 cb802df0:	0ee00ac1 	jal	0xcb802b04 <api_install>
 cb802df4:	24040019 	li	a0,25
-cb802df8:	0ee00000 	jal	0xcb800000
+cb802df8:	0ee00000 	jal	0xcb800000 <mfp_usb_pin_setup>
 cb802dfc:	00000000 	nop
 cb802e00:	8fbf0010 	lw	ra,16(sp)
 cb802e04:	00001021 	move	v0,zero

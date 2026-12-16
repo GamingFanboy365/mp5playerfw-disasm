@@ -230709,7 +230709,7 @@ Disassembly of section .text:
 504e1284:	8fb00010 	lw	s0,16(sp)
 504e1288:	03e00008 	jr	ra
 504e128c:	27bd0018 	addiu	sp,sp,24
-504e1290:	08143137 	j	0x5050c4dc <syscall_00060006>
+504e1290:	08143137 	j	0x5050c4dc <creat>
 504e1294:	00000000 	nop
 504e1298:	0814313f 	j	0x5050c4fc <rename>
 504e129c:	00000000 	nop
@@ -273791,46 +273791,46 @@ Disassembly of section .text:
 5050b370 <alc_printf>:
 5050b370:	3c030016 	lui	v1,0x16
 5050b374:	34630011 	ori	v1,v1,0x11
-5050b378:	0000000c 	syscall	# syscall 0x00160011
+5050b378:	0000000c 	syscall	# syscall 0x00160011 alc_printf
 
 5050b37c <alc_free>:
 5050b37c:	3c030016 	lui	v1,0x16
 5050b380:	34630001 	ori	v1,v1,0x1
-5050b384:	0000000c 	syscall	# syscall 0x00160001
+5050b384:	0000000c 	syscall	# syscall 0x00160001 alc_free
 
 5050b388 <alc_phys_malloc_t10>:
 5050b388:	3c030016 	lui	v1,0x16
 5050b38c:	34630004 	ori	v1,v1,0x4
-5050b390:	0000000c 	syscall	# syscall 0x00160004
+5050b390:	0000000c 	syscall	# syscall 0x00160004 alc_phys_malloc_t10
 
 5050b394 <alc_phys_free_t10>:
 5050b394:	3c030016 	lui	v1,0x16
 5050b398:	34630005 	ori	v1,v1,0x5
-5050b39c:	0000000c 	syscall	# syscall 0x00160005
+5050b39c:	0000000c 	syscall	# syscall 0x00160005 alc_phys_free_t10
 
 5050b3a0 <alc_phys_malloc_t6>:
 5050b3a0:	3c030016 	lui	v1,0x16
 5050b3a4:	34630006 	ori	v1,v1,0x6
-5050b3a8:	0000000c 	syscall	# syscall 0x00160006
+5050b3a8:	0000000c 	syscall	# syscall 0x00160006 alc_phys_malloc_t6
 
 5050b3ac <alc_phys_free_t6>:
 5050b3ac:	3c030016 	lui	v1,0x16
 5050b3b0:	34630007 	ori	v1,v1,0x7
-5050b3b4:	0000000c 	syscall	# syscall 0x00160007
+5050b3b4:	0000000c 	syscall	# syscall 0x00160007 alc_phys_free_t6
 
 5050b3b8 <alc_malloc>:
 5050b3b8:	3c030016 	lui	v1,0x16
-5050b3bc:	0000000c 	syscall	# syscall 0x00160000
+5050b3bc:	0000000c 	syscall	# syscall 0x00160000 alc_malloc
 
 5050b3c0 <alc_dummy_09>:
 5050b3c0:	3c030016 	lui	v1,0x16
 5050b3c4:	34630009 	ori	v1,v1,0x9
-5050b3c8:	0000000c 	syscall	# syscall 0x00160009
+5050b3c8:	0000000c 	syscall	# syscall 0x00160009 alc_dummy_09
 
 5050b3cc <alc_get_chip_id>:
 5050b3cc:	3c030016 	lui	v1,0x16
 5050b3d0:	3463000b 	ori	v1,v1,0xb
-5050b3d4:	0000000c 	syscall	# syscall 0x0016000b
+5050b3d4:	0000000c 	syscall	# syscall 0x0016000b alc_get_chip_id
 5050b3d8:	27bdffd8 	addiu	sp,sp,-40
 5050b3dc:	afb3001c 	sw	s3,28(sp)
 5050b3e0:	afbf0020 	sw	ra,32(sp)
@@ -274837,7 +274837,7 @@ Disassembly of section .text:
 5050c368 <libc_sys_api_16>:
 5050c368:	3c030007 	lui	v1,0x7
 5050c36c:	34630016 	ori	v1,v1,0x16
-5050c370:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+5050c370:	0000000c 	syscall	# syscall 0x00070016 getpid
 
 5050c374 <pthread_mutex_init>:
 5050c374:	3c030007 	lui	v1,0x7
@@ -274990,7 +274990,7 @@ Disassembly of section .text:
 5050c4d8:	0000000c 	syscall	# syscall 0x0006003f ioctl
 5050c4dc:	3c030006 	lui	v1,0x6
 5050c4e0:	34630006 	ori	v1,v1,0x6
-5050c4e4:	0000000c 	syscall	# syscall 0x00060006
+5050c4e4:	0000000c 	syscall	# syscall 0x00060006 creat
 
 5050c4e8 <remove>:
 5050c4e8:	3c030006 	lui	v1,0x6

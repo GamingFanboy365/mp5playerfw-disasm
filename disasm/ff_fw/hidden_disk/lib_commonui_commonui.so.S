@@ -30700,12 +30700,12 @@ Disassembly of section .text:
 4781d1ec <getpid>:
 4781d1ec:	3c030007 	lui	v1,0x7
 4781d1f0:	34630016 	ori	v1,v1,0x16
-4781d1f4:	0000000c 	syscall	# syscall 0x00070016 libc_sys_api_16
+4781d1f4:	0000000c 	syscall	# syscall 0x00070016 getpid
 
 4781d1f8 <__errno>:
 4781d1f8:	3c030007 	lui	v1,0x7
 4781d1fc:	34630024 	ori	v1,v1,0x24
-4781d200:	0000000c 	syscall	# syscall 0x00070024 libc_sys_api_24
+4781d200:	0000000c 	syscall	# syscall 0x00070024 __errno
 
 4781d204 <close>:
 4781d204:	3c030006 	lui	v1,0x6

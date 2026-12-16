@@ -150,7 +150,7 @@ Disassembly of section .text:
 458001c0:	27b10028 	addiu	s1,sp,40
 458001c4:	24090702 	li	t1,1794
 458001c8:	02202021 	move	a0,s1
-458001cc:	0d6000a8 	jal	0x458002a0
+458001cc:	0d6000a8 	jal	0x458002a0 <oem_encrypt_request>
 458001d0:	afa90068 	sw	t1,104(sp)
 458001d4:	04400022 	bltz	v0,0x45800260
 458001d8:	02a02021 	move	a0,s5
@@ -162,7 +162,7 @@ Disassembly of section .text:
 458001f0:	00409021 	move	s2,v0
 458001f4:	0640001e 	bltz	s2,0x45800270
 458001f8:	02a02021 	move	a0,s5
-458001fc:	0d6000d7 	jal	0x4580035c
+458001fc:	0d6000d7 	jal	0x4580035c <oem_decrypt_reply>
 45800200:	02202021 	move	a0,s1
 45800204:	0440001e 	bltz	v0,0x45800280
 45800208:	02a02021 	move	a0,s5
@@ -203,6 +203,8 @@ Disassembly of section .text:
 45800294:	00001021 	move	v0,zero
 45800298:	03e00008 	jr	ra
 4580029c:	00000000 	nop
+
+458002a0 <oem_encrypt_request>:
 458002a0:	27bdffd8 	addiu	sp,sp,-40
 458002a4:	afb3001c 	sw	s3,28(sp)
 458002a8:	afbf0020 	sw	ra,32(sp)
@@ -216,14 +218,14 @@ Disassembly of section .text:
 458002c8:	24522018 	addiu	s2,v0,8216
 458002cc:	02402021 	move	a0,s2
 458002d0:	02602821 	move	a1,s3
-458002d4:	0d6003ee 	jal	0x45800fb8
+458002d4:	0d6003ee 	jal	0x45800fb8 <bf_like_key_setup>
 458002d8:	24060020 	li	a2,32
 458002dc:	02608021 	move	s0,s3
 458002e0:	24110006 	li	s1,6
 458002e4:	26050020 	addiu	a1,s0,32
 458002e8:	02003021 	move	a2,s0
 458002ec:	02402021 	move	a0,s2
-458002f0:	0d600271 	jal	0x458009c4
+458002f0:	0d600271 	jal	0x458009c4 <bf_like_encrypt_block>
 458002f4:	2631fffe 	addiu	s1,s1,-2
 458002f8:	0621fffa 	bgez	s1,0x458002e4
 458002fc:	26100008 	addiu	s0,s0,8
@@ -232,7 +234,7 @@ Disassembly of section .text:
 45800308:	02002821 	move	a1,s0
 4580030c:	02003021 	move	a2,s0
 45800310:	02402021 	move	a0,s2
-45800314:	0d600271 	jal	0x458009c4
+45800314:	0d600271 	jal	0x458009c4 <bf_like_encrypt_block>
 45800318:	2631fffe 	addiu	s1,s1,-2
 4580031c:	0621fffa 	bgez	s1,0x45800308
 45800320:	26100008 	addiu	s0,s0,8
@@ -250,6 +252,8 @@ Disassembly of section .text:
 45800350:	8fb00010 	lw	s0,16(sp)
 45800354:	03e00008 	jr	ra
 45800358:	27bd0028 	addiu	sp,sp,40
+
+4580035c <oem_decrypt_reply>:
 4580035c:	27bdffd8 	addiu	sp,sp,-40
 45800360:	afb3001c 	sw	s3,28(sp)
 45800364:	afbf0020 	sw	ra,32(sp)
@@ -263,14 +267,14 @@ Disassembly of section .text:
 45800384:	24522018 	addiu	s2,v0,8216
 45800388:	02402021 	move	a0,s2
 4580038c:	02602821 	move	a1,s3
-45800390:	0d6003ee 	jal	0x45800fb8
+45800390:	0d6003ee 	jal	0x45800fb8 <bf_like_key_setup>
 45800394:	24060020 	li	a2,32
 45800398:	26700020 	addiu	s0,s3,32
 4580039c:	24110006 	li	s1,6
 458003a0:	02002821 	move	a1,s0
 458003a4:	02003021 	move	a2,s0
 458003a8:	02402021 	move	a0,s2
-458003ac:	0d600284 	jal	0x45800a10
+458003ac:	0d600284 	jal	0x45800a10 <bf_like_decrypt_block>
 458003b0:	2631fffe 	addiu	s1,s1,-2
 458003b4:	0621fffa 	bgez	s1,0x458003a0
 458003b8:	26100008 	addiu	s0,s0,8
@@ -285,7 +289,7 @@ Disassembly of section .text:
 458003dc:	02002821 	move	a1,s0
 458003e0:	02003021 	move	a2,s0
 458003e4:	26310002 	addiu	s1,s1,2
-458003e8:	0d600284 	jal	0x45800a10
+458003e8:	0d600284 	jal	0x45800a10 <bf_like_decrypt_block>
 458003ec:	02402021 	move	a0,s2
 458003f0:	2a230010 	slti	v1,s1,16
 458003f4:	1460fff9 	bnez	v1,0x458003dc
@@ -298,6 +302,8 @@ Disassembly of section .text:
 45800410:	8fb00010 	lw	s0,16(sp)
 45800414:	03e00008 	jr	ra
 45800418:	27bd0028 	addiu	sp,sp,40
+
+4580041c <bf_like_encipher>:
 4580041c:	8cca0000 	lw	t2,0(a2)
 45800420:	8c890000 	lw	t1,0(a0)
 45800424:	248b0048 	addiu	t3,a0,72
@@ -660,6 +666,8 @@ Disassembly of section .text:
 458009b8:	aca90000 	sw	t1,0(a1)
 458009bc:	03e00008 	jr	ra
 458009c0:	acaa0004 	sw	t2,4(a1)
+
+458009c4 <bf_like_encrypt_block>:
 458009c4:	27bdffd8 	addiu	sp,sp,-40
 458009c8:	afbf0024 	sw	ra,36(sp)
 458009cc:	afb00020 	sw	s0,32(sp)
@@ -669,7 +677,7 @@ Disassembly of section .text:
 458009dc:	27a60010 	addiu	a2,sp,16
 458009e0:	27a50018 	addiu	a1,sp,24
 458009e4:	afa80010 	sw	t0,16(sp)
-458009e8:	0d600107 	jal	0x4580041c
+458009e8:	0d600107 	jal	0x4580041c <bf_like_encipher>
 458009ec:	afa70014 	sw	a3,20(sp)
 458009f0:	8fa3001c 	lw	v1,28(sp)
 458009f4:	8fa20018 	lw	v0,24(sp)
@@ -679,6 +687,8 @@ Disassembly of section .text:
 45800a04:	8fb00020 	lw	s0,32(sp)
 45800a08:	03e00008 	jr	ra
 45800a0c:	27bd0028 	addiu	sp,sp,40
+
+45800a10 <bf_like_decrypt_block>:
 45800a10:	8cca0000 	lw	t2,0(a2)
 45800a14:	8c890044 	lw	t1,68(a0)
 45800a18:	248b0048 	addiu	t3,a0,72
@@ -1041,6 +1051,8 @@ Disassembly of section .text:
 45800fac:	aca90000 	sw	t1,0(a1)
 45800fb0:	03e00008 	jr	ra
 45800fb4:	acaa0004 	sw	t2,4(a1)
+
+45800fb8 <bf_like_key_setup>:
 45800fb8:	27bdffd0 	addiu	sp,sp,-48
 45800fbc:	3c028723 	lui	v0,0x8723
 45800fc0:	3c034580 	lui	v1,0x4580
@@ -1147,7 +1159,7 @@ Disassembly of section .text:
 45801154:	02408021 	move	s0,s2
 45801158:	27a50010 	addiu	a1,sp,16
 4580115c:	02402021 	move	a0,s2
-45801160:	0d600107 	jal	0x4580041c
+45801160:	0d600107 	jal	0x4580041c <bf_like_encipher>
 45801164:	00a03021 	move	a2,a1
 45801168:	262b0002 	addiu	t3,s1,2
 4580116c:	8fae0014 	lw	t6,20(sp)
@@ -1165,7 +1177,7 @@ Disassembly of section .text:
 4580119c:	00008821 	move	s1,zero
 458011a0:	27a50010 	addiu	a1,sp,16
 458011a4:	02402021 	move	a0,s2
-458011a8:	0d600107 	jal	0x4580041c
+458011a8:	0d600107 	jal	0x4580041c <bf_like_encipher>
 458011ac:	00a03021 	move	a2,a1
 458011b0:	26280002 	addiu	t0,s1,2
 458011b4:	8fa40014 	lw	a0,20(sp)
