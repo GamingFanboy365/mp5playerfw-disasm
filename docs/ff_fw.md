@@ -149,6 +149,9 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
 | `key.bin` (boot key driver) | labelled listing, 28 symbols |
 | `syscfg.sys` (kernel) | labelled listing, 293 symbols (227 from the kernel export table at `0xC0047C58`) |
+| `libc_sys.ko` (POSIX layer, syscall module `0x07`) | labelled listing, 173 symbols; see [`ff_fw_modules.md`](ff_fw_modules.md) |
+| `fs.ko` (FAT file system) | labelled listing, 31 symbols |
+| `sm.drv` (NAND driver and flash translation layer) | labelled listing, 62 symbols |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
 
@@ -219,7 +222,7 @@ syscall_handler:                         # 0xC0020BD0
 | 0x02 | kernel, table `0xC0040450` |
 | 0x03 | `gui.so` |
 | 0x06 | `libc_fs.so` |
-| 0x07 | `libc_sys.ko` |
+| 0x07 | `libc_sys.ko` ([notes](ff_fw_modules.md)) |
 | 0x08 | shared plugin slot: whichever emulator core (`libsfc`, `libp1`, `libm1`, `libgb1`, `libg1`, `libf1`, `libsg1-3`) or media engine (`libmmm*`) is loaded |
 | 0x09 | `sqlite.so` |
 | 0x0a | `mnavi.so` |

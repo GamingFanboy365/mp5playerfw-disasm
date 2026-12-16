@@ -28,7 +28,7 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls, entry point and 293 symbols (227 from its export table, 59 from printk strings) |
 | Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
-| Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ⬜ To do |
+| Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |
 | List unused and leftover content | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |

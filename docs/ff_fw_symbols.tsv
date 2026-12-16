@@ -330,6 +330,37 @@ address	name	kind	module	source
 0xc02212f8	welcome_font_info	data	welcome.bin	manual: {record size, height}
 0xc050104c	upg_font_ptr	data	upg_lcd.bin	manual: TEST16.BIN buffer (load_boot_file type 14)
 0xc050108c	upg_font_info	data	upg_lcd.bin	manual: {record size 33, height 16}, set at 0xc05008a8
+0xc080d850	fat_get_sb	func	fs.ko	likely: 3rd word of fat_fs_type (Linux file_system_type order: name, flags, get_sb, kill_sb)
+0xc080d978	fat_kill_sb	func	fs.ko	likely: 4th word of fat_fs_type
+0xc080e0c8	fs_init	func	fs.ko	this_module init: register_filesystem(fat_fs_type)
+0xc080e180	fs_exit	func	fs.ko	this_module exit
+0xc0812328	stub_OSSemCreate	func	fs.ko	syscall stub 0x0001001d
+0xc0812334	stub_OSSemDel	func	fs.ko	syscall stub 0x0001001e
+0xc0812340	stub_OSSemPend	func	fs.ko	syscall stub 0x0001001f
+0xc081234c	stub_OSSemPost	func	fs.ko	syscall stub 0x00010020
+0xc0812358	stub_printf	func	fs.ko	syscall stub 0x00010032
+0xc0812364	stub_memcmp	func	fs.ko	syscall stub 0x0002000f
+0xc0812370	stub_os_cpu_store_sr	func	fs.ko	syscall stub 0x00020001
+0xc081237c	stub_memcpy	func	fs.ko	syscall stub 0x00020002
+0xc0812388	stub_kmalloc	func	fs.ko	syscall stub 0x00020023
+0xc0812394	stub_kfree	func	fs.ko	syscall stub 0x00020024
+0xc08123a0	stub_memset	func	fs.ko	syscall stub 0x00020003
+0xc08123ac	stub_register_filesystem	func	fs.ko	syscall stub 0x00020029
+0xc08123b8	stub_unregister_filesystem	func	fs.ko	syscall stub 0x0002002a
+0xc08123c4	stub_blk_read	func	fs.ko	syscall stub 0x00020035
+0xc08123d0	stub_blk_write	func	fs.ko	syscall stub 0x00020036
+0xc08123dc	stub_blk_ioctl	func	fs.ko	syscall stub 0x00020037
+0xc08123e8	stub_get_rel_name	func	fs.ko	syscall stub 0x00020038
+0xc08123f4	stub_lookup_dentry	func	fs.ko	syscall stub 0x0002003a
+0xc0812400	stub_kernel_sym	func	fs.ko	syscall stub 0x0002003e
+0xc081240c	stub__spin_lock_irqsave	func	fs.ko	syscall stub 0x00020048
+0xc0812418	stub__spin_unlock_irqrestore	func	fs.ko	syscall stub 0x00020049
+0xc081242c	stub_strncmp	func	fs.ko	syscall stub 0x00020008
+0xc0812438	stub_0002_0060	func	fs.ko	syscall stub 0x00020060
+0xc0812444	stub_0002_0061	func	fs.ko	syscall stub 0x00020061
+0xc0812450	stub_printk	func	fs.ko	syscall stub 0x00020062
+0xc081245c	stub_strlen	func	fs.ko	syscall stub 0x0002000b
+0xc0813080	fat_fs_type	data	fs.ko	file_system_type, name "fat"
 0xc0d00028	_wait_tcb	func	key.bin	string: __func__ next to i2c_comm.c
 0xc0d00140	i2c_start	func	key.bin	manual: first call of each I2C transfer ("start err")
 0xc0d001e0	i2c_stop	func	key.bin	string: __func__
@@ -358,6 +389,68 @@ address	name	kind	module	source
 0xc0d0159c	brec_printf	func	key.bin	manual: BREC API stub 0/10
 0xc0d015b8	brec_delay_ms	func	key.bin	manual: BREC API stub 0/11
 0xc0d01828	adc_key_map	data	key.bin	manual: {min, max, key} x 10, same as key.ko adc_key_maps
+0xc1800000	sm_entry	func	sm.drv	called by StartTask (jalr 0xc1800000, a0 = 0); returns sm_module_desc
+0xc1800c34	get_nand_page_size	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1800de0	flash_blk_init	func	sm.drv	likely: alloc_disk via syscall 0x0002002b; driver struct
+0xc1800fe8	flash_blk_exit	func	sm.drv	likely: del_gendisk + put_disk; driver struct
+0xc18014d8	flash_rw_via_usb	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801650	flash_suspend	func	sm.drv	prints "flash_suspend"; driver struct
+0xc18016a8	flash_resume	func	sm.drv	prints "flash_resume"; driver struct
+0xc18016f4	flash_shutdown	func	sm.drv	prints "flash_shutdown"; driver struct
+0xc1801738	flash_chg_mode	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801934	rb_dma_irq_wait_enable	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801a10	nand_read	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801b30	nand_write	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801c50	nand_update	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801ca4	nand_flush_log	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801cf8	update_nand_flash_driver	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801d50	nand_adfu_read	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801dc8	nand_adfu_write	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801e40	nand_get_cap	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801e6c	get_nand_flash_type	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1801f28	get_nand_flash_info	func	sm.drv	sm.drv export table 0xc1814d04
+0xc18020e0	get_info_for_mbrec	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1802738	brec_sector_read	func	sm.drv	sm.drv export table 0xc1814d04
+0xc1802740	brec_sector_write	func	sm.drv	sm.drv export table 0xc1814d04
+0xc18132d8	stub_OSTimeDly	func	sm.drv	syscall stub 0x00010010
+0xc18132e4	stub_OSSemAccept	func	sm.drv	syscall stub 0x0001001c
+0xc18132f0	stub_OSSemCreate	func	sm.drv	syscall stub 0x0001001d
+0xc18132fc	stub_OSSemPend	func	sm.drv	syscall stub 0x0001001f
+0xc1813308	stub_OSSemPost	func	sm.drv	syscall stub 0x00010020
+0xc1813314	stub_OSTaskCreate	func	sm.drv	syscall stub 0x00010004
+0xc1813320	stub_printf	func	sm.drv	syscall stub 0x00010032
+0xc181332c	stub_udelay	func	sm.drv	syscall stub 0x00010036
+0xc1813338	stub_kmalloc	func	sm.drv	syscall stub 0x0001003c
+0xc1813344	stub_kfree	func	sm.drv	syscall stub 0x0001003d
+0xc1813350	stub_os_cpu_store_sr	func	sm.drv	syscall stub 0x00020001
+0xc181335c	stub_sprintf	func	sm.drv	syscall stub 0x00020013
+0xc1813368	stub_r4k_dma_cache_wback_inv	func	sm.drv	syscall stub 0x00020014
+0xc1813374	stub_request_irq	func	sm.drv	syscall stub 0x00020017
+0xc1813380	stub_request_act213x_dma	func	sm.drv	syscall stub 0x00020019
+0xc181338c	stub_free_act213x_dma	func	sm.drv	syscall stub 0x0002001a
+0xc1813398	stub_get_dma_chan	func	sm.drv	syscall stub 0x0002001b
+0xc18133a4	stub_kmalloc	func	sm.drv	syscall stub 0x00020023
+0xc18133b0	stub_memset	func	sm.drv	syscall stub 0x00020003
+0xc18133bc	stub_register_blkdev	func	sm.drv	syscall stub 0x00020027
+0xc18133c8	stub_unregister_blkdev	func	sm.drv	syscall stub 0x00020028
+0xc18133d4	stub_alloc_disk	func	sm.drv	syscall stub 0x0002002b
+0xc18133e0	stub_add_disk	func	sm.drv	syscall stub 0x0002002c
+0xc18133ec	stub_del_gendisk	func	sm.drv	syscall stub 0x0002002d
+0xc18133f8	stub_put_disk	func	sm.drv	syscall stub 0x0002002e
+0xc1813404	stub_blk_init_queue	func	sm.drv	syscall stub 0x0002002f
+0xc1813410	stub_blk_cleanup_queue	func	sm.drv	syscall stub 0x00020030
+0xc181341c	stub_elv_next_request	func	sm.drv	syscall stub 0x00020031
+0xc1813428	stub_driver_register	func	sm.drv	syscall stub 0x00020032
+0xc1813434	stub_driver_unregister	func	sm.drv	syscall stub 0x00020033
+0xc1813440	stub_end_request	func	sm.drv	syscall stub 0x00020034
+0xc181344c	stub_kernel_sym	func	sm.drv	syscall stub 0x0002003e
+0xc1813460	stub_get_ab_timer	func	sm.drv	syscall stub 0x0002005c
+0xc181346c	stub_printk	func	sm.drv	syscall stub 0x00020062
+0xc1813478	stub_001a_0002	func	sm.drv	syscall stub 0x001a0002
+0xc1813484	stub_001a_0003	func	sm.drv	syscall stub 0x001a0003
+0xc1814d04	sm_export_table	data	sm.drv	17 {addr, name} pairs, inserted into the kernel symbol table
+0xc1814d8c	flash_blk_driver	data	sm.drv	driver struct named "flash" (block device /dev/flasha)
+0xc1814de8	sm_module_desc	data	sm.drv	{image size, export table start, export table end, fn, ...} returned by sm_entry
 0xc3080e00	brec_api_dispatch	func	brecf03.bin	manual: v1 = group<<4 | func; jumps through brec_api_table
 0xc3080e34	sysparam_read	func	brecf03.bin	manual: (offset, buf, len) from a cached 512-byte parameter sector
 0xc3080f4c	welcome_cmd	func	brecf03.bin	manual: calls welcome.bin's entry (boot display)
@@ -384,3 +477,176 @@ address	name	kind	module	source
 0xc308c264	key_get_boot_key	func	brecf03.bin	manual: API stub group 13 (key.bin), func 0
 0xc308e210	boot2kernel_info	data	brecf03.bin	printk: passed to kernel_entry in a0
 0xc308fbbc	brec_api_table	data	brecf03.bin	manual: 16 functions per group
+0xc3c00000	mmap	func	libc_sys.ko	likely: wraps sys_mmap; syscall 0x00070095; used by 5 stubs in 5 files
+0xc3c00078	msync	func	libc_sys.ko	likely: wraps sys_msync; syscall 0x00070097; no callers found
+0xc3c000cc	munmap	func	libc_sys.ko	likely: wraps sys_munmap; syscall 0x00070096; used by 4 stubs in 4 files
+0xc3c00120	shm_open	func	libc_sys.ko	likely: wraps sys_shm_open; syscall 0x00070098; used by 5 stubs in 5 files
+0xc3c00174	shm_unlink	func	libc_sys.ko	likely: wraps sys_shm_unlink; syscall 0x00070099; used by 3 stubs in 3 files
+0xc3c001c8	mq_close	func	libc_sys.ko	error-message name; syscall 0x00070031; used by 5 stubs in 5 files
+0xc3c0034c	mq_getattr	func	libc_sys.ko	error-message name; syscall 0x00070038; used by 3 stubs in 3 files
+0xc3c0045c	mq_open	func	libc_sys.ko	error-message name; syscall 0x00070030; used by 5 stubs in 5 files
+0xc3c0099c	mq_receive	func	libc_sys.ko	error-message name; syscall 0x00070035; used by 4 stubs in 4 files
+0xc3c00bd0	mq_send	func	libc_sys.ko	error-message name; syscall 0x00070033; used by 4 stubs in 4 files
+0xc3c00e6c	mq_setattr	func	libc_sys.ko	error-message name; syscall 0x00070037; no callers found
+0xc3c00fd0	mq_timedreceive	func	libc_sys.ko	error-message name; syscall 0x00070036; used by 1 stubs in 1 files
+0xc3c01298	mq_timedsend	func	libc_sys.ko	error-message name; syscall 0x00070034; no callers found
+0xc3c015cc	mq_unlink	func	libc_sys.ko	error-message name; syscall 0x00070032; used by 2 stubs in 2 files
+0xc3c017bc	pthread_cond_broadcast	func	libc_sys.ko	error-message name; syscall 0x00070045; used by 1 stubs in 1 files
+0xc3c01920	pthread_cond_destroy	func	libc_sys.ko	error-message name; syscall 0x00070041; used by 6 stubs in 6 files
+0xc3c01a14	pthread_cond_init	func	libc_sys.ko	error-message name; syscall 0x00070040; used by 6 stubs in 6 files
+0xc3c01c5c	pthread_cond_signal	func	libc_sys.ko	error-message name; syscall 0x00070044; used by 6 stubs in 6 files
+0xc3c01db8	pthread_cond_timedwait	func	libc_sys.ko	error-message name; syscall 0x00070043; used by 1 stubs in 1 files
+0xc3c02014	pthread_cond_wait	func	libc_sys.ko	error-message name; syscall 0x00070042; used by 6 stubs in 6 files
+0xc3c02214	pthread_condattr_destroy	func	libc_sys.ko	error-message name; syscall 0x00070047; no callers found
+0xc3c0227c	pthread_condattr_getpshared	func	libc_sys.ko	error-message name; syscall 0x00070048; no callers found
+0xc3c02308	pthread_condattr_init	func	libc_sys.ko	likely: sits between the cond and condattr entries; writes a "co.." magic; syscall 0x00070046; used by 1 stubs in 1 files
+0xc3c0232c	pthread_condattr_setpshared	func	libc_sys.ko	error-message name; syscall 0x00070049; used by 1 stubs in 1 files
+0xc3c027a0	libc_sys_api_91	func	libc_sys.ko	unnamed; syscall 0x00070091; used by 15 stubs in 15 files
+0xc3c027a8	libc_sys_api_90	func	libc_sys.ko	unnamed; syscall 0x00070090; used by 3 stubs in 3 files
+0xc3c027b0	pthread_mutex_destroy	func	libc_sys.ko	error-message name; syscall 0x00070051; used by 11 stubs in 11 files
+0xc3c02884	pthread_mutex_init	func	libc_sys.ko	error-message name; syscall 0x00070050; used by 11 stubs in 11 files
+0xc3c02abc	pthread_mutex_lock	func	libc_sys.ko	error-message name; syscall 0x00070052; used by 11 stubs in 11 files
+0xc3c02ce0	pthread_mutex_trylock	func	libc_sys.ko	error-message name; syscall 0x00070053; no callers found
+0xc3c02ee4	pthread_mutex_unlock	func	libc_sys.ko	error-message name; syscall 0x00070054; used by 11 stubs in 11 files
+0xc3c030c4	pthread_mutexattr_destroy	func	libc_sys.ko	error-message name; syscall 0x00070056; no callers found
+0xc3c0312c	pthread_mutexattr_getpshared	func	libc_sys.ko	error-message name; syscall 0x00070058; no callers found
+0xc3c031b8	pthread_mutexattr_gettype	func	libc_sys.ko	error-message name; syscall 0x0007005a; no callers found
+0xc3c03264	pthread_mutexattr_init	func	libc_sys.ko	likely: sits before the mutexattr entries; writes a "mu.." magic; syscall 0x00070055; used by 1 stubs in 1 files
+0xc3c0328c	pthread_mutexattr_setpshared	func	libc_sys.ko	error-message name; syscall 0x00070057; used by 1 stubs in 1 files
+0xc3c03320	pthread_mutexattr_settype	func	libc_sys.ko	error-message name; syscall 0x00070059; no callers found
+0xc3c033c4	pthread_attr_destroy	func	libc_sys.ko	error-message name; syscall 0x00070071; used by 50 stubs in 50 files
+0xc3c03458	pthread_attr_getdetachstate	func	libc_sys.ko	error-message name; syscall 0x00070075; no callers found
+0xc3c03504	pthread_attr_getinheritsched	func	libc_sys.ko	error-message name; syscall 0x00070073; no callers found
+0xc3c035b0	pthread_attr_getschedparam	func	libc_sys.ko	error-message name; syscall 0x0007007d; used by 10 stubs in 10 files
+0xc3c0365c	pthread_attr_getschedpolicy	func	libc_sys.ko	error-message name; syscall 0x0007007b; used by 1 stubs in 1 files
+0xc3c03708	pthread_attr_getscope	func	libc_sys.ko	error-message name; syscall 0x00070079; no callers found
+0xc3c037b4	pthread_attr_getstack	func	libc_sys.ko	error-message name; syscall 0x00070081; no callers found
+0xc3c03874	pthread_attr_getstacksize	func	libc_sys.ko	error-message name; syscall 0x0007007f; no callers found
+0xc3c03920	pthread_attr_init	func	libc_sys.ko	error-message name; syscall 0x00070070; used by 50 stubs in 50 files
+0xc3c039c4	pthread_attr_setdetachstate	func	libc_sys.ko	error-message name; syscall 0x00070074; used by 43 stubs in 43 files
+0xc3c03a60	pthread_attr_setinheritsched	func	libc_sys.ko	error-message name; syscall 0x00070072; used by 50 stubs in 50 files
+0xc3c03b00	pthread_attr_setschedparam	func	libc_sys.ko	error-message name; syscall 0x0007007c; used by 27 stubs in 27 files
+0xc3c03bb8	pthread_attr_setschedpolicy	func	libc_sys.ko	error-message name; syscall 0x0007007a; used by 15 stubs in 15 files
+0xc3c03c58	pthread_attr_setscope	func	libc_sys.ko	error-message name; syscall 0x00070078; used by 25 stubs in 25 files
+0xc3c03cf4	pthread_attr_setstack	func	libc_sys.ko	error-message name; syscall 0x00070080; no callers found
+0xc3c03dac	pthread_attr_setstacksize	func	libc_sys.ko	error-message name; syscall 0x0007007e; no callers found
+0xc3c03e40	libc_sys_api_6d	func	libc_sys.ko	unnamed; syscall 0x0007006d; no callers found
+0xc3c03e8c	pthread_cleanup_push	func	libc_sys.ko	error-message name; syscall 0x0007006c; no callers found
+0xc3c03ff4	pthread_create	func	libc_sys.ko	error-message name; syscall 0x00070060; used by 50 stubs in 50 files
+0xc3c0440c	pthread_detach	func	libc_sys.ko	error-message name; syscall 0x00070065; no callers found
+0xc3c044b0	libc_sys_api_62	func	libc_sys.ko	unnamed; syscall 0x00070062; used by 1 stubs in 1 files
+0xc3c044bc	pthread_exit	func	libc_sys.ko	error-message name; syscall 0x00070061; used by 10 stubs in 10 files
+0xc3c04828	pthread_getschedparam	func	libc_sys.ko	error-message name; syscall 0x0007005d; used by 23 stubs in 23 files
+0xc3c0491c	pthread_getspecific	func	libc_sys.ko	error-message name; syscall 0x0007006a; no callers found
+0xc3c04a64	pthread_join	func	libc_sys.ko	error-message name; syscall 0x00070064; used by 17 stubs in 17 files
+0xc3c04be4	pthread_key_create	func	libc_sys.ko	error-message name; syscall 0x00070068; no callers found
+0xc3c04d0c	pthread_key_delete	func	libc_sys.ko	error-message name; syscall 0x00070069; no callers found
+0xc3c04dfc	libc_sys_api_67	func	libc_sys.ko	unnamed; syscall 0x00070067; no callers found
+0xc3c04e5c	libc_sys_api_63	func	libc_sys.ko	unnamed; syscall 0x00070063; used by 25 stubs in 25 files
+0xc3c04e8c	pthread_setschedparam	func	libc_sys.ko	error-message name; syscall 0x0007005e; used by 3 stubs in 3 files
+0xc3c04fd4	pthread_setschedprio	func	libc_sys.ko	error-message name; syscall 0x0007005f; used by 5 stubs in 5 files
+0xc3c05298	pthread_setspecific	func	libc_sys.ko	error-message name; syscall 0x0007006b; no callers found
+0xc3c053e0	sem_close	func	libc_sys.ko	error-message name; syscall 0x000700a1; used by 7 stubs in 7 files
+0xc3c0552c	sem_destroy	func	libc_sys.ko	error-message name; syscall 0x000700a4; used by 12 stubs in 12 files
+0xc3c05664	sem_getvalue	func	libc_sys.ko	error-message name; syscall 0x000700a5; no callers found
+0xc3c05734	sem_init	func	libc_sys.ko	error-message name; syscall 0x000700a3; used by 13 stubs in 13 files
+0xc3c058d0	sem_open	func	libc_sys.ko	error-message name; syscall 0x000700a0; used by 7 stubs in 7 files
+0xc3c05c2c	sem_post	func	libc_sys.ko	error-message name; syscall 0x000700a9; used by 16 stubs in 16 files
+0xc3c05cf8	sem_timedwait	func	libc_sys.ko	error-message name; syscall 0x000700a8; used by 1 stubs in 1 files
+0xc3c05e78	sem_trywait	func	libc_sys.ko	error-message name; syscall 0x000700a7; no callers found
+0xc3c05f68	sem_unlink	func	libc_sys.ko	error-message name; syscall 0x000700a2; used by 2 stubs in 2 files
+0xc3c06100	sem_wait	func	libc_sys.ko	error-message name; syscall 0x000700a6; used by 16 stubs in 16 files
+0xc3c06214	clock_gettime	func	libc_sys.ko	error-message name; syscall 0x00070085; used by 1 stubs in 1 files
+0xc3c062e4	libc_sys_api_86	func	libc_sys.ko	unnamed; syscall 0x00070086; no callers found
+0xc3c06368	nanosleep	func	libc_sys.ko	error-message name; syscall 0x00070087; used by 6 stubs in 6 files
+0xc3c064b0	sleep	func	libc_sys.ko	likely: wrapper around nanosleep; syscall 0x00070083; used by 8 stubs in 8 files
+0xc3c064dc	usleep	func	libc_sys.ko	likely: wrapper around nanosleep; syscall 0x00070084; used by 30 stubs in 30 files
+0xc3c06bc0	__kernel_get_pid	func	libc_sys.ko	error-message name; syscall 0x00070004; used by 34 stubs in 34 files
+0xc3c06f14	libc_sys_api_06	func	libc_sys.ko	unnamed; syscall 0x00070006; used by 34 stubs in 34 files
+0xc3c06f94	__kernel_insert_sub_to_parent	func	libc_sys.ko	error-message name; syscall 0x00070027; used by 34 stubs in 34 files
+0xc3c07054	__kernel_remove_sub_from_parent	func	libc_sys.ko	error-message name; syscall 0x00070028; used by 34 stubs in 34 files
+0xc3c07170	__kernel_release_pid	func	libc_sys.ko	error-message name; syscall 0x00070005; used by 34 stubs in 34 files
+0xc3c07314	__kernel_get_tid	func	libc_sys.ko	error-message name; syscall 0x00070007; no callers found
+0xc3c074a4	__kernel_release_tid	func	libc_sys.ko	error-message name; syscall 0x00070008; no callers found
+0xc3c0761c	libc_sys_api_0e	func	libc_sys.ko	unnamed; syscall 0x0007000e; used by 34 stubs in 34 files
+0xc3c076bc	libc_sys_api_09	func	libc_sys.ko	unnamed; syscall 0x00070009; no callers found
+0xc3c07710	libc_sys_api_0a	func	libc_sys.ko	unnamed; syscall 0x0007000a; no callers found
+0xc3c0783c	libc_sys_api_0b	func	libc_sys.ko	unnamed; syscall 0x0007000b; no callers found
+0xc3c07868	_kernel_alloc_sysprio	func	libc_sys.ko	error-message name; syscall 0x0007000c; no callers found
+0xc3c07df4	_kernel_free_sysprio	func	libc_sys.ko	error-message name; syscall 0x0007000d; no callers found
+0xc3c08130	atexit	func	libc_sys.ko	error-message name; syscall 0x00070089; used by 1 stubs in 1 files
+0xc3c08244	execl	func	libc_sys.ko	error-message name; syscall 0x00070010; no callers found
+0xc3c08300	execle	func	libc_sys.ko	likely: reads the argument after the NULL, calls 0x0f; syscall 0x00070011; no callers found
+0xc3c0834c	execlp	func	libc_sys.ko	likely: calls execvp; syscall 0x00070012; used by 1 stubs in 1 files
+0xc3c08394	execv	func	libc_sys.ko	error-message name; syscall 0x00070013; no callers found
+0xc3c08428	execve	func	libc_sys.ko	likely: calls _execve (0x00010066); syscall 0x0007000f; no callers found
+0xc3c0847c	execvp	func	libc_sys.ko	error-message name; syscall 0x00070014; used by 1 stubs in 1 files
+0xc3c08868	exit	func	libc_sys.ko	error-message name; syscall 0x00070082; used by 44 stubs in 44 files
+0xc3c08954	libc_sys_api_19	func	libc_sys.ko	unnamed; syscall 0x00070019; used by 1 stubs in 1 files
+0xc3c08978	libc_sys_api_16	func	libc_sys.ko	unnamed; syscall 0x00070016; used by 42 stubs in 42 files
+0xc3c08980	libc_sys_api_1a	func	libc_sys.ko	unnamed; syscall 0x0007001a; used by 2 stubs in 2 files
+0xc3c0898c	libc_sys_api_1b	func	libc_sys.ko	unnamed; syscall 0x0007001b; no callers found
+0xc3c089d8	libc_sys_api_1c	func	libc_sys.ko	unnamed; syscall 0x0007001c; no callers found
+0xc3c08a04	libc_sys_api_17	func	libc_sys.ko	unnamed; syscall 0x00070017; no callers found
+0xc3c08a14	waitpid	func	libc_sys.ko	error-message name; syscall 0x00070018; used by 1 stubs in 1 files
+0xc3c08e20	libc_sys_api_25	func	libc_sys.ko	unnamed; syscall 0x00070025; used by 34 stubs in 34 files
+0xc3c08e40	libc_sys_api_23	func	libc_sys.ko	unnamed; syscall 0x00070023; no callers found
+0xc3c08e70	libc_sys_api_24	func	libc_sys.ko	unnamed; syscall 0x00070024; used by 56 stubs in 56 files
+0xc3c08e78	__kernel_release_envp	func	libc_sys.ko	error-message name; syscall 0x0007001e; no callers found
+0xc3c0913c	__kernel_set_envp	func	libc_sys.ko	error-message name; syscall 0x0007001d; used by 34 stubs in 34 files
+0xc3c092b8	libc_sys_api_22	func	libc_sys.ko	unnamed; syscall 0x00070022; no callers found
+0xc3c092dc	__thread_special	func	libc_sys.ko	error-message name; syscall 0x00070026; no callers found
+0xc3c09734	_get_out_process_cleanup	func	libc_sys.ko	error-message name; syscall 0x0007002a; no callers found
+0xc3c0985c	libc_sys_api_21	func	libc_sys.ko	unnamed; syscall 0x00070021; no callers found
+0xc3c09934	libc_sys_api_20	func	libc_sys.ko	unnamed; syscall 0x00070020; no callers found
+0xc3c099b8	_put_to_process_cleanup	func	libc_sys.ko	error-message name; syscall 0x00070029; no callers found
+0xc3c0a3c8	kill	func	libc_sys.ko	error-message name; syscall 0x00070015; no callers found
+0xc3c0a4e8	libc_sys_api_77	func	libc_sys.ko	unnamed: a pthread_attr_* function (checks the attr tag "p_at"); syscall 0x00070077; no callers found
+0xc3c0a568	libc_sys_api_76	func	libc_sys.ko	unnamed: a pthread_attr_* function (checks the attr tag "p_at"); syscall 0x00070076; no callers found
+0xc3c0a5d0	libc_sys_api_66	func	libc_sys.ko	unnamed; syscall 0x00070066; no callers found
+0xc3c0a604	libc_sys_api_6f	func	libc_sys.ko	unnamed; syscall 0x0007006f; no callers found
+0xc3c0a630	libc_sys_api_6e	func	libc_sys.ko	unnamed; syscall 0x0007006e; no callers found
+0xc3c0a674	sched_yield	func	libc_sys.ko	likely: calls OS_Sched; syscall 0x00070092; no callers found
+0xc3c0a698	libc_sys_api_88	func	libc_sys.ko	unnamed; syscall 0x00070088; used by 1 stubs in 1 files
+0xc3c0c040	stub_OSTaskQuery	func	libc_sys.ko	syscall stub 0x0001000d
+0xc3c0c04c	stub_OSTimeDly	func	libc_sys.ko	syscall stub 0x00010010
+0xc3c0c058	stub_OS_Sched	func	libc_sys.ko	syscall stub 0x00010001
+0xc3c0c064	stub_OSQAccept	func	libc_sys.ko	syscall stub 0x00010014
+0xc3c0c070	stub_OSQCreate	func	libc_sys.ko	syscall stub 0x00010015
+0xc3c0c07c	stub_OSQDel	func	libc_sys.ko	syscall stub 0x00010016
+0xc3c0c088	stub_OSQPend	func	libc_sys.ko	syscall stub 0x00010018
+0xc3c0c094	stub_OSQPostByPrio	func	libc_sys.ko	syscall stub 0x0001001a
+0xc3c0c0a0	stub_OSSchedLock	func	libc_sys.ko	syscall stub 0x00010002
+0xc3c0c0ac	stub_OSSemAccept	func	libc_sys.ko	syscall stub 0x0001001c
+0xc3c0c0b8	stub_OSSemCreate	func	libc_sys.ko	syscall stub 0x0001001d
+0xc3c0c0c4	stub_OSSemDel	func	libc_sys.ko	syscall stub 0x0001001e
+0xc3c0c0d0	stub_OSSemPend	func	libc_sys.ko	syscall stub 0x0001001f
+0xc3c0c0dc	stub_OSSemPost	func	libc_sys.ko	syscall stub 0x00010020
+0xc3c0c0e8	stub_OSSemQuery	func	libc_sys.ko	syscall stub 0x00010021
+0xc3c0c0f4	stub_OSSchedUnlock	func	libc_sys.ko	syscall stub 0x00010003
+0xc3c0c100	stub_api_install	func	libc_sys.ko	syscall stub 0x00010028
+0xc3c0c10c	stub_api_uninstall	func	libc_sys.ko	syscall stub 0x00010029
+0xc3c0c118	stub_printf	func	libc_sys.ko	syscall stub 0x00010032
+0xc3c0c124	stub_0001_0005	func	libc_sys.ko	syscall stub 0x00010005
+0xc3c0c130	stub_malloc	func	libc_sys.ko	syscall stub 0x0001003a
+0xc3c0c13c	stub_free	func	libc_sys.ko	syscall stub 0x0001003b
+0xc3c0c148	stub_realloc	func	libc_sys.ko	syscall stub 0x0001003e
+0xc3c0c154	stub_0001_0007	func	libc_sys.ko	syscall stub 0x00010007
+0xc3c0c160	stub_OSTaskChangePrio	func	libc_sys.ko	syscall stub 0x00010009
+0xc3c0c16c	stub_sys_mmap	func	libc_sys.ko	syscall stub 0x00010062
+0xc3c0c178	stub_sys_munmap	func	libc_sys.ko	syscall stub 0x00010063
+0xc3c0c184	stub_sys_msync	func	libc_sys.ko	syscall stub 0x00010064
+0xc3c0c190	stub__execve	func	libc_sys.ko	syscall stub 0x00010066
+0xc3c0c19c	stub__exit	func	libc_sys.ko	syscall stub 0x00010067
+0xc3c0c1a8	stub_sys_shm_open	func	libc_sys.ko	syscall stub 0x00010068
+0xc3c0c1b4	stub_sys_shm_unlink	func	libc_sys.ko	syscall stub 0x00010069
+0xc3c0c1c0	stub_OSTaskResume	func	libc_sys.ko	syscall stub 0x0001000a
+0xc3c0c1cc	stub_0001_0070	func	libc_sys.ko	syscall stub 0x00010070
+0xc3c0c1d8	stub_OSTaskSuspend	func	libc_sys.ko	syscall stub 0x0001000b
+0xc3c0c1e4	stub_os_cpu_store_sr	func	libc_sys.ko	syscall stub 0x00020001
+0xc3c0c1f0	stub_kmalloc	func	libc_sys.ko	syscall stub 0x00020023
+0xc3c0c1fc	stub_kfree	func	libc_sys.ko	syscall stub 0x00020024
+0xc3c0c208	stub_kernel_sym	func	libc_sys.ko	syscall stub 0x0002003e
+0xc3c0cda0	libc_sys_api_table	data	libc_sys.ko	api_install(6, table): syscall MOD 0x07; unused slots hold their own index
+0xc3c0da74	libc_sys_init	func	libc_sys.ko	ELF .init; registers the MOD 0x07 table
+0xc3c0dabc	libc_sys_exit	func	libc_sys.ko	ELF .fini
