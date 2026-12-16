@@ -1,10 +1,41 @@
 address	name	kind	module	source
 0xb4060400	brom_nand_read	func	boot ROM	manual: called by MBREC stage 1 (k0 = 0xb4060400)
+0xb4062800	mbrec_stage1	func	mbrcf091.bin	manual: NAND sector 0, run by the boot ROM
 0xb4062a00	mbrec_stage2	func	mbrcf091.bin	manual: second stage entry (word 8 of MBREC)
+0xb4062a20	brom_read_call	func	mbrcf091.bin	manual: calls brom_nand_read (0xb4060400)
+0xb4062a48	checksum	func	mbrcf091.bin	manual: sum of 8/16/32-bit units (a2 = 1, 2 or 4)
+0xb4062b44	zero_range	func	mbrcf091.bin	manual: clears [a0, a1); used for .bss
+0xb4062b6c	memset	func	mbrcf091.bin	manual
+0xb4062b8c	delay_loop	func	mbrcf091.bin	manual: busy loop
+0xb4062ba8	clock_setup	func	mbrcf091.bin	manual: writes 0xb0010000/0xb0010010; extra step for boot ROM id 9
+0xb4062c88	dram_retained	func	mbrcf091.bin	manual: 0 if bit 23 of 0xb000001c is set, else -1
+0xb4062ca4	restore_cp0	func	mbrcf091.bin	manual: Status, Config, Cause, EBase, IntCtl, EPC, Count, Compare from a saved block
+0xb4062ce8	tlb_page_size	func	mbrcf091.bin	manual: returns 0x100000
+0xb4062cf0	map_kernel_tlb	func	mbrcf091.bin	manual: TLB 0 = 0xc0000000, TLB 1 = 0xc1800000 (from afinfo+160/+168), TLB 2, Wired = 3
+0xb4062d5c	check_resume_magic	func	mbrcf091.bin	manual: pointer must be kseg0/kseg1 and point at 0xaa5555aa
+0xb4062dac	dram_init	func	mbrcf091.bin	manual: TLB/cache init, DRAM controller (0xb0230000), standby-resume check
+0xb4062f5c	region_alloc	func	mbrcf091.bin	manual: carves aligned blocks from a free-region list
+0xb4063044	phys_alloc	func	mbrcf091.bin	manual
+0xb40630b4	boot_map_memory	func	mbrcf091.bin	manual: (type, phys, sectors); handed to BREC as a callback
+0xb4063348	load_boot_file	func	mbrcf091.bin	manual: finds a BDIR entry by type, loads, checks, clears .bss, returns entry
+0xb4063554	read_nand_geometry	func	mbrcf091.bin	manual: reads the boot ROM's NAND info at 0xb406000c-0xb4060025
+0xb40635e0	mbrec_main	func	mbrcf091.bin	manual: called by mbrec_stage2
+0xb4063a34	nand_sector_addr	func	mbrcf091.bin	manual: sector number -> boot ROM read request
+0xb4063b04	nand_read_sectors	func	mbrcf091.bin	manual
+0xb4063ba4	tlb_write_indexed	func	mbrcf091.bin	manual: (lo0 phys, lo1 phys, EntryHi, index, page size)
+0xb4063bf8	tlb_map_low_dram	func	mbrcf091.bin	manual: TLB 2: 0x10000000 -> physical 0, two 64 MB pages
+0xb4063c3c	resume_jump	func	mbrcf091.bin	manual: loads sp and pc from the resume block
+0xb4063c4c	dram_config	func	mbrcf091.bin	manual: DRAM settings from afinfo
+0xb4063d0c	cache_init	func	mbrcf091.bin	manual: index-store-tag over 16 KB, Config.K0 = 3
+0xb4063d68	tlb_invalidate_all	func	mbrcf091.bin	manual
+0xb4064400	afinfo	data	mbrcf091.bin	BOOT() script: afinfo.bin copied to MBREC+0x1c00
+0xb4064690	afinfo_gpio_cfg	data	mbrcf091.bin	manual: afinfo+0x290, passed to startup.bin and shutoff.bin
+0xbfc05400	brom_fallback_code	func	boot ROM	manual: MBREC stage 1 copies 8188 bytes from here to 0xb4066000 and jumps to it when stage 2 fails
 0xc0000000	tlb_refill_vector	func	syscfg.sys	manual: mfc0 EntryHi, two-level page walk
 0xc0000180	general_exception_vector	func	syscfg.sys	manual: jumps through exception_handlers[Cause.ExcCode]
 0xc000026c	syscall_saved_status	data	syscfg.sys	manual: Status saved by syscall_handler
 0xc0000300	api_tables	data	syscfg.sys	manual: u32 *api_tables[32], indexed by syscall MOD-1
+0xc0001400	kernel_entry	func	syscfg.sys	manual: BREC jumps here; sets gp = 0xc0049cb0, sp = 0xb4067f00
 0xc0001a70	set_hook_switch	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:75
 0xc0001c18	set_uview_mode	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:135
 0xc0001fc4	ostasksw_debug_cfg	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:290
@@ -79,3 +110,29 @@ address	name	kind	module	source
 0xc0048fd0	api_refcount	data	syscfg.sys	manual: u32[32]
 0xc0049050	api_default_table	data	syscfg.sys	manual: 100 x default_null_syscall_handle
 0xc004de68	exception_handlers	data	syscfg.sys	manual: handler per Cause.ExcCode (BSS)
+0xc3080e00	brec_api_dispatch	func	brecf03.bin	manual: v1 = group<<4 | func; jumps through brec_api_table
+0xc3080e34	sysparam_read	func	brecf03.bin	manual: (offset, buf, len) from a cached 512-byte parameter sector
+0xc3080f4c	welcome_cmd	func	brecf03.bin	manual: calls welcome.bin's entry (boot display)
+0xc3082018	check_boot_copies	func	brecf03.bin	printk: check_mbrc1st/2st, check_brec, restore_LFIHead_DIRItem
+0xc308235c	repair_boot_copy	func	brecf03.bin	printk: "the %dth mbrec phy blk flag", storage_entry/check_mbrc fail
+0xc308254c	lfi_load_file	func	brecf03.bin	manual: (name, map type, addr, &out, ...) loads a file from the system area
+0xc3082888	check_boot_mode	func	brecf03.bin	printk: ADFU, standby, power off, kernel print, lock, stub
+0xc3082af4	show_boot_pic	func	brecf03.bin	string: boot_pic.bin
+0xc3082b38	check_fwinfo	func	brecf03.bin	string: fwinfo.bin crc err
+0xc3082d94	load_kernel_images	func	brecf03.bin	strings: syscfg.sys (map type 16, 0xc0000000), sm.drv (type 17, 0xc1800000)
+0xc3082e20	brec_boot_main	func	brecf03.bin	manual
+0xc3083548	jump_to_kernel	func	brecf03.bin	printk: "copy param for kernel, and go..."
+0xc308379c	brec_load_boot_file	func	brecf03.bin	printk: NULL1-NULL4, old bin
+0xc3083e34	run_card_upgrader	func	brecf03.bin	printk: load UPGLOADER_INDEX (upg_lcd.bin type 6, upg.bin type 5)
+0xc3083edc	brec_entry	func	brecf03.bin	string: module_entry, brec_entry.c
+0xc3084b58	heap_init	func	brecf03.bin	manual: (base, size)
+0xc3084b9c	malloc	func	brecf03.bin	manual
+0xc3084c50	free	func	brecf03.bin	manual
+0xc3084cb4	brec_api_register	func	brecf03.bin	manual: (group, func, fn) into brec_api_table
+0xc308aeac	printf	func	brecf03.bin	manual: "[BOOT] ..." messages
+0xc308bb14	delay_ms	func	brecf03.bin	manual: loops a 1000-count inner delay
+0xc308bcec	memcpy	func	brecf03.bin	manual
+0xc308c248	storage_cmd	func	brecf03.bin	manual: API stub group 3 (storage.bin), func 0
+0xc308c264	key_get_boot_key	func	brecf03.bin	manual: API stub group 13 (key.bin), func 0
+0xc308e210	boot2kernel_info	data	brecf03.bin	printk: passed to kernel_entry in a0
+0xc308fbbc	brec_api_table	data	brecf03.bin	manual: 16 functions per group

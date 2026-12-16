@@ -98,16 +98,38 @@ The 40 game entries in the live menu point to ROM files on the user's disk, whic
 {| class="wikitable"
 ! Stage !! File !! Address !! Role
 |-
-| 0 || boot ROM || 0xBFC00000 || loads NAND sector 0 into on-chip SRAM
+| 0 || boot ROM || 0xBFC00000 || loads NAND sector 0 into on-chip SRAM; has a USB recovery mode to fall back on
 |-
-| 1 || <code>mbrcf091.bin</code> (first 512 bytes) || 0xB4062800 || loads the rest of MBREC with the ROM's NAND routine (0xB4060400)
+| 1 || <code>mbrcf091.bin</code> (first 512 bytes) || 0xB4062800 || loads stage 2 from one of up to four copies of the boot area
 |-
-| 2 || <code>mbrcf091.bin</code> || 0xB4062A00 || reads the boot directory; loads the storage driver and BREC
+| 2 || <code>mbrcf091.bin</code> || 0xB4062A00 || checks the boot directory, runs <code>startup.bin</code>, sets up DRAM and memory mapping, resumes from standby if it can, then loads the storage driver and BREC
 |-
-| 3 || <code>brecf03.bin</code> || 0xC3080000 || boot record; loads the boot drivers (logo, display, keys, card) and then the system (still being traced)
+| 3 || <code>brecf03.bin</code> || 0xC3080000 || starts the NAND driver and the boot display, checks the battery and boot keys, shows the logo, then loads the kernel and <code>sm.drv</code>
 |-
-| 4 || <code>syscfg.sys</code> || 0xC0000000 || kernel; then loads <code>sm.drv</code>, the <code>*.ko</code> modules and <code>init.exe</code>
+| 4 || <code>syscfg.sys</code> || 0xC0000000 (entry 0xC0001400) || kernel; then loads the <code>*.ko</code> modules and <code>init.exe</code>
 |}
+
+If something fails, BREC shows the error number on screen and tries the memory-card upgrader. If that fails too, it drops into the boot ROM's USB recovery mode.
+
+=== Boot keys ===
+While booting, BREC asks the key driver (<code>key.bin</code>) for a code:
+{| class="wikitable"
+! Code !! What happens
+|-
+| -1 || USB recovery mode ("NOW ENTER ADFU")
+|-
+| 2 || debug stub ("WILL ENTER STUB")
+|-
+| 3 || lock screen (<code>lock_pic.bin</code>), then power off
+|-
+| 100 || kernel logging off
+|}
+Which buttons give which code hasn't been traced yet.
+
+=== Boot font ===
+[[File:ATJ2279B_ff_TEST16_bitmap.png|thumb|right|Raw view of the TEST16.BIN bitmap data (glyph layout not decoded yet).]]
+<code>TEST16.BIN</code> (boot file type 14) is a 16-pixel bitmap font. It holds ASCII symbols, Latin letters and half-width katakana. The boot display driver (<code>welcome.bin</code>) and the upgrader's display driver (<code>upg_lcd.bin</code>) load it.
+<div style="clear:both;"></div>
 
 == Kernel ==
 The kernel is built without optimisation and logs with the source file, line and function name, so

@@ -1,0 +1,253 @@
+# ff.fw: boot chain
+
+This is traced from the disassembly. The labelled listings are in `disasm/ff_fw/`, and
+the symbol names come from `ff_fw_symbols.tsv`.
+
+How sure each statement is:
+- **No mark:** read directly from the code.
+- **Likely:** a reasonable reading of what the code does.
+- **Unknown:** written as such.
+
+## NAND layout
+
+The upgrade database's `BOOT()` script lays out the boot area like this. All sector
+numbers count from the start of one copy.
+
+| Sectors | Contents |
+|---|---|
+| 0 | MBREC stage 1 (512 bytes). Bytes 500/504 are ID words; 508 is a checksum (32-bit word sum of bytes 0–507, plus `0x1234`) |
+| 1–15 | MBREC stage 2. `afinfo.bin` is copied in at `+0x1C00`, which is `0xB4064400` once loaded. The last 2 bytes hold a 16-bit sum |
+| 16–17 | BDIR: 32 entries of `{name[12], type, rsv[3], load_addr, sector, length, checksum}`. Then `dirschecksum` at byte 1012, `BrecFileLength` at 1016, `brecchecksum` at 1020 |
+| 18… | boot files, each padded to 1 KB |
+
+The boot area is stored **up to 4 times**. MBREC stage 1 and stage 2 both fall back to
+the next copy if a checksum fails.
+
+### Boot file types
+
+These are the BDIR `type` values. They come from the `FWIM_N`/`FWIM_S` tables in the
+upgrade database.
+
+| Type | File | Loaded by |
+|---|---|---|
+| 0 | `brecf03.bin` | MBREC |
+| 1 | `welcome.bin` | BREC |
+| 2 | `card.bin` | `upg.bin` (card upgrader) |
+| 3 | `storage.bin` | MBREC |
+| 5 | `upg.bin` | BREC, when booting fails |
+| 6 | `upg_lcd.bin` | BREC, when booting fails |
+| 8 | `lcd.bin` | `welcome.bin`, `upg_lcd.bin` |
+| 9 | `startup.bin` | MBREC |
+| 10 | `fb.bin` | `welcome.bin` |
+| 12 | `shutoff.bin` | MBREC and BREC |
+| 13 | `key.bin` | BREC |
+| 14 | `TEST16.BIN` (16-pixel bitmap font) | `welcome.bin`, `upg_lcd.bin` |
+| 22 | `mfp.bin` | not found yet |
+| 28 | `rr_nfin.bin` (NAND read-retry table, only added when the NAND needs it) | BREC (`load NAND_RR_INDEX`) |
+
+The boot drivers call each other through a small API table in BREC
+(`brec_api_dispatch`, `0xC3080E00`). Each stub sets `v1 = group << 4 | func`.
+- **Group 0** belongs to BREC itself:
+  - function 1 is `brec_load_boot_file`
+  - function 13 is `welcome_cmd`
+  - function 14 shows `upg_pic.bin`
+  - function 15 is `sysparam_read`
+- **Group 3** is `storage.bin`.
+- **Group 13** is `key.bin`.
+
+## Stage 0: boot ROM (`0xBFC00000`)
+
+The ROM itself isn't in the firmware. Here is what the next stages expect from it:
+- a NAND read routine at `0xB4060400`;
+- NAND details at `0xB406000C`–`0xB4060025`;
+- a chip ID byte at `0xBFC00012`, with a revision byte at `0xBFC00008`;
+- recovery code at `0xBFC05400`.
+
+It loads sector 0 to `0xB4062800` (on-chip SRAM) and jumps to it.
+
+## Stage 1: `mbrec_stage1` (`0xB4062800`)
+
+1. Writes 1 to `0xB001801C`. BREC later writes `0x35` there to force a reset, so this
+   is probably the watchdog.
+2. Sets the stack to `0xB4067F00`. Copies the NAND details into the NAND controller
+   (`0xB0280008`) and into SRAM.
+3. Reads the rest of the first MBREC block (7 or 14 more pages, depending on page
+   size) with the ROM routine.
+4. Reads the 7,680 bytes of stage 2 to `0xB4062A00`. It tries up to 4 copies.
+5. Calls `mbrec_stage2` with the number of copies left.
+6. If that returns, which only happens on failure, it saves the error code at
+   `0xB4067FFC`, then copies 8,188 bytes of boot-ROM code from `0xBFC05400` to
+   `0xB4066000` and jumps there. Error codes `0x2000000x` come from MBREC and
+   `0x30000001` from BREC. **Likely:** that ROM code is the USB recovery mode (ADFU),
+   since BREC prints "NOW ENTER ADFU" just before taking this path.
+
+## Stage 2: `mbrec_main` (`0xB40635E0`)
+
+1. Copies 128 bytes of boot parameters and sets bits in `0xB000001C`. Reads the NAND
+   geometry (`read_nand_geometry`). On chip ID 9 with revision below 67, it changes
+   one bit in `0xB0000020`.
+2. **BDIR:** reads sectors 16–17 of the current copy and checks `dirschecksum`. On a
+   mismatch it moves to the next copy, up to copy 3; error `0x20000008` if none work.
+3. **`startup.bin` (type 9):** loads it to `0xB4064E00` and calls it with
+   `afinfo + 0x290` (`0xB4064690`), which is the GPIO pin table. Error
+   `0x20000006`. The file names pins `SPEAKER_ON` and `LED_POW`. **Likely:** it sets
+   the speaker and power LED.
+4. **Shutdown check:** if bit 16 of `0xB0000020` is already set, it loads `shutoff.bin`
+   (type 12) and calls it with mode 1. If that returns non-zero, it calls it again
+   with mode 2. Error `0x20000004`. Otherwise it sets bit 16 and adjusts
+   `0xB0000014`.
+5. **`dram_init`:**
+   - empties the TLB and sets up the caches (16 KB, kseg0 cacheable);
+   - sets up the clocks;
+   - programs the DRAM controller at `0xB0230000` with values from `afinfo`.
+   Error `0x20000002`.
+6. **Standby resume** (when bit 23 of `0xB000001C` is set; **likely**, this means DRAM
+   was kept powered):
+   - `map_kernel_tlb` pins TLB entries 0–2:
+
+     | Entry | Virtual address | Physical address |
+     |---|---|---|
+     | 0 | `0xC0000000` | `afinfo + 160` |
+     | 1 | `0xC1800000` | `afinfo + 168` |
+     | 2 | `0x10000000` | `0`, as two 64 MB pages |
+
+     It then sets Wired = 3.
+   - If the word at `0xA0000290` points to a block that starts with `0xAA5555AA`, it
+     restores the CPU registers (Status, Config, Cause, EBase, IntCtl, EPC, Count,
+     Compare) from that block and jumps back into the sleeping kernel. Nothing is
+     reloaded.
+7. **`storage.bin` (type 3):** loads it to `0xC30A0000`. Error `0x20000007`.
+8. **BREC (type 0):** loads it to `0xC3080000`. Error `0x20000003`. Then it calls
+   `clock_setup` and jumps to `0xC3083EDC` with a parameter block:
+
+   | Offset | Value |
+   |---|---|
+   | +0 | next free TLB index |
+   | +4 | MBREC stage-2 address (so `afinfo` is at +0x1A00 from it) |
+   | +8 | which boot copy was used (0–3) |
+   | +12 | NAND page size in sectors |
+   | +16 | `storage.bin` entry point |
+   | +20 | `boot_map_memory` callback |
+
+### `load_boot_file(type)`
+
+1. Finds the BDIR entry with that type.
+2. Reads its first sector to get the 16-byte header `{image_end, bss_end, load_base,
+   entry}`.
+3. Calls `boot_map_memory` to get memory for it.
+4. Reads the whole file and checks the 32-bit word sum against the BDIR checksum.
+5. Clears `.bss` (`image_end` to `bss_end`) and returns `entry`.
+
+### `boot_map_memory(type, …, sectors)`
+
+| Type | What it gives |
+|---|---|
+| 9, 12 | fixed SRAM at `0xB4064E00` (`startup.bin` and `shutoff.bin` share it) |
+| 16 | the kernel region at `0xC0000000`: physical address from `afinfo + 160`; the size at `afinfo + 164` must be 512 KB or less |
+| 17 | the `sm.drv` region at `0xC1800000`: physical address from `afinfo + 168`; the size at `afinfo + 172` must be 320 KB or less |
+| 18–21 | DRAM taken from a free list, returned as a kseg0 address with no TLB entry (BREC's 4 MB heap uses type 18) |
+| others | DRAM taken from the free list and TLB-mapped at the file's own `load_base`, in 64 KB page pairs (TLB entries 3–15) |
+
+## Stage 3: BREC `brec_entry` (`0xC3083EDC`)
+
+BREC prints `[BOOT] brec_entry.c module_entry Jun  8 2012 14:58:27 283`.
+
+1. **Setup:** saves the parameter block, prints the build line, takes a 4 MB heap
+   (map type 18) and calls `storage.bin`'s entry.
+2. **NAND driver:** a series of `storage_cmd` calls. They set the boot size (from
+   `afinfo + 3`, default 1024), start the NAND hardware ("nand inithw ok"), and pass
+   it `afinfo` settings and the page size. If the NAND needs it, it also loads
+   `rr_nfin.bin` (type 28). Failures return `0x300000xx`.
+3. **`brec_boot_main`:**
+   1. Loads `mfp_cfg.bin` and `gpio_cfg.bin` from the system area and applies the
+      pin settings.
+   2. Checks `fwinfo.bin`'s CRC ("fwinfo.bin crc err").
+   3. Loads `welcome.bin` (type 1), the boot display driver. It in turn loads
+      `lcd.bin` (8), `fb.bin` (10) and the `TEST16.BIN` font (14).
+   4. Loads `shutoff.bin` (type 12) and calls it with mode 1. The file names pins
+      `VBUS_CD` and `POW_ON`.
+      - 0: carry on.
+      - -1: shows `lpow_pic.bin` for a second ("show low pwer pic"), then calls
+        `shutoff.bin` with mode 2, presumably to power off. **Likely:** -1 means
+        the battery is low.
+      - any other value: "enter shutoff", then mode 2.
+   5. **`check_boot_mode`:**
+      - **Standby wake:** if `sysparam[256]` is 1, it calls `shutoff.bin` with mode 3.
+        If that returns 0, it prints "Standby_ONOFF_CTL_WK" and "RunModeTest :ENTER
+        POWER OFF" and powers off.
+      - **Register `0xB0018000` bits 7–8:**
+        - 3: ADFU (`0x30000001`).
+        - 1: sets boot flag 2.
+        **Likely:** the system sets these bits before a deliberate reset.
+      - **Otherwise** it loads `key.bin` (type 13) and asks it for a boot key:
+
+        | Key result | Effect |
+        |---|---|
+        | -1 | "NOW ENTER ADFU": returns `0x30000001` to MBREC, which drops into the boot ROM's recovery code |
+        | 2 | "WILL ENTER STUB": boot flag 2 (**likely:** starts the kernel's GDB stub) |
+        | 3 | "NOW ENTER LOCK": shows `lock_pic.bin` for a second, calls `shutoff.bin` mode 2, boot flag 3 |
+        | 100 | "WILL DISABLE_KERNEL_PRINT": turns off kernel logging |
+        | anything else | normal boot |
+
+        Which physical buttons give which result is decided inside `key.bin`, which
+        I haven't traced.
+   6. Sets clock registers and takes 10 readings with `c3089990`. **Unknown:** what
+      is being read.
+   7. Prints `disp_inited_in_boot`. If it's 1, it shows `boot_pic.bin` (the boot
+      logo).
+   8. **`load_kernel_images`:** `syscfg.sys` (map type 16, `0xC0000000`) and `sm.drv`
+      (type 17, `0xC1800000`), from the system area. If either fails, the error becomes
+      `0x50000012`/`0x50000013` and BREC takes the failure path below.
+   9. **`check_boot_copies`:** checks every copy's MBREC stage 1, stage 2 and BREC
+      checksums.
+   10. **`repair_boot_copy`:** runs if MBREC had to use copy 1–3.
+       **Likely:** it rewrites the damaged copies from the good one.
+4. **`jump_to_kernel`:**
+   1. Reads MBREC sectors 14–15 (1 KB) into `boot2kernel_info` (`0xC308E210`).
+   2. Stops the NAND driver and sets Wired = 3.
+   3. Records the boot logo's physical address so the kernel can keep showing it.
+   4. Prints "copy param for kernel, and go...".
+   5. Jumps to **`kernel_entry` (`0xC0001400`)** with `a0 = boot2kernel_info`.
+
+### Failure path
+
+Errors of the form `0x50xxxxxx` come from `brec_boot_main`. For these, BREC:
+1. writes the number into the text `err_no = 0x........` and shows it through
+   `welcome.bin`;
+2. runs the card upgrader (`run_card_upgrader`): it loads `upg_lcd.bin` (type 6) and
+   `upg.bin` (type 5), and `upg.bin` loads `card.bin` (type 2);
+3. if the upgrade works, prints "upg success, reset", writes `0x35` to `0xB001801C`
+   and waits for the reset;
+4. if not, prints "upg err %d" and returns to MBREC, which falls back to the boot ROM
+   (see stage 1).
+
+## Stage 4: kernel (`syscfg.sys`)
+
+`kernel_entry` at `0xC0001400`:
+1. sets `gp = 0xC0049CB0` and the stack to `0xB4067F00` (SRAM, the same place MBREC
+   used);
+2. starts the µC/OS-based kernel described in [`ff_fw.md`](ff_fw.md#kernel-syscfgsys).
+
+The kernel then loads the `*.ko` modules and `init.exe` (`0x79000000`) from the system
+area.
+
+## Not traced yet
+
+- Inside `storage.bin` (35,000 lines). Only its command numbers are known from the
+  calls.
+- `key.bin`'s button-to-code table.
+- What `shutoff.bin` modes 1–3 actually test, beyond the pin names.
+- Who loads `mfp.bin` (type 22). None of the boot drivers ask for it through the BREC
+  API.
+- The meaning of `afinfo`'s fields beyond the offsets used above. The `afinfo.bin` in
+  the firmware is an empty (all-zero) template. The upgrade tool's `AFINFO()` script
+  fills it in when it writes the NAND, so the real addresses and sizes aren't in the
+  firmware file.
+
+## Background
+
+- MIPS32 address space: kseg0 (`0x80000000`) and kseg1 (`0xA0000000`) map straight
+  to physical memory, cached and uncached. kseg2 (`0xC0000000` and up) goes through
+  the TLB. This is why MBREC has to set up TLB entries before anything at `0xC…` can
+  run. Sources: [MIPS32 Privileged Resource Architecture](https://www.ece.lsu.edu/ee4720/mips32v3.pdf),
+  [FreeBSD `cpuregs.h`](https://web.mit.edu/freebsd/head/sys/mips/include/cpuregs.h).

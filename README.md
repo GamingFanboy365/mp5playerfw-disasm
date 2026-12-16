@@ -23,9 +23,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Disassemble the ELF modules | ⏳ In progress: `tools/disasm_elf.sh`, `init.exe` committed |
 | Tie syscall module IDs to their exporting modules | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
 | Find load addresses of the raw boot binaries | ✅ Done: `docs/ff_fw_loadmap.tsv` |
-| Work out the boot chain (ROM → MBREC → BREC → kernel) | ⏳ In progress: stages 0–1 traced; MBREC stage 2 and BREC still to trace |
+| Work out the boot chain (ROM → MBREC → BREC → kernel) | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) (`storage.bin` and `key.bin` internals still to do) |
 | Disassemble the boot chain | ✅ Done: labelled listings in `disasm/ff_fw/` |
-| Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls and 80 symbols (59 named from printk strings) |
+| Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls, entry point and 79 symbols (59 named from printk strings) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ⬜ To do |
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |

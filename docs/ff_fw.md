@@ -143,11 +143,11 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 | Module | Status |
 |---|---|
 | `init.exe` (`0x79000000`, entry `0x7900131c`) | raw listing |
-| `mbrcf091.bin` (MBREC) | labelled listing |
-| `brecf03.bin` (BREC) | raw listing |
+| `mbrcf091.bin` (MBREC) | labelled listing, 30 symbols |
+| `brecf03.bin` (BREC) | labelled listing, 26 symbols |
 | `storage.bin` | raw listing |
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
-| `syscfg.sys` (kernel) | labelled listing, 80 symbols |
+| `syscfg.sys` (kernel) | labelled listing, 79 symbols |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
 
@@ -164,14 +164,17 @@ The upgrade database's `BOOT()` script lays out the start of NAND like this:
 Every `FWIM_N`/`FWIM_S` boot file starts with a 16-byte header
 `{image_end, bss_end, load_base, entry}`, which gives its load address directly.
 
+The full trace, with error codes, boot keys and the standby-resume path, is in
+[`ff_fw_boot.md`](ff_fw_boot.md).
+
 | Stage | File | Runs at | What it does |
 |---|---|---|---|
-| 0 | boot ROM | `0xBFC00000` | reads NAND sector 0 into on-chip SRAM; exports a NAND read routine at `0xB4060400` and NAND geometry at `0xB4060014` |
-| 1 | `mbrcf091.bin` (first 512 B) | `0xB4062800` (SRAM, kseg1) | stack at `0xB4067F00`; calls the ROM read routine to load the other 7/14 sectors of MBREC; jumps to `0xB4062A00` |
-| 2 | `mbrcf091.bin` (rest) | `0xB4062A00` | reads BDIR; loads `storage.bin` and `brecf03.bin` (details still to be traced) |
-| 3 | `brecf03.bin` | `0xC3080000`, entry `0xC3083EDC` | boot record. Loads the `FWIM_N` drivers (`welcome` logo, `fb`, `lcd`, `key`, `card`, `mfp`, `startup`/`shutoff` in SRAM at `0xB4064E00`) and then the system image |
-| 3a | `storage.bin` | `0xC30A0000`, entry `0xC30A0288` | NAND storage driver used by BREC |
-| 4 | `syscfg.sys` | `0xC0000000` | µC/OS-based kernel (see below); then `sm.drv` at `0xC1800000`, the `*.ko` modules, and `init.exe` at `0x79000000` |
+| 0 | boot ROM | `0xBFC00000` | reads NAND sector 0 into SRAM; provides a NAND read routine (`0xB4060400`) and recovery code (`0xBFC05400`) |
+| 1 | `mbrcf091.bin` (first 512 B) | `0xB4062800` (SRAM) | loads stage 2 from one of up to 4 boot copies; on failure, hands the error to the boot ROM's recovery code |
+| 2 | `mbrcf091.bin` (rest) | `0xB4062A00` | checks the BDIR; runs `startup.bin`; sets up DRAM and the TLB; resumes from standby if it can; loads `storage.bin` and BREC |
+| 3 | `brecf03.bin` | `0xC3080000`, entry `0xC3083EDC` | starts the NAND driver; loads `welcome.bin` (which loads `lcd`, `fb` and the `TEST16.BIN` font); checks power and boot keys (`shutoff.bin`, `key.bin`); shows the logo; loads `syscfg.sys` and `sm.drv` |
+| 3a | `storage.bin` | `0xC30A0000`, entry `0xC30A0288` | NAND storage driver used by MBREC and BREC |
+| 4 | `syscfg.sys` | `0xC0000000`, entry `0xC0001400` | µC/OS-based kernel (see below), started with `a0 = boot2kernel_info`; then the `*.ko` modules and `init.exe` at `0x79000000` |
 
 `ADFUS.BIN` (USB recovery, `0xC0000000`), `HWSC` (`0xC2000000`), `FWSC` (`0xC3080000`) and
 `RCSL` (`0xC1000000`) are used only by the PC upgrade tool in ADFU mode, not in a normal boot.

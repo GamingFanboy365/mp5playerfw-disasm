@@ -119,12 +119,6 @@ The code tries to load these, but they aren't in the firmware:
 |}
 
 == Test data ==
-=== TEST16.BIN ===
-[[File:ATJ2279B_ff_TEST16_bitmap.png|thumb|right|Raw view of the bitmap data (glyph layout not decoded yet).]]
-<code>TEST16.BIN</code> is written to the NAND boot area as boot file type 14, but no code refers to it.
-After 64 zero bytes it holds a 1-bit bitmap font: ASCII symbols, Latin letters and half-width katakana.
-<div style="clear:both;"></div>
-
 === 1234.txt ===
 A 64-byte emulator decryption key file, in the same format as the eight identical <code>key_*.txt</code> files. Its checksum is valid.
 * '''Date:''' 2010 (the shipped ones are from 2012).

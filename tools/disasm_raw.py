@@ -8,6 +8,8 @@ that hit a known symbol.
 
 Usage: disasm_raw.py <files dir> <loadmap.tsv> <symbols.tsv> <out dir> [file ...]
 <files dir> is the output of afi_sqlite_extract.py (keyword sub-folders).
+A symbol labels a file only if its module column names that file, or if its
+address lies outside the file (calls into other modules).
 Needs binutils-mipsel-linux-gnu.
 """
 import os
@@ -27,7 +29,7 @@ def read_tsv(path):
 def main():
     files_dir, loadmap, symfile, out = sys.argv[1:5]
     only = set(sys.argv[5:])
-    syms = {int(r["address"], 16): r["name"] for r in read_tsv(symfile)}
+    symrows = read_tsv(symfile)
     os.makedirs(out, exist_ok=True)
     addr_re = re.compile(r"\b0x([0-9a-f]{8})\b")
     for row in read_tsv(loadmap):
@@ -38,6 +40,14 @@ def main():
         if not os.path.exists(path):
             continue
         base = int(row["base"], 16)
+        end = base + os.path.getsize(path)
+        # A file's own symbols, plus other modules' symbols that lie outside
+        # this file's address range (MBREC and startup.bin share SRAM, so a
+        # plain address lookup would mix them up).
+        own = {int(r["address"], 16): r["name"] for r in symrows if r["module"] == name}
+        syms = {int(r["address"], 16): r["name"] for r in symrows
+                if r["module"] != name and not base <= int(r["address"], 16) < end}
+        syms.update(own)
         listing = subprocess.run(
             [OBJDUMP, "-D", "-z", "-b", "binary", "-m", "mips:isa32r2", "-EL",
              f"--adjust-vma=0x{base:x}", path],

@@ -102,12 +102,12 @@ Nothing refers to the folder.
 An earlier list here also had `libemubuf.so`. That was wrong: the name only appears in `libg1.so`'s log
 text, and the file it actually loads is `libemub1.so`, which ships (see [`ff_fw_emulators.md`](ff_fw_emulators.md)).
 
-### `TEST16.BIN` boot file: Confirmed
+### `TEST16.BIN`: not unused after all
 
-It's installed in the NAND boot area as boot file type 14 (`FWIM_N`). Only the upgrade database names
-it, and no code does. It's 4,224 bytes: 64 zero bytes, then a 1-bit bitmap font.
-ASCII symbols, Latin letters and half-width katakana are readable when it's drawn 16 pixels wide;
-the exact glyph layout isn't decoded yet. File: `ATJ2279B_ff_TEST16_bitmap.png`.
+This list used to say no code refers to `TEST16.BIN`. That was wrong. It's boot file type 14, and
+`welcome.bin` and `upg_lcd.bin` load it by type number, not by name, through BREC's loader. It's the
+16-pixel bitmap font for the boot screen (see [`ff_fw_boot.md`](ff_fw_boot.md)). Its glyph layout still
+isn't decoded.
 
 ### `1234.txt`: Confirmed unreferenced
 
