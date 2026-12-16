@@ -289,7 +289,9 @@ Details are in [`ff_fw_apps_media.md`](ff_fw_apps_media.md),
 A 64-byte emulator **decryption key file**, in the same format as the eight `key_*.txt` files
 (which are identical to each other). Decoded with `tools/emu_keyfile.py`, its checksum is valid.
 - **Date:** 2010-11-03, against 2012-07-11 for the shipped ones.
-- **Device:** tied to one device serial (`DiskSN` `0xDA3F6E08`); the shipped ones use 0.
+- **Device:** names one device serial (`DiskSN` `0xDA3F6E08`); the shipped ones use 0. The firmware
+  never compares `DiskSN`, so this doesn't actually lock anything (tested by emulation, see
+  [`ff_fw_emulators.md`](ff_fw_emulators.md#tested-against-the-firmware)).
 - **Key:** the ASCII text "1234567890123456" written as hex, which explains the file name.
 
 Nothing refers to it by name. It's probably a leftover test key. See

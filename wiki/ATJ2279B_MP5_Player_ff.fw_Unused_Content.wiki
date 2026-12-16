@@ -194,7 +194,7 @@ The code tries to load these, but they aren't in the firmware:
 === 1234.txt ===
 A 64-byte emulator decryption key file, in the same format as the eight identical <code>key_*.txt</code> files. Its checksum is valid.
 * '''Date:''' 2010 (the shipped ones are from 2012).
-* '''Device:''' tied to one device serial number; the shipped ones aren't.
+* '''Device:''' it names one device serial number (the shipped ones name none), but the firmware never compares that field.
 * '''Key:''' "1234567890123456" written as hex, which explains the file name.
 Nothing refers to it. It's probably a leftover test key.
 

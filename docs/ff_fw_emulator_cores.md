@@ -196,12 +196,16 @@ points:
 - **Confirmed:** the cores accept `File_Version_No` `0xA1`, `0xD6` and `0xD7` with a
   key file. With key mode 2 ("one file per system") any other version is refused
   ("key file confing not support this file").
-- **Confirmed, `libg1` only:** version **`0x78`** takes its key from the device. The
-  core loads `/mnt/sdisk/oem.ko`, calls `get_oem_feature(0x301)` and uses the
-  16 bytes it returns as the key file. No other core has this path. So GBA games
-  can be locked to one device's `oem.ko`.
-- **Unknown:** `libp1` and the arcade cores have the decryption code but not the
-  version string. Their key handling wasn't traced.
+- **Confirmed, `libg1` only:** for version **`0x78`** the core loads
+  `/mnt/sdisk/oem.ko` and calls `get_oem_feature(0x301)`, which returns 16 bytes.
+  **But the check code ignores them:** running `libg1`'s own function in an emulator
+  shows a `0x78` game loads with the trailer's key alone. So games are **not** locked
+  to one device. (An earlier version of this page said they were.) Only `libmmmfp.so`'s
+  copy has a real `0x78` check, against a list of allowed device codes, and its callers
+  Likely never reach it. See [`ff_fw_emulators.md`](ff_fw_emulators.md#tested-against-the-firmware).
+- **Confirmed:** `libp1` and the arcade cores have exactly the same decryption code as
+  `libgb1` (call targets and address constants masked), and give the same results in the
+  emulator test.
 
 ### Save states
 
@@ -475,7 +479,7 @@ Debug leftovers. **Confirmed** strings in all three: `/mnt/disk0/fp_log_m68k.dat
 | Commands 8, 18, 19 | Every core handles them (sound query, raw keys, PlayStation analog), but `libemu.so` never sends them | **Confirmed** |
 | `libsg2`/`libsg3` version export | Both export `SG1_SO_VERSION` and log as `sg1interface.c`/`sg1LoadRom`. A lookup of `SG2_SO_VERSION` or `SG3_SO_VERSION` would fail. That fits the app doing no version check for these two (see the frontend page). | **Confirmed** export, effect **Likely** |
 | Version strings | `R1.00` (`libf1`, `libgb1`), `R1.01` (`libg1`, `libm1`), `R1.02` (`libsfc`), `R1.03` (arcade), `R1.06` (`libp1`). The app compares them with `strrchr` and `atoi`, so **Likely** only the part after the last dot counts. | **Confirmed** strings |
-| GBA device-locked games | File version `0x78` takes its key from `oem.ko` feature `0x301`. Only `libg1` has this. | **Confirmed** |
+| GBA `0x78` device check | `libg1` fetches 16 bytes from `oem.ko` feature `0x301` for file version `0x78`, then ignores them, so nothing is device-locked | **Confirmed** by emulation |
 | PlayStation and arcade gating | They only run if `oem.ko` says yes (features `0x1000`, `0x1002`). The check is in both `libemu` and the core. | **Confirmed** |
 | `libp1` IC check | `get_ic_type` other than 19 switches the GPU path | **Confirmed** code; reason **Unknown** |
 | `libp1` "GGLA" images | vendor compressed disc format, unpacked by the kernel's `act_uncompress1` | **Confirmed** |

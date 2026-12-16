@@ -44,7 +44,7 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Annotate the launcher and `init.exe` | 4 | 100% | ✅ Done: [`docs/ff_fw_launcher.md`](docs/ff_fw_launcher.md) (3-page home screen, what each of the 30 tiles starts) and [`docs/ff_fw_init.md`](docs/ff_fw_init.md) (start-up sequence up to `manager.app`, unused DRM path) |
 | Annotate `manager.app` and the media engines | 6 | 100% | ✅ Done: [`docs/ff_fw_manager.md`](docs/ff_fw_manager.md) (app start/stop messages, music/radio exclusion, watchdogs), [`docs/ff_fw_media_engines_a.md`](docs/ff_fw_media_engines_a.md) and [`docs/ff_fw_media_engines_b.md`](docs/ff_fw_media_engines_b.md) (8 engines, 983 symbols; Flash player is swfdec 0.9.x; two engines never loaded) |
 | Annotate `config.app`, `msg_serv.app` and the codec plugins | 8 | 100% | ✅ Done: [`docs/ff_fw_config_msgserv.md`](docs/ff_fw_config_msgserv.md) (drivers, boot/power-off stages, message server), [`docs/ff_fw_audio_plugins.md`](docs/ff_fw_audio_plugins.md) and [`docs/ff_fw_video_plugins.md`](docs/ff_fw_video_plugins.md) (62 plugins + `libalc`, `libsound`, `ipp`; 826 symbols) |
-| Decode the encrypted-game scheme and key files | 3 | ~90% | ✅ Done: RC4 with a checksummed 128-byte trailer at the end of the game file; `tools/emu_keyfile.py` (key files tested, game trailers untested) |
+| Decode the encrypted-game scheme and key files | 3 | 100% | ✅ Done: RC4 over at most the first 8 KB, with a checksummed 128-byte trailer at the end of the file. `tools/emu_keyfile.py` matches the firmware's own code run in an emulator (`tools/emu_verify_gnuboy.py`: 2,756 checks across all 10 copies, on games the tool builds; no real encrypted game exists to try) |
 | Count the arcade sets | 2 | 100% | ✅ Done: 612 sets (CPS1 137, Neo Geo 255, CPS2 220) in [`docs/ff_fw_arcade_sets.tsv`](docs/ff_fw_arcade_sets.tsv) |
 | Decode the boot font (`TEST16.BIN`) | 2 | 100% | ✅ Done: 16-pixel proportional ASCII, [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#the-boot-font-test16bin-type-14) |
 
@@ -77,7 +77,8 @@ They use plain MediaWiki markup only. The 15 images they link are in `wiki/` nex
 | `tools/actions_sty.py` | Decode `.sty` UI layouts (scene tree, name hashes, unused-resource check) |
 | `tools/actions_str.py` | Decode `.str` string files |
 | `tools/sty_hash_search.py` | Exhaustive meet-in-the-middle search for short `.sty` names |
-| `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`) and check encrypted-game trailers |
+| `tools/emu_keyfile.py` | Decode emulator key files (`key_*.txt`); check, build (`make`) and decrypt encrypted games |
+| `tools/emu_verify_gnuboy.py` | Run the firmware's own game-decryption code in an emulator (unicorn) to check `emu_keyfile.py` |
 | `tools/arcade_sets.py` | List the arcade sets in `libsg1-3.so` from their built-in ROM database |
 | `tools/boot_font.py` | Dump and render the `TEST16.BIN` boot font (glyph sheet, sample text) |
 

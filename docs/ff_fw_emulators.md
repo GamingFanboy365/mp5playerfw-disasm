@@ -301,6 +301,115 @@ its checksum.
 `1234.txt` is an older (2010) key file tied to one device serial. No code refers to it
 (see `ff_fw_unused.md`).
 
+### Tested against the firmware
+
+No real encrypted game ships, so `tools/emu_keyfile.py` was checked by running the
+firmware's own code on games that the tool builds itself.
+
+**Method.** `tools/emu_verify_gnuboy.py` loads `libgb1.so`'s two `PT_LOAD` segments into
+the [Unicorn](https://www.unicorn-engine.org/) CPU emulator (Python package 2.1.4,
+MIPS32 little-endian, 74Kf CPU model with the DSP enable bit set, because the code uses
+`lbux`). It calls functions by their symbol names with the o32 calling convention.
+`memcpy`, `memset` and `memcmp` are the core's own code. The syscall stubs that
+`rom_load` uses (`fopen`, `fseek`, `ftell`, `fread`, `malloc`, `printf`) are answered in
+Python from an in-memory file. The test games come from the new
+`emu_keyfile.py make` mode. It builds a valid trailer and RC4-encrypts the first
+`Encrypt_Length` bytes. Then each firmware result is compared with the Python result.
+
+```
+python3 tools/emu_verify_gnuboy.py FWIM/libgb1.so --core FWIM/libg1.so FWIM/libf1.so \
+    FWIM/libm1.so FWIM/libp1.so FWIM/libsfc.so FWIM/libsg1.so FWIM/libsg2.so \
+    FWIM/libsg3.so FWIM/libmmmfp.so
+...
+2756 passed, 0 failed
+```
+
+**What was tested** (all **Confirmed**, 0 failures):
+
+| Test | Firmware code run | Result |
+|---|---|---|
+| Primitives, random data, lengths 0–8192, RC4 key lengths 1–32 | `XYZ_070`/`XYZ_071`, `GetCRCNumber`, `XYZ_064`, `XYZ_067`, `XYZ_023` (5 index values) | Same as `fold20`, `fold_check`, `rc4`, `game_cipher`, `swap_key`. RC4 test vector matches. One limit in `XYZ_070` (below). |
+| Key files: all 9 | `GameCheckAndDecryptInit` (it decodes the key file in place) | All accepted. The decoded 64 bytes equal `decode_keyfile`. With one bit flipped, both refuse with result 2. |
+| Games, versions `0xA1`, `0xD6`, `0xD7` × the 2 distinct keys; versions `0x10`, `0x01` (key file given, ignored) and `0x78` (16-byte buffer, as `libg1` passes it); ROM sizes 1–20000 bytes, `Encrypt_Length` 1–8192 | `GameCheckAndDecryptInit`, then `GameDecrypt` | Result 0, `Encryption` 1, the same game key as Python. The output equals the original ROM. |
+| The same games as whole files | `rom_load` (gnuboy's loader), stopped after `GameDecrypt` | Reads the trailer from the last 128 bytes. Decrypts exactly the first `Encrypt_Length` bytes. Prints `result=0,Encryption=1`. A plain ROM skips the check. |
+| 15 damaged trailers × 2 versions | `GameCheckAndDecryptInit` | The same result code from both: wrong magic, header length, `Encrypt_Length`, short data, `Content_Format`, `Device_Type`, signature algorithm, `Cipher_AL_ID`, signature, unsigned edit, data checksum, damaged data. |
+| Other cores | `GameCheckAndDecryptInit`/`GameDecrypt` of `libg1`, `libf1`, `libm1`, `libp1`, `libsfc`, `libsg1`–`3` | The instructions match `libgb1` exactly once call targets and address constants are masked. All key-file, game and damage tests give the same results. |
+| `libmmmfp.so` | Its copy, found by the key-file constant | Same results for all of the above, plus its extra `0x78` path (below). |
+
+**Return values** of `GameCheckAndDecryptInit` (**Confirmed**, from the code and the
+emulation). `emu_keyfile.py game` now prints them.
+
+| Value | Meaning |
+|---|---|
+| 0 | OK |
+| non-zero `memcmp` result | no magic; `Encryption` stays 0, so the ROM is used as it is |
+| 1 | the trailer buffer length passed in is not 128 (`rom_load` always passes 128) |
+| 2 | `CRC_Number_EncryptData` mismatch, or bad key-file checksum |
+| 3 | trailer signature mismatch |
+| 4 | `Encrypt_Length` ≠ data length, or `File_Header_Length` ≠ 128 |
+| 5 | `Device_Type` ≠ `Content_Format` |
+| 6 | signature algorithm ≠ 1, or `Cipher_AL_ID` ≠ 2 × `Device_Type` |
+| 8 | `Content_Format` ≠ 3 |
+| 15, 16, 17 | only `libmmmfp`'s `0x78` path (below) |
+
+`Encryption` is set to 1 as soon as the magic matches, even if a later check fails.
+
+**Corrections and new points** (all **Confirmed** by the emulation unless marked):
+- **Key versions with no key file are not refused.** If the key length is not 64,
+  version `0xA1` still XORs the game key with a 32-byte stack buffer that was never
+  filled. `0xD6`/`0xD7` decrypt the data with that buffer. The result is 0 and the game
+  decrypts to garbage. (Step 7 above reads as if nothing happens without a key file.)
+  `emu_keyfile.py` warns, and its `decrypt` mode refuses.
+- **A key file is decoded only for `0xA1`, `0xD6` and `0xD7`.** For other versions it
+  is ignored, and its checksum isn't checked.
+- **A wrong but valid key file is not detected.** `CRC_Number_EncryptData` covers the
+  encrypted bytes, and nothing checks the plain ROM. The game just decrypts to garbage.
+  `DiskSN` is still never compared: a game with `DiskSN` 0 loads with `1234.txt`
+  (`DiskSN` `0xDA3F6E08`).
+- **`Encrypt_Length` must be 1–8192.** `rom_load` keeps the low 16 bits and turns 0 or
+  anything over 8192 into 8192. It reads that many bytes, but the check compares them with
+  the trailer's full value. A trailer with 10000 is refused with result 4.
+- **Key mode 2** (one key file per system) refuses other versions in `rom_load`, before
+  the check, with "key file confing not support this file". `0xD7` passes.
+- The key file is decoded in place. `rom_load` passes a stack copy of `P1_key_code`, so
+  the global stays encoded.
+- **`XYZ_070` limit:** it counts 20-byte blocks and the leftover bytes in 8-bit
+  variables, so for more than 5119 bytes it folds only part of the data. It is only used
+  on the 108-byte trailer, so this doesn't matter. `fold20(..., xyz070=True)` copies it.
+  `GetCRCNumber` has no such limit.
+- **Version `0x78` in `libg1` does not lock games to a device.** `libg1`'s loader does
+  fetch 16 bytes from `oem.ko` and passes them with key length 16. Its
+  `GameCheckAndDecryptInit` is the same code as `libgb1`'s, though. That code uses the
+  buffer only when it is 64 bytes and the version is `0xA1`/`0xD6`/`0xD7`. In the
+  emulation, a `0x78` game was accepted with any 16 bytes and decrypted with the trailer's
+  key alone. (Not tested: `libg1`'s loader itself and `oem.ko`.) This contradicts
+  `ff_fw_emulator_cores.md`, which says `0x78` games are locked to one device.
+- **`libmmmfp.so`'s copy is different code.** The compiler output differs, and the copy has
+  an extra path for version `0x78` with a 16-byte buffer:
+  - The 16-byte key for the 50 hidden trailer bytes has bytes 1 and 3 swapped.
+  - After the signature check, `Key[0]` (as a signed byte) must be 1–31 (else 15).
+    Byte 6 of the 16-byte buffer, with its low 2 bits cleared, must be `0x20`, `0x34`,
+    `0x3C` or `0xC4` (else 16). It must also appear in `Key[1..Key[0]]` (else 17). So it
+    is a list of allowed device codes. What the codes mean is **Unknown**.
+  - The game key is then derived as usual (the list bytes are part of it).
+
+  `make --devices` and `game`/`decrypt --device` model this path, and the emulation
+  agrees on 45 device/list pairs and the length checks. **Likely never reached:**
+  `libmmmfp`'s two callers pass only six arguments. In the second one, the 7th and 8th
+  argument slots hold trailer bytes 0–7, so the key length is `0x88776655`
+  (**Confirmed** from the code). In the first one, those slots are uninitialised stack.
+
+**Not tested:**
+- A real encrypted game. The fields the firmware never reads are filled with guesses:
+  `File_Length` (set to the file size), `CRC_Number_File` (`fold_check` of the stored
+  ROM), `Game_Format`, `Encrypt_File_Format` and the `Miniature_*` fields. Their real
+  meaning is **Unknown**.
+- The loaders of the other cores (`libg1`'s `oem.ko` path, `libemu`'s `check_m1_rom`,
+  `libp1`, the arcade cores). Only their `GameCheckAndDecryptInit`/`GameDecrypt` were
+  run. `rom_load` was run only for `libgb1`.
+- `libmmmfp`'s callers (`fp_swf_*`), and how the front end fills `P1_key_code`,
+  `P1_key_file_len` and the key mode.
+
 ## Sources
 
 - gpSP: <https://github.com/notaz/gpsp>

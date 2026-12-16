@@ -129,10 +129,11 @@ The flash-game player <code>libmmmfp.so</code> is based on swfdec.
 
 ==== Encrypted games ====
 Every core can load encrypted ROMs. These end with a 128-byte block that starts with the same 16-byte signature as the firmware file. The cores read it from the last 128 bytes of the file.
-* The ROM is encrypted with RC4. In the GBA core, only the first 8 KB or less is encrypted.
+* The ROM is encrypted with RC4, but only its first 8 KB at most; the rest of the file is plain.
 * Part of the 128-byte block is encrypted with RC4 too.
 * The block is protected by a simple XOR-fold checksum.
-* In the GBA core, file version 0x78 takes its key from the device's <code>oem.ko</code> instead of a key file, so such games only run on one device.
+* The checks are weak: a wrong key file isn't detected (the game just decrypts to garbage), and the GBA core's device check for file version 0x78 fetches the device code and then ignores it.
+* The tool <code>tools/emu_keyfile.py</code> was tested by running the firmware's own decryption code in an emulator on games it built: all 2,756 checks matched.
 * The PlayStation and arcade cores only run if <code>oem.ko</code> allows them.
 * Some header versions also need a 64-byte key file. The <code>key_*.txt</code> files (one per system, all identical) are these key files, not button maps.
 The full format is in <code>docs/ff_fw_emulators.md</code> in the repository.
