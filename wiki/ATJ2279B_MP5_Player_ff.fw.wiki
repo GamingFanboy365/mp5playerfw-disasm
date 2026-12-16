@@ -1,7 +1,9 @@
 <!--
 Suggested page title: ATJ2279B MP5 Player (ff.fw)
 Plain MediaWiki markup: no site-specific templates, so it pastes into any MediaWiki.
-Images: upload the files in wiki/images/ (names match the [[File:...]] links).
+Images sit next to this page (names match the [[File:...]] links).
+Links between the two pages use the .wiki file names so they work on GitHub; on a real
+MediaWiki, change them to the page titles.
 -->
 '''ff.fw''' is a firmware upgrade image for an unbranded touch-screen "MP5" media player built on the
 [[wikipedia:Actions Semiconductor|Actions Semiconductor]] '''ATJ2279B''' system-on-chip. The player has an
@@ -128,7 +130,7 @@ puts the address in EPC and returns into it. Modules publish their own tables wi
 <div style="clear:both;"></div>
 
 == Unused content ==
-''Main article: [[ATJ2279B MP5 Player (ff.fw)/Unused Content]]''
+''Main article: [[ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki|ATJ2279B MP5 Player (ff.fw)/Unused Content]]''
 
 The firmware still contains Actions' stock 480×272 "Welcome" and "Goodbye" animations, five
 alternative launcher programs, menu entries for missing apps (TV Recorder, G-Game), and a test font in

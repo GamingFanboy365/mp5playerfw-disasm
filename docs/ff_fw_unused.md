@@ -15,7 +15,7 @@ The screen is **800×480**. The LCD drivers (`lcd.bin`, `lcd.ko`) load the const
 and never 272. The launcher layout's root is 800×480, and so are the boot logo and launcher wallpaper.
 The UI theme is still *named* `s480272_style_1`.
 
-The graphics are in [`../wiki/images/`](../wiki/images/), named as the wiki `[[File:]]` links expect.
+The graphics are in [`../wiki/`](../wiki/), named as the wiki `[[File:]]` links expect.
 To regenerate them, use `tools/actions_pic.py`.
 
 ## Graphics

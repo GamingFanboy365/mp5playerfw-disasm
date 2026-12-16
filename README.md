@@ -2,7 +2,7 @@
 
 Disassembly and reverse engineering of firmware from cheap MP5 media players.
 
-Firmware binaries and bulk decoded graphics are **not** committed (only the wiki images in `wiki/images/` are) (see `.gitignore`). Each image is
+Firmware binaries and bulk decoded graphics are **not** committed (only the wiki images in `wiki/` are) (see `.gitignore`). Each image is
 identified by its SHA-256 in its notes page under `docs/`.
 
 ## Progress tracker
@@ -43,7 +43,7 @@ MediaWiki-format articles, ready to paste into a wiki, are in [`wiki/`](wiki/):
 | [`ATJ2279B_MP5_Player_ff.fw.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw.wiki) | ATJ2279B MP5 Player (ff.fw) |
 | [`ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki) | ATJ2279B MP5 Player (ff.fw)/Unused Content |
 
-They use plain MediaWiki markup only. The 15 images they link are in [`wiki/images/`](wiki/images/), named as the `[[File:]]` links expect; upload them with the pages.
+They use plain MediaWiki markup only. The 15 images they link are in `wiki/` next to the pages, named as the `[[File:]]` links expect. Links between the pages use the `.wiki` file names so they work on GitHub; change them to page titles on a real MediaWiki.
 
 ## Tools
 

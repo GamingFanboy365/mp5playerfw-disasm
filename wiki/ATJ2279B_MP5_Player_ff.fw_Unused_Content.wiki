@@ -1,9 +1,10 @@
 <!--
 Suggested page title: ATJ2279B MP5 Player (ff.fw)/Unused Content
-Plain MediaWiki markup, no site-specific templates. Upload the files in
-wiki/images/ (names match the [[File:...]] links).
+Plain MediaWiki markup, no site-specific templates. Images sit next to
+this page (names match the [[File:...]] links). Links between the two pages use the .wiki
+file names so they work on GitHub; on a real MediaWiki, change them to the page titles.
 -->
-''Main article: [[ATJ2279B MP5 Player (ff.fw)]]''
+''Main article: [[ATJ2279B_MP5_Player_ff.fw.wiki|ATJ2279B MP5 Player (ff.fw)]]''
 
 The player's screen is '''800×480''': both LCD drivers use 800 and 480 and never 272, and the launcher
 layout, wallpapers and boot logo are all 800×480. Even so, the UI theme is still named
