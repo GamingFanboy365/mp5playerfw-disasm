@@ -1,0 +1,225 @@
+keyword	name	size	sha256	type	build_time	build_path
+FWIM	oemo.bin	1024	67239b4527a29faffb2f8ccd4562c7c363a8098a6bd83ac837c98151a68d7dd8	data	2019-11-26 14:53:06	F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oemo.bin
+FWIM	oem.ko	8020	e75533b1aba0354ffda7f79bbf388ed214c98f5575a198321e3a9b4197d46c1d	ELF32-LE MIPS EXEC entry=0xc9c00018	2019-11-26 14:53:06	F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oem.ko
+FWIM	oem.so	6776	b73a24ef2f2555d7ed314f4e5a0c81a530f6c4f5dfabeb8190bd5f93eb019e4d	ELF32-LE MIPS EXEC entry=0x45800000	2019-11-26 14:53:06	F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oem.so
+HWCHIPID	oem.bin	2048	0060ce904bec10823436b62b4dd8f57f869bd0f15f6e77b6366c75e96a5b6292	data	2019-11-26 14:53:06	F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oem.bin
+HWCHIPID_W	oemw.bin	1024	f43f5c887b274adbfbffa3316a5dc8f1bc1eb538bb91b5aa6a35d6144407d4dd	data	2019-11-26 14:53:06	F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oemw.bin
+MFP_H	../../usdk227c\psp_rel/include/ucos/mfp.h	3694	5a506b458d9c36f37f9f661c5618cc608c838761da265116aabd7677609b5175	data	2019-11-26 15:26:47	F:\us227c_20191122\uvob\fwsp_s\encrypt\../../usdk227c\psp_rel/include/ucos/mfp.h
+ADFUS	ADFUS.BIN	46228	85560bd27d1422dc14ded592fc17d0309f5148ea44300cb6f46cb8338a401d27	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\ADFUS.BIN
+ADFUS	adec09_1.bin	24576	212fca107555a212ab473595050c571e6c0fd591780998e19d1e66edc30ef072	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\adec09_1.bin
+AFINF	afinfo.bin	1024	21793bad0240cd9f2f6b141e5cc71092334526d6ba33351e8686aff6540c54f3	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\afinfo.bin
+FWIM	syscfg.sys	298176	91e7cfc6927e224e607ba3c1bc9cabc0305f98d18db461f952db91dd3a58e1d8	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\syscfg.sys
+FWIM	fs.ko	78176	440124662674c6575aa8595b014c461a3b83757261349f09803094c3f9626e5e	ELF32-LE MIPS EXEC entry=0xc080e0c8	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fs.ko
+FWIM	mfp.ko	12588	2a1cbb1b3c14628225332cb7613c0dded221dfc6294006900f62367843a9d0f6	ELF32-LE MIPS EXEC entry=0xcb802dd8	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mfp.ko
+FWIM	libc_sys.ko	57208	1acebd6a067c54ba05081477ce8956450b9278cb069cb300820254e61a83df9d	ELF32-LE MIPS EXEC entry=0xc3c0da74	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libc\libc_sys.ko
+FWIM	libc_fs.so	16712	69a7210056a52a2cc387e26f4bcc4fa0ba6dc39a7af898b76622fca3f22ad769	ELF32-LE MIPS EXEC entry=0x40400000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libc\libc_fs.so
+FWIM	init.exe	8508	1ec6646a27829cd218700173bb0deceeed013457bf6d1ce4bfe143131b7af287	ELF32-LE MIPS EXEC entry=0x7900131c	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\init.exe
+FWIM	alarm.ko	20072	82d20967d85de66a5ea87bcc6a631734a3e4f92e1b6c9563cda703d1ca21cfe2	ELF32-LE MIPS EXEC entry=0xca4047f4	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\alarm.ko
+FWIM	uview.ko	5860	2582b02e1338b3d8d723940c29962bbad719afb1ee1a26ef47e174aa4c57c91e	ELF32-LE MIPS EXEC entry=0xc8801288	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\uview.ko
+FWIM	fb.ko	45988	c969a82585351b32572fd8f1320f402f9668d6b88cf7ca8cd5a76703c06f2e72	ELF32-LE MIPS EXEC entry=0xc2c03f88	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fb.ko
+FWIM	hdmi.ko	11448	ce6af4b03681f0998664a86bb3dc72c02312f1bd8d5ea5140e52b1ee65551a32	ELF32-LE MIPS EXEC entry=0xc9802758	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\hdmi.ko
+FWIM	hdmi_mot.ko	11880	f202ed4cb08deb38717b7b5c715f7174ea1d6b4b70ba96e8a1912fc8a3c3a2e4	ELF32-LE MIPS EXEC entry=0xcac0292c	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\hdmi_mot.ko
+FWIM	misc.ko	2788	1ae0c393355db1317c76d7cfdde8db31941c0d88d630ff61873b794559e8d5e3	ELF32-LE MIPS EXEC entry=0xc5c00640	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\misc.ko
+FWIM	pm.ko	31692	f48a4921d7980f6317bbd775211fed04b88df4a98710528392424a7fbec9be9f	ELF32-LE MIPS EXEC entry=0xc1005b54	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\pm.ko
+FWIM	msc.ko	30372	3995c437de80a3b5f3743389ba8bf18fb8681a4758f89082687a8d5a5315158a	ELF32-LE MIPS EXEC entry=0xc4806c44	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\msc.ko
+FWIM	udc.ko	31884	a4ce3879f1cc1546b84334b571f4be8a58525f6d4c9923b6631b2196f5e76bbf	ELF32-LE MIPS EXEC entry=0xc44074b8	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\udc.ko
+FWIM	uvc.ko	21504	8269d019eba796c890ff1eb5d8fc0f42867230574275cb8b501004c9b98286c5	ELF32-LE MIPS EXEC entry=0xc4c0498c	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\uvc.ko
+FWIM	vram.ko	11748	a594dd11ae234af30596df09728bcb6c08270bf2a917734111f2a9c2f312887b	ELF32-LE MIPS EXEC entry=0xc1402818	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\vram.ko
+FWIM	card.ko	34880	7f1a9c17ff6c7224c2d333150329114cd10c3006327d3270d76cd642bdeb40eb	ELF32-LE MIPS EXEC entry=0xd4801058	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\card.ko
+FWIM	kerninfo.ko	2912	03f68a880f0b7aa163947f809d19062e4ff7d05a4f5e263e6ff5980a20f5c935	ELF32-LE MIPS EXEC entry=0xc6c0063c	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\kerninfo.ko
+FWIM	umonitor.ko	33792	25f3c7a5835a1ad3970f9b92341438b842e77f31751e5099582a399432527eff	ELF32-LE MIPS EXEC entry=0xc2807a7c	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\umonitor.ko
+FWIM	gpu.ko	4588	9662db639ac5c8bdc9856042fa67a1f608970d3b4767fd8376c8db9c0b679885	ELF32-LE MIPS EXEC entry=0xca800a3c	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\gpu.ko
+FWIM	hantro.ko	4908	c4a881aae4ffa05ea19f9f6eda3b7ead80fad2023f24d915e9f7a0c5730135eb	ELF32-LE MIPS EXEC entry=0xcb400a88	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\hantro.ko
+FWIM	tvout.ko	8256	6de0316923df98c4f1f789a6205fdcf4012582154d65cddad72edb0e14cbc61b	ELF32-LE MIPS EXEC entry=0xc2401ae0	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\tvout.ko
+FWIM	watchdog.ko	4016	df3a1d77e56f34ce90393e5c44c1999f7dfc3c5f669972aaeabfe123eea98d54	ELF32-LE MIPS EXEC entry=0xca0009b0	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\watchdog.ko
+FWIM	usb_stor.ko	23636	07ee52e2385579a0d8b1f90dc91af7512946ca8eb3d0570098be584b23bd00d2	ELF32-LE MIPS EXEC entry=0xc7801be0	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\usb_stor.ko
+FWIM	ucore.ko	27508	cca5f51d6f5b4bfa297ef8305b18f806f3d3031febf0b3c566b7143c6ac6c5cf	ELF32-LE MIPS EXEC entry=0xc7c0656c	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\ucore.ko
+FWIM	uhc.ko	36528	2c74d974f05345b081d2b3df7948da2d12d0ac9bd3ac6743b930730813fed290	ELF32-LE MIPS EXEC entry=0xc8008a14	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\uhc.ko
+FWIM	fft.ko	148772	e2fc48e278c3e9c8c53331c6b61bbe20511f98e3b82752f3cc5cd8d935bec8cf	ELF32-LE MIPS EXEC entry=0xc9020264	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fft.ko
+FWIM	gui.so	184044	6d699c3744c84d89e59c76ee8cd8667d490c19db222c843dbf2833f187013191	ELF32-LE MIPS EXEC entry=0x40c00000	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\gui.so
+FWIM	font2.so	12800	1550cbcdbfcaced17b96b3ec491069f0e9a3a8c85288c708b2c0363a286bd6ba	ELF32-LE MIPS EXEC entry=0x44000000	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\font2.so
+FWIM	mlang.so	17932	048954fab597e7d9d632dac217930b53e477251178d7d322bfcdd1a6ae54f23e	ELF32-LE MIPS EXEC entry=0x42000000	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mlang.so
+FWIM	sqlite.so	374156	1a61725e02b74de03420efc95788dc5783294f6a939ae7495d216d2aa4a4819a	ELF32-LE MIPS EXEC entry=0x42400000	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\sqlite.so
+FWIM	mnavi.so	71036	df6496a7cafa4a1c761c8a9f02343a79ee32ea964527e9ddf634095bba02f925	ELF32-LE MIPS EXEC entry=0x41c00000	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mnavi.so
+FWIM	playlist.so	127460	cb581ce8baa0187a153fd48d0ae894e45c07a5c0efef94f4418c528f91f306e7	ELF32-LE MIPS EXEC entry=0x42800000	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\playlist.so
+FWIM	apconfig.so	15692	09573193268434579c3247e6ca4fba34411cfb3ab5e3af8c3367711f46d96411	ELF32-LE MIPS EXEC entry=0x41400000	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\apconfig.so
+FWIM	sndrv.ko	21504	9e7a4057868082aecd23bc83a5242a1a066cdc49b5acb603a39855dc2956101f	ELF32-LE MIPS EXEC entry=0xc6804da4	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\sndrv.ko
+FWIM	adAAC.so	174080	6c7a9f361aec427719f1f81842ff21846d06760eb9d11d81eddc924ffcbca360	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adAAC.so
+FWIM	adAC3.so	69488	a0316c4d84985afcfa37d072d639b927ed8752bc8bb818a3d613935b395bee40	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adAC3.so
+FWIM	adACELP.so	48196	c5cdc67d2c760c9a49a93b2adfb56b24a4de3da77c82bde24c6f627a8d66fb4f	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adACELP.so
+FWIM	adAIFF.so	18284	e48b4bee09dc0414c9c3e16c5f79d2cb9b81da3d8e0c93dca8a97b3be9715768	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adAIFF.so
+FWIM	adAMR.so	95288	06b4e261a72e2c847f3e449d16a4fb91979c66f7a2f33ca7caa5f15403bcefec	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adAMR.so
+FWIM	adAPE.so	32164	edb0c584ace56c24c9126047f07395f6a7d2d72ab1e1f2439390d8112015b93d	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adAPE.so
+FWIM	adCOOK.so	84432	36b391058b1c4a4f7ce1e0e9634d46aae19e30d12a89135988983d0b2690d11f	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adCOOK.so
+FWIM	adDTS.so	136836	a2d5bc58c1825816d39132bed5c7d3ca0057dd7b77097d9f79eebfa860b2cd00	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adDTS.so
+FWIM	adFLAC.so	33620	f6ec656901d887acba2febe58eacb181bb0e7d65e50cdcfc91ed03d9b3effe0e	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adFLAC.so
+FWIM	adMP3.so	102020	65a3627e9f37525ae4ef24e4a409d41f739b0edaff6aa061a8f4d6d3b8bc59ff	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adMP3.so
+FWIM	adMPC.so	35600	16a1c474646b82afca19c713574306543f77faa2f6760d8629c2c38d7d9ffec4	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adMPC.so
+FWIM	adOGG.so	100088	2c4b7b9234324093c215811bc56dec14dd7297ad7d1852681dbc0e5435748eaf	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adOGG.so
+FWIM	adPCM.so	19096	248e005353d267b39a29a17971aa4ea311242a2d7a5d199b7f61f1e3443039f3	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adPCM.so
+FWIM	adWMASTD.so	157780	a4d6c3d9df94cec9addf55737929c470ecde37ae279307d671d93c1e9f16f48e	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adWMASTD.so
+FWIM	adWMALSL.so	68208	fa51b8feb25d1249c310611fc1d7ded679e1350caf3b3b92ea7db5ebdfb0f9db	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adWMALSL.so
+FWIM	adWMAPRO.so	493176	c15b76dc16db0e6c06be29bb959188d230708ad998d1d16cad0eed3ac5487b0d	ELF32-LE MIPS EXEC entry=0x53000000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\adWMAPRO.so
+FWIM	aeMP3.so	50172	286eed2381dbb29f2647d21571ff5e6b86cd72ecd70a10373476f53682f53b0e	ELF32-LE MIPS EXEC entry=0x53800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\aeMP3.so
+FWIM	aeWAV.so	4308	c4d598cf1b53b4573096e0db36ccc9bfc456d4f77790a4332e7436c00ea8e019	ELF32-LE MIPS EXEC entry=0x53800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\aeWAV.so
+FWIM	aeWMA.so	184748	ffc16ed7e982be22d0b3d35766e4559eca221aefc36e1c30d087e5ea97934810	ELF32-LE MIPS EXEC entry=0x53800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\aeWMA.so
+FWIM	apAAC.so	7648	3f6e74a3e833946b7ad95e4ae278c7627b926663b50e8e7c11aafce0daa8d57d	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apAAC.so
+FWIM	apAC3.so	9848	67f3a13768e2dfeeb9d540c5fbe97b13f900d9e73767fc85ae105e608a07c747	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apAC3.so
+FWIM	apAIFF.so	12624	b2ee976cdb507c62deb48146b3c844ab837f50fd9a42400ad522ac0a358e46ad	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apAIFF.so
+FWIM	apAMR.so	3156	ef74c771fd90a192c0974ccfc7953276f5bda5e131425500a13df82e332cdb08	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apAMR.so
+FWIM	apAPE.so	9220	cfa793d0431c4b2b9f157db0c30ccb1acbeb6bc2ca7cf658660c059ce43aee32	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apAPE.so
+FWIM	apDTS.so	6984	e295304c0d2a565c58119fff131d7347d63aaee6f58064d86dab535b01da45d0	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apDTS.so
+FWIM	apFLAC.so	13532	5486d5089a81dc6447bc6aeee2ff29723df91e86f24ede94d020f55ff78d77bf	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apFLAC.so
+FWIM	apMP3.so	14460	d52d5330ab6222c5822514a473ddbf98ee0534def7e77707cc21e9e2f3d0a69a	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apMP3.so
+FWIM	apMPC.so	8316	9dabe31207a2f64c2ecbc7196825c1bc6760302bf65f2c07aff253602ea1cff2	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apMPC.so
+FWIM	apOGG.so	15988	901f6ca751172ffcfd655ce48ea14d016c81e2b09e3e712059a9c0ee72071989	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apOGG.so
+FWIM	apRMA.so	11440	9b809076feaff22f79e08fb75e1c0b834efa39cc30e5b484e9cdf74d6b589565	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apRMA.so
+FWIM	apWAV.so	5648	e40c0dc3a083487686f74bacc0fc1e1c403c481f15c6531bb4c94c4cd0a50a06	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apWAV.so
+FWIM	apWMA.so	28436	655a01c7ff81b8025fc4c462d2e1a0295010c941705d1b5e30e884a4d8e95da1	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apWMA.so
+FWIM	apWMAPRO.so	24532	03f8709d186ebaef9a76b538620920353990b6e58ed1655918c4f74d7ae61306	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apWMAPRO.so
+FWIM	apWMALSL.so	13892	1016ec6f1d7e5d692b871f90f15c80e8d759932425f27946ca02fe74b7178f31	ELF32-LE MIPS EXEC entry=0x53400000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\apWMALSL.so
+FWIM	avd_avi.so	46968	a2a1e6c918f19d139579a57e7ceb4629499194815fd8bc9308b47536ec92b198	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_avi.so
+FWIM	avd_flv.so	23200	d3c152a43308159c68712b1393ec63f3b6af70ae783d97dc298f806a75964769	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_flv.so
+FWIM	avd_mkv.so	48788	15d193ea9f331ccf517eff7a5de5d064cb5f17c9452e5c2439d28e2e20b277ea	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_mkv.so
+FWIM	avd_mp4.so	52728	559e0a02c4dc6d11916e4485c886f2364021fa41f868e058b9373d5223a7ba24	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_mp4.so
+FWIM	avd_mpg.so	41088	b822dacbd215a61db78a8dcb33a10056be2fbf67589b6f6cf37328a8680329da	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_mpg.so
+FWIM	avd_rm.so	113672	8749a9956a7c6272cc668626310976871b2a240db465c5de3c7ac52cb5abf154	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_rm.so
+FWIM	avd_wmv.so	36456	2f7e15ffdc0658c31ebb79c92aa0bf99fc347229322a07f88544a3990a1861c0	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_wmv.so
+FWIM	avd_ogm.so	68100	08a86b030c14c811893c9ebfaf39b8e903d84e58cbd162b8ed4ac93074c9615f	ELF32-LE MIPS EXEC entry=0x52800000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\avd_ogm.so
+FWIM	ave_avi.so	24444	2f6af7be2cc48311ea2477c190c615ddb184568542bd973795020ef5e675842a	ELF32-LE MIPS EXEC entry=0x52c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\ave_avi.so
+FWIM	id_bmp.so	14944	b06c19aedfd44ed713e706735e902c8dab53cf446bb2565f5ffeff53f894eec0	ELF32-LE MIPS EXEC entry=0x54c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\id_bmp.so
+FWIM	id_gif.so	19472	764fbf96beb66c2fb517a05afe69b73219f3c33eea7e829c5f088de53eacfe5d	ELF32-LE MIPS EXEC entry=0x54c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\id_gif.so
+FWIM	id_jpg.so	126284	984ec27aecfcf1cb2233de7713dfc7e385a0e9ad23e2be536ad7b8b5d999779c	ELF32-LE MIPS EXEC entry=0x54c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\id_jpg.so
+FWIM	id_png.so	43580	fd15942fb16dad3df10ac68e2d966a7ae7c4e66d4469b04038c4fc05dbb1293d	ELF32-LE MIPS EXEC entry=0x54c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\id_png.so
+FWIM	id_tif.so	45876	889d1ea71124eedf2a8a78a61839a9087e31d02aeb7b160c9ec572a4d3ba201c	ELF32-LE MIPS EXEC entry=0x54c00000	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\id_tif.so
+FWIM	ie_jpg.so	112600	6bfeb3db637dc1364ab928c618626cd4e30f23a219c76036c6b57d7872a528c3	ELF32-LE MIPS EXEC entry=0x55000000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\ie_jpg.so
+FWIM	ipp.so	103788	4a93ae89124c3e8959a501fc401f99a855ca3cbe5d3e3c0a3a76020cf20574e0	ELF32-LE MIPS EXEC entry=0x54800000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\ipp.so
+FWIM	libalc.so	6388	02e260bfc4a739e67ce446100e15b4fa7bb222f2b0dede1cd7fbcae4ddc718e1	ELF32-LE MIPS EXEC entry=0x4e000000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libalc.so
+FWIM	libminfo.so	23036	fedb673dc1858555c0122555179e89b8618c6de8272e2f407107cedc1d07ce47	ELF32-LE MIPS EXEC entry=0x51000000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libminfo.so
+FWIM	libmmmdc.so	61612	315f662826319ad68b574256a30e11a8ea46ecdbd42926287664c576ee090aa3	ELF32-LE MIPS EXEC entry=0x4f400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmdc.so
+FWIM	libmmmdv.so	105584	c6e3fd5cb3785b364442a79558a799bd434a5da71570b99fda3ca308b21bffb5	ELF32-LE MIPS EXEC entry=0x4ec00000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmdv.so
+FWIM	libmmmid.so	72844	3cab39cc38b95484eea06fc201270ffbea4ae641e71b6ade75b1f2f37b39b335	ELF32-LE MIPS EXEC entry=0x4f000000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmid.so
+FWIM	libmmmmp.so	26728	16edad4f3de93c2c0eee41cf331b76ddf7c7d60fb571f035225b09c62b185ee0	ELF32-LE MIPS EXEC entry=0x4f800000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmmp.so
+FWIM	libmmmmr.so	20324	f31da3241c4e0f01136e5e7b347eae40019306a20c74002b3639a3c476843cf1	ELF32-LE MIPS EXEC entry=0x4fc00000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmmr.so
+FWIM	libmmmvp.so	115336	82087ce6c882a1c273f238a526663ae39aedb6cac688da76a15c75b776b1640d	ELF32-LE MIPS EXEC entry=0x4e800000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmvp.so
+FWIM	libmmmcr.so	339996	22d071135754bd855e297c635cd3a73ca05fe349fbd795d209c308bd122bee58	ELF32-LE MIPS EXEC entry=0x4ec00000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmcr.so
+FWIM	libsound.so	94428	b36bc85f6c36cfc0e8143ace5727ef9b3f75dd92ae3eb9b28ea2dae6267eb2cf	ELF32-LE MIPS EXEC entry=0x4e400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libsound.so
+FWIM	vd_flv1.so	31228	73579ff0b23ec1fe552744ba142acc4ca95365083bae25d173f869feb0d89208	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:02	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_flv1.so
+FWIM	vd_h263.so	48376	005f760b6d4bd20449b37895dc8d7322e19bafc88146c760f046f9ca4d11faa0	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:02	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_h263.so
+FWIM	vd_h264.so	112984	2d172f4b5e0520b479e9d6f883e3c8bb1a09e820e12449eaa28971767aa2a954	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:02	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_h264.so
+FWIM	vd_mpeg.so	71784	e0b1ae243e0939abdfaf583805e3f313badb739a9aaba92b2798065b4d5f6cd7	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_mpeg.so
+FWIM	vd_msm4.so	67560	0d97b5d6ac3eb95fb8dd4f584f45c7934e7b20aae88d8a16894d603454398e9c	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_msm4.so
+FWIM	vd_rv34.so	92004	f2900064b5912b3a7f0107c99b104baa89c4165cc309bb8bfb7dbe27b7d5ff26	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_rv34.so
+FWIM	vd_rvg2.so	80540	228bc0151d7a8a956ea4bd5cbd445e2175d1014e2b8b9f404ba7b935b2f48dd4	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_rvg2.so
+FWIM	vd_vp6.so	131808	68863963af7ebc993dd7eae9b06a393004abcf7a6acb4f8103568fbbc5f08397	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_vp6.so
+FWIM	vd_wmv8.so	130836	f47e674fb9b3eafacc26101204c9b47330574b8d4bd9dcf577ec57fe5109fcb8	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_wmv8.so
+FWIM	vd_wmv9.so	61000	a23a8d61cc5ee9dbaa1675ab7367f5d3f3e3e0abfbe65a79d61344d0627285d2	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_wmv9.so
+FWIM	vd_xvid.so	87208	0d77e424ce0a111c6ec8a97900f4f733084f94a495a862cf10fe266e731647c4	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_xvid.so
+FWIM	vd_mjpg.so	33236	57793cdeb87e7fd653a9c2a1c13fcd10405f26b1d3f54f0e93d12ae7a5856d79	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_mjpg.so
+FWIM	vd_misc.so	1426512	1a14cfbb7aa6b86fa153c4a5ad0ee11bf767a5603ef915a2b5b4f26222a212ec	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:02	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_misc.so
+FWIM	vd_vp3t.so	53360	cd26393f83ecdae49a63492982f6ad90cf546ba34baa8a5e9d6e50bb81d5fb98	ELF32-LE MIPS EXEC entry=0x53c00000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\vd_vp3t.so
+FWIM	ve_xvid.so	70360	032f02f63fc93ecf8b77c3b0705b7e498ab2b64e97619fbaabc63b1f911879da	ELF32-LE MIPS EXEC entry=0x54400000	2019-11-13 14:21:03	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\ve_xvid.so 
+FWIM	libemu.so	63616	1c9a0d2748a271dfd3dfe82c92cf732c6cf54ce2bd439fd5d7f895cf83f41bee	ELF32-LE MIPS EXEC entry=0x50800000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libemu.so 
+FWIM	libemub3.so	1028	96abfbf3a950ece91e1e1502cb4beda891ec361f696da6d0bd5f8c0f846c0fd6	ELF32-LE MIPS EXEC entry=0x52000000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libemub3.so 
+FWIM	libemub2.so	1028	0bb9950f7e8fef3a65873acdce1d3103c96499d11b1a9a308d6ab60510a0e113	ELF32-LE MIPS EXEC entry=0x51c00000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libemub2.so 
+FWIM	libemub1.so	1028	b16abe31333ed35f38fb4e1194c53bcd75c599d88594adc20183ddeed7e187bf	ELF32-LE MIPS EXEC entry=0x51800000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libemub1.so 
+FWIM	SCPH1001.BIN	524288	71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3	data	2019-11-13 14:21:02	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\SCPH1001.BIN
+FWIM	g1_bios.dat	16384	fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570	data	2019-11-13 14:21:00	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\g1_bios.dat
+FWIM	libsfc.so	833636	80084c110e6ccd491586a00c6ee628ca249f620f74cddf32199038c009126848	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libsfc.so
+FWIM	libg1.so	897812	654a5fe6de0a29c71df2944f91ff67859279044b14e5e49a4be41b835f468f03	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libg1.so
+FWIM	libsg1.so	857744	4fbd5d563dcd85e8a00f23578dfa0b6f0668c90c98d090faa5b3ca945dd7e7b5	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libsg1.so
+FWIM	libsg2.so	1065264	debbb27cd03a87f4ca94445618714b95ccd466ea821e5baffe7a3bcdd6839756	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libsg2.so
+FWIM	libsg3.so	798328	9f4e630e7ac8b516c3488e506cc30e7f33d1225a381f7f43e2c5b0f18649fd9d	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libsg3.so
+FWIM	mv1_bios.dat	876659	85b10adb4c687d509cb5901e6fa70ac35175eb148bd55e209412f8164a5e1be9	ZIP	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\mv1_bios.dat
+FWIM	libp1.so	595756	a4b3bc8191776ee3453773981e97a7802a12661ca892f4d3a9ba54802bcbe142	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libp1.so
+FWIM	libf1.so	130204	1d2c83d913ce2824e835677eb0df32756cf435d83e7b430e7390ee93cfdd6bb0	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libf1.so
+FWIM	libm1.so	1123564	f599e7195ada089b73e99d9ae6d9e8a3108338ade68a98eff09eda09d9a39101	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libm1.so
+FWIM	libgb1.so	188028	437c72b3c78f53ff2b7b5ea450c3c0cfb52f7fa87ab481ba368f0b3dbf0f2952	ELF32-LE MIPS EXEC entry=0x51400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libgb1.so
+FWIM	HDSFrame.hds	4096	ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\HDSFrame.hds
+FWIM	sm.drv	85984	dc63dc35ea63567fea6b4e2510c94fe303a95126cc11c0b20d26780fc53c8bfd	data	2019-11-13 14:21:12	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\bin_5009\sm.drv
+FWIM	lcd.ko	39533	9c6ce083ecc3f18c8459aa6297f961587e0003c825556bf91a87952085ec7d2f	ELF32-LE MIPS EXEC entry=0xd4401404	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\lcd.ko
+FWIM	key.ko	63075	34841ca6ebc13e07e018d392168b1ec2dd16398c8eccb4db26a704880d477d2b	ELF32-LE MIPS EXEC entry=0xd4000d50	2019-11-13 14:22:37	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\key.ko
+FWIM	fm.ko	41330	c6637dd3e69be7487d5341e1837aeb161c13bb4592af9659fd219c8c7cf644ec	ELF32-LE MIPS EXEC entry=0xd5400cd0	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\fm.ko
+FWIM	video_in.ko	88279	be11d30d030b96e7e110f99b57a85fe3822dcf70c41aafb155314635248571be	ELF32-LE MIPS EXEC entry=0xd6002830	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\video_in.ko
+FWIM	charge.ko	37188	e6c66777925ca48828dd7909c393f7f006e8a752e6ff8bd038a904c21a366d15	ELF32-LE MIPS EXEC entry=0xd5c00584	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\charge.ko
+FWIM	gsensor.ko	6848	fb187e88446746fb077615c80454b708594f0ce0dd823b552f1de2b9ea620d31	ELF32-LE MIPS EXEC entry=0xc60007cc	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\gsensor.ko
+FWIM	shutoff.ko	18257	e84f1c99edc83f224afb81ca57c4fbe0fd7279a4d3045cb3c90c7737800f2005	ELF32-LE MIPS EXEC entry=0xd6c0002c	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\shutoff.ko
+FWIM	snd_cfg.ko	29980	00e1015e9e2f69c3e6e11b4898083a82df0a4a4a034c563246cfa2b63399c828	ELF32-LE MIPS EXEC entry=0xcb00101c	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\snd_cfg.ko
+FWIM	rtc.ko	27285	d0f1731f18b0481880ee15c3f472c5d4b2a4af26fe6801e9350271e3e32a6eec	ELF32-LE MIPS EXEC entry=0xd7000da8	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\rtc.ko
+FWIM	tp.ko	450272	e0e1c6b6ca35878f562b8bd02ee354d136292d3480df9503dee90e0b18ad9f93	ELF32-LE MIPS EXEC entry=0xd6404504	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\drv\tp.ko
+FWIM	mullang.xml	6330	208873314e1e4d42734ddadd79faaea58a170ccd1ca307d2f41a2bf63510c5f8	XML	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\mullang.xml
+FWIM	FTBL_GB.$$$	131072	bf136fbdf4a4db47fb66f01337e5419d9af49f5337990a901521717755a295c9	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_GB.$$$
+FWIM	FTBL_B5.$$$	131072	84b8ae0cbe4b2ef60374b13a61c11528ead8a10381d2bb61d838011e1fb62e11	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_B5.$$$
+FWIM	FTBL_JP.$$$	131072	c1984da82eb4ab99fc229e26baece8941a3e84cdb0c0c1fce82791dfaf178416	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_JP.$$$
+FWIM	FTBL_KR.$$$	131072	6df24a811b99026eaeb9e6a4c0c074dbdf16510dfe63d46a02d54d568ac93dbf	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_KR.$$$
+FWIM	FTBL_50.$$$	131072	c2197a9c74dfe50e197b873da50a71cbdae70e19e859a4f2333a72bb40e7f24e	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_50.$$$
+FWIM	FTBL_51.$$$	131072	271b62f9f58bf88c3a1f975ec129945b201624e981098956476c5dbf5fb7d43c	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_51.$$$
+FWIM	FTBL_52.$$$	131072	7f1538cd5a2311e1f1459550e8609ba950020c016f99edef10c13ed0a15a6a3d	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_52.$$$
+FWIM	FTBL_53.$$$	131072	3e8156adf7906bcc51b118904778cb3112dcfd87c9097d65a3acf68a1ed3d441	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_53.$$$
+FWIM	FTBL_54.$$$	131072	328a9dd5ab86bb661930d2a87010ae0b7b36a76902c9947b1c2f12fa032c7c4c	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_54.$$$
+FWIM	FTBL_55.$$$	131072	c9b645dbe08e73ecd8a209afea1a58b6f11aa1a78d700d32c8975e61ce3916f2	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_55.$$$
+FWIM	FTBL_57.$$$	131072	7e1adbd2b0a6bf6fde4d0b4eb186e0972e91d2a6a7fde91eada1daf3bbe1ac30	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_57.$$$
+FWIM	FTBL_874.$$$	131072	f7ca68ccad56b1c1e79841a66608ea1d868a056d1b281ee1a36132c025502e30	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_874.$$$
+FWIM	FTBL_C49.$$$	131072	d4a07834d6a72e35a3eac8561ebc0f4e128e5075ba613e026876ce833bdb471e	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_C49.$$$
+FWIM	FTBL_C32.$$$	131072	d31b05100f347af97f50e94ed1c0051608e1de93e9c2cf78619f60227748efda	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_C32.$$$
+FWIM	FTBL_C50.$$$	131072	f50bfb517bc20946dffc49c9717f8fad94161cf231d8343e2bd7b2a979b838d3	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_C50.$$$
+FWIM	FTBL_C36.$$$	131072	977661fc8778ae4dc0c54b2692fb9fe4f6a68b26c9a7486fe3e0d5369f1098f3	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FTBL_C36.$$$
+FWIM	i2u874.$$$	512	b581d8bd9cfb17a68b0b3f55d58fe78eeb675b704f9ae8fa0432c089df63efc1	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u874.$$$
+FWIM	i2u1250.$$$	512	a783d94ce1a00d7bc295d341e61bddfc94fd112132678f906513452c6daecc65	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1250.$$$
+FWIM	i2u1251.$$$	512	f637e1081ca61f05cf01f8c09d2b118e9cd5b875e55ba0e8aa0b98512b591205	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1251.$$$
+FWIM	i2u1252.$$$	512	4ff0d4f24d162e03e96534d5bc9c547a561426088e85dd69a8e42a604d58701e	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1252.$$$
+FWIM	i2u1253.$$$	512	afd2cb1499e3fb046f8f60d956de95844518a64534e41839a2899ff1e0342da3	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1253.$$$
+FWIM	i2u1254.$$$	512	d5c99fba1b0a0e23358dbbc4eb8a2ea99de94cf9a53e07198666a3a6673620b1	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1254.$$$
+FWIM	i2u1255.$$$	512	032fe74dc51913412fe91e4996ac11c73f240e51ed7a8cdebe9abd71b132df6c	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1255.$$$
+FWIM	i2u1256.$$$	512	544c3592214b8762df16607b99334d4d53df3148f5b79ab787992271f78ba593	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1256.$$$
+FWIM	i2u1257.$$$	512	42c9a5abb6b40641f9b5138560ff45f6ae4df88d632d46d99c00a5c3d3d49e65	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\i2u1257.$$$
+FWIM	12581i2u.$$$	131072	18678b8e342ee821db5db8f8fb6acd2c70a14ba591d9fc2f209108a590242075	data	2019-11-13 14:22:13	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\12581i2u.$$$
+FWIM	12581u2i.$$$	131072	3f2c044aa97c736fd702e450c6f4ddf0ddf05f8c699d6025635f112873c1ad8d	data	2019-11-13 14:22:13	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\12581u2i.$$$
+FWIM	pinyin.pyt	6592	ee7a9de1351a97612d8b6035ef71fe92bc236a26793dffadddb7aedcc5f9e973	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\pinyin.pyt
+FWIM	basic.hzt	202384	29d74339bb9084a014ce27a6cb433aeca4fa621521a2b91c53de8a2e800f7c24	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\basic.hzt
+FWIM	attfv1.ttf	11003096	04abb3477da5d3ae61f07279b675e9de07cda8b23798a534b0ebfe5fe2721d65	TrueType	2019-11-13 14:22:13	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\attfv1.ttf
+FWIM	key_all.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_all.txt
+FWIM	key_ps.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_ps.txt
+FWIM	key_gba.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_gba.txt
+FWIM	key_sfc.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_sfc.txt
+FWIM	key_cp1.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_cp1.txt
+FWIM	key_nes.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_nes.txt
+FWIM	key_md.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_md.txt
+FWIM	key_gb1.txt	64	69d05ab288d229d1cc7bdc9f0a00c11e56910aed730807de569cfcba1d61afeb	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\key_gb1.txt
+FWIM	1234.txt	64	ecdeec2ae2a082e459a2388695c536e311caa00add3541f300d2226d39e82374	data	2019-11-13 14:22:13	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\1234.txt
+FWIM	libmmmfp.so	1542968	9e03957535871f366dc7b82d94b873b75c3be9d5dd9f7de00a8e5b2edabaf339	ELF32-LE MIPS EXEC entry=0x50400000	2019-11-13 14:21:01	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\lib\libmmm\libmmmfp.so
+FWIM	lpow_pic.bin	768512	ebcdf32c713380c327c89aa4d963fb523f58729f369d0a0901b980e0fdcb623b	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\s480272\lpow_pic.bin
+FWIM	lock_pic.bin	261632	33a9c892c14ea98e5e91f00c4f289803f3aa7d4502bb8048c055a47c0ca3b97a	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\s480272\lock_pic.bin
+FWIM	upg_pic.bin	19968	b938597af1a5365069a833eeaddc14787d4b1f03c928fd8a8bb3f9dfaceff7ca	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\s480272\upg_pic.bin
+FWIM_N	brecf03.bin	57819	1d86b6937c22612860ef15019d5f8ee132adbde47a4c1b9dd7dfd86668994200	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\brecf03.bin
+FWIM_N	upg.bin	149276	b8c1aab969b7bf02c402301edd3dd1b98f578caff1f4406f2c950b9ee14b4649	data	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\upg.bin
+FWIM_N	welcome.bin	4972	d2450ab6f809a473d254f3d18dddfefaf08212ecb4bf500badfc8b7d0a70a676	data	2019-11-13 14:21:11	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\welcome.bin
+FWIM_N	fb.bin	8901	96211793f7a8e9c85a346392b5e4e05eb09fa8d8563e5ab0b28b9ecee627128d	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fb.bin
+FWIM_N	TEST16.BIN	4224	66024b69612e6773c21fcbb388a203e044ba4ebf5db812d8bf2d94400d225034	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\TEST16.BIN
+FWIM_N	mfp.bin	14808	f4fe50f94de790667fcf39548ea6139cd6e1c5befb41afb87565d2f3fb752575	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mfp.bin
+FWIM_N	card.bin	71068	c225c895da1968f84029df039176e2693a5ddae8a90d20af5a9d8a23908713e6	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\card.bin
+FWIM_N	key.bin	7550	c3f24fb97513799654d31b3053164ed9701012b53477e001f6c8a1435b89f049	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\key.bin
+FWIM_N	lcd.bin	6308	d311ed218a8df9184580fc2939e1062ebeccb8cb2ddb5f727d4ce5e7036170a9	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\lcd.bin
+FWIM_N	shutoff.bin	1947	b7bdc760b67c1b5c79292d1678e08f181275ae56ac0116e3b11131e5d537547f	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\shutoff.bin
+FWIM_N	startup.bin	1224	6e20d514ea61fb351691f5259653b61d8a51c36ddd8c0ffd2bc3ea1944ea3493	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\startup.bin
+FWIM_N	upg_lcd.bin	4353	947abb4de8582e45159cf99a551d95fff4f2bc1660202fbe38e5eebc09a6fa2a	data	2019-11-13 14:22:21	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\boot\upg_lcd.bin
+FWIM_S	storage.bin	142960	b0f71823d9f211108683c46185be9f3af882b07f2540421f79bb26f5e2b4fe07	data	2019-11-13 14:21:12	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\bin_5009\storage.bin
+FWINF	fwinfo.bin	512	95e3747d84d687a934cc6937b8490f05d1610fecca1af0842c750857b2068ea5	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fwinfo.bin
+FWSC	fwscf03.bin	8704	76e95f7bf514f736a40ebe2c6bc5f0e214c1a61e31b07628ae81b2331fa730ab	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\fwscf03.bin
+FW_SPEC	config.spc	32668	a196302f1358911f4cf823accc3c7ede525ca6918d3d35a3fc4b29eff92dc804	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\config.spc
+FW_SPEC	FMTool.cfg	1397	a7ca56351e0811e236b1e2ac3b8ae57b8010d0616f593deb88ddaad3b989aed2	data	2019-11-13 14:22:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\FMTool.cfg
+GPIO_CONFIG	gpio_2279.xls	42496	84da063104ec463df41a33e8b5c2ace7c016cd25022f2f97cb8840d93a9fa635	OLE2 (xls)	2019-11-13 14:21:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\resource\gpio_2279.xls
+HWSC	hwsc09.bin	36864	fa349d76f799774ec4bc7645c616e854cc7000dd1363f00cfb045ed5d038d168	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\hwsc09.bin
+MBREC	mbrcf091.bin	8192	c2d045eaaace9d46ab07e5819197fed6be7b6f427de3876449f5f3fc21f089f1	data	2019-11-13 14:21:09	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mbrcf091.bin
+MBREC	mbrsf091.bin	8192	4211055a4f62aac776d50e9168b93bd1332694104b0896407b49e545db65ebda	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\mbrsf091.bin
+MFP_CONFIG	mfp_config_S227C_TV600.xls	33792	aefa48e669190ab33d86602029e6db0bcfd2b4a2ffb19740ae439579d6b6b4e6	OLE2 (xls)	2019-11-13 14:21:16	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\resource\mfp_config_S227C_TV600.xls
+NAND_ID	nfchipid.bin	30464	57f8f18f8719fa2629a6de367c1ab750a26fca5c31ccda479548964bdb1b307a	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\nfchipid.bin
+NAND_RR	rr_nfinf.bin	11264	3699efd78fd8b2719d40d6c8c586585e1f3d8549b21a458de967cc244cdc1a74	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\rr_nfinf.bin
+RCSL	RCSL.BIN	2044	a3e877331e39aa52fa3f24ce475f41773024b71ad36525aaee5b5d12cbad83d1	data	2019-11-13 14:22:17	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\RCSL.BIN
+SINF	SYSINFO.BIN	512	f02c6a7a697093ea3d8a7a28dd6a802da463daa805fa0901ed6e55312cf53508	data	2019-11-13 14:21:10	E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\psp_rel\bin\SYSINFO.BIN
+KEY_GPIO	gpio_cfg.bin	81	bf9f7f1ee7e5d22048fb57fff820bede74ab099488f4794c4e653b128e8e7174	data	2020-07-10 15:12:37	:MEMORY:\gpio_cfg.bin
+KEY_MFP	mfp_cfg.bin	221	521fb080af7084ecc89d07c909918025e6717ae75d06fe0357198e59df1c1a5c	data	2020-07-10 15:12:37	:MEMORY:\mfp_cfg.bin
+KEY_MIN_GPIO	min_gpio.bin	128	bf9f4aaa91426d16a004ef97b3a91fb5e2d2c0d6260647d520734abeb83be961	data	2020-07-10 15:12:37	:MEMORY:\min_gpio.bin
+FWIM	boot_pic.bin	768512	433bba7f71eb8a467746b0dac4d97257da19fb0fbc315db4e5cf6539f65918e8	data	2020-07-10 15:40:09	:MEMORY:\boot_pic.bin
+FW_CONFIG	config.txt	35569	abc7b548e1e0f8ee5556897270fe9c2684d044977f891d1aecc87b86af276ef2	data	2020-07-10 15:44:12	:MEMORY:\config.txt
+HIDE_DISK_IMG	HideDsk.img	33865728	d98c19316f96c267124736cda5dc94198b32c3a43c2cac90402cb38abae58195	FAT boot sector	2020-07-10 15:44:13	:MEMORY:\HideDsk.img

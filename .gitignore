@@ -6,3 +6,11 @@ firmware/
 *.fwac
 *.bin
 *.afi
+*.BIN
+*.dat
+*.so
+*.ko
+*.exe
+*.sys
+# full disassembly is ~117 MB; regenerate with tools/disasm_elf.sh
+!disasm/**/*.S
