@@ -1,0 +1,8 @@
+# Vendor firmware images and decrypted output stay out of git
+firmware/
+*.fw
+*.fwaa
+*.fwab
+*.fwac
+*.bin
+*.afi
