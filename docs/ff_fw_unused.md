@@ -1,0 +1,148 @@
+# `ff.fw`: unused and leftover content
+
+Content in firmware 1 (`ff.fw`, Actions ATJ2279B, version `1.1.10.200710`) that the device
+never uses or cannot use, or that was left over from other products and from development.
+Wiki versions of this page are in [`../wiki/`](../wiki/).
+
+Each item is marked with how sure the finding is:
+
+| Mark | Meaning |
+|---|---|
+| **Confirmed** | Nothing in the firmware refers to it (searched all 224 package files and every file on the hidden disk), or the code that would use it is missing |
+| **Likely** | Strong indirect evidence (for example, sized for a screen this device doesn't have), but the code that picks it hasn't been traced yet |
+
+The screen is **800×480**. The LCD drivers (`lcd.bin`, `lcd.ko`) load the constants 800 and 480
+and never 272. The launcher layout's root is 800×480, and so are the boot logo and launcher wallpaper.
+The UI theme is still *named* `s480272_style_1`.
+
+Graphics are not committed (see the README). Regenerate them with `tools/actions_pic.py`; the
+file names below match the wiki `[[File:]]` links.
+
+## Graphics
+
+### Stock "Welcome" and "Goodbye" animations (480×272): Likely
+
+`anim_on.res` and `anim_off.res` each hold two frame sets:
+
+| App | 800×480 set (fits the screen) | 480×272 set (leftover) |
+|---|---|---|
+| power-on (`anim_on`) | 17 frames (`PIC18`–`PIC34`): a slideshow of fighting-game artwork added by the vendor | 17 frames (`PIC1`–`PIC17`): Actions' stock blue-tile animation; a ball with a "c" drops into place to spell "welcome" |
+| power-off (`anim_off`) | 1 frame (`PIC15`): "Bye Bye" on black | 14 frames (`PIC1`–`PIC14`): matching tile animation; a "d" ball completes "Goodbye" |
+
+The 480×272 sets match the stock SDK style (and the lock screen below) and can't fill an 800×480 screen.
+Files: `ATJ2279B_ff_anim_on_480x272.gif`, `ATJ2279B_ff_anim_off_480x272.gif` (+ `_frames.png` contact sheets).
+
+### Default power-on/off GIFs for 400×240 screens: Likely
+
+`apps/anim_on/.../poweron_sidelong.gif` (400×240, 17 frames), `poweron_upright.gif` (240×400),
+`poweroff_sidelong.gif` / `poweroff_upright.gif` (15 frames each). The apps can fall back to these
+(`def_poweron_pic_sidelong_name`), but they're sized for a 400×240 panel. The leftover
+`lang_s400240.desktop` launcher entries point the same way.
+
+### Lock screen (480×272): Likely
+
+`lock_pic.bin` is a 480×272 RGB565 padlock on the same blue tiles as the stock animations. The other
+raw pictures (`boot_pic.bin` boot logo, `lpow_pic.bin` battery screen) are 800×480. File: `ATJ2279B_ff_lock_pic_480x272.png`.
+
+### Other 480×272 pictures: Likely
+
+| Resource | Content |
+|---|---|
+| `music.res` `PIC57`, `PIC78` | aqua panel with a tab, the 480×272 music player frame |
+| `calculat.res` `PIC1` | the aqua-bubble wallpaper at 480×272 (the 800×480 copy is `PIC32`) |
+| `commonui.res` `PIC227` | solid black 480×272 |
+
+## Programs and data
+
+### Five alternative launchers: Confirmed
+
+`apps/launcher/` holds seven launcher programs. Only `launcher.app` is started (by `manager.app` and
+`config.app`). `launcher_flashgame.app` is a byte-for-byte copy of it. Nothing names the other five:
+
+| File | Size | SHA-256 (first 12) |
+|---|---|---|
+| `launcher_F15.app` | 56,220 | `2d1a5a2077ab` |
+| `launcher_RK.app` | 53,812 | `7cbf407477cc` |
+| `launcher_nor.app` | 53,076 | `10b9a31db72f` |
+| `launcher_s480272.app` | 53,068 | `732509dd87a8` |
+| `launcher_style_59.app` | 74,820 | `865a3c52d4d8` |
+
+They share the same code base (same error strings). Four of them lack the flash-game support that
+`launcher.app` has. The names suggest builds for other products or themes.
+
+### Second launcher menu `launcher.ui1`: Confirmed
+
+`apps/launcher.ui1/` holds 42 `.desktop` menu entries, and nothing refers to the folder. Compared with the live menu:
+it has 12 emulator games (not 40), two more flash games (`flash7`, `flash8`), and no
+`gba.desktop` or `3d_arcade.desktop`. It's probably an earlier or alternative menu set.
+
+### Backup folder `camera___`: Confirmed
+
+`apps/camera___/` has only copies of `camera.desktop`, `dv.desktop` and `pccam.desktop`.
+Nothing refers to the folder.
+
+### Menu entries for apps that aren't there: Confirmed
+
+| Entry | Name | Problem |
+|---|---|---|
+| `apps/tvin/tvin.desktop` | TV Recorder | `tvin.app` is not in the firmware (`commonui.so` also refers to `/mnt/diska/apps/tvin/tvin.app`) |
+| `apps/g-game/g-game.desktop` | G-Game | `g-game.app` is not in the firmware |
+| `launcher/lang_s400240.desktop`, `lang_s480272.desktop` | (empty) | per-resolution variants of `lang.desktop`; nothing selects them |
+
+### Modules the code asks for but the firmware lacks: Confirmed
+
+| Missing file | Asked for by | Likely purpose |
+|---|---|---|
+| `amtp.ko` (`/mnt/sdisk/amtp.ko`) | `init.exe`, `usb.app` | USB MTP mode. `config.txt` has MTP settings but `CONNECT_TYPE = "UDISK"` |
+| `libmdrm.so` | `init.exe` | DRM |
+| `decrypt.so` | `libminfo.so`, all `libmmm*.so` media engines | DRM decryption |
+| `tunnel.ko` | `usb.app` | unknown (named only in the USB app) |
+| `udc4uvc.ko` | `camera.app` ("udc4uvc.ko insmod err") | USB webcam (UVC) mode for the PC-camera entry |
+| `libemubuf.so` | `libg1.so` ("dlopen libemubuf.so") | buffer helper for one emulator core |
+
+### `TEST16.BIN` boot file: Confirmed
+
+It's installed in the NAND boot area as boot file type 14 (`FWIM_N`). Only the upgrade database names
+it, and no code does. It's 4,224 bytes: 64 zero bytes, then a 1-bit bitmap font.
+ASCII symbols, Latin letters and half-width katakana are readable when it's drawn 16 pixels wide;
+the exact glyph layout isn't decoded yet. File: `ATJ2279B_ff_TEST16_bitmap.png`.
+
+### `1234.txt`: Confirmed unreferenced
+
+64 bytes in the same encoded format as the eight `key_*.txt` button-map files (which are identical
+to each other), but different contents. Nothing refers to it by name. Probably a test key map.
+
+## Development leftovers
+
+### Build paths: Confirmed
+
+The upgrade database keeps the build machine's paths:
+
+- `E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\...` (the project folder is named after
+  the **ATJ2273B**, a sister chip; `case_tp` = touch-panel case)
+- `F:\us227c_20191122\uvob\fwsp_s\encrypt\...` (SDK snapshot dated 2019-11-22)
+- `../../usdk227c\psp_rel/include/ucos/mfp.h`, with the header itself in the package (`MFP_H`)
+- Excel pin-configuration sheets in the package: `gpio_2279.xls`, `mfp_config_S227C_TV600.xls`
+
+### Kernel debugging aids: Confirmed present
+
+- A GDB remote stub (`../src/gdb_stub.c`), with the message "%s:Insight wants to access invalid address 0x%x" (Insight is a GDB front end).
+- Debug hooks with switches (`../mips/Os_debug_hook.c`: `set_hook_switch`, `set_uview_mode`, `ostasksw_debug_cfg`).
+- Source file names and function names in every log message (`printk(__FILE__, __LINE__, __func__)`).
+
+Whether the GDB stub can be reached on a retail unit hasn't been checked.
+
+## Oddities (used, but wrong or wasteful)
+
+- `apps/tvoffset/tvoffset.desktop` is labelled **"Stopwatch"**, the same name as `watch.desktop`.
+  `tvoffset` is the TV-out screen offset tool.
+- The aqua-bubble wallpaper is stored five times (`emulator` `PIC1`, `calculat` `PIC32`, `flash` `PIC1`,
+  `watch` `PIC1`, `commonui` `PIC284`).
+- `HDSFrame.hds` (4 KB) is all zero bytes. `init.exe` refers to it at `/mnt/sdisk/HDSFrame.hds`.
+
+## Not yet checked
+
+- Which `.res` pictures no layout (`.sty`) or code refers to. The `.sty` record format is only
+  partly understood (`{u8 kind, u32 name hash, u32 size, s16 x, y, w, h, …, u16 picture id}`).
+- Strings in the 29 language files (`*.str`) that nothing uses.
+- The alternative launchers' behaviour (they could be run in an emulator later).

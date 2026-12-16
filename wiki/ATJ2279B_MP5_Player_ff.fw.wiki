@@ -1,0 +1,146 @@
+<!--
+Suggested page title: ATJ2279B MP5 Player (ff.fw)
+Plain MediaWiki markup: no site-specific templates, so it pastes into any MediaWiki.
+On The Cutting Room Floor, add that wiki's own infobox and category-flag templates
+(their syntax could not be checked from here: tcrf.net refuses automated access).
+Images: upload the PNG/GIF files named in [[File:...]] links (made with tools/actions_pic.py).
+-->
+'''ff.fw''' is a firmware upgrade image for an unbranded touch-screen "MP5" media player built on the
+[[wikipedia:Actions Semiconductor|Actions Semiconductor]] '''ATJ2279B''' system-on-chip. The player has an
+800×480 screen, TV-out and HDMI, and plays video, music, e-books and flash games. It also runs emulators
+for several game consoles and arcade systems.
+
+{| class="wikitable"
+! colspan="2" | Overview
+|-
+| '''SoC''' || Actions ATJ2279B ("227c" family)
+|-
+| '''CPU''' || MIPS32 release 2, little-endian
+|-
+| '''Operating system''' || Actions kernel based on µC/OS, with an ELF module loader
+|-
+| '''Firmware version''' || 1.1.10.200710
+|-
+| '''File timestamps''' || 2019-11-13 to 2020-07-10
+|-
+| '''USB ID''' || 10D6:1101 (Actions)
+|-
+| '''Screen''' || 800×480, touch panel (UI theme named <code>s480272_style_1</code>)
+|-
+| '''Upgrade file''' || <code>ff.fw</code>, 69,683,200 bytes
+|}
+
+__TOC__
+
+== Upgrade file ==
+<code>ff.fw</code> is an Actions '''FWU''' container, format version 3. The header starts with the 16-byte
+signature <code>11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 75</code>, followed by the file size and a
+block size of 512. The rest of the file is encrypted. Rockbox's <code>atjboottool</code> decrypts it
+(<code>--fwu-decrypt</code>) with an elliptic-curve key exchange.
+
+The decrypted payload is an '''SQLite 3 database''' written by Actions' "Noya" upgrade tool, not the
+older AFI archive. Its <code>FileTable</code> holds all 224 firmware files as blobs. Other tables hold the upgrade
+settings, the scripts the PC tool runs, and the original build paths and times of every file.
+
+== Contents ==
+{| class="wikitable"
+! Kind !! Count !! Examples
+|-
+| MIPS ELF modules || 136 || kernel drivers (<code>*.ko</code>), libraries (<code>*.so</code>), <code>init.exe</code>
+|-
+| Boot-stage binaries || 20 || <code>mbrcf091.bin</code>, <code>brecf03.bin</code>, <code>storage.bin</code>, <code>welcome.bin</code>
+|-
+| Kernel || 1 || <code>syscfg.sys</code> (raw, loaded at 0xC0000000)
+|-
+| Hidden system disk || 1 || <code>HideDsk.img</code>, 33.8 MB FAT32: apps, UI resources, menu entries
+|-
+| Fonts and code pages || about 30 || <code>attfv1.ttf</code> (11 MB), <code>FTBL_*.$$$</code>, <code>i2u*.$$$</code>
+|-
+| Emulator BIOS files || 3 || <code>SCPH1001.BIN</code>, <code>g1_bios.dat</code>, <code>mv1_bios.dat</code>
+|}
+
+=== Emulators ===
+Each emulator core is a shared library that registers in syscall slot 8 when loaded:
+* <code>libsfc.so</code>: Super NES / Super Famicom
+* <code>libp1.so</code>: PlayStation (uses <code>SCPH1001.BIN</code>)
+* <code>libm1.so</code>: Mega Drive / Genesis
+* <code>libgb1.so</code>, <code>libg1.so</code> (with the 16 KB ARM-code <code>g1_bios.dat</code>): Game Boy / Game Boy Advance (which is which is not confirmed yet)
+* <code>mv1_bios.dat</code>: a ZIP of Neo Geo BIOS ROMs, for the arcade core
+* <code>libsg1–3.so</code>, <code>libf1.so</code>: other cores, not yet identified
+
+Button maps are stored per system (<code>key_ps</code>, <code>key_gba</code>, <code>key_sfc</code>, <code>key_cp1</code>,
+<code>key_nes</code>, <code>key_md</code>, <code>key_gb1</code>). The 40 game entries in the live menu point to ROM files on the
+user's disk, which aren't part of the firmware.
+
+== Boot process ==
+{| class="wikitable"
+! Stage !! File !! Address !! Role
+|-
+| 0 || boot ROM || 0xBFC00000 || loads NAND sector 0 into on-chip SRAM
+|-
+| 1 || <code>mbrcf091.bin</code> (first 512 bytes) || 0xB4062800 || loads the rest of MBREC with the ROM's NAND routine (0xB4060400)
+|-
+| 2 || <code>mbrcf091.bin</code> || 0xB4062A00 || reads the boot directory; loads the storage driver and BREC
+|-
+| 3 || <code>brecf03.bin</code> || 0xC3080000 || boot record; loads the boot drivers (logo, display, keys, card) and then the system (still being traced)
+|-
+| 4 || <code>syscfg.sys</code> || 0xC0000000 || kernel; then loads <code>sm.drv</code>, the <code>*.ko</code> modules and <code>init.exe</code>
+|}
+
+== Kernel ==
+The kernel is built without optimisation and logs with the source file, line and function name, so
+much of it can be named straight from its strings. It contains zlib 1.2.3, an ELF module loader with
+demand paging, a VFS and a GDB stub.
+
+=== System calls ===
+Programs call each other's functions through three-instruction stubs:
+<pre>
+lui   v1, MOD
+ori   v1, v1, FUNC
+syscall
+</pre>
+The handler at 0xC0020BD0 looks up <code>api_tables[MOD-1][FUNC]</code> (the table pointer array is at 0xC0000300),
+puts the address in EPC and returns into it. Modules publish their own tables with syscall
+<code>0x00010028</code> (<code>api_register</code>).
+
+{| class="wikitable"
+! MOD !! Provided by
+|-
+| 0x01, 0x02 || kernel
+|-
+| 0x03 || <code>gui.so</code>
+|-
+| 0x06 || <code>libc_fs.so</code>
+|-
+| 0x07 || <code>libc_sys.ko</code>
+|-
+| 0x08 || the emulator core or media engine that's loaded
+|-
+| 0x09 || <code>sqlite.so</code>
+|-
+| 0x1A || <code>mfp.ko</code> (pin multiplexing)
+|}
+
+== Graphics formats ==
+* '''Raw pictures''' (<code>boot_pic.bin</code>, <code>lock_pic.bin</code>…): 32-byte header (checksum, width, height, bytes per pixel, length), then RGB565.
+* '''RES files''' (<code>*.res</code>): "RES" header, 16-byte entries (offset, length, type, name). Each picture is zlib-compressed RGB565 (type 7) or RGB565 with 8-bit alpha (type 8).
+
+[[File:ATJ2279B_ff_boot_pic.png|thumb|left|Boot logo (800×480).]]
+[[File:ATJ2279B_ff_launcher.png|thumb|left|Launcher wallpaper and icons (layout approximate).]]
+<div style="clear:both;"></div>
+
+== Unused content ==
+''Main article: [[ATJ2279B MP5 Player (ff.fw)/Unused Content]]''
+
+The firmware still contains Actions' stock 480×272 "Welcome" and "Goodbye" animations, five
+alternative launcher programs, menu entries for missing apps (TV Recorder, G-Game), and a test font in
+the boot area.
+
+== References ==
+* Rockbox <code>utils/atj2137/atjboottool</code>: FWU decryption.
+* [[wikipedia:Actions Semiconductor|Actions Semiconductor]] on Wikipedia.
+* Project repository: <code>docs/ff_fw.md</code> (full notes), <code>docs/ff_fw_symbols.tsv</code>, <code>docs/ff_fw_loadmap.tsv</code>.
+
+[[Category:Actions Semiconductor]]
+[[Category:Portable media player firmware]]
+[[Category:MIPS]]

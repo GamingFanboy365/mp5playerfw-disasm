@@ -1,0 +1,159 @@
+<!--
+Suggested page title: ATJ2279B MP5 Player (ff.fw)/Unused Content
+Plain MediaWiki markup, no site-specific templates. Upload the files named in [[File:...]]
+(made with tools/actions_pic.py; listed in docs/ff_fw_unused.md).
+-->
+''Main article: [[ATJ2279B MP5 Player (ff.fw)]]''
+
+The player's screen is '''800×480''': both LCD drivers use 800 and 480 and never 272, and the launcher
+layout, wallpapers and boot logo are all 800×480. Even so, the UI theme is still named
+<code>s480272_style_1</code>, and the firmware keeps a set of Actions' stock 480×272 graphics, plus
+assets for a 400×240 screen.
+
+__TOC__
+
+== Unused graphics ==
+
+=== Stock power-on and power-off animations ===
+[[File:ATJ2279B_ff_anim_on_480x272.gif|thumb|right|Stock 480×272 power-on animation.]]
+[[File:ATJ2279B_ff_anim_off_480x272.gif|thumb|right|Stock 480×272 power-off animation.]]
+The power-on (<code>anim_on.res</code>) and power-off (<code>anim_off.res</code>) resource files each hold two
+sets of frames. The 800×480 sets fit the screen: a slideshow of fighting-game artwork on power-on, and a
+single "Bye Bye" frame on power-off.
+
+The 480×272 sets are Actions' stock animations on glossy blue tiles. On power-on, a ball marked "c" drops
+into a gap to complete the word "welcome" (17 frames). On power-off, a ball marked "d" completes "Goodbye"
+(14 frames). They're too small for the 800×480 screen.
+
+<div style="clear:both;"></div>
+{| class="wikitable"
+! Power-on frames !! Power-off frames
+|-
+| [[File:ATJ2279B_ff_anim_on_480x272_frames.png|480px]] || [[File:ATJ2279B_ff_anim_off_480x272_frames.png|480px]]
+|}
+
+=== Default animations for a 400×240 screen ===
+The animation apps can fall back to a GIF (<code>def_poweron_pic_sidelong_name</code>,
+<code>def_poweron_pic_upright_name</code>). The GIFs in the firmware are 400×240 (landscape) and 240×400
+(portrait), a screen size this player doesn't have.
+{| class="wikitable"
+! Power-on !! Power-off
+|-
+| [[File:ATJ2279B_ff_poweron_sidelong.gif]] || [[File:ATJ2279B_ff_poweroff_sidelong.gif]]
+|-
+| [[File:ATJ2279B_ff_poweron_upright.gif]] || [[File:ATJ2279B_ff_poweroff_upright.gif]]
+|}
+
+=== Lock screen ===
+[[File:ATJ2279B_ff_lock_pic_480x272.png|thumb|right|<code>lock_pic.bin</code>]]
+<code>lock_pic.bin</code> is a 480×272 padlock on the same blue tiles as the stock animations. The other
+raw pictures (<code>boot_pic.bin</code>, the boot logo, and <code>lpow_pic.bin</code>, the battery screen) are 800×480.
+<div style="clear:both;"></div>
+
+=== Other 480×272 pictures ===
+{| class="wikitable"
+! Resource !! Picture !! Notes
+|-
+| <code>music.res</code> PIC57 || [[File:ATJ2279B_ff_music_PIC57_480x272.png|240px]] || 480×272 music player frame
+|-
+| <code>music.res</code> PIC78 || [[File:ATJ2279B_ff_music_PIC78_480x272.png|240px]] || a second copy of the frame
+|-
+| <code>calculat.res</code> PIC1 || [[File:ATJ2279B_ff_calculat_PIC1_480x272.png|240px]] || the bubble wallpaper at 480×272; the 800×480 copy (PIC32) is the one that fits
+|-
+| <code>commonui.res</code> PIC227 || (solid black) || 480×272 black fill
+|}
+
+== Unused programs ==
+
+=== Alternative launchers ===
+The launcher folder holds seven launcher programs. Only <code>launcher.app</code> is started.
+<code>launcher_flashgame.app</code> is an exact copy of it, and nothing refers to the other five:
+{| class="wikitable"
+! File !! Size (bytes) !! Notes
+|-
+| <code>launcher_F15.app</code> || 56,220 || no flash-game support
+|-
+| <code>launcher_RK.app</code> || 53,812 || no flash-game support
+|-
+| <code>launcher_nor.app</code> || 53,076 || no flash-game support
+|-
+| <code>launcher_s480272.app</code> || 53,068 || no flash-game support; named after the 480×272 theme
+|-
+| <code>launcher_style_59.app</code> || 74,820 || has flash-game support
+|}
+They are builds of the same program (same error messages), probably for other products or themes.
+
+=== Second menu set ===
+The folder <code>apps/launcher.ui1</code> holds 42 menu entries that nothing refers to. Compared with the
+live menu, it lists 12 emulator games instead of 40, two more flash games, and no GBA or "3D Arcade" entry.
+
+=== Backup camera folder ===
+<code>apps/camera___</code> contains only copies of the camera app's three menu entries.
+
+=== Missing apps ===
+{| class="wikitable"
+! Menu entry !! Name !! Status
+|-
+| <code>apps/tvin/tvin.desktop</code> || TV Recorder || <code>tvin.app</code> is missing
+|-
+| <code>apps/g-game/g-game.desktop</code> || G-Game || <code>g-game.app</code> is missing
+|-
+| <code>lang_s400240.desktop</code>, <code>lang_s480272.desktop</code> || (blank) || per-resolution menu entries nothing selects
+|}
+
+=== Missing modules ===
+The code tries to load these, but they aren't in the firmware:
+{| class="wikitable"
+! File !! Requested by !! Probable feature
+|-
+| <code>amtp.ko</code> || <code>init.exe</code>, <code>usb.app</code> || USB MTP mode (the player is set to USB disk mode)
+|-
+| <code>libmdrm.so</code> || <code>init.exe</code> || DRM
+|-
+| <code>decrypt.so</code> || media engines || DRM decryption
+|-
+| <code>udc4uvc.ko</code> || <code>camera.app</code> || USB webcam ("PC camera") mode
+|-
+| <code>tunnel.ko</code> || <code>usb.app</code> || unknown
+|-
+| <code>libemubuf.so</code> || <code>libg1.so</code> || emulator helper
+|}
+
+== Test data ==
+=== TEST16.BIN ===
+[[File:ATJ2279B_ff_TEST16_bitmap.png|thumb|right|Raw view of the bitmap data (glyph layout not decoded yet).]]
+<code>TEST16.BIN</code> is written to the NAND boot area as boot file type 14, but no code refers to it.
+After 64 zero bytes it holds a 1-bit bitmap font: ASCII symbols, Latin letters and half-width katakana.
+<div style="clear:both;"></div>
+
+=== 1234.txt ===
+A 64-byte file in the same encoded format as the eight identical <code>key_*.txt</code> button maps, with
+different contents. Nothing refers to it. It's probably a test key map.
+
+== Development leftovers ==
+=== Build paths ===
+The upgrade database records where every file was built:
+<pre>
+E:\Mr_hunag_work\ATJ2273B\ch73167\usdk227c\case_tp\images\apps
+F:\us227c_20191122\uvob\fwsp_s\encrypt\../boot/adfu/encrypt/chipid\oemo.bin
+../../usdk227c\psp_rel/include/ucos/mfp.h
+</pre>
+The project folder is named after the '''ATJ2273B''', a related chip, so this firmware was probably
+adapted from an ATJ2273B project. The package also carries the SDK header <code>mfp.h</code> and two
+Excel pin-configuration sheets (<code>gpio_2279.xls</code>, <code>mfp_config_S227C_TV600.xls</code>).
+
+=== Debugging code ===
+The kernel includes a GDB remote stub (<code>gdb_stub.c</code>), which mentions the Insight debugger:
+<pre>
+%s:Insight wants to access invalid address 0x%x
+</pre>
+It also has switchable debug hooks (<code>set_hook_switch</code>, <code>set_uview_mode</code>,
+<code>ostasksw_debug_cfg</code>). Every log message names its source file and function.
+
+== Oddities ==
+* The TV-out screen offset tool (<code>tvoffset</code>) is labelled '''"Stopwatch"''' in its menu entry, the same name as the real stopwatch.
+* The same bubble wallpaper is stored five times in different resource files.
+
+[[Category:Unused graphics]]
+[[Category:Unused programs]]
+[[Category:Debugging code]]

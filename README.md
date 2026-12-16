@@ -29,10 +29,21 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ⬜ To do |
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |
 | Map the hidden disk `HideDsk.img` (apps, UI resources) | ⏳ In progress: FAT32, 23 `.res` files decoded |
-| List unused and leftover content | ⏳ In progress |
+| List unused and leftover content | ✅ First pass: [`docs/ff_fw_unused.md`](docs/ff_fw_unused.md) and wiki pages |
 | Look at the emulator cores (SNES, PS1, MD, GB/GBA, Neo Geo) | ⬜ To do |
 
 Legend: ✅ done · ⏳ in progress · ⬜ to do
+
+## Wiki articles
+
+MediaWiki-format articles, ready to paste into a wiki, are in [`wiki/`](wiki/):
+
+| File | Suggested page title |
+|---|---|
+| [`ATJ2279B_MP5_Player_ff.fw.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw.wiki) | ATJ2279B MP5 Player (ff.fw) |
+| [`ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki`](wiki/ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki) | ATJ2279B MP5 Player (ff.fw)/Unused Content |
+
+They use plain MediaWiki markup only. The images they link are generated with `tools/actions_pic.py`.
 
 ## Tools
 
