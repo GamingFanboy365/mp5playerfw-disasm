@@ -98,13 +98,13 @@ calls it once while booting. Here is what it does:
 |---|---|---|
 | `KEY_HOME` | −2 | normal boot |
 | **Volume +** (`KEY_VADD`) | −1 | **"NOW ENTER ADFU": USB recovery / firmware-upgrade mode** |
-| **Volume −** (`KEY_VSUB`) | 2 | "WILL ENTER STUB": boot flag 2, **likely** the kernel's GDB debug stub |
+| **Volume −** (`KEY_VSUB`) | 2 | "WILL ENTER STUB": run mode 2, the kernel's USB debug mode ([details](ff_fw_boot.md#usb-debug-mode)) |
 | `KEY_LOCK` | 3 | "NOW ENTER LOCK": shows `lock_pic.bin`, then `shutoff.bin` mode 2 |
 | `KEY_RESERVED_MAX` | 100 | "WILL DISABLE_KERNEL_PRINT" |
 | none of these | runs `goto_encrypt_check` (below): 0 = normal boot, −1 = USB recovery | |
 
 **Only two boot keys work in this build.** Volume + gives USB recovery, and
-Volume − gives the debug stub. Nothing produces `KEY_HOME`, `KEY_LOCK` or
+Volume − gives the USB debug mode. Nothing produces `KEY_HOME`, `KEY_LOCK` or
 `KEY_RESERVED_MAX`:
 - The ADC table doesn't have them.
 - The matrix doesn't have them.

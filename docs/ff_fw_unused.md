@@ -148,8 +148,13 @@ The upgrade database keeps the build machine's paths:
 - Debug hooks with switches (`../mips/Os_debug_hook.c`: `set_hook_switch`, `set_uview_mode`, `ostasksw_debug_cfg`).
 - Source file names and function names in every log message (`printk(__FILE__, __LINE__, __func__)`).
 
-**Likely** reachable: holding Volume − at power-on makes BREC print "WILL ENTER STUB" and pass boot flag 2 to the
-kernel (see [`ff_fw_keys.md`](ff_fw_keys.md)). How the kernel acts on that flag hasn't been traced yet.
+**Reachable:** holding Volume − at power-on makes BREC print "WILL ENTER STUB" and pass run mode 2 to the
+kernel. The kernel then starts a USB serial link ("USB-2-Serial", "Gadget Stub and Serial", "ATD Tools"),
+mounts a remote disk at `/mnt/remotedisk` and installs the stub. **Likely** this is for Actions' PC debug
+tool. Details are in [`ff_fw_boot.md`](ff_fw_boot.md#usb-debug-mode).
+
+**Not reachable:** run mode 11 (the kernel hangs on purpose in `mem_init`), and the `RTC_CTL0` bits 7–8
+"reboot into stub or recovery" request, which no code in the firmware sets.
 
 ## Oddities (used, but wrong or wasteful)
 

@@ -11,7 +11,7 @@ address	name	kind	module	source
 0xb4062c88	dram_retained	func	mbrcf091.bin	manual: 0 if bit 23 of 0xb000001c is set, else -1
 0xb4062ca4	restore_cp0	func	mbrcf091.bin	manual: Status, Config, Cause, EBase, IntCtl, EPC, Count, Compare from a saved block
 0xb4062ce8	tlb_page_size	func	mbrcf091.bin	manual: returns 0x100000
-0xb4062cf0	map_kernel_tlb	func	mbrcf091.bin	manual: TLB 0 = 0xc0000000, TLB 1 = 0xc1800000 (from afinfo+160/+168), TLB 2, Wired = 3
+0xb4062cf0	map_kernel_tlb	func	mbrcf091.bin	manual: TLB 0 = 0xc0000000, TLB 1 = 0xc1800000 (from afinfo+0x100/+0x108; called with a0 = afinfo+0x60), TLB 2, Wired = 3
 0xb4062d5c	check_resume_magic	func	mbrcf091.bin	manual: pointer must be kseg0/kseg1 and point at 0xaa5555aa
 0xb4062dac	dram_init	func	mbrcf091.bin	manual: TLB/cache init, DRAM controller (0xb0230000), standby-resume check
 0xb4062f5c	region_alloc	func	mbrcf091.bin	manual: carves aligned blocks from a free-region list
@@ -36,30 +36,66 @@ address	name	kind	module	source
 0xc000026c	syscall_saved_status	data	syscfg.sys	manual: Status saved by syscall_handler
 0xc0000300	api_tables	data	syscfg.sys	manual: u32 *api_tables[32], indexed by syscall MOD-1
 0xc0001400	kernel_entry	func	syscfg.sys	manual: BREC jumps here; sets gp = 0xc0049cb0, sp = 0xb4067f00
-0xc0001a70	set_hook_switch	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:75
-0xc0001c18	set_uview_mode	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:135
-0xc0001fc4	ostasksw_debug_cfg	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:290
-0xc0002b8c	config_pcnt	func	syscfg.sys	printk: ../mips/Os_pm_hook.c:116
+0xc0001a70	set_hook_switch	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:75; confirmed by kernel export table 0xc0047c58
+0xc0001b4c	get_hook_switch	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0001c18	set_uview_mode	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:135; confirmed by kernel export table 0xc0047c58
+0xc0001fc4	ostasksw_debug_cfg	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:290; confirmed by kernel export table 0xc0047c58
+0xc0002ab0	get_pcnt	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0002b8c	config_pcnt	func	syscfg.sys	printk: ../mips/Os_pm_hook.c:116; confirmed by kernel export table 0xc0047c58
+0xc0002ccc	get_regs	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0002d38	save_boot_info	func	syscfg.sys	manual: copies boot2kernel_info (1,048 bytes) to 0xc004d9c0 and the two 80-byte arrays to 0xc004d920/0xc004d970
+0xc0002e74	kernel_init	func	syscfg.sys	manual: called from kernel_entry; reads init_param bits 0/1/3
 0xc00033a8	do_gettimeofday	func	syscfg.sys	printk: ../mips/count.c:174
-0xc0003574	get_ab_timer	func	syscfg.sys	printk: ../mips/count.c:245
-0xc0004070	free_act213x_dma	func	syscfg.sys	printk: ../mips/dma.c:172
-0xc000452c	set_exception_handler	func	syscfg.sys	manual: (code 1..32, handler) -> old handler or -EINVAL
+0xc0003574	get_ab_timer	func	syscfg.sys	printk: ../mips/count.c:245; confirmed by kernel export table 0xc0047c58
+0xc0003760	get_ab_ticks	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0003958	mdelay	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00039bc	udelay	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0003ba0	get_dma_chan	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0003c34	request_act213x_dma	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0004070	free_act213x_dma	func	syscfg.sys	printk: ../mips/dma.c:172; confirmed by kernel export table 0xc0047c58
+0xc000452c	set_except_vector	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from set_exception_handler; manual: (code 1..32, handler) -> old handler or -EINVAL)
+0xc00054bc	panic	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0005630	request_irq	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00057f4	free_irq	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0006440	get_count	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00064a4	get_c0_count	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0006594	losc_switch	func	syscfg.sys	printk: ../mips/time.c:268
 0xc00068e0	parser_atar_file	func	syscfg.sys	printk: ../act_tar.c:199
 0xc0006b10	parser_atar	func	syscfg.sys	printk: ../act_tar.c:305
+0xc0006e44	install_apm	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0006f80	api_slot_check	func	syscfg.sys	manual: slot < 32 else -22
-0xc0006f94	api_register	func	syscfg.sys	manual: api_tables[slot] = table; refcount++ (also syscall 0x00010028)
-0xc0007014	api_unregister	func	syscfg.sys	manual: refcount--, restores default table when it reaches 0
+0xc0006f94	api_install	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from api_register; manual: api_tables[slot] = table; refcount++ (also syscall 0x00010028))
+0xc0007014	api_uninstall	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from api_unregister; manual: refcount--, restores default table when it reaches 0)
 0xc0007094	default_null_syscall_handle	func	syscfg.sys	printk: ../api.c:149
 0xc00070fc	api_tables_init	func	syscfg.sys	manual: fills api_default_table[100] and api_tables[32]
 0xc0007e18	parse_module	func	syscfg.sys	printk: ../binfmt_elf.c:552
 0xc000873c	load_elf_binary	func	syscfg.sys	printk: ../binfmt_elf.c:859
 0xc0008e2c	handle_page_invalid	func	syscfg.sys	printk: ../binfmt_elf.c:1451
+0xc00099c4	r4k_flush_icache_range	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0009c00	r4k_dma_cache_inv	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0009c80	r4k_dma_cache_wback_inv	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0009e80	cal_checksum	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0009f54	check_checksum_magic	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000af58	sprintf	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000afac	strswab	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b000	simple_strtoul	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b184	simple_strtol	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b1e8	get_ic_version	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b1f4	get_ic_type	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b200	get_sdram_cap	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b210	get_run_mode	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b21c	is_stub_installed	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b228	install_stub	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b234	set_run_mode	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b310	set_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b3cc	mod_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b45c	del_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b594	init_bucket_desc	func	syscfg.sys	printk: ../malloc.c:115
 0xc000b81c	sys_free_s	func	syscfg.sys	printk: ../malloc.c:347
 0xc000bc10	inner_malloc	func	syscfg.sys	printk: ../malloc.c:474
-0xc000bf60	free	func	syscfg.sys	printk: ../malloc.c:693
-0xc000c314	realloc	func	syscfg.sys	printk: ../malloc.c:831
+0xc000bf60	free	func	syscfg.sys	printk: ../malloc.c:693; confirmed by kernel export table 0xc0047c58
+0xc000c314	realloc	func	syscfg.sys	printk: ../malloc.c:831; confirmed by kernel export table 0xc0047c58
+0xc000c7b4	malloc	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000c8f4	sys_mem_allocate	func	syscfg.sys	printk: ../malloc.c:1866
 0xc000cc24	check_module_id_diff	func	syscfg.sys	printk: ../page.c:234
 0xc000ce04	paddr_to_vaddr	func	syscfg.sys	printk: :310
@@ -70,46 +106,224 @@ address	name	kind	module	source
 0xc000da4c	unload_module	func	syscfg.sys	printk: ../page.c:933
 0xc000dc84	unload_module_so	func	syscfg.sys	printk: ../page.c:1008
 0xc000ded4	copy_page_table	func	syscfg.sys	printk: ../page.c:1078
+0xc000e45c	os_mem_query	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000e46c	print_mem	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000e850	get_free_pages	func	syscfg.sys	printk: ../page.c:2769
 0xc000e960	init_module_info_list	func	syscfg.sys	printk: ../page.c:641
+0xc000f28c	free_welcome_buffer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000f308	module_load	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000f348	rand	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000f3a8	add_malloc_node	func	syscfg.sys	printk: ../resource_monitor.c:121
 0xc000f644	add_free_node	func	syscfg.sys	printk: ../resource_monitor.c:192
 0xc000fab0	res_monitor	func	syscfg.sys	printk: ../resource_monitor.c:326
+0xc000fc8c	reset_baudrate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000fe78	serial_getc	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00107f8	printk	func	syscfg.sys	manual: "<lvl>-%s,%d,%s---" file,line,func
-0xc00114e4	tasklet_kill	func	syscfg.sys	printk: ../softirq.c:295
+0xc0011000	printf	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00110fc	serial_print_enable	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00111fc	__tasklet_hi_schedule	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001123c	__tasklet_schedule	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00114c8	tasklet_init	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00114e4	tasklet_kill	func	syscfg.sys	printk: ../softirq.c:295; confirmed by kernel export table 0xc0047c58
+0xc0011780	strcpy	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00117a0	strncpy	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00117cc	strlen	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011874	strcat	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00118a8	strncat	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00119bc	strcmp	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00119e8	strncmp	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011a54	strrchr	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011c94	memmove	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011d00	memcmp	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011d54	strstr	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0011e08	memchr	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0011e94	StartTask	func	syscfg.sys	printk: :358
+0xc0012454	flush_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012490	put_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012500	get_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00127c8	OSSchedLock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012b30	OS_Sched	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012c30	OSSchedUnlock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012e3c	OS_Getidfromprio	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0012e68	OS_GetTaskID	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0012e74	OSEventRealloc	func	syscfg.sys	printk: ../os/Os_core.c:1232
+0xc0012f94	OSFlagAccept	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013154	OSFlagCreate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013378	OSFlagDel	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00134ec	OSFlagPend	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00137d8	OSFlagPost	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00139d8	OSFlagQuery	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013a5c	OSQAccept	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013ba4	OSQCreate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013cf8	OSQDel	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013ee0	OSQFlush	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0013fa8	OSQPend	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00141b8	OSQPost	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00142ec	OSQPostByPrio	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0014568	OSQPostISR	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0014afc	check_deadlock	func	syscfg.sys	printk: ../os/Os_sem.c:322
+0xc0014cec	OSSemAccept	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0014dc8	OSSemCreate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0014ed4	OSSemDel	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00150ec	OSSemPend	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001532c	OSSemPost	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001544c	OSSemQuery	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00154f8	OSTaskChangePrio	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0015778	OSTaskCreateExt	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00158e8	OSTaskCreate	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0015a68	OSTaskCreateForLibC	func	syscfg.sys	printk: ../os/Os_task.c:478
+0xc0015e64	OSTaskDel	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00161f4	OSTaskDelReq	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00162a8	OSTaskResume	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00164a8	OSTaskSuspend	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00165d8	OSTaskQuery	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00168c0	OSTimeDly	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0016960	OSTimeDlyResume	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0016a44	OSTimeGet	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0016a78	OSTimeSet	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0017338	blkdev_request	func	syscfg.sys	printk: ../vfs/blk_dev.c:558
+0xc0017a10	blk_read	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017a24	blk_write	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017a3c	blk_ioctl	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017a44	sys_fsync	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017b58	register_chrdev	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0017cdc	unregister_chrdev	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00180dc	sys_getcwd	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0018240	d_alloc	func	syscfg.sys	printk: ../vfs/dcache.c:174
+0xc001846c	get_rel_name	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00185ac	get_base_name	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001863c	lookup_dentry	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0018668	driver_register	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0018770	driver_unregister	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0018a0c	__link_dll	func	syscfg.sys	printk: ../vfs/dl.c:224
-0xc0019314	_dl_find_hash	func	syscfg.sys	printk: ../vfs/dl.c:529
+0xc0018d00	dlopen	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00191c4	free_dll_by_pid	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019308	dlclose	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019314	dlsym	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from _dl_find_hash; printk: ../vfs/dl.c:529)
+0xc001943c	dlerror	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019494	_exit	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019634	_execve	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019724	sys_fcntl	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00197e0	get_unused_fd	func	syscfg.sys	printk: ../vfs/file_table.c:89
-0xc0019bc4	register_blkdev	func	syscfg.sys	printk: ../vfs/genhd.c:91
-0xc0019fe0	add_disk	func	syscfg.sys	printk: ../vfs/genhd.c:299
-0xc001d2b0	set_load_from_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:56
-0xc001d33c	set_image_path_name_of_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:107
+0xc0019b00	register_filesystem	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019b6c	unregister_filesystem	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019bbc	fork	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019bc4	register_blkdev	func	syscfg.sys	printk: ../vfs/genhd.c:91; confirmed by kernel export table 0xc0047c58
+0xc0019dc4	unregister_blkdev	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019eec	alloc_disk	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019fa0	put_disk	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019fe0	add_disk	func	syscfg.sys	printk: ../vfs/genhd.c:299; confirmed by kernel export table 0xc0047c58
+0xc001a098	del_gendisk	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a44c	sys_ioctl	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a4b0	blk_init_queue	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a54c	blk_cleanup_queue	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a610	elv_next_request	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a640	end_request	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a658	sys_mmap	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a73c	sys_munmap	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001aa10	insmod	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001aa1c	rmmod	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ab2c	sys_msync	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ae18	sys_mkdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001afa4	sys_mknod	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b2b8	sys_rename	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b43c	sys_rmdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b5dc	sys_readdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b694	sys_seekdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b738	sys_rewinddir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b7c0	sys_lastdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b848	sys_prevdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b900	sys_reset2parentdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b988	sys_chdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ba80	sys_fchdir	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001bb30	sys_flock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001bd24	sys_umount	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c0cc	match_mnt_dev	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c23c	sys_mount	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c278	sys_truncate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c398	sys_ftruncate	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c4a0	sys_utime	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c5f4	filp_open	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c848	sys_open	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c850	sys_creat	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001c85c	filp_close	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ca2c	sys_close	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ca78	sys_remove	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001ccf0	sys_tell	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001cd34	sys_lseek	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001d1b0	sys_read	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001d230	sys_write	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001d2b0	set_load_from_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:56; confirmed by kernel export table 0xc0047c58
+0xc001d33c	set_image_path_name_of_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:107; confirmed by kernel export table 0xc0047c58
 0xc001d958	remote_io_remove	func	syscfg.sys	printk: ../vfs/remote_io.c:402
 0xc001e3a4	sdfs_get_sb	func	syscfg.sys	printk: ../vfs/sd_fs.c:882
 0xc001ea50	shm_fs_open	func	syscfg.sys	printk: ../vfs/shm.c:215
 0xc001ed74	shm_fs_remove	func	syscfg.sys	printk: ../vfs/shm.c:325
+0xc001f0e8	sys_shm_open	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f1bc	sys_shm_unlink	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f270	kmalloc	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f288	kfree	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2a0	_spin_lock_irqsave	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2ac	_spin_unlock_irqrestore	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2c4	_spin_lock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2e0	_spin_unlock	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2e8	_spin_lock_irq	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f2f8	_spin_unlock_irq	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f308	sys_fstat	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f448	sys_stat	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001f558	sys_statfs	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001f6b0	insert_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:113
 0xc001f824	del_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:163
-0xc001f95c	kernel_sym	func	syscfg.sys	printk: ../vfs/symbol.c:231
-0xc001fc88	init_timer	func	syscfg.sys	printk: ../vfs/timer.c:140
+0xc001f95c	kernel_sym	func	syscfg.sys	printk: ../vfs/symbol.c:231; confirmed by kernel export table 0xc0047c58
+0xc001fc88	init_timer	func	syscfg.sys	printk: ../vfs/timer.c:140; confirmed by kernel export table 0xc0047c58
+0xc001fce4	init_timer_lo	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fcec	add_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fcfc	add_timer_lo	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fd0c	mod_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fd40	mod_timer_lo	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fd74	del_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fdec	del_timer_sync	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fdf4	del_timer_lo	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001fdfc	del_timer_sync_lo	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00203d4	create_workqueue_thread	func	syscfg.sys	printk: ../vfs/workqueue.c:229
-0xc0020b6c	local_irq_save	func	syscfg.sys	manual
-0xc0020b78	local_irq_restore	func	syscfg.sys	manual
+0xc00204dc	schedule_work	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00204ec	schedule_delayed_work	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0020504	flush_scheduled_work	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0020590	cancel_rearming_delayed_work	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0020b6c	os_cpu_save_sr	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from local_irq_save; manual)
+0xc0020b78	os_cpu_store_sr	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from local_irq_restore; manual)
+0xc0020bb0	CP0_vEnableIM	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0020bd0	syscall_handler	func	syscfg.sys	manual: EPC = api_tables[(v1>>16)-1][v1&0xffff]; eret
 0xc0020c84	tlb_fault_handler	func	syscfg.sys	manual: registered for ExcCode 2 and 3 (tlbp)
+0xc00211c0	memcpy	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00213c0	memset	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00215c8	act_uncompress	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0021688	act_uncompress2	func	syscfg.sys	kernel export table 0xc0047c58
+0xc002eac0	stub_start	func	syscfg.sys	manual: stores mode, dispatches 1 -> 0xc00332a8, 2 -> 0xc00338ec, 3 -> 0xc0033578
+0xc002ec40	stub_config	func	syscfg.sys	manual: applies the stub settings word from boot_info+648
 0xc0040450	kernel_api_table_mod2	data	syscfg.sys	manual: registered as slot 1 (MOD 0x02)
 0xc0040998	kernel_api_table_mod1	data	syscfg.sys	manual: registered as slot 0 (MOD 0x01)
+0xc0045660	mem_init	func	syscfg.sys	manual: hangs if run_mode == 11; reads the memory layout at boot_info+0x64
 0xc00468f0	sdfs_init	func	syscfg.sys	printk: ../vfs/sd_fs.c:1151
 0xc0046a84	create_timer_thread_lo	func	syscfg.sys	printk: ../vfs/timer.c:347
+0xc00483f8	serial_print_enable	data	syscfg.sys	manual: cleared when init_param bit 1 is set
+0xc0048464	device_driver_header	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004868c	timer_header_lo	data	syscfg.sys	kernel export table 0xc0047c58
+0xc0048694	timer_header	data	syscfg.sys	kernel export table 0xc0047c58
 0xc0048fd0	api_refcount	data	syscfg.sys	manual: u32[32]
 0xc0049050	api_default_table	data	syscfg.sys	manual: 100 x default_null_syscall_handle
+0xc00493e4	stub_installed	data	syscfg.sys	manual: read by is_stub_installed, written by install_stub
+0xc004d708	ostask_debug_data	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004d920	chipid_buf	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004d9c0	boot_info	data	syscfg.sys	manual: kernel copy of boot2kernel_info
 0xc004de68	exception_handlers	data	syscfg.sys	manual: handler per Cause.ExcCode (BSS)
+0xc004e110	jiffies	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004e194	module	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f1bc	module_so	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f23c	resource_monitor	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f254	OSFlagTbl	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004f85c	OSEventTbl	data	syscfg.sys	kernel export table 0xc0047c58
+0xc0050a04	OSTCBPrioTbl	data	syscfg.sys	kernel export table 0xc0047c58
 0xc0d00028	_wait_tcb	func	key.bin	string: __func__ next to i2c_comm.c
 0xc0d00140	i2c_start	func	key.bin	manual: first call of each I2C transfer ("start err")
 0xc0d001e0	i2c_stop	func	key.bin	string: __func__

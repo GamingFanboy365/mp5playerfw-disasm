@@ -150,6 +150,8 @@ The kernel includes a GDB remote stub (<code>gdb_stub.c</code>), which mentions 
 It also has switchable debug hooks (<code>set_hook_switch</code>, <code>set_uview_mode</code>,
 <code>ostasksw_debug_cfg</code>). Every log message names its source file and function.
 
+Holding Volume − at power-on reaches this code: the kernel starts a USB serial link ("USB-2-Serial", "Gadget Stub and Serial", "ATD Tools"), mounts a remote disk at <code>/mnt/remotedisk</code> and installs the stub. Two other routes into it are dead: a "reboot into stub" request in the RTC's always-powered register that no code in the firmware ever sets, and a run mode (11) that makes the kernel hang on purpose.
+
 == Oddities ==
 * The TV-out screen offset tool (<code>tvoffset</code>) is labelled '''"Stopwatch"''' in its menu entry, the same name as the real stopwatch.
 * The same bubble wallpaper is stored five times in different resource files.

@@ -118,7 +118,7 @@ Hold one of these while switching on:
 |-
 | Volume + || USB recovery / firmware-upgrade mode ("NOW ENTER ADFU")
 |-
-| Volume − || debug stub ("WILL ENTER STUB"), probably the kernel's GDB stub
+| Volume − || USB debug mode ("WILL ENTER STUB"): the kernel starts a USB serial link with a GDB stub, a log and a remote disk
 |}
 <code>key.bin</code> also checks for HOME, LOCK and a reserved key, but no button produces them (see [[ATJ2279B_MP5_Player_ff.fw_Unused_Content.wiki|Unused Content]]).
 
@@ -160,7 +160,7 @@ syscall
 </pre>
 The handler at 0xC0020BD0 looks up <code>api_tables[MOD-1][FUNC]</code> (the table pointer array is at 0xC0000300),
 puts the address in EPC and returns into it. Modules publish their own tables with syscall
-<code>0x00010028</code> (<code>api_register</code>).
+<code>0x00010028</code> (<code>api_install</code>).
 
 {| class="wikitable"
 ! MOD !! Provided by

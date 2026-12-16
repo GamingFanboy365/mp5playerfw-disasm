@@ -103,12 +103,13 @@ It loads sector 0 to `0xB4062800` (on-chip SRAM) and jumps to it.
    Error `0x20000002`.
 6. **Standby resume** (when bit 23 of `0xB000001C` is set; **likely**, this means DRAM
    was kept powered):
-   - `map_kernel_tlb` pins TLB entries 0–2:
+   - `map_kernel_tlb` is passed `afinfo + 0x60`, a memory-layout block, and pins TLB
+     entries 0–2 from it:
 
      | Entry | Virtual address | Physical address |
      |---|---|---|
-     | 0 | `0xC0000000` | `afinfo + 160` |
-     | 1 | `0xC1800000` | `afinfo + 168` |
+     | 0 | `0xC0000000` | `afinfo + 0x100` |
+     | 1 | `0xC1800000` | `afinfo + 0x108` |
      | 2 | `0x10000000` | `0`, as two 64 MB pages |
 
      It then sets Wired = 3.
@@ -143,8 +144,8 @@ It loads sector 0 to `0xB4062800` (on-chip SRAM) and jumps to it.
 | Type | What it gives |
 |---|---|
 | 9, 12 | fixed SRAM at `0xB4064E00` (`startup.bin` and `shutoff.bin` share it) |
-| 16 | the kernel region at `0xC0000000`: physical address from `afinfo + 160`; the size at `afinfo + 164` must be 512 KB or less |
-| 17 | the `sm.drv` region at `0xC1800000`: physical address from `afinfo + 168`; the size at `afinfo + 172` must be 320 KB or less |
+| 16 | the kernel region at `0xC0000000`: physical address from `afinfo + 0x100`; the size at `afinfo + 0x104` must be 512 KB or less |
+| 17 | the `sm.drv` region at `0xC1800000`: physical address from `afinfo + 0x108`; the size at `afinfo + 0x10C` must be 320 KB or less |
 | 18–21 | DRAM taken from a free list, returned as a kseg0 address with no TLB entry (BREC's 4 MB heap uses type 18) |
 | others | DRAM taken from the free list and TLB-mapped at the file's own `load_base`, in 64 KB page pairs (TLB entries 3–15) |
 
@@ -177,16 +178,21 @@ BREC prints `[BOOT] brec_entry.c module_entry Jun  8 2012 14:58:27 283`.
         POWER OFF" and powers off.
       - **Register `0xB0018000` bits 7–8:**
         - 3: ADFU (`0x30000001`).
-        - 1: sets boot flag 2.
-        **Likely:** the system sets these bits before a deliberate reset.
+        - 1: run mode 2 (stub mode, see stage 4).
+
+        The datasheet calls these bits `TEST` (which test clock goes to the RTC test
+        pad). They live in the RTC's always-powered domain, so they survive a reset.
+        No code in this firmware sets them: every write to `RTC_CTL0` in the kernel,
+        `rtc.ko` and `alarm.ko` keeps bits 7–8 as they were. **Likely:** a PC tool or a
+        factory test sets them.
       - **Otherwise** it loads `key.bin` (type 13) and asks it for a boot key:
 
         | Key result | Effect |
         |---|---|
         | -1 (**Volume +** held, or the hardware check failed) | "NOW ENTER ADFU": returns `0x30000001` to MBREC, which drops into the boot ROM's recovery code |
-        | 2 (**Volume −** held) | "WILL ENTER STUB": boot flag 2 (**likely:** starts the kernel's GDB stub) |
-        | 3 (`KEY_LOCK`, which nothing produces) | "NOW ENTER LOCK": shows `lock_pic.bin` for a second, calls `shutoff.bin` mode 2, boot flag 3 |
-        | 100 (`KEY_RESERVED_MAX`, which nothing produces) | "WILL DISABLE_KERNEL_PRINT": turns off kernel logging |
+        | 2 (**Volume −** held) | "WILL ENTER STUB": run mode 2, the kernel's USB debug mode (see stage 4) |
+        | 3 (`KEY_LOCK`, which nothing produces) | "NOW ENTER LOCK": shows `lock_pic.bin` for a second, calls `shutoff.bin` mode 2, run mode 3 |
+        | 100 (`KEY_RESERVED_MAX`, which nothing produces) | "WILL DISABLE_KERNEL_PRINT": sets bit 1 of `init_param`, which turns off kernel logging |
         | anything else | normal boot |
 
         How `key.bin` reads the buttons, and its hardware check, are described in
@@ -223,13 +229,89 @@ Errors of the form `0x50xxxxxx` come from `brec_boot_main`. For these, BREC:
 
 ## Stage 4: kernel (`syscfg.sys`)
 
+### What BREC hands over: `boot2kernel_info`
+
+BREC fills a 1,048-byte block at `0xC308E210` and passes its address in `a0`. The
+kernel copies it to `boot_info` (`0xC004D9C0`) in `save_boot_info`. Offsets below
+are from the start of the block.
+
+| Offset | Name used here | Set by BREC from | Kernel use |
+|---|---|---|---|
+| +0 | crystal flag | `sysparam[207]` | 0: switch the RTC's 32 kHz clock to the external crystal (`RTC_CTL0` bit 5 = 1). Not 0: use the built-in oscillator |
+| +1 | run mode | the boot checks in stage 3 | see the table below. Read with `get_run_mode` (syscall `0x00020057`), changed with `set_run_mode` (`0x00020058`) |
+| +2 | USB print | `sysparam[208]` | picks the debug set-up below |
+| +4 | `afinfo` | MBREC sectors 14–15 | a full copy of the 1 KB `afinfo` block |
+| +0x64 | memory layout | `afinfo + 0x60` | read by `mem_init` (`0xC0045660`) |
+| +644 | `init_param` | `afinfo + 0x280`; BREC sets bit 1 | bit flags, below |
+| +648 | stub settings | `afinfo + 0x284` | bit fields passed to the debug set-up |
+| +1028 | boot logo | BREC | physical address of the logo, so the kernel can keep it on screen |
+| +1040, +1044 | readings | BREC step 6 | pointers to two 80-byte arrays (10 readings of 8 bytes). The kernel copies them to `chipid_buf` (`0xC004D920`, a name from the kernel's export table) and `0xC004D970` |
+
+### Run mode (+1)
+
+| Value | Set when | What the kernel does |
+|---|---|---|
+| 0 | normal boot | normal start-up, unless USB print is on (below) |
+| 1 | nothing in BREC sets it | same as 2 |
+| 2 | **Volume −** held, or `RTC_CTL0` bits 7–8 = 1 | **USB debug mode** (below) |
+| 3 | the lock screen (unreachable, see [`ff_fw_keys.md`](ff_fw_keys.md)) | no special handling found: the kernel boots normally |
+| 11 | nothing sets it | `mem_init` stops in an endless loop. **Likely** a leftover test value |
+
+### `init_param` (+644)
+
+Read in `kernel_init` (`0xC0002E74`).
+
+| Bit | Effect |
+|---|---|
+| 0 | turns on `resource_monitor` (`0xC004F23C`) |
+| 1 | clears `serial_print_enable` (`0xC00483F8`): kernel logging off. BREC sets this for key result 100 |
+| 2 | with run mode 1 or 2, calls `set_uview_mode(0, 0x30000)`. **Unknown** what that mode is |
+| 3 | sets a flag at `0xC0048414` that the `OSSem*` functions check. **Unknown** what for |
+
+### USB debug mode
+
+`StartTask` (`0xC0011E94`) checks the run mode before it loads any driver.
+
+**Run mode 1 or 2:**
+1. Splits the stub settings word (+648) into fields (bits 12–15, bits 8–11 and the low
+   byte) and applies them with `stub_config` (`0xC002EC40`).
+2. Makes `/mnt/remotedisk` and mounts it with the file system type `remote_io`.
+3. Starts the debug link with `stub_start` (`0xC002EAC0`): mode 0 if USB print is
+   off, otherwise mode 2.
+4. Calls `install_stub(1)`, which sets `stub_installed` (`0xC00493E4`), and then
+   carries on with the normal boot with interrupts off until the scheduler starts.
+
+**Run mode 0 with USB print on** (word 0 of the block & `0xFFFF00` = `0x10000`):
+prints "into usb_printf", mounts `/mnt/remotedisk` the same way and starts the link in
+mode 1.
+
+**What the link is:** the kernel contains a USB device driver whose strings are
+"Actions", "USB-2-Serial", "ATD Tools", "Gadget Stub and Serial", "gs_serial" and
+"gs_stub". With the `gdb_stub.c` code next to it (`gdb_get_mem`, `gdb_set_mem`, "get
+command"), this is **likely** a USB serial link to a PC tool ("ATD Tools") that carries
+a GDB debugger, the kernel log and a remote disk. Which of modes 0–2 carries what isn't
+traced; **likely** mode 1 is the log only, and 0 and 2 add the debugger.
+
+**Other modules that check it:**
+- `umonitor.ko` (the USB connection monitor) calls `get_run_mode`. In stub mode it
+  prints "stub is running already, monitor do nothing" and stays out of the way.
+- `pm.ko` (power management) calls `is_stub_installed`. If the stub is in, it raises a
+  field in a 48-entry table to at least 11. **Likely:** this is the clock-level
+  (DVFS) table, so the clocks never drop low enough to break the USB link.
+
+### Normal start-up
+
 `kernel_entry` at `0xC0001400`:
 1. sets `gp = 0xC0049CB0` and the stack to `0xB4067F00` (SRAM, the same place MBREC
    used);
-2. starts the µC/OS-based kernel described in [`ff_fw.md`](ff_fw.md#kernel-syscfgsys).
+2. clears the BSS (`0xC0048CC0`–`0xC0053000`) and runs `save_boot_info`;
+3. runs `kernel_init` (exception vectors, the syscall API tables, the `init_param` bits
+   above, `mem_init`);
+4. calls `StartTask`, which loads `mfp.ko`, `pm.ko`, `rtc.ko` and `libc_sys.ko`, asks for
+   the uart, timer, counter and nand drivers, and prints "OSStart, go ...".
 
-The kernel then loads the `*.ko` modules and `init.exe` (`0x79000000`) from the system
-area.
+The kernel then loads the rest of the `*.ko` modules and `init.exe` (`0x79000000`) from
+the system area. More on the kernel itself is in [`ff_fw.md`](ff_fw.md#kernel-syscfgsys).
 
 ## Not traced yet
 
@@ -238,6 +320,9 @@ area.
 - What `shutoff.bin` modes 1–3 actually test, beyond the pin names.
 - Who loads `mfp.bin` (type 22). None of the boot drivers ask for it through the BREC
   API.
+- Which of the debug link's modes 0–2 carries the debugger, the log and the remote
+  disk, and what the stub settings fields mean.
+- What BREC's 10 readings (step 6) measure.
 - The meaning of `afinfo`'s fields beyond the offsets used above. The `afinfo.bin` in
   the firmware is an empty (all-zero) template. The upgrade tool's `AFINFO()` script
   fills it in when it writes the NAND, so the real addresses and sizes aren't in the
@@ -250,3 +335,7 @@ area.
   the TLB. This is why MBREC has to set up TLB entries before anything at `0xC…` can
   run. Sources: [MIPS32 Privileged Resource Architecture](https://www.ece.lsu.edu/ee4720/mips32v3.pdf),
   [FreeBSD `cpuregs.h`](https://web.mit.edu/freebsd/head/sys/mips/include/cpuregs.h).
+- `RTC_CTL0` (`0xB0018000`): bit 5 `CKSS1` picks the 32 kHz clock source (external
+  crystal or built-in), bits 7–8 `TEST` pick a test clock for the RTC test pad, bit 11
+  `RST` resets the RTC. Source: [ATJ227X Datasheet v1.0](http://pulkomandy.tk/ATJ227x/Datasheets/ATJ227X_Datasheet_V1.0_101126.pdf),
+  section 9.1.7.1.

@@ -23,9 +23,10 @@ identified by its SHA-256 in its notes page under `docs/`.
 | Disassemble the ELF modules | ⏳ In progress: `tools/disasm_elf.sh`, `init.exe` committed |
 | Tie syscall module IDs to their exporting modules | ✅ Done for 16 IDs: `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv` |
 | Find load addresses of the raw boot binaries | ✅ Done: `docs/ff_fw_loadmap.tsv` |
-| Work out the boot chain (ROM → MBREC → BREC → kernel) | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) (`storage.bin` and `key.bin` internals still to do) |
+| Work out the boot chain (ROM → MBREC → BREC → kernel) | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) (`storage.bin` internals still to do) |
 | Disassemble the boot chain | ✅ Done: labelled listings in `disasm/ff_fw/` |
-| Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls, entry point and 79 symbols (59 named from printk strings) |
+| Annotate the kernel (`syscfg.sys`) | ⏳ In progress: exceptions, syscalls, entry point and 293 symbols (227 from its export table, 59 from printk strings) |
+| Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | ⬜ To do |
 | Decode picture formats (raw pictures and `.res`) | ✅ Done: `tools/actions_pic.py` |

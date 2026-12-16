@@ -148,7 +148,7 @@ so only finished or annotated modules are committed under `disasm/ff_fw/`:
 | `storage.bin` | raw listing |
 | `startup.bin`, `shutoff.bin`, `welcome.bin` | raw listings |
 | `key.bin` (boot key driver) | labelled listing, 28 symbols |
-| `syscfg.sys` (kernel) | labelled listing, 79 symbols |
+| `syscfg.sys` (kernel) | labelled listing, 293 symbols (227 from the kernel export table at `0xC0047C58`) |
 
 Raw binaries are disassembled with `tools/disasm_raw.py`, which uses the load map and symbol file.
 
@@ -193,7 +193,7 @@ The full trace, with error codes, boot keys and the standby-resume path, is in
 | Address | What |
 |---|---|
 | `0xC0000000` | TLB refill vector: two-level page-table walk from EntryHi |
-| `0xC0000180` | general exception: `jr exception_handlers[Cause.ExcCode]` (table at `0xC004DE68`, filled by `set_exception_handler` `0xC000452C`) |
+| `0xC0000180` | general exception: `jr exception_handlers[Cause.ExcCode]` (table at `0xC004DE68`, filled by `set_except_vector` `0xC000452C`) |
 | `0xC0020BD0` | syscall handler (ExcCode 8) |
 | `0xC0020C84` | TLB load/store fault handler (ExcCode 2, 3) |
 
@@ -210,8 +210,8 @@ syscall_handler:                         # 0xC0020BD0
 - `api_tables_init` (`0xC00070FC`) points all 32 slots at a 100-entry table of
   `default_null_syscall_handle` (`0xC0007094`). That function prints "NULL syscall… Maybe the
   module exporting the syscall not loaded!" and returns -203.
-- `api_register(slot, table)` (`0xC0006F94`) is also syscall `0x00010028`, which is how
-  modules publish their APIs. `api_unregister` is at `0xC0007014`.
+- `api_install(slot, table)` (`0xC0006F94`) is also syscall `0x00010028`, which is how
+  modules publish their APIs. `api_uninstall` is at `0xC0007014`.
 
 | MOD | Registered by |
 |---|---|
