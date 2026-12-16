@@ -951,7 +951,7 @@ Disassembly of section .text:
 41400e14:	afb1001c 	sw	s1,28(sp)
 41400e18:	afb00018 	sw	s0,24(sp)
 41400e1c:	afbf0020 	sw	ra,32(sp)
-41400e20:	0c500d2a 	jal	0x414034a8 <syscall_00010071>
+41400e20:	0c500d2a 	jal	0x414034a8 <get_shared_sysinfo>
 41400e24:	afa30010 	sw	v1,16(sp)
 41400e28:	00408021 	move	s0,v0
 41400e2c:	3c024140 	lui	v0,0x4140
@@ -3421,7 +3421,7 @@ Disassembly of section .text:
 414034a4:	0000000c 	syscall	# syscall 0x0001003e realloc
 414034a8:	3c030001 	lui	v1,0x1
 414034ac:	34630071 	ori	v1,v1,0x71
-414034b0:	0000000c 	syscall	# syscall 0x00010071
+414034b0:	0000000c 	syscall	# syscall 0x00010071 get_shared_sysinfo
 414034b4:	3c030002 	lui	v1,0x2
 414034b8:	3463003e 	ori	v1,v1,0x3e
 414034bc:	0000000c 	syscall	# syscall 0x0002003e kernel_sym

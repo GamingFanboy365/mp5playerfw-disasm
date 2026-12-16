@@ -160,7 +160,7 @@ Disassembly of section .text:
 790001e0:	24100001 	li	s0,1
 790001e4:	04400041 	bltz	v0,0x790002ec
 790001e8:	240600dd 	li	a2,221
-790001ec:	0e4005c7 	jal	0x7900171c <syscall_00010071>
+790001ec:	0e4005c7 	jal	0x7900171c <get_shared_sysinfo>
 790001f0:	00000000 	nop
 790001f4:	02202021 	move	a0,s1
 790001f8:	27a60010 	addiu	a2,sp,16
@@ -865,7 +865,7 @@ Disassembly of section .text:
 79000cd4:	00000000 	nop
 79000cd8:	1000fff4 	b	0x79000cac
 79000cdc:	26841ba0 	addiu	a0,s4,7072
-79000ce0:	0e4005c7 	jal	0x7900171c <syscall_00010071>
+79000ce0:	0e4005c7 	jal	0x7900171c <get_shared_sysinfo>
 79000ce4:	00000000 	nop
 79000ce8:	3c0c7900 	lui	t4,0x7900
 79000cec:	259118bc 	addiu	s1,t4,6332
@@ -1528,7 +1528,7 @@ Disassembly of section .text:
 79001718:	0000000c 	syscall	# syscall 0x0001006e dlsym
 7900171c:	3c030001 	lui	v1,0x1
 79001720:	34630071 	ori	v1,v1,0x71
-79001724:	0000000c 	syscall	# syscall 0x00010071
+79001724:	0000000c 	syscall	# syscall 0x00010071 get_shared_sysinfo
 79001728:	3c030002 	lui	v1,0x2
 7900172c:	34630001 	ori	v1,v1,0x1
 79001730:	0000000c 	syscall	# syscall 0x00020001 os_cpu_store_sr

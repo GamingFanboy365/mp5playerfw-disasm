@@ -200,7 +200,7 @@ The key names come from the key driver's debug info (<code>key_val_e</code>). Fu
 <div style="clear:both;"></div>
 
 == Kernel ==
-The kernel logs with the source file, line and function name, so much of it can be named straight from its strings. It has 1,047 functions, and 713 are named. It runs on µC/OS-II V2.52 and contains zlib 1.2.3, an ELF module loader with
+The kernel logs with the source file, line and function name, so much of it can be named straight from its strings. It has 1,046 functions, and all are named (mostly by what they do). It runs on µC/OS-II V2.52 and contains zlib 1.2.3, an ELF module loader with
 demand paging, a VFS and a GDB stub. In USB debug mode, file access on the remote disk goes to the PC through the GDB stub, using GDB's File-I/O packets plus several commands stock GDB doesn't have, so the PC side must be Actions' own tool.
 
 === System calls ===
@@ -241,7 +241,7 @@ puts the address in EPC and returns into it. Modules publish their own tables wi
 |-
 | 0x1A || <code>mfp.ko</code> (pin multiplexing)
 |}
-1,082 system-call numbers have names, and 99.9% of the calls in the program listings are labelled with one.
+1,086 system-call numbers have names, and all but 2 of the 7,283 calls in the program listings are labelled with one.
 
 == Drivers ==
 {| class="wikitable"

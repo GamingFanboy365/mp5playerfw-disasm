@@ -1322,6 +1322,8 @@ c0001454:	0c0047a5 	jal	0xc0011e94 <StartTask>
 c0001458:	00000000 	nop
 c000145c:	1000fffd 	b	0xc0001454
 c0001460:	00000000 	nop
+
+losc_switch_timer_rearm:
 c0001464:	27bdffe8 	addiu	sp,sp,-24
 c0001468:	afbf0014 	sw	ra,20(sp)
 c000146c:	afbe0010 	sw	s8,16(sp)
@@ -1874,7 +1876,7 @@ c0001cbc:	00000000 	nop
 c0001cc0:	ae02d704 	sw	v0,-10492(s0)
 c0001cc4:	3c02c005 	lui	v0,0xc005
 c0001cc8:	8c44d700 	lw	a0,-10496(v0)
-c0001ccc:	0c00075b 	jal	0xc0001d6c
+c0001ccc:	0c00075b 	jal	0xc0001d6c <IS_ERR>
 c0001cd0:	00000000 	nop
 c0001cd4:	14400017 	bnez	v0,0xc0001d34
 c0001cd8:	00000000 	nop
@@ -1914,6 +1916,8 @@ c0001d5c:	8fb00028 	lw	s0,40(sp)
 c0001d60:	27bd0038 	addiu	sp,sp,56
 c0001d64:	03e00008 	jr	ra
 c0001d68:	00000000 	nop
+
+IS_ERR:
 c0001d6c:	27bdfff8 	addiu	sp,sp,-8
 c0001d70:	afbe0000 	sw	s8,0(sp)
 c0001d74:	03a0f021 	move	s8,sp
@@ -2064,6 +2068,8 @@ c0001f94:	8fbe0018 	lw	s8,24(sp)
 c0001f98:	27bd0020 	addiu	sp,sp,32
 c0001f9c:	03e00008 	jr	ra
 c0001fa0:	00000000 	nop
+
+OSTaskStatHook:
 c0001fa4:	27bdfff8 	addiu	sp,sp,-8
 c0001fa8:	afbe0000 	sw	s8,0(sp)
 c0001fac:	03a0f021 	move	s8,sp
@@ -2974,6 +2980,8 @@ c0002d04:	03c0e821 	move	sp,s8
 c0002d08:	8fbe0008 	lw	s8,8(sp)
 c0002d0c:	03e00008 	jr	ra
 c0002d10:	27bd0010 	addiu	sp,sp,16
+
+unk_return1_c0002d14:
 c0002d14:	27bdfff8 	addiu	sp,sp,-8
 c0002d18:	afbe0000 	sw	s8,0(sp)
 c0002d1c:	03a0f021 	move	s8,sp
@@ -3090,7 +3098,7 @@ c0002ebc:	0c001be5 	jal	0xc0006f94 <api_install>
 c0002ec0:	00000000 	nop
 c0002ec4:	3c02b001 	lui	v0,0xb001
 c0002ec8:	34440080 	ori	a0,v0,0x80
-c0002ecc:	0c000bf6 	jal	0xc0002fd8
+c0002ecc:	0c000bf6 	jal	0xc0002fd8 <kinit_act_readl>
 c0002ed0:	00000000 	nop
 c0002ed4:	00401821 	move	v1,v0
 c0002ed8:	3c0204a0 	lui	v0,0x4a0
@@ -3098,7 +3106,7 @@ c0002edc:	00621025 	or	v0,v1,v0
 c0002ee0:	00402021 	move	a0,v0
 c0002ee4:	3c02b001 	lui	v0,0xb001
 c0002ee8:	34450080 	ori	a1,v0,0x80
-c0002eec:	0c000be9 	jal	0xc0002fa4
+c0002eec:	0c000be9 	jal	0xc0002fa4 <kinit_act_writel>
 c0002ef0:	00000000 	nop
 c0002ef4:	3c02c005 	lui	v0,0xc005
 c0002ef8:	2442d9c0 	addiu	v0,v0,-9792
@@ -3125,18 +3133,18 @@ c0002f48:	0c003f2b 	jal	0xc000fcac <uart_init>
 c0002f4c:	00000000 	nop
 c0002f50:	3c02b022 	lui	v0,0xb022
 c0002f54:	34440008 	ori	a0,v0,0x8
-c0002f58:	0c000bf6 	jal	0xc0002fd8
+c0002f58:	0c000bf6 	jal	0xc0002fd8 <kinit_act_readl>
 c0002f5c:	00000000 	nop
 c0002f60:	00402021 	move	a0,v0
 c0002f64:	3c02b022 	lui	v0,0xb022
 c0002f68:	34450008 	ori	a1,v0,0x8
-c0002f6c:	0c000be9 	jal	0xc0002fa4
+c0002f6c:	0c000be9 	jal	0xc0002fa4 <kinit_act_writel>
 c0002f70:	00000000 	nop
 c0002f74:	0c011598 	jal	0xc0045660 <mem_init>
 c0002f78:	00000000 	nop
 c0002f7c:	0c0114be 	jal	0xc00452f8 <init_IRQ>
 c0002f80:	00000000 	nop
-c0002f84:	0c0114f2 	jal	0xc00453c8
+c0002f84:	0c0114f2 	jal	0xc00453c8 <time_init>
 c0002f88:	00000000 	nop
 c0002f8c:	03c0e821 	move	sp,s8
 c0002f90:	8fbf0014 	lw	ra,20(sp)
@@ -3144,6 +3152,8 @@ c0002f94:	8fbe0010 	lw	s8,16(sp)
 c0002f98:	27bd0018 	addiu	sp,sp,24
 c0002f9c:	03e00008 	jr	ra
 c0002fa0:	00000000 	nop
+
+kinit_act_writel:
 c0002fa4:	27bdfff8 	addiu	sp,sp,-8
 c0002fa8:	afbe0000 	sw	s8,0(sp)
 c0002fac:	03a0f021 	move	s8,sp
@@ -3157,6 +3167,8 @@ c0002fc8:	8fbe0000 	lw	s8,0(sp)
 c0002fcc:	27bd0008 	addiu	sp,sp,8
 c0002fd0:	03e00008 	jr	ra
 c0002fd4:	00000000 	nop
+
+kinit_act_readl:
 c0002fd8:	27bdfff8 	addiu	sp,sp,-8
 c0002fdc:	afbe0000 	sw	s8,0(sp)
 c0002fe0:	03a0f021 	move	s8,sp
@@ -3209,6 +3221,8 @@ c0003090:	03c0e821 	move	sp,s8
 c0003094:	8fbe0008 	lw	s8,8(sp)
 c0003098:	03e00008 	jr	ra
 c000309c:	27bd0010 	addiu	sp,sp,16
+
+timeval_add:
 c00030a0:	27bdfff0 	addiu	sp,sp,-16
 c00030a4:	afbe0008 	sw	s8,8(sp)
 c00030a8:	03a0f021 	move	s8,sp
@@ -3266,6 +3280,8 @@ c0003174:	8fbe0008 	lw	s8,8(sp)
 c0003178:	27bd0010 	addiu	sp,sp,16
 c000317c:	03e00008 	jr	ra
 c0003180:	00000000 	nop
+
+timeval_add_cp0_count:
 c0003184:	27bdffd0 	addiu	sp,sp,-48
 c0003188:	afbf002c 	sw	ra,44(sp)
 c000318c:	afbe0028 	sw	s8,40(sp)
@@ -3275,13 +3291,13 @@ c0003198:	afc00010 	sw	zero,16(s8)
 c000319c:	afc0001c 	sw	zero,28(s8)
 c00031a0:	afc00020 	sw	zero,32(s8)
 c00031a4:	3c02b001 	lui	v0,0xb001
-c00031a8:	0c000cb7 	jal	0xc00032dc
+c00031a8:	0c000cb7 	jal	0xc00032dc <count_act_readl>
 c00031ac:	34440010 	ori	a0,v0,0x10
 c00031b0:	00021102 	srl	v0,v0,0x4
 c00031b4:	30420003 	andi	v0,v0,0x3
 c00031b8:	24420001 	addiu	v0,v0,1
 c00031bc:	afc20014 	sw	v0,20(s8)
-c00031c0:	0c000cb7 	jal	0xc00032dc
+c00031c0:	0c000cb7 	jal	0xc00032dc <count_act_readl>
 c00031c4:	3c04b001 	lui	a0,0xb001
 c00031c8:	3043007f 	andi	v1,v0,0x7f
 c00031cc:	00601021 	move	v0,v1
@@ -3345,13 +3361,15 @@ c00032b0:	70621002 	mul	v0,v1,v0
 c00032b4:	00821023 	subu	v0,a0,v0
 c00032b8:	00a02021 	move	a0,a1
 c00032bc:	00402821 	move	a1,v0
-c00032c0:	0c000c28 	jal	0xc00030a0
+c00032c0:	0c000c28 	jal	0xc00030a0 <timeval_add>
 c00032c4:	8fc60030 	lw	a2,48(s8)
 c00032c8:	03c0e821 	move	sp,s8
 c00032cc:	8fbf002c 	lw	ra,44(sp)
 c00032d0:	8fbe0028 	lw	s8,40(sp)
 c00032d4:	03e00008 	jr	ra
 c00032d8:	27bd0030 	addiu	sp,sp,48
+
+count_act_readl:
 c00032dc:	27bdfff8 	addiu	sp,sp,-8
 c00032e0:	afbe0000 	sw	s8,0(sp)
 c00032e4:	03a0f021 	move	s8,sp
@@ -3363,6 +3381,8 @@ c00032f8:	8fbe0000 	lw	s8,0(sp)
 c00032fc:	27bd0008 	addiu	sp,sp,8
 c0003300:	03e00008 	jr	ra
 c0003304:	00000000 	nop
+
+count_compare_interrupt:
 c0003308:	27bdffe8 	addiu	sp,sp,-24
 c000330c:	afbf0014 	sw	ra,20(sp)
 c0003310:	afbe0010 	sw	s8,16(sp)
@@ -3375,7 +3395,7 @@ c0003328:	24428d10 	addiu	v0,v0,-29424
 c000332c:	8c648d10 	lw	a0,-29424(v1)
 c0003330:	8c450004 	lw	a1,4(v0)
 c0003334:	3c02c005 	lui	v0,0xc005
-c0003338:	0c000c28 	jal	0xc00030a0
+c0003338:	0c000c28 	jal	0xc00030a0 <timeval_add>
 c000333c:	24468d34 	addiu	a2,v0,-29388
 c0003340:	3c05c005 	lui	a1,0xc005
 c0003344:	3c02c005 	lui	v0,0xc005
@@ -3428,7 +3448,7 @@ c00033f4:	8c420004 	lw	v0,4(v0)
 c00033f8:	afc30028 	sw	v1,40(s8)
 c00033fc:	afc2002c 	sw	v0,44(s8)
 c0003400:	27c20028 	addiu	v0,s8,40
-c0003404:	0c000c61 	jal	0xc0003184
+c0003404:	0c000c61 	jal	0xc0003184 <timeval_add_cp0_count>
 c0003408:	00402021 	move	a0,v0
 c000340c:	3c04c005 	lui	a0,0xc005
 c0003410:	8fc20028 	lw	v0,40(s8)
@@ -3437,7 +3457,7 @@ c0003418:	8c828d28 	lw	v0,-29400(a0)
 c000341c:	0043102a 	slt	v0,v0,v1
 c0003420:	14400026 	bnez	v0,0xc00034bc
 c0003424:	00000000 	nop
-c0003428:	0c000cc2 	jal	0xc0003308
+c0003428:	0c000cc2 	jal	0xc0003308 <count_compare_interrupt>
 c000342c:	00000000 	nop
 c0003430:	3c02c005 	lui	v0,0xc005
 c0003434:	8c438d34 	lw	v1,-29388(v0)
@@ -3446,7 +3466,7 @@ c000343c:	8c420004 	lw	v0,4(v0)
 c0003440:	afc30028 	sw	v1,40(s8)
 c0003444:	afc2002c 	sw	v0,44(s8)
 c0003448:	27c20028 	addiu	v0,s8,40
-c000344c:	0c000c61 	jal	0xc0003184
+c000344c:	0c000c61 	jal	0xc0003184 <timeval_add_cp0_count>
 c0003450:	00402021 	move	a0,v0
 c0003454:	3c04c005 	lui	a0,0xc005
 c0003458:	8fc20028 	lw	v0,40(s8)
@@ -3534,13 +3554,13 @@ c000358c:	41626000 	di	v0
 c0003590:	000000c0 	ehb
 c0003594:	afc20020 	sw	v0,32(s8)
 c0003598:	3c02b001 	lui	v0,0xb001
-c000359c:	0c000cb7 	jal	0xc00032dc
+c000359c:	0c000cb7 	jal	0xc00032dc <count_act_readl>
 c00035a0:	34440010 	ori	a0,v0,0x10
 c00035a4:	00021102 	srl	v0,v0,0x4
 c00035a8:	30420003 	andi	v0,v0,0x3
 c00035ac:	24420001 	addiu	v0,v0,1
 c00035b0:	afc20028 	sw	v0,40(s8)
-c00035b4:	0c000cb7 	jal	0xc00032dc
+c00035b4:	0c000cb7 	jal	0xc00032dc <count_act_readl>
 c00035b8:	3c04b001 	lui	a0,0xb001
 c00035bc:	3043007f 	andi	v1,v0,0x7f
 c00035c0:	00601021 	move	v0,v1
@@ -3603,7 +3623,7 @@ c00036a0:	8c428d30 	lw	v0,-29392(v0)
 c00036a4:	0043102b 	sltu	v0,v0,v1
 c00036a8:	1440001e 	bnez	v0,0xc0003724
 c00036ac:	00000000 	nop
-c00036b0:	0c000cc2 	jal	0xc0003308
+c00036b0:	0c000cc2 	jal	0xc0003308 <count_compare_interrupt>
 c00036b4:	00000000 	nop
 c00036b8:	3c02c005 	lui	v0,0xc005
 c00036bc:	8c438d1c 	lw	v1,-29412(v0)
@@ -3669,6 +3689,8 @@ c00037a0:	03c0e821 	move	sp,s8
 c00037a4:	8fbe0008 	lw	s8,8(sp)
 c00037a8:	03e00008 	jr	ra
 c00037ac:	27bd0010 	addiu	sp,sp,16
+
+counter_clkadjust_cb:
 c00037b0:	27bdffd8 	addiu	sp,sp,-40
 c00037b4:	afbf0024 	sw	ra,36(sp)
 c00037b8:	afbe0020 	sw	s8,32(sp)
@@ -3812,13 +3834,13 @@ c00039cc:	afc40030 	sw	a0,48(s8)
 c00039d0:	24020018 	li	v0,24
 c00039d4:	afc20018 	sw	v0,24(s8)
 c00039d8:	3c04b001 	lui	a0,0xb001
-c00039dc:	0c000ea5 	jal	0xc0003a94
+c00039dc:	0c000ea5 	jal	0xc0003a94 <udelay_act_readl>
 c00039e0:	00000000 	nop
 c00039e4:	3042007f 	andi	v0,v0,0x7f
 c00039e8:	afc20010 	sw	v0,16(s8)
 c00039ec:	3c02b001 	lui	v0,0xb001
 c00039f0:	34440010 	ori	a0,v0,0x10
-c00039f4:	0c000ea5 	jal	0xc0003a94
+c00039f4:	0c000ea5 	jal	0xc0003a94 <udelay_act_readl>
 c00039f8:	00000000 	nop
 c00039fc:	00021102 	srl	v0,v0,0x4
 c0003a00:	30420003 	andi	v0,v0,0x3
@@ -3858,6 +3880,8 @@ c0003a84:	8fbe0028 	lw	s8,40(sp)
 c0003a88:	27bd0030 	addiu	sp,sp,48
 c0003a8c:	03e00008 	jr	ra
 c0003a90:	00000000 	nop
+
+udelay_act_readl:
 c0003a94:	27bdfff8 	addiu	sp,sp,-8
 c0003a98:	afbe0000 	sw	s8,0(sp)
 c0003a9c:	03a0f021 	move	s8,sp
@@ -4064,10 +4088,10 @@ c0003da4:	8fc30018 	lw	v1,24(s8)
 c0003da8:	8fc20048 	lw	v0,72(s8)
 c0003dac:	ac620010 	sw	v0,16(v1)
 c0003db0:	8fc4001c 	lw	a0,28(s8)
-c0003db4:	0c000ffb 	jal	0xc0003fec
+c0003db4:	0c000ffb 	jal	0xc0003fec <dma_clear_pend_bit0>
 c0003db8:	00000000 	nop
 c0003dbc:	8fc4001c 	lw	a0,28(s8)
-c0003dc0:	0c000fd9 	jal	0xc0003f64
+c0003dc0:	0c000fd9 	jal	0xc0003f64 <dma_clear_pend_bit1>
 c0003dc4:	00000000 	nop
 c0003dc8:	8fc40018 	lw	a0,24(s8)
 c0003dcc:	8fc30044 	lw	v1,68(s8)
@@ -4110,7 +4134,7 @@ c0003e5c:	10400010 	beqz	v0,0xc0003ea0
 c0003e60:	00000000 	nop
 c0003e64:	3c02b001 	lui	v0,0xb001
 c0003e68:	34440050 	ori	a0,v0,0x50
-c0003e6c:	0c000fce 	jal	0xc0003f38
+c0003e6c:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c0003e70:	00000000 	nop
 c0003e74:	00402021 	move	a0,v0
 c0003e78:	8fc2001c 	lw	v0,28(s8)
@@ -4121,7 +4145,7 @@ c0003e88:	00821025 	or	v0,a0,v0
 c0003e8c:	00402021 	move	a0,v0
 c0003e90:	3c02b001 	lui	v0,0xb001
 c0003e94:	34450050 	ori	a1,v0,0x50
-c0003e98:	0c000fc1 	jal	0xc0003f04
+c0003e98:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c0003e9c:	00000000 	nop
 c0003ea0:	8fc40018 	lw	a0,24(s8)
 c0003ea4:	8fc3001c 	lw	v1,28(s8)
@@ -4148,6 +4172,8 @@ c0003ef4:	8fbe0030 	lw	s8,48(sp)
 c0003ef8:	27bd0038 	addiu	sp,sp,56
 c0003efc:	03e00008 	jr	ra
 c0003f00:	00000000 	nop
+
+dma_act_writel:
 c0003f04:	27bdfff8 	addiu	sp,sp,-8
 c0003f08:	afbe0000 	sw	s8,0(sp)
 c0003f0c:	03a0f021 	move	s8,sp
@@ -4161,6 +4187,8 @@ c0003f28:	8fbe0000 	lw	s8,0(sp)
 c0003f2c:	27bd0008 	addiu	sp,sp,8
 c0003f30:	03e00008 	jr	ra
 c0003f34:	00000000 	nop
+
+dma_act_readl:
 c0003f38:	27bdfff8 	addiu	sp,sp,-8
 c0003f3c:	afbe0000 	sw	s8,0(sp)
 c0003f40:	03a0f021 	move	s8,sp
@@ -4172,6 +4200,8 @@ c0003f54:	8fbe0000 	lw	s8,0(sp)
 c0003f58:	27bd0008 	addiu	sp,sp,8
 c0003f5c:	03e00008 	jr	ra
 c0003f60:	00000000 	nop
+
+dma_clear_pend_bit1:
 c0003f64:	27bdffe0 	addiu	sp,sp,-32
 c0003f68:	afbf001c 	sw	ra,28(sp)
 c0003f6c:	afbe0018 	sw	s8,24(sp)
@@ -4196,7 +4226,7 @@ c0003fb4:	00621004 	sllv	v0,v0,v1
 c0003fb8:	00402021 	move	a0,v0
 c0003fbc:	3c02b022 	lui	v0,0xb022
 c0003fc0:	34450008 	ori	a1,v0,0x8
-c0003fc4:	0c000fc1 	jal	0xc0003f04
+c0003fc4:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c0003fc8:	00000000 	nop
 c0003fcc:	afc00014 	sw	zero,20(s8)
 c0003fd0:	8fc20014 	lw	v0,20(s8)
@@ -4206,6 +4236,8 @@ c0003fdc:	8fbe0018 	lw	s8,24(sp)
 c0003fe0:	27bd0020 	addiu	sp,sp,32
 c0003fe4:	03e00008 	jr	ra
 c0003fe8:	00000000 	nop
+
+dma_clear_pend_bit0:
 c0003fec:	27bdffe0 	addiu	sp,sp,-32
 c0003ff0:	afbf001c 	sw	ra,28(sp)
 c0003ff4:	afbe0018 	sw	s8,24(sp)
@@ -4229,7 +4261,7 @@ c0004038:	00621004 	sllv	v0,v0,v1
 c000403c:	00402021 	move	a0,v0
 c0004040:	3c02b022 	lui	v0,0xb022
 c0004044:	34450008 	ori	a1,v0,0x8
-c0004048:	0c000fc1 	jal	0xc0003f04
+c0004048:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c000404c:	00000000 	nop
 c0004050:	afc00014 	sw	zero,20(s8)
 c0004054:	8fc20014 	lw	v0,20(s8)
@@ -4267,22 +4299,22 @@ c00040c8:	00000000 	nop
 c00040cc:	1000003b 	b	0xc00041bc
 c00040d0:	00000000 	nop
 c00040d4:	8fc40028 	lw	a0,40(s8)
-c00040d8:	0c0010f3 	jal	0xc00043cc
+c00040d8:	0c0010f3 	jal	0xc00043cc <dma_set_reg0c_chan_bit>
 c00040dc:	00000000 	nop
 c00040e0:	8fc40028 	lw	a0,40(s8)
-c00040e4:	0c0010ce 	jal	0xc0004338
+c00040e4:	0c0010ce 	jal	0xc0004338 <dma_set_ctl_chan_bit>
 c00040e8:	00000000 	nop
 c00040ec:	8fc40028 	lw	a0,40(s8)
-c00040f0:	0c0010a1 	jal	0xc0004284
+c00040f0:	0c0010a1 	jal	0xc0004284 <dma_disable_irq_bit1>
 c00040f4:	00000000 	nop
 c00040f8:	8fc40028 	lw	a0,40(s8)
-c00040fc:	0c001075 	jal	0xc00041d4
+c00040fc:	0c001075 	jal	0xc00041d4 <dma_disable_irq_bit0>
 c0004100:	00000000 	nop
 c0004104:	8fc40028 	lw	a0,40(s8)
-c0004108:	0c000fd9 	jal	0xc0003f64
+c0004108:	0c000fd9 	jal	0xc0003f64 <dma_clear_pend_bit1>
 c000410c:	00000000 	nop
 c0004110:	8fc40028 	lw	a0,40(s8)
-c0004114:	0c000ffb 	jal	0xc0003fec
+c0004114:	0c000ffb 	jal	0xc0003fec <dma_clear_pend_bit0>
 c0004118:	00000000 	nop
 c000411c:	8fc20018 	lw	v0,24(s8)
 c0004120:	8c42000c 	lw	v0,12(v0)
@@ -4304,7 +4336,7 @@ c000415c:	10400011 	beqz	v0,0xc00041a4
 c0004160:	00000000 	nop
 c0004164:	3c02b001 	lui	v0,0xb001
 c0004168:	34440050 	ori	a0,v0,0x50
-c000416c:	0c000fce 	jal	0xc0003f38
+c000416c:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c0004170:	00000000 	nop
 c0004174:	00402021 	move	a0,v0
 c0004178:	8fc20028 	lw	v0,40(s8)
@@ -4316,7 +4348,7 @@ c000418c:	00821024 	and	v0,a0,v0
 c0004190:	00402021 	move	a0,v0
 c0004194:	3c02b001 	lui	v0,0xb001
 c0004198:	34450050 	ori	a1,v0,0x50
-c000419c:	0c000fc1 	jal	0xc0003f04
+c000419c:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c00041a0:	00000000 	nop
 c00041a4:	8fc20018 	lw	v0,24(s8)
 c00041a8:	ac40000c 	sw	zero,12(v0)
@@ -4330,6 +4362,8 @@ c00041c4:	8fbe0020 	lw	s8,32(sp)
 c00041c8:	27bd0028 	addiu	sp,sp,40
 c00041cc:	03e00008 	jr	ra
 c00041d0:	00000000 	nop
+
+dma_disable_irq_bit0:
 c00041d4:	27bdffd8 	addiu	sp,sp,-40
 c00041d8:	afbf0024 	sw	ra,36(sp)
 c00041dc:	afbe0020 	sw	s8,32(sp)
@@ -4348,7 +4382,7 @@ c000420c:	41626000 	di	v0
 c0004210:	000000c0 	ehb
 c0004214:	afc20014 	sw	v0,20(s8)
 c0004218:	3c02b022 	lui	v0,0xb022
-c000421c:	0c000fce 	jal	0xc0003f38
+c000421c:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c0004220:	34440004 	ori	a0,v0,0x4
 c0004224:	00402021 	move	a0,v0
 c0004228:	8fc20028 	lw	v0,40(s8)
@@ -4359,7 +4393,7 @@ c0004238:	00021027 	nor	v0,zero,v0
 c000423c:	00821024 	and	v0,a0,v0
 c0004240:	00402021 	move	a0,v0
 c0004244:	3c02b022 	lui	v0,0xb022
-c0004248:	0c000fc1 	jal	0xc0003f04
+c0004248:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c000424c:	34450004 	ori	a1,v0,0x4
 c0004250:	8fc20014 	lw	v0,20(s8)
 c0004254:	40016000 	mfc0	at,c0_status
@@ -4374,6 +4408,8 @@ c0004274:	8fbf0024 	lw	ra,36(sp)
 c0004278:	8fbe0020 	lw	s8,32(sp)
 c000427c:	03e00008 	jr	ra
 c0004280:	27bd0028 	addiu	sp,sp,40
+
+dma_disable_irq_bit1:
 c0004284:	27bdffd8 	addiu	sp,sp,-40
 c0004288:	afbf0024 	sw	ra,36(sp)
 c000428c:	afbe0020 	sw	s8,32(sp)
@@ -4392,7 +4428,7 @@ c00042bc:	41626000 	di	v0
 c00042c0:	000000c0 	ehb
 c00042c4:	afc20014 	sw	v0,20(s8)
 c00042c8:	3c02b022 	lui	v0,0xb022
-c00042cc:	0c000fce 	jal	0xc0003f38
+c00042cc:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c00042d0:	34440004 	ori	a0,v0,0x4
 c00042d4:	00402021 	move	a0,v0
 c00042d8:	8fc20028 	lw	v0,40(s8)
@@ -4404,7 +4440,7 @@ c00042ec:	00021027 	nor	v0,zero,v0
 c00042f0:	00821024 	and	v0,a0,v0
 c00042f4:	00402021 	move	a0,v0
 c00042f8:	3c02b022 	lui	v0,0xb022
-c00042fc:	0c000fc1 	jal	0xc0003f04
+c00042fc:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c0004300:	34450004 	ori	a1,v0,0x4
 c0004304:	8fc20014 	lw	v0,20(s8)
 c0004308:	40016000 	mfc0	at,c0_status
@@ -4419,6 +4455,8 @@ c0004328:	8fbf0024 	lw	ra,36(sp)
 c000432c:	8fbe0020 	lw	s8,32(sp)
 c0004330:	03e00008 	jr	ra
 c0004334:	27bd0028 	addiu	sp,sp,40
+
+dma_set_ctl_chan_bit:
 c0004338:	27bdffd8 	addiu	sp,sp,-40
 c000433c:	afbf0024 	sw	ra,36(sp)
 c0004340:	afbe0020 	sw	s8,32(sp)
@@ -4435,7 +4473,7 @@ c0004368:	00000000 	nop
 c000436c:	41626000 	di	v0
 c0004370:	000000c0 	ehb
 c0004374:	afc20014 	sw	v0,20(s8)
-c0004378:	0c000fce 	jal	0xc0003f38
+c0004378:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c000437c:	3c04b022 	lui	a0,0xb022
 c0004380:	00402021 	move	a0,v0
 c0004384:	3c030001 	lui	v1,0x1
@@ -4443,7 +4481,7 @@ c0004388:	8fc20028 	lw	v0,40(s8)
 c000438c:	00431004 	sllv	v0,v1,v0
 c0004390:	00821025 	or	v0,a0,v0
 c0004394:	00402021 	move	a0,v0
-c0004398:	0c000fc1 	jal	0xc0003f04
+c0004398:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c000439c:	3c05b022 	lui	a1,0xb022
 c00043a0:	8fc20014 	lw	v0,20(s8)
 c00043a4:	40016000 	mfc0	at,c0_status
@@ -4456,6 +4494,8 @@ c00043bc:	8fbf0024 	lw	ra,36(sp)
 c00043c0:	8fbe0020 	lw	s8,32(sp)
 c00043c4:	03e00008 	jr	ra
 c00043c8:	27bd0028 	addiu	sp,sp,40
+
+dma_set_reg0c_chan_bit:
 c00043cc:	27bdffd8 	addiu	sp,sp,-40
 c00043d0:	afbf0024 	sw	ra,36(sp)
 c00043d4:	afbe0020 	sw	s8,32(sp)
@@ -4473,7 +4513,7 @@ c0004400:	41626000 	di	v0
 c0004404:	000000c0 	ehb
 c0004408:	afc20014 	sw	v0,20(s8)
 c000440c:	3c02b022 	lui	v0,0xb022
-c0004410:	0c000fce 	jal	0xc0003f38
+c0004410:	0c000fce 	jal	0xc0003f38 <dma_act_readl>
 c0004414:	3444000c 	ori	a0,v0,0xc
 c0004418:	00402021 	move	a0,v0
 c000441c:	24030001 	li	v1,1
@@ -4482,7 +4522,7 @@ c0004424:	00431004 	sllv	v0,v1,v0
 c0004428:	00821025 	or	v0,a0,v0
 c000442c:	00402021 	move	a0,v0
 c0004430:	3c02b022 	lui	v0,0xb022
-c0004434:	0c000fc1 	jal	0xc0003f04
+c0004434:	0c000fc1 	jal	0xc0003f04 <dma_act_writel>
 c0004438:	3445000c 	ori	a1,v0,0xc
 c000443c:	8fc20014 	lw	v0,20(s8)
 c0004440:	40016000 	mfc0	at,c0_status
@@ -4503,7 +4543,7 @@ c0004470:	afbe0010 	sw	s8,16(sp)
 c0004474:	03a0f021 	move	s8,sp
 c0004478:	3c02b01c 	lui	v0,0xb01c
 c000447c:	3444001c 	ori	a0,v0,0x1c
-c0004480:	0c001140 	jal	0xc0004500
+c0004480:	0c001140 	jal	0xc0004500 <jtag_act_readl>
 c0004484:	00000000 	nop
 c0004488:	00401821 	move	v1,v0
 c000448c:	3c02e0ff 	lui	v0,0xe0ff
@@ -4514,7 +4554,7 @@ c000449c:	00621025 	or	v0,v1,v0
 c00044a0:	00402021 	move	a0,v0
 c00044a4:	3c02b01c 	lui	v0,0xb01c
 c00044a8:	3445001c 	ori	a1,v0,0x1c
-c00044ac:	0c001133 	jal	0xc00044cc
+c00044ac:	0c001133 	jal	0xc00044cc <jtag_act_writel>
 c00044b0:	00000000 	nop
 c00044b4:	03c0e821 	move	sp,s8
 c00044b8:	8fbf0014 	lw	ra,20(sp)
@@ -4522,6 +4562,8 @@ c00044bc:	8fbe0010 	lw	s8,16(sp)
 c00044c0:	27bd0018 	addiu	sp,sp,24
 c00044c4:	03e00008 	jr	ra
 c00044c8:	00000000 	nop
+
+jtag_act_writel:
 c00044cc:	27bdfff8 	addiu	sp,sp,-8
 c00044d0:	afbe0000 	sw	s8,0(sp)
 c00044d4:	03a0f021 	move	s8,sp
@@ -4535,6 +4577,8 @@ c00044f0:	8fbe0000 	lw	s8,0(sp)
 c00044f4:	27bd0008 	addiu	sp,sp,8
 c00044f8:	03e00008 	jr	ra
 c00044fc:	00000000 	nop
+
+jtag_act_readl:
 c0004500:	27bdfff8 	addiu	sp,sp,-8
 c0004504:	afbe0000 	sw	s8,0(sp)
 c0004508:	03a0f021 	move	s8,sp
@@ -4574,7 +4618,7 @@ c0004584:	8fc2002c 	lw	v0,44(s8)
 c0004588:	14400007 	bnez	v0,0xc00045a8
 c000458c:	00000000 	nop
 c0004590:	2404ffea 	li	a0,-22
-c0004594:	0c00117a 	jal	0xc00045e8
+c0004594:	0c00117a 	jal	0xc00045e8 <ERR_PTR>
 c0004598:	00000000 	nop
 c000459c:	afc20018 	sw	v0,24(s8)
 c00045a0:	1000000a 	b	0xc00045cc
@@ -4595,6 +4639,8 @@ c00045d8:	8fbe0020 	lw	s8,32(sp)
 c00045dc:	27bd0028 	addiu	sp,sp,40
 c00045e0:	03e00008 	jr	ra
 c00045e4:	00000000 	nop
+
+ERR_PTR:
 c00045e8:	27bdfff8 	addiu	sp,sp,-8
 c00045ec:	afbe0000 	sw	s8,0(sp)
 c00045f0:	03a0f021 	move	s8,sp
@@ -4789,7 +4835,7 @@ c00048c0:	24020001 	li	v0,1
 c00048c4:	afc20010 	sw	v0,16(s8)
 c00048c8:	0c0011fb 	jal	0xc00047ec <call_debug_exception_hook>
 c00048cc:	00000000 	nop
-c00048d0:	0c003f91 	jal	0xc000fe44
+c00048d0:	0c003f91 	jal	0xc000fe44 <uart_clk_check>
 c00048d4:	00000000 	nop
 c00048d8:	04410003 	bgez	v0,0xc00048e8
 c00048dc:	00000000 	nop
@@ -5586,6 +5632,8 @@ c00054f4:	8fbe0010 	lw	s8,16(sp)
 c00054f8:	27bd0018 	addiu	sp,sp,24
 c00054fc:	03e00008 	jr	ra
 c0005500:	00000000 	nop
+
+irq_act_writel:
 c0005504:	27bdfff8 	addiu	sp,sp,-8
 c0005508:	afbe0000 	sw	s8,0(sp)
 c000550c:	03a0f021 	move	s8,sp
@@ -5608,7 +5656,7 @@ c0005544:	03a0f021 	move	s8,sp
 c0005548:	afc40018 	sw	a0,24(s8)
 c000554c:	3c02b002 	lui	v0,0xb002
 c0005550:	34440004 	ori	a0,v0,0x4
-c0005554:	0c001568 	jal	0xc00055a0
+c0005554:	0c001568 	jal	0xc00055a0 <irq_act_readl>
 c0005558:	00000000 	nop
 c000555c:	00402021 	move	a0,v0
 c0005560:	24030001 	li	v1,1
@@ -5619,7 +5667,7 @@ c0005570:	00821024 	and	v0,a0,v0
 c0005574:	00402021 	move	a0,v0
 c0005578:	3c02b002 	lui	v0,0xb002
 c000557c:	34450004 	ori	a1,v0,0x4
-c0005580:	0c001541 	jal	0xc0005504
+c0005580:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c0005584:	00000000 	nop
 c0005588:	03c0e821 	move	sp,s8
 c000558c:	8fbf0014 	lw	ra,20(sp)
@@ -5627,6 +5675,8 @@ c0005590:	8fbe0010 	lw	s8,16(sp)
 c0005594:	27bd0018 	addiu	sp,sp,24
 c0005598:	03e00008 	jr	ra
 c000559c:	00000000 	nop
+
+irq_act_readl:
 c00055a0:	27bdfff8 	addiu	sp,sp,-8
 c00055a4:	afbe0000 	sw	s8,0(sp)
 c00055a8:	03a0f021 	move	s8,sp
@@ -5647,7 +5697,7 @@ c00055d8:	03a0f021 	move	s8,sp
 c00055dc:	afc40018 	sw	a0,24(s8)
 c00055e0:	3c02b002 	lui	v0,0xb002
 c00055e4:	34440004 	ori	a0,v0,0x4
-c00055e8:	0c001568 	jal	0xc00055a0
+c00055e8:	0c001568 	jal	0xc00055a0 <irq_act_readl>
 c00055ec:	00000000 	nop
 c00055f0:	00402021 	move	a0,v0
 c00055f4:	24030001 	li	v1,1
@@ -5657,7 +5707,7 @@ c0005600:	00821025 	or	v0,a0,v0
 c0005604:	00402021 	move	a0,v0
 c0005608:	3c02b002 	lui	v0,0xb002
 c000560c:	34450004 	ori	a1,v0,0x4
-c0005610:	0c001541 	jal	0xc0005504
+c0005610:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c0005614:	00000000 	nop
 c0005618:	03c0e821 	move	sp,s8
 c000561c:	8fbf0014 	lw	ra,20(sp)
@@ -5928,12 +5978,12 @@ c0005a14:	1462000c 	bne	v1,v0,0xc0005a48
 c0005a18:	00000000 	nop
 c0005a1c:	3c02b001 	lui	v0,0xb001
 c0005a20:	34448028 	ori	a0,v0,0x8028
-c0005a24:	0c001568 	jal	0xc00055a0
+c0005a24:	0c001568 	jal	0xc00055a0 <irq_act_readl>
 c0005a28:	00000000 	nop
 c0005a2c:	00402021 	move	a0,v0
 c0005a30:	3c02b001 	lui	v0,0xb001
 c0005a34:	34458028 	ori	a1,v0,0x8028
-c0005a38:	0c001541 	jal	0xc0005504
+c0005a38:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c0005a3c:	00000000 	nop
 c0005a40:	1000000e 	b	0xc0005a7c
 c0005a44:	00000000 	nop
@@ -5943,12 +5993,12 @@ c0005a50:	1462000a 	bne	v1,v0,0xc0005a7c
 c0005a54:	00000000 	nop
 c0005a58:	3c02b001 	lui	v0,0xb001
 c0005a5c:	34448020 	ori	a0,v0,0x8020
-c0005a60:	0c001568 	jal	0xc00055a0
+c0005a60:	0c001568 	jal	0xc00055a0 <irq_act_readl>
 c0005a64:	00000000 	nop
 c0005a68:	00402021 	move	a0,v0
 c0005a6c:	3c02b001 	lui	v0,0xb001
 c0005a70:	34458020 	ori	a1,v0,0x8020
-c0005a74:	0c001541 	jal	0xc0005504
+c0005a74:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c0005a78:	00000000 	nop
 c0005a7c:	03c0e821 	move	sp,s8
 c0005a80:	8fbf0014 	lw	ra,20(sp)
@@ -6068,7 +6118,7 @@ c0005c2c:	03a0f021 	move	s8,sp
 c0005c30:	afc40028 	sw	a0,40(s8)
 c0005c34:	afc00018 	sw	zero,24(s8)
 c0005c38:	3c04b002 	lui	a0,0xb002
-c0005c3c:	0c001768 	jal	0xc0005da0
+c0005c3c:	0c001768 	jal	0xc0005da0 <irqdisp_act_readl>
 c0005c40:	00000000 	nop
 c0005c44:	00401821 	move	v1,v0
 c0005c48:	8fc20018 	lw	v0,24(s8)
@@ -6076,7 +6126,7 @@ c0005c4c:	00431025 	or	v0,v0,v1
 c0005c50:	afc20018 	sw	v0,24(s8)
 c0005c54:	3c02b002 	lui	v0,0xb002
 c0005c58:	34440004 	ori	a0,v0,0x4
-c0005c5c:	0c001768 	jal	0xc0005da0
+c0005c5c:	0c001768 	jal	0xc0005da0 <irqdisp_act_readl>
 c0005c60:	00000000 	nop
 c0005c64:	afc20014 	sw	v0,20(s8)
 c0005c68:	8fc30018 	lw	v1,24(s8)
@@ -6157,6 +6207,8 @@ c0005d90:	8fbe0020 	lw	s8,32(sp)
 c0005d94:	27bd0028 	addiu	sp,sp,40
 c0005d98:	03e00008 	jr	ra
 c0005d9c:	00000000 	nop
+
+irqdisp_act_readl:
 c0005da0:	27bdfff8 	addiu	sp,sp,-8
 c0005da4:	afbe0000 	sw	s8,0(sp)
 c0005da8:	03a0f021 	move	s8,sp
@@ -6252,12 +6304,12 @@ c0005ef4:	afc5001c 	sw	a1,28(s8)
 c0005ef8:	afc60020 	sw	a2,32(s8)
 c0005efc:	3c02b001 	lui	v0,0xb001
 c0005f00:	34448020 	ori	a0,v0,0x8020
-c0005f04:	0c0017f5 	jal	0xc0005fd4
+c0005f04:	0c0017f5 	jal	0xc0005fd4 <timer_irq_act_readl>
 c0005f08:	00000000 	nop
 c0005f0c:	00402021 	move	a0,v0
 c0005f10:	3c02b001 	lui	v0,0xb001
 c0005f14:	34458020 	ori	a1,v0,0x8020
-c0005f18:	0c0017e8 	jal	0xc0005fa0
+c0005f18:	0c0017e8 	jal	0xc0005fa0 <timer_irq_act_writel>
 c0005f1c:	00000000 	nop
 c0005f20:	3c03c005 	lui	v1,0xc005
 c0005f24:	3c02c005 	lui	v0,0xc005
@@ -6291,6 +6343,8 @@ c0005f90:	8fbe0010 	lw	s8,16(sp)
 c0005f94:	27bd0018 	addiu	sp,sp,24
 c0005f98:	03e00008 	jr	ra
 c0005f9c:	00000000 	nop
+
+timer_irq_act_writel:
 c0005fa0:	27bdfff8 	addiu	sp,sp,-8
 c0005fa4:	afbe0000 	sw	s8,0(sp)
 c0005fa8:	03a0f021 	move	s8,sp
@@ -6304,6 +6358,8 @@ c0005fc4:	8fbe0000 	lw	s8,0(sp)
 c0005fc8:	27bd0008 	addiu	sp,sp,8
 c0005fcc:	03e00008 	jr	ra
 c0005fd0:	00000000 	nop
+
+timer_irq_act_readl:
 c0005fd4:	27bdfff8 	addiu	sp,sp,-8
 c0005fd8:	afbe0000 	sw	s8,0(sp)
 c0005fdc:	03a0f021 	move	s8,sp
@@ -6463,12 +6519,14 @@ c0006230:	8fbe0018 	lw	s8,24(sp)
 c0006234:	27bd0020 	addiu	sp,sp,32
 c0006238:	03e00008 	jr	ra
 c000623c:	00000000 	nop
+
+get_corepll_mhz:
 c0006240:	27bdffe0 	addiu	sp,sp,-32
 c0006244:	afbf001c 	sw	ra,28(sp)
 c0006248:	afbe0018 	sw	s8,24(sp)
 c000624c:	03a0f021 	move	s8,sp
 c0006250:	3c04b001 	lui	a0,0xb001
-c0006254:	0c0018a4 	jal	0xc0006290
+c0006254:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0006258:	00000000 	nop
 c000625c:	3043007f 	andi	v1,v0,0x7f
 c0006260:	00601021 	move	v0,v1
@@ -6483,6 +6541,8 @@ c0006280:	8fbe0018 	lw	s8,24(sp)
 c0006284:	27bd0020 	addiu	sp,sp,32
 c0006288:	03e00008 	jr	ra
 c000628c:	00000000 	nop
+
+time_act_readl:
 c0006290:	27bdfff8 	addiu	sp,sp,-8
 c0006294:	afbe0000 	sw	s8,0(sp)
 c0006298:	03a0f021 	move	s8,sp
@@ -6494,6 +6554,8 @@ c00062ac:	8fbe0000 	lw	s8,0(sp)
 c00062b0:	27bd0008 	addiu	sp,sp,8
 c00062b4:	03e00008 	jr	ra
 c00062b8:	00000000 	nop
+
+time_act_writel:
 c00062bc:	27bdfff8 	addiu	sp,sp,-8
 c00062c0:	afbe0000 	sw	s8,0(sp)
 c00062c4:	03a0f021 	move	s8,sp
@@ -6507,6 +6569,8 @@ c00062e0:	8fbe0000 	lw	s8,0(sp)
 c00062e4:	27bd0008 	addiu	sp,sp,8
 c00062e8:	03e00008 	jr	ra
 c00062ec:	00000000 	nop
+
+set_rtc_timer_reload:
 c00062f0:	27bdffe8 	addiu	sp,sp,-24
 c00062f4:	afbf0014 	sw	ra,20(sp)
 c00062f8:	afbe0010 	sw	s8,16(sp)
@@ -6524,19 +6588,19 @@ c0006324:	3c02c005 	lui	v0,0xc005
 c0006328:	8c448fc0 	lw	a0,-28736(v0)
 c000632c:	8fc5001c 	lw	a1,28(s8)
 c0006330:	8fc60020 	lw	a2,32(s8)
-c0006334:	0c001933 	jal	0xc00064cc
+c0006334:	0c001933 	jal	0xc00064cc <calc_rtc_timer_reload>
 c0006338:	00000000 	nop
 c000633c:	3c02c005 	lui	v0,0xc005
 c0006340:	8c448fc4 	lw	a0,-28732(v0)
 c0006344:	3c02b001 	lui	v0,0xb001
 c0006348:	34458024 	ori	a1,v0,0x8024
-c000634c:	0c0018af 	jal	0xc00062bc
+c000634c:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0006350:	00000000 	nop
 c0006354:	3c02c005 	lui	v0,0xc005
 c0006358:	8c448fc4 	lw	a0,-28732(v0)
 c000635c:	3c02b001 	lui	v0,0xb001
 c0006360:	3445802c 	ori	a1,v0,0x802c
-c0006364:	0c0018af 	jal	0xc00062bc
+c0006364:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0006368:	00000000 	nop
 c000636c:	03c0e821 	move	sp,s8
 c0006370:	8fbf0014 	lw	ra,20(sp)
@@ -6544,6 +6608,8 @@ c0006374:	8fbe0010 	lw	s8,16(sp)
 c0006378:	27bd0018 	addiu	sp,sp,24
 c000637c:	03e00008 	jr	ra
 c0006380:	00000000 	nop
+
+rtc_irq_handler:
 c0006384:	27bdffe0 	addiu	sp,sp,-32
 c0006388:	afbf001c 	sw	ra,28(sp)
 c000638c:	afbe0018 	sw	s8,24(sp)
@@ -6553,7 +6619,7 @@ c0006398:	afc50024 	sw	a1,36(s8)
 c000639c:	afc60028 	sw	a2,40(s8)
 c00063a0:	3c02b001 	lui	v0,0xb001
 c00063a4:	34448010 	ori	a0,v0,0x8010
-c00063a8:	0c0018a4 	jal	0xc0006290
+c00063a8:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c00063ac:	00000000 	nop
 c00063b0:	afc20010 	sw	v0,16(s8)
 c00063b4:	8fc20010 	lw	v0,16(s8)
@@ -6566,13 +6632,13 @@ c00063cc:	00621024 	and	v0,v1,v0
 c00063d0:	00402021 	move	a0,v0
 c00063d4:	3c02b001 	lui	v0,0xb001
 c00063d8:	34458010 	ori	a1,v0,0x8010
-c00063dc:	0c0018af 	jal	0xc00062bc
+c00063dc:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c00063e0:	00000000 	nop
-c00063e4:	0c000519 	jal	0xc0001464
+c00063e4:	0c000519 	jal	0xc0001464 <losc_switch_timer_rearm>
 c00063e8:	00000000 	nop
 c00063ec:	3c02b001 	lui	v0,0xb001
 c00063f0:	3444801c 	ori	a0,v0,0x801c
-c00063f4:	0c0018a4 	jal	0xc0006290
+c00063f4:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c00063f8:	00000000 	nop
 c00063fc:	afc20010 	sw	v0,16(s8)
 c0006400:	8fc20010 	lw	v0,16(s8)
@@ -6582,7 +6648,7 @@ c000640c:	00000000 	nop
 c0006410:	8fc40010 	lw	a0,16(s8)
 c0006414:	3c02b001 	lui	v0,0xb001
 c0006418:	3445801c 	ori	a1,v0,0x801c
-c000641c:	0c0018af 	jal	0xc00062bc
+c000641c:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0006420:	00000000 	nop
 c0006424:	24020001 	li	v0,1
 c0006428:	03c0e821 	move	sp,s8
@@ -6630,6 +6696,8 @@ c00064bc:	03c0e821 	move	sp,s8
 c00064c0:	8fbe0008 	lw	s8,8(sp)
 c00064c4:	03e00008 	jr	ra
 c00064c8:	27bd0010 	addiu	sp,sp,16
+
+calc_rtc_timer_reload:
 c00064cc:	27bdfff0 	addiu	sp,sp,-16
 c00064d0:	afbe0008 	sw	s8,8(sp)
 c00064d4:	03a0f021 	move	s8,sp
@@ -6689,7 +6757,7 @@ c00065a0:	03a0f021 	move	s8,sp
 c00065a4:	afc40018 	sw	a0,24(s8)
 c00065a8:	3c02b001 	lui	v0,0xb001
 c00065ac:	34448000 	ori	a0,v0,0x8000
-c00065b0:	0c0018a4 	jal	0xc0006290
+c00065b0:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c00065b4:	00000000 	nop
 c00065b8:	00401821 	move	v1,v0
 c00065bc:	2402ffdf 	li	v0,-33
@@ -6697,7 +6765,7 @@ c00065c0:	00621024 	and	v0,v1,v0
 c00065c4:	00402021 	move	a0,v0
 c00065c8:	3c02b001 	lui	v0,0xb001
 c00065cc:	34458000 	ori	a1,v0,0x8000
-c00065d0:	0c0018af 	jal	0xc00062bc
+c00065d0:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c00065d4:	00000000 	nop
 c00065d8:	3c02c004 	lui	v0,0xc004
 c00065dc:	244401d8 	addiu	a0,v0,472
@@ -6714,6 +6782,8 @@ c0006604:	8fbe0010 	lw	s8,16(sp)
 c0006608:	27bd0018 	addiu	sp,sp,24
 c000660c:	03e00008 	jr	ra
 c0006610:	00000000 	nop
+
+timer_clkadjust_cb:
 c0006614:	27bdffe8 	addiu	sp,sp,-24
 c0006618:	afbf0014 	sw	ra,20(sp)
 c000661c:	afbe0010 	sw	s8,16(sp)
@@ -6739,7 +6809,7 @@ c0006668:	8fc3001c 	lw	v1,28(s8)
 c000666c:	8ca40000 	lw	a0,0(a1)
 c0006670:	00402821 	move	a1,v0
 c0006674:	8c660004 	lw	a2,4(v1)
-c0006678:	0c0018bc 	jal	0xc00062f0
+c0006678:	0c0018bc 	jal	0xc00062f0 <set_rtc_timer_reload>
 c000667c:	00000000 	nop
 c0006680:	00001021 	move	v0,zero
 c0006684:	03c0e821 	move	sp,s8
@@ -6869,6 +6939,8 @@ c0006860:	0c004400 	jal	0xc0011000 <printf>
 c0006864:	24060065 	li	a2,101
 c0006868:	1000ffe0 	b	0xc00067ec
 c000686c:	27b00010 	addiu	s0,sp,16
+
+atar_mkdir:
 c0006870:	27bdff58 	addiu	sp,sp,-168
 c0006874:	afb1009c 	sw	s1,156(sp)
 c0006878:	afb00098 	sw	s0,152(sp)
@@ -6964,7 +7036,7 @@ c00069d4:	2e4d1000 	sltiu	t5,s2,4096
 c00069d8:	024d880b 	movn	s1,s2,t5
 c00069dc:	02e02021 	move	a0,s7
 c00069e0:	02602821 	move	a1,s3
-c00069e4:	0c008651 	jal	0xc0021944
+c00069e4:	0c008651 	jal	0xc0021944 <atar_gz_read>
 c00069e8:	02203021 	move	a2,s1
 c00069ec:	00408021 	move	s0,v0
 c00069f0:	02429023 	subu	s2,s2,v0
@@ -6995,7 +7067,7 @@ c0006a50:	8fb00098 	lw	s0,152(sp)
 c0006a54:	03e00008 	jr	ra
 c0006a58:	27bd00c0 	addiu	sp,sp,192
 c0006a5c:	02e02021 	move	a0,s7
-c0006a60:	0c008651 	jal	0xc0021944
+c0006a60:	0c008651 	jal	0xc0021944 <atar_gz_read>
 c0006a64:	02602821 	move	a1,s3
 c0006a68:	1000ffda 	b	0xc00069d4
 c0006a6c:	24111000 	li	s1,4096
@@ -7061,21 +7133,21 @@ c0006b50:	06000014 	bltz	s0,0xc0006ba4
 c0006b54:	8fa60040 	lw	a2,64(sp)
 c0006b58:	02202021 	move	a0,s1
 c0006b5c:	02402821 	move	a1,s2
-c0006b60:	0c00860e 	jal	0xc0021838
+c0006b60:	0c00860e 	jal	0xc0021838 <atar_gz_open>
 c0006b64:	24c6fe00 	addiu	a2,a2,-512
 c0006b68:	00408821 	move	s1,v0
 c0006b6c:	1220000d 	beqz	s1,0xc0006ba4
 c0006b70:	2402ffff 	li	v0,-1
 c0006b74:	02202021 	move	a0,s1
 c0006b78:	27a50010 	addiu	a1,sp,16
-c0006b7c:	0c008651 	jal	0xc0021944
+c0006b7c:	0c008651 	jal	0xc0021944 <atar_gz_read>
 c0006b80:	24060010 	li	a2,16
 c0006b84:	83a40010 	lb	a0,16(sp)
 c0006b88:	24020041 	li	v0,65
 c0006b8c:	10820010 	beq	a0,v0,0xc0006bd0
 c0006b90:	83a30011 	lb	v1,17(sp)
 c0006b94:	2410ffff 	li	s0,-1
-c0006b98:	0c00867e 	jal	0xc00219f8
+c0006b98:	0c00867e 	jal	0xc00219f8 <atar_gz_close>
 c0006b9c:	02202021 	move	a0,s1
 c0006ba0:	02001021 	move	v0,s0
 c0006ba4:	8fbf0080 	lw	ra,128(sp)
@@ -7110,7 +7182,7 @@ c0006c14:	10400035 	beqz	v0,0xc0006cec
 c0006c18:	0040a821 	move	s5,v0
 c0006c1c:	02202021 	move	a0,s1
 c0006c20:	00402821 	move	a1,v0
-c0006c24:	0c008651 	jal	0xc0021944
+c0006c24:	0c008651 	jal	0xc0021944 <atar_gz_read>
 c0006c28:	02403021 	move	a2,s2
 c0006c2c:	02a02021 	move	a0,s5
 c0006c30:	02402821 	move	a1,s2
@@ -7128,7 +7200,7 @@ c0006c5c:	24170002 	li	s7,2
 c0006c60:	02402021 	move	a0,s2
 c0006c64:	1457001c 	bne	v0,s7,0xc0006cd8
 c0006c68:	02602821 	move	a1,s3
-c0006c6c:	0c001a1c 	jal	0xc0006870
+c0006c6c:	0c001a1c 	jal	0xc0006870 <atar_mkdir>
 c0006c70:	00000000 	nop
 c0006c74:	00408021 	move	s0,v0
 c0006c78:	26940001 	addiu	s4,s4,1
@@ -7168,6 +7240,8 @@ c0006cfc:	0c004400 	jal	0xc0011000 <printf>
 c0006d00:	24060124 	li	a2,292
 c0006d04:	1000ffa4 	b	0xc0006b98
 c0006d08:	2410fff4 	li	s0,-12
+
+apm_verify_checksum:
 c0006d0c:	27bdffe0 	addiu	sp,sp,-32
 c0006d10:	3c05c004 	lui	a1,0xc004
 c0006d14:	afb10014 	sw	s1,20(sp)
@@ -7282,7 +7356,7 @@ c0006ebc:	04400025 	bltz	v0,0xc0006f54
 c0006ec0:	00402021 	move	a0,v0
 c0006ec4:	0c00746c 	jal	0xc001d1b0 <sys_read>
 c0006ec8:	00000000 	nop
-c0006ecc:	0c001b43 	jal	0xc0006d0c
+c0006ecc:	0c001b43 	jal	0xc0006d0c <apm_verify_checksum>
 c0006ed0:	02602021 	move	a0,s3
 c0006ed4:	27a60079 	addiu	a2,sp,121
 c0006ed8:	00408021 	move	s0,v0
@@ -7426,6 +7500,8 @@ c00070dc:	00001021 	move	v0,zero
 c00070e0:	8fbf0018 	lw	ra,24(sp)
 c00070e4:	03e00008 	jr	ra
 c00070e8:	27bd0020 	addiu	sp,sp,32
+
+set_null_syscall_warn:
 c00070ec:	3c02c005 	lui	v0,0xc005
 c00070f0:	ac448fcc 	sw	a0,-28724(v0)
 c00070f4:	03e00008 	jr	ra
@@ -7451,6 +7527,8 @@ c0007138:	0461fffd 	bgez	v1,0xc0007130
 c000713c:	24420004 	addiu	v0,v0,4
 c0007140:	03e00008 	jr	ra
 c0007144:	00001021 	move	v0,zero
+
+bcomprtab_lookup:
 c0007148:	10800015 	beqz	a0,0xc00071a0
 c000714c:	00003021 	move	a2,zero
 c0007150:	8c860000 	lw	a2,0(a0)
@@ -7475,6 +7553,8 @@ c0007198:	24c60010 	addiu	a2,a2,16
 c000719c:	00003021 	move	a2,zero
 c00071a0:	03e00008 	jr	ra
 c00071a4:	00c01021 	move	v0,a2
+
+elf_load_bcompr_blocks:
 c00071a8:	27bdff70 	addiu	sp,sp,-144
 c00071ac:	afb30074 	sw	s3,116(sp)
 c00071b0:	afb20070 	sw	s2,112(sp)
@@ -7733,6 +7813,8 @@ c00075a0:	8fa3004c 	lw	v1,76(sp)
 c00075a4:	2403fff4 	li	v1,-12
 c00075a8:	1000ffa7 	b	0xc0007448
 c00075ac:	afa3005c 	sw	v1,92(sp)
+
+elf_find_bcomprtab:
 c00075b0:	27bdffb0 	addiu	sp,sp,-80
 c00075b4:	afb60040 	sw	s6,64(sp)
 c00075b8:	afb5003c 	sw	s5,60(sp)
@@ -8740,7 +8822,7 @@ c000852c:	88a40093 	lwl	a0,147(a1)
 c0008530:	98a40090 	lwr	a0,144(a1)
 c0008534:	1480004f 	bnez	a0,0xc0008674
 c0008538:	00a09821 	move	s3,a1
-c000853c:	0c0062dc 	jal	0xc0018b70
+c000853c:	0c0062dc 	jal	0xc0018b70 <dl_find_loaded_instance>
 c0008540:	8fa40048 	lw	a0,72(sp)
 c0008544:	1040002d 	beqz	v0,0xc00085fc
 c0008548:	afc20018 	sw	v0,24(s8)
@@ -8803,7 +8885,7 @@ c0008628:	24a52b98 	addiu	a1,a1,11160
 c000862c:	0c004400 	jal	0xc0011000 <printf>
 c0008630:	240602cd 	li	a2,717
 c0008634:	2416fff2 	li	s6,-14
-c0008638:	0c003653 	jal	0xc000d94c
+c0008638:	0c003653 	jal	0xc000d94c <module_slot_free>
 c000863c:	02202021 	move	a0,s1
 c0008640:	02c01021 	move	v0,s6
 c0008644:	8fbf0034 	lw	ra,52(sp)
@@ -8856,7 +8938,7 @@ c00086fc:	26042a84 	addiu	a0,s0,10884
 c0008700:	25e52b98 	addiu	a1,t7,11160
 c0008704:	0c004400 	jal	0xc0011000 <printf>
 c0008708:	240602e5 	li	a2,741
-c000870c:	0c003668 	jal	0xc000d9a0
+c000870c:	0c003668 	jal	0xc000d9a0 <module_slot_release>
 c0008710:	02402021 	move	a0,s2
 c0008714:	1000ffac 	b	0xc00085c8
 c0008718:	2416fff4 	li	s6,-12
@@ -9042,7 +9124,7 @@ c00089dc:	0c0084f0 	jal	0xc00213c0 <memset>
 c00089e0:	24060008 	li	a2,8
 c00089e4:	02202021 	move	a0,s1
 c00089e8:	02c02821 	move	a1,s6
-c00089ec:	0c001d6c 	jal	0xc00075b0
+c00089ec:	0c001d6c 	jal	0xc00075b0 <elf_find_bcomprtab>
 c00089f0:	02003021 	move	a2,s0
 c00089f4:	8fab00f8 	lw	t3,248(sp)
 c00089f8:	3c0c8000 	lui	t4,0x8000
@@ -9227,7 +9309,7 @@ c0008cc0:	1000ff03 	b	0xc00088d0
 c0008cc4:	8fb80168 	lw	t8,360(sp)
 c0008cc8:	02003021 	move	a2,s0
 c0008ccc:	02202021 	move	a0,s1
-c0008cd0:	0c001c6a 	jal	0xc00071a8
+c0008cd0:	0c001c6a 	jal	0xc00071a8 <elf_load_bcompr_blocks>
 c0008cd4:	02c02821 	move	a1,s6
 c0008cd8:	1000ffc3 	b	0xc0008be8
 c0008cdc:	00000000 	nop
@@ -9275,6 +9357,8 @@ c0008d80:	0c0041fe 	jal	0xc00107f8 <printk>
 c0008d84:	24060383 	li	a2,899
 c0008d88:	1000fed0 	b	0xc00088cc
 c0008d8c:	2414fff2 	li	s4,-14
+
+bcompr_alloc_buf:
 c0008d90:	27bdffe0 	addiu	sp,sp,-32
 c0008d94:	afb10014 	sw	s1,20(sp)
 c0008d98:	afb00010 	sw	s0,16(sp)
@@ -9338,7 +9422,7 @@ c0008e74:	afa0002c 	sw	zero,44(sp)
 c0008e78:	0000b821 	move	s7,zero
 c0008e7c:	0680008c 	bltz	s4,0xc00090b0
 c0008e80:	2402fffa 	li	v0,-6
-c0008e84:	0c003690 	jal	0xc000da40
+c0008e84:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c0008e88:	02802021 	move	a0,s4
 c0008e8c:	10400199 	beqz	v0,0xc00094f4
 c0008e90:	00408821 	move	s1,v0
@@ -9619,7 +9703,7 @@ c00092d8:	00402821 	move	a1,v0
 c00092dc:	02e02021 	move	a0,s7
 c00092e0:	27a5001c 	addiu	a1,sp,28
 c00092e4:	27a60020 	addiu	a2,sp,32
-c00092e8:	0c002364 	jal	0xc0008d90
+c00092e8:	0c002364 	jal	0xc0008d90 <bcompr_alloc_buf>
 c00092ec:	27a70024 	addiu	a3,sp,36
 c00092f0:	0440ff6e 	bltz	v0,0xc00090ac
 c00092f4:	afa20028 	sw	v0,40(sp)
@@ -9736,7 +9820,7 @@ c00094ac:	01e03021 	move	a2,t7
 c00094b0:	11c0ff62 	beqz	t6,0xc000923c
 c00094b4:	00003821 	move	a3,zero
 c00094b8:	24a40090 	addiu	a0,a1,144
-c00094bc:	0c001c52 	jal	0xc0007148
+c00094bc:	0c001c52 	jal	0xc0007148 <bcomprtab_lookup>
 c00094c0:	02602821 	move	a1,s3
 c00094c4:	10400054 	beqz	v0,0xc0009618
 c00094c8:	0040b821 	move	s7,v0
@@ -9790,7 +9874,7 @@ c0009584:	afa6001c 	sw	a2,28(sp)
 c0009588:	02e02021 	move	a0,s7
 c000958c:	27a5001c 	addiu	a1,sp,28
 c0009590:	27a60020 	addiu	a2,sp,32
-c0009594:	0c002364 	jal	0xc0008d90
+c0009594:	0c002364 	jal	0xc0008d90 <bcompr_alloc_buf>
 c0009598:	27a70024 	addiu	a3,sp,36
 c000959c:	0440fec3 	bltz	v0,0xc00090ac
 c00095a0:	afa20028 	sw	v0,40(sp)
@@ -9845,7 +9929,7 @@ c0009660:	02002821 	move	a1,s0
 c0009664:	02e02021 	move	a0,s7
 c0009668:	27a5001c 	addiu	a1,sp,28
 c000966c:	27a60020 	addiu	a2,sp,32
-c0009670:	0c002364 	jal	0xc0008d90
+c0009670:	0c002364 	jal	0xc0008d90 <bcompr_alloc_buf>
 c0009674:	27a70024 	addiu	a3,sp,36
 c0009678:	0440fe8c 	bltz	v0,0xc00090ac
 c000967c:	afa20028 	sw	v0,40(sp)
@@ -9895,7 +9979,7 @@ c0009728:	8e84e120 	lw	a0,-7904(s4)
 c000972c:	1000fe60 	b	0xc00090b0
 c0009730:	8fa20028 	lw	v0,40(sp)
 c0009734:	24a40090 	addiu	a0,a1,144
-c0009738:	0c001c52 	jal	0xc0007148
+c0009738:	0c001c52 	jal	0xc0007148 <bcomprtab_lookup>
 c000973c:	02602821 	move	a1,s3
 c0009740:	1440ff62 	bnez	v0,0xc00094cc
 c0009744:	0040b821 	move	s7,v0
@@ -10454,6 +10538,8 @@ c0009f94:	5546fff4 	bnel	t2,a2,0xc0009f68
 c0009f98:	2405ffff 	li	a1,-1
 c0009f9c:	1000fff2 	b	0xc0009f68
 c0009fa0:	00000000 	nop
+
+codecheck_file:
 c0009fa4:	27bdff88 	addiu	sp,sp,-120
 c0009fa8:	00002821 	move	a1,zero
 c0009fac:	240601b6 	li	a2,438
@@ -10584,6 +10670,8 @@ c000a19c:	0621ffcc 	bgez	s1,0xc000a0d0
 c000a1a0:	3c19001f 	lui	t9,0x1f
 c000a1a4:	1000ffa0 	b	0xc000a028
 c000a1a8:	00000000 	nop
+
+codecheck_dir:
 c000a1ac:	27bdff40 	addiu	sp,sp,-192
 c000a1b0:	afb400b8 	sw	s4,184(sp)
 c000a1b4:	00002821 	move	a1,zero
@@ -10653,7 +10741,7 @@ c000a2b0:	27a40018 	addiu	a0,sp,24
 c000a2b4:	0c00463c 	jal	0xc00118f0 <strlcat>
 c000a2b8:	24060080 	li	a2,128
 c000a2bc:	2610ffff 	addiu	s0,s0,-1
-c000a2c0:	0c0027e9 	jal	0xc0009fa4
+c000a2c0:	0c0027e9 	jal	0xc0009fa4 <codecheck_file>
 c000a2c4:	27a40018 	addiu	a0,sp,24
 c000a2c8:	1600fff3 	bnez	s0,0xc000a298
 c000a2cc:	26310020 	addiu	s1,s1,32
@@ -10695,6 +10783,8 @@ c000a358:	3c06c004 	lui	a2,0xc004
 c000a35c:	27b20098 	addiu	s2,sp,152
 c000a360:	1000ffbc 	b	0xc000a254
 c000a364:	24c52e60 	addiu	a1,a2,11872
+
+codecheck_path:
 c000a368:	27bdffe8 	addiu	sp,sp,-24
 c000a36c:	3c050001 	lui	a1,0x1
 c000a370:	afb00010 	sw	s0,16(sp)
@@ -10704,7 +10794,7 @@ c000a37c:	240601b6 	li	a2,438
 c000a380:	00408021 	move	s0,v0
 c000a384:	06000006 	bltz	s0,0xc000a3a0
 c000a388:	00402021 	move	a0,v0
-c000a38c:	0c00286b 	jal	0xc000a1ac
+c000a38c:	0c00286b 	jal	0xc000a1ac <codecheck_dir>
 c000a390:	00000000 	nop
 c000a394:	0c00728b 	jal	0xc001ca2c <sys_close>
 c000a398:	02002021 	move	a0,s0
@@ -10797,7 +10887,7 @@ c000a4e8:	3c18c004 	lui	t8,0xc004
 c000a4ec:	3c10c005 	lui	s0,0xc005
 c000a4f0:	24110010 	li	s1,16
 c000a4f4:	27042e60 	addiu	a0,t8,11872
-c000a4f8:	0c0028da 	jal	0xc000a368
+c000a4f8:	0c0028da 	jal	0xc000a368 <codecheck_path>
 c000a4fc:	ae1191e0 	sw	s1,-28192(s0)
 c000a500:	14400019 	bnez	v0,0xc000a568
 c000a504:	3c1fc004 	lui	ra,0xc004
@@ -10805,7 +10895,7 @@ c000a508:	8e0491e0 	lw	a0,-28192(s0)
 c000a50c:	3c05c004 	lui	a1,0xc004
 c000a510:	24820010 	addiu	v0,a0,16
 c000a514:	24a42e98 	addiu	a0,a1,11928
-c000a518:	0c0028da 	jal	0xc000a368
+c000a518:	0c0028da 	jal	0xc000a368 <codecheck_path>
 c000a51c:	ae0291e0 	sw	v0,-28192(s0)
 c000a520:	1040ffe9 	beqz	v0,0xc000a4c8
 c000a524:	00408021 	move	s0,v0
@@ -10847,7 +10937,7 @@ c000a5a8:	00809021 	move	s2,a0
 c000a5ac:	00008021 	move	s0,zero
 c000a5b0:	2411ff37 	li	s1,-201
 c000a5b4:	02402021 	move	a0,s2
-c000a5b8:	0c0027e9 	jal	0xc0009fa4
+c000a5b8:	0c0027e9 	jal	0xc0009fa4 <codecheck_file>
 c000a5bc:	26100001 	addiu	s0,s0,1
 c000a5c0:	1451003c 	bne	v0,s1,0xc000a6b4
 c000a5c4:	2a030002 	slti	v1,s0,2
@@ -10874,7 +10964,7 @@ c000a614:	10400040 	beqz	v0,0xc000a718
 c000a618:	0040a821 	move	s5,v0
 c000a61c:	00008821 	move	s1,zero
 c000a620:	2416ff37 	li	s6,-201
-c000a624:	0c0027e9 	jal	0xc0009fa4
+c000a624:	0c0027e9 	jal	0xc0009fa4 <codecheck_file>
 c000a628:	27a40018 	addiu	a0,sp,24
 c000a62c:	26310001 	addiu	s1,s1,1
 c000a630:	00408021 	move	s0,v0
@@ -11861,6 +11951,8 @@ c000b4d8:	8fb00010 	lw	s0,16(sp)
 c000b4dc:	00601021 	move	v0,v1
 c000b4e0:	03e00008 	jr	ra
 c000b4e4:	27bd0020 	addiu	sp,sp,32
+
+irq_timer_interrupt:
 c000b4e8:	27bdffd8 	addiu	sp,sp,-40
 c000b4ec:	3c02c005 	lui	v0,0xc005
 c000b4f0:	afb3001c 	sw	s3,28(sp)
@@ -12204,13 +12296,15 @@ c000ba1c:	00000000 	nop
 c000ba20:	8e130004 	lw	s3,4(s0)
 c000ba24:	1000ffd4 	b	0xc000b978
 c000ba28:	ae530004 	sw	s3,4(s2)
+
+module_heap_charge:
 c000ba2c:	27bdffd8 	addiu	sp,sp,-40
 c000ba30:	afb3001c 	sw	s3,28(sp)
 c000ba34:	afb20018 	sw	s2,24(sp)
 c000ba38:	00a09821 	move	s3,a1
 c000ba3c:	afbf0020 	sw	ra,32(sp)
 c000ba40:	afb10014 	sw	s1,20(sp)
-c000ba44:	0c003690 	jal	0xc000da40
+c000ba44:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000ba48:	afb00010 	sw	s0,16(sp)
 c000ba4c:	3c04c004 	lui	a0,0xc004
 c000ba50:	3c05c004 	lui	a1,0xc004
@@ -12348,7 +12442,7 @@ c000bc4c:	00031142 	srl	v0,v1,0x5
 c000bc50:	0c0082db 	jal	0xc0020b6c <os_cpu_save_sr>
 c000bc54:	00029940 	sll	s3,v0,0x5
 c000bc58:	02402021 	move	a0,s2
-c000bc5c:	0c003690 	jal	0xc000da40
+c000bc5c:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000bc60:	0040f021 	move	s8,v0
 c000bc64:	10400099 	beqz	v0,0xc000becc
 c000bc68:	00408021 	move	s0,v0
@@ -12411,7 +12505,7 @@ c000bd48:	24060208 	li	a2,520
 c000bd4c:	02e03821 	move	a3,s7
 c000bd50:	0c0041fe 	jal	0xc00107f8 <printk>
 c000bd54:	afa80010 	sw	t0,16(sp)
-c000bd58:	0c003926 	jal	0xc000e498
+c000bd58:	0c003926 	jal	0xc000e498 <shrink_memory_stub>
 c000bd5c:	00000000 	nop
 c000bd60:	0c003923 	jal	0xc000e48c <nr_free_pages>
 c000bd64:	00000000 	nop
@@ -12484,7 +12578,7 @@ c000be6c:	8fb10024 	lw	s1,36(sp)
 c000be70:	8fb00020 	lw	s0,32(sp)
 c000be74:	03e00008 	jr	ra
 c000be78:	27bd0048 	addiu	sp,sp,72
-c000be7c:	0c002e8b 	jal	0xc000ba2c
+c000be7c:	0c002e8b 	jal	0xc000ba2c <module_heap_charge>
 c000be80:	26650020 	addiu	a1,s3,32
 c000be84:	5440ff99 	bnezl	v0,0xc000bcec
 c000be88:	8e380000 	lw	t8,0(s1)
@@ -12567,7 +12661,7 @@ c000bfb0:	00408821 	move	s1,v0
 c000bfb4:	0c0082db 	jal	0xc0020b6c <os_cpu_save_sr>
 c000bfb8:	00000000 	nop
 c000bfbc:	02202021 	move	a0,s1
-c000bfc0:	0c003690 	jal	0xc000da40
+c000bfc0:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000bfc4:	0040a021 	move	s4,v0
 c000bfc8:	8c4a0004 	lw	t2,4(v0)
 c000bfcc:	25430054 	addiu	v1,t2,84
@@ -12776,7 +12870,7 @@ c000c2f4:	0c00332f 	jal	0xc000ccbc <flush_tlb_page_cur>
 c000c2f8:	02402021 	move	a0,s2
 c000c2fc:	1000ffe3 	b	0xc000c28c
 c000c300:	00000000 	nop
-c000c304:	0c003690 	jal	0xc000da40
+c000c304:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000c308:	02002021 	move	a0,s0
 c000c30c:	1000ff6a 	b	0xc000c0b8
 c000c310:	00409821 	move	s3,v0
@@ -12816,7 +12910,7 @@ c000c38c:	00001021 	move	v0,zero
 c000c390:	0c0082db 	jal	0xc0020b6c <os_cpu_save_sr>
 c000c394:	00000000 	nop
 c000c398:	02202021 	move	a0,s1
-c000c39c:	0c003690 	jal	0xc000da40
+c000c39c:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000c3a0:	00408021 	move	s0,v0
 c000c3a4:	8c4b0004 	lw	t3,4(v0)
 c000c3a8:	02002021 	move	a0,s0
@@ -12983,7 +13077,7 @@ c000c628:	26c7066c 	addiu	a3,s6,1644
 c000c62c:	afb10010 	sw	s1,16(sp)
 c000c630:	0c0041fe 	jal	0xc00107f8 <printk>
 c000c634:	afa20014 	sw	v0,20(sp)
-c000c638:	0c003690 	jal	0xc000da40
+c000c638:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000c63c:	02002021 	move	a0,s0
 c000c640:	0040b021 	move	s6,v0
 c000c644:	3c0bffc0 	lui	t3,0xffc0
@@ -13055,7 +13149,7 @@ c000c748:	00000000 	nop
 c000c74c:	8e580004 	lw	t8,4(s2)
 c000c750:	0040a021 	move	s4,v0
 c000c754:	02202021 	move	a0,s1
-c000c758:	0c002e8b 	jal	0xc000ba2c
+c000c758:	0c002e8b 	jal	0xc000ba2c <module_heap_charge>
 c000c75c:	02b82823 	subu	a1,s5,t8
 c000c760:	ae550004 	sw	s5,4(s2)
 c000c764:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
@@ -13115,6 +13209,8 @@ c000c830:	8fb10014 	lw	s1,20(sp)
 c000c834:	8fb00010 	lw	s0,16(sp)
 c000c838:	03e00008 	jr	ra
 c000c83c:	27bd0020 	addiu	sp,sp,32
+
+mem_alloc_by_type:
 c000c840:	27bdffe0 	addiu	sp,sp,-32
 c000c844:	24020001 	li	v0,1
 c000c848:	afb10014 	sw	s1,20(sp)
@@ -13229,7 +13325,7 @@ c000c9f0:	24060721 	li	a2,1825
 c000c9f4:	14a0ffe5 	bnez	a1,0xc000c98c
 c000c9f8:	3c04c004 	lui	a0,0xc004
 c000c9fc:	03e02821 	move	a1,ra
-c000ca00:	0c003b1e 	jal	0xc000ec78
+c000ca00:	0c003b1e 	jal	0xc000ec78 <kmalloc_caller>
 c000ca04:	02202021 	move	a0,s1
 c000ca08:	00408021 	move	s0,v0
 c000ca0c:	02001021 	move	v0,s0
@@ -13241,12 +13337,12 @@ c000ca20:	27bd0028 	addiu	sp,sp,40
 c000ca24:	14a0ffec 	bnez	a1,0xc000c9d8
 c000ca28:	3c0dc004 	lui	t5,0xc004
 c000ca2c:	02202021 	move	a0,s1
-c000ca30:	0c003210 	jal	0xc000c840
+c000ca30:	0c003210 	jal	0xc000c840 <mem_alloc_by_type>
 c000ca34:	00002821 	move	a1,zero
 c000ca38:	1000fff4 	b	0xc000ca0c
 c000ca3c:	00408021 	move	s0,v0
 c000ca40:	03e02821 	move	a1,ra
-c000ca44:	0c003b1e 	jal	0xc000ec78
+c000ca44:	0c003b1e 	jal	0xc000ec78 <kmalloc_caller>
 c000ca48:	00000000 	nop
 c000ca4c:	1040ffbe 	beqz	v0,0xc000c948
 c000ca50:	00408021 	move	s0,v0
@@ -13259,7 +13355,7 @@ c000ca68:	02031024 	and	v0,s0,v1
 c000ca6c:	3c03a000 	lui	v1,0xa000
 c000ca70:	1000ffb5 	b	0xc000c948
 c000ca74:	00438025 	or	s0,v0,v1
-c000ca78:	0c003210 	jal	0xc000c840
+c000ca78:	0c003210 	jal	0xc000c840 <mem_alloc_by_type>
 c000ca7c:	24050003 	li	a1,3
 c000ca80:	3c0a1fff 	lui	t2,0x1fff
 c000ca84:	3549ffff 	ori	t1,t2,0xffff
@@ -13272,7 +13368,7 @@ c000ca9c:	00408021 	move	s0,v0
 c000caa0:	1000ffaa 	b	0xc000c94c
 c000caa4:	02001021 	move	v0,s0
 c000caa8:	03e02821 	move	a1,ra
-c000caac:	0c003b1e 	jal	0xc000ec78
+c000caac:	0c003b1e 	jal	0xc000ec78 <kmalloc_caller>
 c000cab0:	00000000 	nop
 c000cab4:	1040ffa4 	beqz	v0,0xc000c948
 c000cab8:	00408021 	move	s0,v0
@@ -13282,7 +13378,7 @@ c000cac4:	00511024 	and	v0,v0,s1
 c000cac8:	3c031000 	lui	v1,0x1000
 c000cacc:	1000ff9e 	b	0xc000c948
 c000cad0:	00438025 	or	s0,v0,v1
-c000cad4:	0c003210 	jal	0xc000c840
+c000cad4:	0c003210 	jal	0xc000c840 <mem_alloc_by_type>
 c000cad8:	24050002 	li	a1,2
 c000cadc:	1000ffcb 	b	0xc000ca0c
 c000cae0:	00408021 	move	s0,v0
@@ -13328,7 +13424,7 @@ c000cb74:	3549ffff 	ori	t1,t2,0xffff
 c000cb78:	01092024 	and	a0,t0,t1
 c000cb7c:	3c038000 	lui	v1,0x8000
 c000cb80:	00832025 	or	a0,a0,v1
-c000cb84:	0c003b8d 	jal	0xc000ee34
+c000cb84:	0c003b8d 	jal	0xc000ee34 <kfree_caller>
 c000cb88:	00000000 	nop
 c000cb8c:	02001021 	move	v0,s0
 c000cb90:	8fbf0014 	lw	ra,20(sp)
@@ -13339,7 +13435,7 @@ c000cba0:	3c0e1fff 	lui	t6,0x1fff
 c000cba4:	35cdffff 	ori	t5,t6,0xffff
 c000cba8:	008d5824 	and	t3,a0,t5
 c000cbac:	3c0c8000 	lui	t4,0x8000
-c000cbb0:	0c003b8d 	jal	0xc000ee34
+c000cbb0:	0c003b8d 	jal	0xc000ee34 <kfree_caller>
 c000cbb4:	016c2025 	or	a0,t3,t4
 c000cbb8:	1000fff5 	b	0xc000cb90
 c000cbbc:	02001021 	move	v0,s0
@@ -13770,6 +13866,8 @@ c000d21c:	0c0041fe 	jal	0xc00107f8 <printk>
 c000d220:	afb60018 	sw	s6,24(sp)
 c000d224:	1000ff90 	b	0xc000d068
 c000d228:	00000000 	nop
+
+module_id_to_struct:
 c000d22c:	2482ff00 	addiu	v0,a0,-256
 c000d230:	27bdffe8 	addiu	sp,sp,-24
 c000d234:	2c460080 	sltiu	a2,v0,128
@@ -13913,7 +14011,7 @@ c000d440:	0c0033b1 	jal	0xc000cec4 <addr_to_module_id>
 c000d444:	02a02021 	move	a0,s5
 c000d448:	32b400ff 	andi	s4,s5,0xff
 c000d44c:	00402021 	move	a0,v0
-c000d450:	0c00348b 	jal	0xc000d22c
+c000d450:	0c00348b 	jal	0xc000d22c <module_id_to_struct>
 c000d454:	02802821 	move	a1,s4
 c000d458:	02a09821 	move	s3,s5
 c000d45c:	10400081 	beqz	v0,0xc000d664
@@ -14234,6 +14332,8 @@ c000d93c:	8fb10034 	lw	s1,52(sp)
 c000d940:	8fb00030 	lw	s0,48(sp)
 c000d944:	03e00008 	jr	ra
 c000d948:	27bd0058 	addiu	sp,sp,88
+
+module_slot_free:
 c000d94c:	27bdffe8 	addiu	sp,sp,-24
 c000d950:	afb00010 	sw	s0,16(sp)
 c000d954:	afbf0014 	sw	ra,20(sp)
@@ -14255,6 +14355,8 @@ c000d990:	8fbf0014 	lw	ra,20(sp)
 c000d994:	8fb00010 	lw	s0,16(sp)
 c000d998:	03e00008 	jr	ra
 c000d99c:	27bd0018 	addiu	sp,sp,24
+
+module_slot_release:
 c000d9a0:	27bdffe0 	addiu	sp,sp,-32
 c000d9a4:	afb00010 	sw	s0,16(sp)
 c000d9a8:	afbf0018 	sw	ra,24(sp)
@@ -14269,7 +14371,7 @@ c000d9c8:	88820093 	lwl	v0,147(a0)
 c000d9cc:	98820090 	lwr	v0,144(a0)
 c000d9d0:	5440000b 	bnezl	v0,0xc000da00
 c000d9d4:	a8800093 	swl	zero,147(a0)
-c000d9d8:	0c003653 	jal	0xc000d94c
+c000d9d8:	0c003653 	jal	0xc000d94c <module_slot_free>
 c000d9dc:	00000000 	nop
 c000d9e0:	ae000004 	sw	zero,4(s0)
 c000d9e4:	ae000000 	sw	zero,0(s0)
@@ -14280,7 +14382,7 @@ c000d9f4:	8fb00010 	lw	s0,16(sp)
 c000d9f8:	080082de 	j	0xc0020b78 <os_cpu_store_sr>
 c000d9fc:	27bd0020 	addiu	sp,sp,32
 c000da00:	b8800090 	swr	zero,144(a0)
-c000da04:	0c003653 	jal	0xc000d94c
+c000da04:	0c003653 	jal	0xc000d94c <module_slot_free>
 c000da08:	8e040004 	lw	a0,4(s0)
 c000da0c:	ae000004 	sw	zero,4(s0)
 c000da10:	ae000000 	sw	zero,0(s0)
@@ -14295,8 +14397,10 @@ c000da30:	8fb10014 	lw	s1,20(sp)
 c000da34:	8fb00010 	lw	s0,16(sp)
 c000da38:	03e00008 	jr	ra
 c000da3c:	27bd0020 	addiu	sp,sp,32
+
+cur_module_id_to_struct:
 c000da40:	3c02c005 	lui	v0,0xc005
-c000da44:	0800348b 	j	0xc000d22c
+c000da44:	0800348b 	j	0xc000d22c <module_id_to_struct>
 c000da48:	8c459698 	lw	a1,-26984(v0)
 
 unload_module:
@@ -14307,7 +14411,7 @@ c000da58:	afbf002c 	sw	ra,44(sp)
 c000da5c:	afb30024 	sw	s3,36(sp)
 c000da60:	afb1001c 	sw	s1,28(sp)
 c000da64:	afb00018 	sw	s0,24(sp)
-c000da68:	0c003690 	jal	0xc000da40
+c000da68:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000da6c:	0080a021 	move	s4,a0
 c000da70:	1040007c 	beqz	v0,0xc000dc64
 c000da74:	00409021 	move	s2,v0
@@ -14390,7 +14494,7 @@ c000dba4:	89040093 	lwl	a0,147(t0)
 c000dba8:	99040090 	lwr	a0,144(t0)
 c000dbac:	14800012 	bnez	a0,0xc000dbf8
 c000dbb0:	00408821 	move	s1,v0
-c000dbb4:	0c003668 	jal	0xc000d9a0
+c000dbb4:	0c003668 	jal	0xc000d9a0 <module_slot_release>
 c000dbb8:	02402021 	move	a0,s2
 c000dbbc:	3c0bc005 	lui	t3,0xc005
 c000dbc0:	001450c0 	sll	t2,s4,0x3
@@ -14412,7 +14516,7 @@ c000dbfc:	00000000 	nop
 c000dc00:	8e490004 	lw	t1,4(s2)
 c000dc04:	02402021 	move	a0,s2
 c000dc08:	a9200093 	swl	zero,147(t1)
-c000dc0c:	0c003668 	jal	0xc000d9a0
+c000dc0c:	0c003668 	jal	0xc000d9a0 <module_slot_release>
 c000dc10:	b9200090 	swr	zero,144(t1)
 c000dc14:	3c0bc005 	lui	t3,0xc005
 c000dc18:	001450c0 	sll	t2,s4,0x3
@@ -14423,7 +14527,7 @@ c000dc28:	1240ffeb 	beqz	s2,0xc000dbd8
 c000dc2c:	02202021 	move	a0,s1
 c000dc30:	0c0034fa 	jal	0xc000d3e8 <free_page>
 c000dc34:	8e040000 	lw	a0,0(s0)
-c000dc38:	0c003668 	jal	0xc000d9a0
+c000dc38:	0c003668 	jal	0xc000d9a0 <module_slot_release>
 c000dc3c:	02002021 	move	a0,s0
 c000dc40:	02202021 	move	a0,s1
 c000dc44:	8fbf002c 	lw	ra,44(sp)
@@ -14452,7 +14556,7 @@ c000dc94:	afb5002c 	sw	s5,44(sp)
 c000dc98:	afb40028 	sw	s4,40(sp)
 c000dc9c:	afb30024 	sw	s3,36(sp)
 c000dca0:	afb20020 	sw	s2,32(sp)
-c000dca4:	0c00348b 	jal	0xc000d22c
+c000dca4:	0c00348b 	jal	0xc000d22c <module_id_to_struct>
 c000dca8:	00808021 	move	s0,a0
 c000dcac:	1040007a 	beqz	v0,0xc000de98
 c000dcb0:	00408821 	move	s1,v0
@@ -14518,7 +14622,7 @@ c000dd9c:	8fb30024 	lw	s3,36(sp)
 c000dda0:	8fb20020 	lw	s2,32(sp)
 c000dda4:	8fb1001c 	lw	s1,28(sp)
 c000dda8:	8fb00018 	lw	s0,24(sp)
-c000ddac:	08003668 	j	0xc000d9a0
+c000ddac:	08003668 	j	0xc000d9a0 <module_slot_release>
 c000ddb0:	27bd0038 	addiu	sp,sp,56
 c000ddb4:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
 c000ddb8:	00000000 	nop
@@ -14623,7 +14727,7 @@ c000df38:	0440004e 	bltz	v0,0xc000e074
 c000df3c:	8fbf0038 	lw	ra,56(sp)
 c000df40:	16000041 	bnez	s0,0xc000e048
 c000df44:	3c0dc004 	lui	t5,0xc004
-c000df48:	0c003690 	jal	0xc000da40
+c000df48:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000df4c:	02e02021 	move	a0,s7
 c000df50:	10400068 	beqz	v0,0xc000e0f4
 c000df54:	00408821 	move	s1,v0
@@ -14858,7 +14962,7 @@ c000e2d4:	afb20018 	sw	s2,24(sp)
 c000e2d8:	afb00010 	sw	s0,16(sp)
 c000e2dc:	afbf001c 	sw	ra,28(sp)
 c000e2e0:	afb10014 	sw	s1,20(sp)
-c000e2e4:	0c00348b 	jal	0xc000d22c
+c000e2e4:	0c00348b 	jal	0xc000d22c <module_id_to_struct>
 c000e2e8:	00a09021 	move	s2,a1
 c000e2ec:	00408021 	move	s0,v0
 c000e2f0:	10400017 	beqz	v0,0xc000e350
@@ -14977,8 +15081,12 @@ nr_free_pages:
 c000e48c:	3c03c005 	lui	v1,0xc005
 c000e490:	03e00008 	jr	ra
 c000e494:	8c62f194 	lw	v0,-3692(v1)
+
+shrink_memory_stub:
 c000e498:	03e00008 	jr	ra
 c000e49c:	2402ffff 	li	v0,-1
+
+alloc_page_range_low:
 c000e4a0:	27bdffe0 	addiu	sp,sp,-32
 c000e4a4:	afb20018 	sw	s2,24(sp)
 c000e4a8:	afb10014 	sw	s1,20(sp)
@@ -15064,6 +15172,8 @@ c000e5e4:	8fb10014 	lw	s1,20(sp)
 c000e5e8:	8fb00010 	lw	s0,16(sp)
 c000e5ec:	03e00008 	jr	ra
 c000e5f0:	27bd0020 	addiu	sp,sp,32
+
+__get_free_pages_flag0:
 c000e5f4:	27bdffe8 	addiu	sp,sp,-24
 c000e5f8:	afb00010 	sw	s0,16(sp)
 c000e5fc:	3c05c004 	lui	a1,0xc004
@@ -15078,7 +15188,7 @@ c000e61c:	24060a53 	li	a2,2643
 c000e620:	0c004400 	jal	0xc0011000 <printf>
 c000e624:	00000000 	nop
 c000e628:	02002021 	move	a0,s0
-c000e62c:	0c003928 	jal	0xc000e4a0
+c000e62c:	0c003928 	jal	0xc000e4a0 <alloc_page_range_low>
 c000e630:	24050007 	li	a1,7
 c000e634:	04400004 	bltz	v0,0xc000e648
 c000e638:	3c04c005 	lui	a0,0xc005
@@ -15089,6 +15199,8 @@ c000e648:	8fbf0014 	lw	ra,20(sp)
 c000e64c:	8fb00010 	lw	s0,16(sp)
 c000e650:	03e00008 	jr	ra
 c000e654:	27bd0018 	addiu	sp,sp,24
+
+__get_free_pages_flag2:
 c000e658:	27bdffe8 	addiu	sp,sp,-24
 c000e65c:	afb00010 	sw	s0,16(sp)
 c000e660:	3c05c004 	lui	a1,0xc004
@@ -15103,7 +15215,7 @@ c000e680:	24060a69 	li	a2,2665
 c000e684:	0c004400 	jal	0xc0011000 <printf>
 c000e688:	00000000 	nop
 c000e68c:	02002021 	move	a0,s0
-c000e690:	0c003928 	jal	0xc000e4a0
+c000e690:	0c003928 	jal	0xc000e4a0 <alloc_page_range_low>
 c000e694:	24050008 	li	a1,8
 c000e698:	04400004 	bltz	v0,0xc000e6ac
 c000e69c:	3c04c005 	lui	a0,0xc005
@@ -15114,11 +15226,13 @@ c000e6ac:	8fbf0014 	lw	ra,20(sp)
 c000e6b0:	8fb00010 	lw	s0,16(sp)
 c000e6b4:	03e00008 	jr	ra
 c000e6b8:	27bd0018 	addiu	sp,sp,24
+
+__get_free_pages_small:
 c000e6bc:	27bdffe8 	addiu	sp,sp,-24
 c000e6c0:	24050005 	li	a1,5
 c000e6c4:	afb00010 	sw	s0,16(sp)
 c000e6c8:	afbf0014 	sw	ra,20(sp)
-c000e6cc:	0c003928 	jal	0xc000e4a0
+c000e6cc:	0c003928 	jal	0xc000e4a0 <alloc_page_range_low>
 c000e6d0:	00808021 	move	s0,a0
 c000e6d4:	04400004 	bltz	v0,0xc000e6e8
 c000e6d8:	3c04c005 	lui	a0,0xc005
@@ -15129,6 +15243,8 @@ c000e6e8:	8fbf0014 	lw	ra,20(sp)
 c000e6ec:	8fb00010 	lw	s0,16(sp)
 c000e6f0:	03e00008 	jr	ra
 c000e6f4:	27bd0018 	addiu	sp,sp,24
+
+__get_free_pages_large:
 c000e6f8:	27bdffe0 	addiu	sp,sp,-32
 c000e6fc:	afb10014 	sw	s1,20(sp)
 c000e700:	afbf0018 	sw	ra,24(sp)
@@ -15259,7 +15375,7 @@ c000e8e8:	8fb00028 	lw	s0,40(sp)
 c000e8ec:	00001021 	move	v0,zero
 c000e8f0:	03e00008 	jr	ra
 c000e8f4:	27bd0038 	addiu	sp,sp,56
-c000e8f8:	0c00397d 	jal	0xc000e5f4
+c000e8f8:	0c00397d 	jal	0xc000e5f4 <__get_free_pages_flag0>
 c000e8fc:	00000000 	nop
 c000e900:	0440ffe4 	bltz	v0,0xc000e894
 c000e904:	8fbf0030 	lw	ra,48(sp)
@@ -15273,15 +15389,15 @@ c000e920:	27bd0038 	addiu	sp,sp,56
 c000e924:	2c8500c9 	sltiu	a1,a0,201
 c000e928:	10a00009 	beqz	a1,0xc000e950
 c000e92c:	00000000 	nop
-c000e930:	0c0039af 	jal	0xc000e6bc
+c000e930:	0c0039af 	jal	0xc000e6bc <__get_free_pages_small>
 c000e934:	00000000 	nop
 c000e938:	1000fff1 	b	0xc000e900
 c000e93c:	00000000 	nop
-c000e940:	0c003996 	jal	0xc000e658
+c000e940:	0c003996 	jal	0xc000e658 <__get_free_pages_flag2>
 c000e944:	00000000 	nop
 c000e948:	1000ffed 	b	0xc000e900
 c000e94c:	00000000 	nop
-c000e950:	0c0039be 	jal	0xc000e6f8
+c000e950:	0c0039be 	jal	0xc000e6f8 <__get_free_pages_large>
 c000e954:	00000000 	nop
 c000e958:	1000ffe9 	b	0xc000e900
 c000e95c:	00000000 	nop
@@ -15471,7 +15587,7 @@ c000ec18:	25442a84 	addiu	a0,t2,10884
 c000ec1c:	2525320c 	addiu	a1,t1,12812
 c000ec20:	0c004400 	jal	0xc0011000 <printf>
 c000ec24:	24060346 	li	a2,838
-c000ec28:	0c003653 	jal	0xc000d94c
+c000ec28:	0c003653 	jal	0xc000d94c <module_slot_free>
 c000ec2c:	02402021 	move	a0,s2
 c000ec30:	00002021 	move	a0,zero
 c000ec34:	8fbf0024 	lw	ra,36(sp)
@@ -15491,6 +15607,8 @@ c000ec68:	0c004400 	jal	0xc0011000 <printf>
 c000ec6c:	2406033f 	li	a2,831
 c000ec70:	1000fff0 	b	0xc000ec34
 c000ec74:	00002021 	move	a0,zero
+
+kmalloc_caller:
 c000ec78:	27bdffc8 	addiu	sp,sp,-56
 c000ec7c:	afb5002c 	sw	s5,44(sp)
 c000ec80:	afb1001c 	sw	s1,28(sp)
@@ -15509,7 +15627,7 @@ c000ecb0:	1040001c 	beqz	v0,0xc000ed24
 c000ecb4:	00409821 	move	s3,v0
 c000ecb8:	0c0033b1 	jal	0xc000cec4 <addr_to_module_id>
 c000ecbc:	02202021 	move	a0,s1
-c000ecc0:	0c003690 	jal	0xc000da40
+c000ecc0:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000ecc4:	00402021 	move	a0,v0
 c000ecc8:	10400052 	beqz	v0,0xc000ee14
 c000eccc:	00408021 	move	s0,v0
@@ -15602,6 +15720,8 @@ c000ee24:	0c004400 	jal	0xc0011000 <printf>
 c000ee28:	24060b1f 	li	a2,2847
 c000ee2c:	1000ffa9 	b	0xc000ecd4
 c000ee30:	8e070004 	lw	a3,4(s0)
+
+kfree_caller:
 c000ee34:	27bdffd8 	addiu	sp,sp,-40
 c000ee38:	afb1001c 	sw	s1,28(sp)
 c000ee3c:	afb00018 	sw	s0,24(sp)
@@ -15629,7 +15749,7 @@ c000ee90:	03e00008 	jr	ra
 c000ee94:	27bd0028 	addiu	sp,sp,40
 c000ee98:	0c0033b1 	jal	0xc000cec4 <addr_to_module_id>
 c000ee9c:	00000000 	nop
-c000eea0:	0c003690 	jal	0xc000da40
+c000eea0:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000eea4:	00402021 	move	a0,v0
 c000eea8:	3c06c004 	lui	a2,0xc004
 c000eeac:	3c05c004 	lui	a1,0xc004
@@ -15664,6 +15784,8 @@ c000ef1c:	0c004400 	jal	0xc0011000 <printf>
 c000ef20:	00000000 	nop
 c000ef24:	1000ffe8 	b	0xc000eec8
 c000ef28:	8e070004 	lw	a3,4(s0)
+
+sort_mem_regions:
 c000ef2c:	27bdffc8 	addiu	sp,sp,-56
 c000ef30:	afb5002c 	sw	s5,44(sp)
 c000ef34:	3c15c005 	lui	s5,0xc005
@@ -15732,6 +15854,8 @@ c000f02c:	8fb1001c 	lw	s1,28(sp)
 c000f030:	8fb00018 	lw	s0,24(sp)
 c000f034:	03e00008 	jr	ra
 c000f038:	27bd0038 	addiu	sp,sp,56
+
+mem_build_size_classes:
 c000f03c:	27bdffd8 	addiu	sp,sp,-40
 c000f040:	afb40020 	sw	s4,32(sp)
 c000f044:	afb3001c 	sw	s3,28(sp)
@@ -15850,11 +15974,15 @@ c000f204:	02624023 	subu	t0,s3,v0
 c000f208:	2502ffff 	addiu	v0,t0,-1
 c000f20c:	1000ffd0 	b	0xc000f150
 c000f210:	ae020004 	sw	v0,4(s0)
+
+mem_clear_size_class0:
 c000f214:	3c03c005 	lui	v1,0xc005
 c000f218:	24629404 	addiu	v0,v1,-27644
 c000f21c:	ac400004 	sw	zero,4(v0)
 c000f220:	03e00008 	jr	ra
 c000f224:	ac609404 	sw	zero,-27644(v1)
+
+find_mem_region:
 c000f228:	3c05c005 	lui	a1,0xc005
 c000f22c:	3c03c005 	lui	v1,0xc005
 c000f230:	8ca6f1d0 	lw	a2,-3632(a1)
@@ -16012,7 +16140,7 @@ c000f46c:	aef1942c 	sw	s1,-27604(s7)
 c000f470:	0c0082db 	jal	0xc0020b6c <os_cpu_save_sr>
 c000f474:	00000000 	nop
 c000f478:	02402021 	move	a0,s2
-c000f47c:	0c003690 	jal	0xc000da40
+c000f47c:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000f480:	00408821 	move	s1,v0
 c000f484:	10400004 	beqz	v0,0xc000f498
 c000f488:	00408021 	move	s0,v0
@@ -16157,7 +16285,7 @@ c000f6a8:	2402ff38 	li	v0,-200
 c000f6ac:	0c0082db 	jal	0xc0020b6c <os_cpu_save_sr>
 c000f6b0:	00000000 	nop
 c000f6b4:	02202021 	move	a0,s1
-c000f6b8:	0c003690 	jal	0xc000da40
+c000f6b8:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000f6bc:	00409821 	move	s3,v0
 c000f6c0:	1040001f 	beqz	v0,0xc000f740
 c000f6c4:	00408021 	move	s0,v0
@@ -16288,7 +16416,7 @@ c000f8ac:	afb5002c 	sw	s5,44(sp)
 c000f8b0:	afb40028 	sw	s4,40(sp)
 c000f8b4:	afb20020 	sw	s2,32(sp)
 c000f8b8:	00a09821 	move	s3,a1
-c000f8bc:	0c003690 	jal	0xc000da40
+c000f8bc:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000f8c0:	00808821 	move	s1,a0
 c000f8c4:	10400071 	beqz	v0,0xc000fa8c
 c000f8c8:	00408021 	move	s0,v0
@@ -16421,7 +16549,7 @@ c000fab8:	afb00018 	sw	s0,24(sp)
 c000fabc:	afbf0028 	sw	ra,40(sp)
 c000fac0:	afb30024 	sw	s3,36(sp)
 c000fac4:	afb20020 	sw	s2,32(sp)
-c000fac8:	0c003690 	jal	0xc000da40
+c000fac8:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c000facc:	00808821 	move	s1,a0
 c000fad0:	10400019 	beqz	v0,0xc000fb38
 c000fad4:	00408021 	move	s0,v0
@@ -16518,6 +16646,8 @@ c000fc3c:	0c003e26 	jal	0xc000f898 <inner_res_monitor>
 c000fc40:	24050002 	li	a1,2
 c000fc44:	1000ffe5 	b	0xc000fbdc
 c000fc48:	3c11c004 	lui	s1,0xc004
+
+uart_set_divisor:
 c000fc4c:	3c06000f 	lui	a2,0xf
 c000fc50:	24030018 	li	v1,24
 c000fc54:	34c24240 	ori	v0,a2,0x4240
@@ -16538,7 +16668,7 @@ c000fc88:	00000000 	nop
 reset_baudrate:
 c000fc8c:	27bdffe8 	addiu	sp,sp,-24
 c000fc90:	afbf0010 	sw	ra,16(sp)
-c000fc94:	0c003f13 	jal	0xc000fc4c
+c000fc94:	0c003f13 	jal	0xc000fc4c <uart_set_divisor>
 c000fc98:	00000000 	nop
 c000fc9c:	8fbf0010 	lw	ra,16(sp)
 c000fca0:	24020001 	li	v0,1
@@ -16648,6 +16778,8 @@ c000fe34:	adc59440 	sw	a1,-27584(t6)
 c000fe38:	3c05c005 	lui	a1,0xc005
 c000fe3c:	1000ffdc 	b	0xc000fdb0
 c000fe40:	aca083f8 	sw	zero,-31752(a1)
+
+uart_clk_check:
 c000fe44:	3c03b001 	lui	v1,0xb001
 c000fe48:	34630084 	ori	v1,v1,0x84
 c000fe4c:	8c650000 	lw	a1,0(v1)
@@ -16877,6 +17009,8 @@ c00101a0:	8fb00010 	lw	s0,16(sp)
 c00101a4:	24060002 	li	a2,2
 c00101a8:	08003fb8 	j	0xc000fee0 <serial_write>
 c00101ac:	27bd0020 	addiu	sp,sp,32
+
+register_printk_hook:
 c00101b0:	3c05c005 	lui	a1,0xc005
 c00101b4:	8ca29450 	lw	v0,-27568(a1)
 c00101b8:	14400006 	bnez	v0,0xc00101d4
@@ -16888,9 +17022,13 @@ c00101cc:	ac839438 	sw	v1,-27592(a0)
 c00101d0:	00001821 	move	v1,zero
 c00101d4:	03e00008 	jr	ra
 c00101d8:	00601021 	move	v0,v1
+
+get_print_mode:
 c00101dc:	3c03c005 	lui	v1,0xc005
 c00101e0:	03e00008 	jr	ra
 c00101e4:	8c629434 	lw	v0,-27596(v1)
+
+set_print_mode:
 c00101e8:	3c02c005 	lui	v0,0xc005
 c00101ec:	03e00008 	jr	ra
 c00101f0:	ac449434 	sw	a0,-27596(v0)
@@ -17294,7 +17432,7 @@ c001080c:	afa5002c 	sw	a1,44(sp)
 c0010810:	afa60030 	sw	a2,48(sp)
 c0010814:	afa70034 	sw	a3,52(sp)
 c0010818:	afa40028 	sw	a0,40(sp)
-c001081c:	0c004077 	jal	0xc00101dc
+c001081c:	0c004077 	jal	0xc00101dc <get_print_mode>
 c0010820:	afa20010 	sw	v0,16(sp)
 c0010824:	3c03c005 	lui	v1,0xc005
 c0010828:	0440001a 	bltz	v0,0xc0010894
@@ -17322,7 +17460,7 @@ c001087c:	8fb00018 	lw	s0,24(sp)
 c0010880:	00001021 	move	v0,zero
 c0010884:	03e00008 	jr	ra
 c0010888:	27bd0028 	addiu	sp,sp,40
-c001088c:	0c00c804 	jal	0xc0032010
+c001088c:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c0010890:	00000000 	nop
 c0010894:	02002021 	move	a0,s0
 c0010898:	24050100 	li	a1,256
@@ -17812,7 +17950,7 @@ c0011014:	afa5002c 	sw	a1,44(sp)
 c0011018:	afa60030 	sw	a2,48(sp)
 c001101c:	afa70034 	sw	a3,52(sp)
 c0011020:	afa40028 	sw	a0,40(sp)
-c0011024:	0c004077 	jal	0xc00101dc
+c0011024:	0c004077 	jal	0xc00101dc <get_print_mode>
 c0011028:	afa20010 	sw	v0,16(sp)
 c001102c:	3c03c005 	lui	v1,0xc005
 c0011030:	0440001a 	bltz	v0,0xc001109c
@@ -17840,7 +17978,7 @@ c0011084:	8fb00018 	lw	s0,24(sp)
 c0011088:	00001021 	move	v0,zero
 c001108c:	03e00008 	jr	ra
 c0011090:	27bd0028 	addiu	sp,sp,40
-c0011094:	0c00c804 	jal	0xc0032010
+c0011094:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c0011098:	00000000 	nop
 c001109c:	02002021 	move	a0,s0
 c00110a0:	24050100 	li	a1,256
@@ -17864,6 +18002,8 @@ c00110e4:	8fb00018 	lw	s0,24(sp)
 c00110e8:	00001021 	move	v0,zero
 c00110ec:	03e00008 	jr	ra
 c00110f0:	27bd0028 	addiu	sp,sp,40
+
+uart_clkadjust_cb:
 c00110f4:	03e00008 	jr	ra
 c00110f8:	00001021 	move	v0,zero
 
@@ -18791,6 +18931,8 @@ c0011e3c:	2482ffff 	addiu	v0,a0,-1
 api_stub_mod1:
 c0011e40:	03e00008 	jr	ra
 c0011e44:	00000000 	nop
+
+get_shared_sysinfo:
 c0011e48:	3c02c005 	lui	v0,0xc005
 c0011e4c:	03e00008 	jr	ra
 c0011e50:	24429660 	addiu	v0,v0,-27040
@@ -18848,7 +18990,7 @@ c0011f0c:	8c4f000c 	lw	t7,12(v0)
 c0011f10:	8c440000 	lw	a0,0(v0)
 c0011f14:	0040a821 	move	s5,v0
 c0011f18:	3c17c005 	lui	s7,0xc005
-c0011f1c:	0c011860 	jal	0xc0046180
+c0011f1c:	0c011860 	jal	0xc0046180 <mem_init_late>
 c0011f20:	aeeff244 	sw	t7,-3516(s7)
 c0011f24:	0c01191d 	jal	0xc0046474 <insert_symbol_range>
 c0011f28:	02a02021 	move	a0,s5
@@ -18964,7 +19106,7 @@ c00120dc:	3c0ec004 	lui	t6,0xc004
 c00120e0:	25c438e4 	addiu	a0,t6,14564
 c00120e4:	0c006a84 	jal	0xc001aa10 <insmod>
 c00120e8:	00002821 	move	a1,zero
-c00120ec:	0c001c3b 	jal	0xc00070ec
+c00120ec:	0c001c3b 	jal	0xc00070ec <set_null_syscall_warn>
 c00120f0:	24040001 	li	a0,1
 c00120f4:	3c0dc004 	lui	t5,0xc004
 c00120f8:	25a438ec 	addiu	a0,t5,14572
@@ -19172,13 +19314,13 @@ c001241c:	40066000 	mfc0	a2,c0_status
 c0012420:	2414fffe 	li	s4,-2
 c0012424:	00d4f824 	and	ra,a2,s4
 c0012428:	409f6000 	mtc0	ra,c0_status
-c001242c:	0c00407a 	jal	0xc00101e8
+c001242c:	0c00407a 	jal	0xc00101e8 <set_print_mode>
 c0012430:	3c048000 	lui	a0,0x8000
 c0012434:	1000ff2a 	b	0xc00120e0
 c0012438:	3c0ec004 	lui	t6,0xc004
 c001243c:	0c00bab0 	jal	0xc002eac0 <stub_start>
 c0012440:	24040002 	li	a0,2
-c0012444:	0c00407a 	jal	0xc00101e8
+c0012444:	0c00407a 	jal	0xc00101e8 <set_print_mode>
 c0012448:	3c048000 	lui	a0,0x8000
 c001244c:	1000ffc7 	b	0xc001236c
 c0012450:	00000000 	nop
@@ -21553,6 +21695,8 @@ c0014818:	8fb00020 	lw	s0,32(sp)
 c001481c:	00001021 	move	v0,zero
 c0014820:	03e00008 	jr	ra
 c0014824:	27bd0048 	addiu	sp,sp,72
+
+sem_get_owner_prio:
 c0014828:	3c02c005 	lui	v0,0xc005
 c001482c:	2446f85c 	addiu	a2,v0,-1956
 c0014830:	240a00ff 	li	t2,255
@@ -21607,6 +21751,8 @@ c00148f0:	14e0ffe6 	bnez	a3,0xc001488c
 c00148f4:	904a001c 	lbu	t2,28(v0)
 c00148f8:	03e00008 	jr	ra
 c00148fc:	01401021 	move	v0,t2
+
+sem_get_owner_caller:
 c0014900:	3c02c005 	lui	v0,0xc005
 c0014904:	00805021 	move	t2,a0
 c0014908:	2446f85c 	addiu	a2,v0,-1956
@@ -21784,12 +21930,12 @@ c0014b84:	12960026 	beq	s4,s6,0xc0014c20
 c0014b88:	00000000 	nop
 c0014b8c:	12500018 	beq	s2,s0,0xc0014bf0
 c0014b90:	02009021 	move	s2,s0
-c0014b94:	0c00520a 	jal	0xc0014828
+c0014b94:	0c00520a 	jal	0xc0014828 <sem_get_owner_prio>
 c0014b98:	02402021 	move	a0,s2
 c0014b9c:	00408821 	move	s1,v0
 c0014ba0:	1696ffe9 	bne	s4,s6,0xc0014b48
 c0014ba4:	02402021 	move	a0,s2
-c0014ba8:	0c005240 	jal	0xc0014900
+c0014ba8:	0c005240 	jal	0xc0014900 <sem_get_owner_caller>
 c0014bac:	00000000 	nop
 c0014bb0:	3c03c004 	lui	v1,0xc004
 c0014bb4:	00403821 	move	a3,v0
@@ -21819,7 +21965,7 @@ c0014c10:	8fb00018 	lw	s0,24(sp)
 c0014c14:	00001021 	move	v0,zero
 c0014c18:	03e00008 	jr	ra
 c0014c1c:	27bd0040 	addiu	sp,sp,64
-c0014c20:	0c005240 	jal	0xc0014900
+c0014c20:	0c005240 	jal	0xc0014900 <sem_get_owner_caller>
 c0014c24:	00000000 	nop
 c0014c28:	3c0cc004 	lui	t4,0xc004
 c0014c2c:	25843a2c 	addiu	a0,t4,14892
@@ -23149,6 +23295,8 @@ c0016078:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
 c001607c:	02402021 	move	a0,s2
 c0016080:	1000ffe5 	b	0xc0016018
 c0016084:	2404003c 	li	a0,60
+
+OSTaskDelForLibC:
 c0016088:	27bdffd8 	addiu	sp,sp,-40
 c001608c:	afb3001c 	sw	s3,28(sp)
 c0016090:	309300ff 	andi	s3,a0,0xff
@@ -24058,6 +24206,8 @@ c0016e24:	00c02021 	move	a0,a2
 c0016e28:	ad660040 	sw	a2,64(t3)
 c0016e2c:	1000ffe7 	b	0xc0016dcc
 c0016e30:	ad670044 	sw	a3,68(t3)
+
+blkdev_run_request:
 c0016e34:	27bdffe0 	addiu	sp,sp,-32
 c0016e38:	afb10014 	sw	s1,20(sp)
 c0016e3c:	afbf0018 	sw	ra,24(sp)
@@ -24089,6 +24239,8 @@ c0016ea0:	02001021 	move	v0,s0
 c0016ea4:	8fb00010 	lw	s0,16(sp)
 c0016ea8:	03e00008 	jr	ra
 c0016eac:	27bd0020 	addiu	sp,sp,32
+
+blkdev_rw_unaligned:
 c0016eb0:	27bdffb8 	addiu	sp,sp,-72
 c0016eb4:	afa40048 	sw	a0,72(sp)
 c0016eb8:	8fa20048 	lw	v0,72(sp)
@@ -24238,7 +24390,7 @@ c00170f4:	1000ff8b 	b	0xc0016f24
 c00170f8:	93a30010 	lbu	v1,16(sp)
 c00170fc:	1000ffcb 	b	0xc001702c
 c0017100:	8f250038 	lw	a1,56(t9)
-c0017104:	0c005b8d 	jal	0xc0016e34
+c0017104:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c0017108:	8fa40048 	lw	a0,72(sp)
 c001710c:	5040006c 	beqzl	v0,0xc00172c0
 c0017110:	8fbe0048 	lw	s8,72(sp)
@@ -24268,7 +24420,7 @@ c001716c:	ad090004 	sw	t1,4(t0)
 c0017170:	ad2c0008 	sw	t4,8(t1)
 c0017174:	ad2b000c 	sw	t3,12(t1)
 c0017178:	ad310010 	sw	s1,16(t1)
-c001717c:	0c005b8d 	jal	0xc0016e34
+c001717c:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c0017180:	ad2a001c 	sw	t2,28(t1)
 c0017184:	10400033 	beqz	v0,0xc0017254
 c0017188:	2406fe00 	li	a2,-512
@@ -24287,7 +24439,7 @@ c00171b8:	33de01ff 	andi	s8,s8,0x1ff
 c00171bc:	1000ffaf 	b	0xc001707c
 c00171c0:	afb8004c 	sw	t8,76(sp)
 c00171c4:	8fa40048 	lw	a0,72(sp)
-c00171c8:	0c005b8d 	jal	0xc0016e34
+c00171c8:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c00171cc:	ad000000 	sw	zero,0(t0)
 c00171d0:	50400019 	beqzl	v0,0xc0017238
 c00171d4:	8fb60048 	lw	s6,72(sp)
@@ -24318,7 +24470,7 @@ c0017234:	0000a821 	move	s5,zero
 c0017238:	8ec50038 	lw	a1,56(s6)
 c001723c:	1000ff7b 	b	0xc001702c
 c0017240:	2416fffa 	li	s6,-6
-c0017244:	0c005b8d 	jal	0xc0016e34
+c0017244:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c0017248:	ad000000 	sw	zero,0(t0)
 c001724c:	14400005 	bnez	v0,0xc0017264
 c0017250:	8fa40014 	lw	a0,20(sp)
@@ -24344,7 +24496,7 @@ c001729c:	af300004 	sw	s0,4(t9)
 c00172a0:	ae18001c 	sw	t8,28(s0)
 c00172a4:	ae170010 	sw	s7,16(s0)
 c00172a8:	ae170000 	sw	s7,0(s0)
-c00172ac:	0c005b8d 	jal	0xc0016e34
+c00172ac:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c00172b0:	01e02021 	move	a0,t7
 c00172b4:	1440ffcf 	bnez	v0,0xc00171f4
 c00172b8:	0280b021 	move	s6,s4
@@ -24352,7 +24504,7 @@ c00172bc:	8fbe0048 	lw	s8,72(sp)
 c00172c0:	2416fffa 	li	s6,-6
 c00172c4:	1000ff59 	b	0xc001702c
 c00172c8:	8fc50038 	lw	a1,56(s8)
-c00172cc:	0c005b8d 	jal	0xc0016e34
+c00172cc:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c00172d0:	8fa40048 	lw	a0,72(sp)
 c00172d4:	5040ffd8 	beqzl	v0,0xc0017238
 c00172d8:	8fb60048 	lw	s6,72(sp)
@@ -24372,7 +24524,7 @@ c001730c:	ade80004 	sw	t0,4(t7)
 c0017310:	ad0e001c 	sw	t6,28(t0)
 c0017314:	ad0d0000 	sw	t5,0(t0)
 c0017318:	ad0d0010 	sw	t5,16(t0)
-c001731c:	0c005b8d 	jal	0xc0016e34
+c001731c:	0c005b8d 	jal	0xc0016e34 <blkdev_run_request>
 c0017320:	02802021 	move	a0,s4
 c0017324:	1040ffcb 	beqz	v0,0xc0017254
 c0017328:	8fb00048 	lw	s0,72(sp)
@@ -24399,7 +24551,7 @@ c0017370:	00a0b021 	move	s6,a1
 c0017374:	03c02021 	move	a0,s8
 c0017378:	afa60060 	sw	a2,96(sp)
 c001737c:	8cf40000 	lw	s4,0(a3)
-c0017380:	0c006887 	jal	0xc001a21c
+c0017380:	0c006887 	jal	0xc001a21c <gendisk_check_valid>
 c0017384:	8cf50004 	lw	s5,4(a3)
 c0017388:	00008021 	move	s0,zero
 c001738c:	afa00028 	sw	zero,40(sp)
@@ -24473,7 +24625,7 @@ c0017498:	02c02021 	move	a0,s6
 c001749c:	00409821 	move	s3,v0
 c00174a0:	044000cf 	bltz	v0,0xc00177e0
 c00174a4:	2404fff2 	li	a0,-14
-c00174a8:	0c003690 	jal	0xc000da40
+c00174a8:	0c003690 	jal	0xc000da40 <cur_module_id_to_struct>
 c00174ac:	00402021 	move	a0,v0
 c00174b0:	8c430004 	lw	v1,4(v0)
 c00174b4:	8fa80024 	lw	t0,36(sp)
@@ -24542,7 +24694,7 @@ c00175ac:	25861000 	addiu	a2,t4,4096
 c00175b0:	02602821 	move	a1,s3
 c00175b4:	afb40010 	sw	s4,16(sp)
 c00175b8:	afb50014 	sw	s5,20(sp)
-c00175bc:	0c005bac 	jal	0xc0016eb0
+c00175bc:	0c005bac 	jal	0xc0016eb0 <blkdev_rw_unaligned>
 c00175c0:	afab0018 	sw	t3,24(sp)
 c00175c4:	2c4ab1e1 	sltiu	t2,v0,-19999
 c00175c8:	39460001 	xori	a2,t2,0x1
@@ -24624,7 +24776,7 @@ c00176f4:	03c02021 	move	a0,s8
 c00176f8:	02c02821 	move	a1,s6
 c00176fc:	afb40010 	sw	s4,16(sp)
 c0017700:	afb50018 	sw	s5,24(sp)
-c0017704:	0c005bac 	jal	0xc0016eb0
+c0017704:	0c005bac 	jal	0xc0016eb0 <blkdev_rw_unaligned>
 c0017708:	00000000 	nop
 c001770c:	afa20028 	sw	v0,40(sp)
 c0017710:	8fb0002c 	lw	s0,44(sp)
@@ -24651,7 +24803,7 @@ c0017760:	03c02021 	move	a0,s8
 c0017764:	02602821 	move	a1,s3
 c0017768:	afb40010 	sw	s4,16(sp)
 c001776c:	afb50014 	sw	s5,20(sp)
-c0017770:	0c005bac 	jal	0xc0016eb0
+c0017770:	0c005bac 	jal	0xc0016eb0 <blkdev_rw_unaligned>
 c0017774:	afb10018 	sw	s1,24(sp)
 c0017778:	8fb20028 	lw	s2,40(sp)
 c001777c:	2c53b1e1 	sltiu	s3,v0,-19999
@@ -24697,7 +24849,7 @@ c0017818:	8fb40068 	lw	s4,104(sp)
 c001781c:	02c92825 	or	a1,s6,t1
 c0017820:	03c02021 	move	a0,s8
 c0017824:	afb50014 	sw	s5,20(sp)
-c0017828:	0c005bac 	jal	0xc0016eb0
+c0017828:	0c005bac 	jal	0xc0016eb0 <blkdev_rw_unaligned>
 c001782c:	afb40018 	sw	s4,24(sp)
 c0017830:	1000ffb7 	b	0xc0017710
 c0017834:	afa20028 	sw	v0,40(sp)
@@ -24799,7 +24951,7 @@ c0017998:	00809821 	move	s3,a0
 c001799c:	8c440000 	lw	a0,0(v0)
 c00179a0:	00a09021 	move	s2,a1
 c00179a4:	00c08021 	move	s0,a2
-c00179a8:	0c006887 	jal	0xc001a21c
+c00179a8:	0c006887 	jal	0xc001a21c <gendisk_check_valid>
 c00179ac:	00e08821 	move	s1,a3
 c00179b0:	02602021 	move	a0,s3
 c00179b4:	02402821 	move	a1,s2
@@ -25991,6 +26143,8 @@ c0018b60:	8fb00010 	lw	s0,16(sp)
 c0018b64:	00402021 	move	a0,v0
 c0018b68:	080082de 	j	0xc0020b78 <os_cpu_store_sr>
 c0018b6c:	27bd0018 	addiu	sp,sp,24
+
+dl_find_loaded_instance:
 c0018b70:	27bdffe8 	addiu	sp,sp,-24
 c0018b74:	afbf0010 	sw	ra,16(sp)
 c0018b78:	0c00623c 	jal	0xc00188f0 <dl_find_lib>
@@ -26246,6 +26400,8 @@ c0018f4c:	0c007ca2 	jal	0xc001f288 <kfree>
 c0018f50:	02202021 	move	a0,s1
 c0018f54:	1000fff2 	b	0xc0018f20
 c0018f58:	00002021 	move	a0,zero
+
+dlclose_pid:
 c0018f5c:	27bdffd0 	addiu	sp,sp,-48
 c0018f60:	afb30024 	sw	s3,36(sp)
 c0018f64:	afb1001c 	sw	s1,28(sp)
@@ -26457,7 +26613,7 @@ c0019290:	2652ffff 	addiu	s2,s2,-1
 c0019294:	00408021 	move	s0,v0
 c0019298:	8e240000 	lw	a0,0(s1)
 c001929c:	2610ffff 	addiu	s0,s0,-1
-c00192a0:	0c0063d7 	jal	0xc0018f5c
+c00192a0:	0c0063d7 	jal	0xc0018f5c <dlclose_pid>
 c00192a4:	02602821 	move	a1,s3
 c00192a8:	5600fffc 	bnezl	s0,0xc001929c
 c00192ac:	8e240000 	lw	a0,0(s1)
@@ -26486,7 +26642,7 @@ c0019304:	27bd00e8 	addiu	sp,sp,232
 
 dlclose:
 c0019308:	3c02c005 	lui	v0,0xc005
-c001930c:	080063d7 	j	0xc0018f5c
+c001930c:	080063d7 	j	0xc0018f5c <dlclose_pid>
 c0019310:	8c459698 	lw	a1,-26984(v0)
 
 dlsym:
@@ -26579,6 +26735,8 @@ c0019460:	acc096e4 	sw	zero,-26908(a2)
 c0019464:	01002821 	move	a1,t0
 c0019468:	03e00008 	jr	ra
 c001946c:	00a01021 	move	v0,a1
+
+process_list_add:
 c0019470:	3c02c005 	lui	v0,0xc005
 c0019474:	8c438498 	lw	v1,-31592(v0)
 c0019478:	24458498 	addiu	a1,v0,-31592
@@ -26731,7 +26889,7 @@ c00196b0:	00002821 	move	a1,zero
 c00196b4:	00408821 	move	s1,v0
 c00196b8:	04400016 	bltz	v0,0xc0019714
 c00196bc:	02402021 	move	a0,s2
-c00196c0:	0c00651c 	jal	0xc0019470
+c00196c0:	0c00651c 	jal	0xc0019470 <process_list_add>
 c00196c4:	00008821 	move	s1,zero
 c00196c8:	8e470008 	lw	a3,8(s2)
 c00196cc:	02002021 	move	a0,s0
@@ -27477,6 +27635,8 @@ c001a1b0:	1500fff0 	bnez	t0,0xc001a174
 c001a1b4:	00000000 	nop
 c001a1b8:	1000ffec 	b	0xc001a16c
 c001a1bc:	8e100030 	lw	s0,48(s0)
+
+get_gendisk_by_queue:
 c001a1c0:	27bdffe0 	addiu	sp,sp,-32
 c001a1c4:	afb10014 	sw	s1,20(sp)
 c001a1c8:	afb00010 	sw	s0,16(sp)
@@ -27500,6 +27660,8 @@ c001a20c:	8fb10014 	lw	s1,20(sp)
 c001a210:	8fb00010 	lw	s0,16(sp)
 c001a214:	03e00008 	jr	ra
 c001a218:	27bd0020 	addiu	sp,sp,32
+
+gendisk_check_valid:
 c001a21c:	27bdffe0 	addiu	sp,sp,-32
 c001a220:	afb10014 	sw	s1,20(sp)
 c001a224:	afb00010 	sw	s0,16(sp)
@@ -27532,6 +27694,8 @@ c001a28c:	8fb10014 	lw	s1,20(sp)
 c001a290:	8fb00010 	lw	s0,16(sp)
 c001a294:	03e00008 	jr	ra
 c001a298:	27bd0020 	addiu	sp,sp,32
+
+unk_kfree_wrapper_c001a29c:
 c001a29c:	08007ca2 	j	0xc001f288 <kfree>
 c001a2a0:	00000000 	nop
 
@@ -27740,7 +27904,7 @@ c001a57c:	24a53e00 	addiu	a1,a1,15872
 c001a580:	24842a84 	addiu	a0,a0,10884
 c001a584:	1440001e 	bnez	v0,0xc001a600
 c001a588:	2406005b 	li	a2,91
-c001a58c:	0c006870 	jal	0xc001a1c0
+c001a58c:	0c006870 	jal	0xc001a1c0 <get_gendisk_by_queue>
 c001a590:	02002021 	move	a0,s0
 c001a594:	24050001 	li	a1,1
 c001a598:	10400002 	beqz	v0,0xc001a5a4
@@ -27858,12 +28022,16 @@ c001a738:	00e51021 	addu	v0,a3,a1
 sys_munmap:
 c001a73c:	03e00008 	jr	ra
 c001a740:	00001021 	move	v0,zero
+
+unk_malloc_wrapper_c001a744:
 c001a744:	10800003 	beqz	a0,0xc001a754
 c001a748:	00000000 	nop
 c001a74c:	080031ed 	j	0xc000c7b4 <malloc>
 c001a750:	00000000 	nop
 c001a754:	03e00008 	jr	ra
 c001a758:	00001021 	move	v0,zero
+
+unk_free_wrapper_c001a75c:
 c001a75c:	08002fd8 	j	0xc000bf60 <free>
 c001a760:	00a02021 	move	a0,a1
 
@@ -28554,6 +28722,8 @@ c001b1b4:	24060047 	li	a2,71
 c001b1b8:	8fb00018 	lw	s0,24(sp)
 c001b1bc:	1000ffb9 	b	0xc001b0a4
 c001b1c0:	8e020028 	lw	v0,40(s0)
+
+user_path_walk_mnt:
 c001b1c4:	27bdffe0 	addiu	sp,sp,-32
 c001b1c8:	afb20018 	sw	s2,24(sp)
 c001b1cc:	afb10014 	sw	s1,20(sp)
@@ -28592,6 +28762,8 @@ c001b24c:	8fb10014 	lw	s1,20(sp)
 c001b250:	8fb00010 	lw	s0,16(sp)
 c001b254:	03e00008 	jr	ra
 c001b258:	27bd0020 	addiu	sp,sp,32
+
+path_release:
 c001b25c:	27bdffe8 	addiu	sp,sp,-24
 c001b260:	afb00010 	sw	s0,16(sp)
 c001b264:	afbf0014 	sw	ra,20(sp)
@@ -28613,7 +28785,7 @@ c001b2a0:	10a0fff8 	beqz	a1,0xc001b284
 c001b2a4:	00a02021 	move	a0,a1
 c001b2a8:	8fbf0014 	lw	ra,20(sp)
 c001b2ac:	8fb00010 	lw	s0,16(sp)
-c001b2b0:	08006fab 	j	0xc001beac
+c001b2b0:	08006fab 	j	0xc001beac <mntput>
 c001b2b4:	27bd0018 	addiu	sp,sp,24
 
 sys_rename:
@@ -29318,7 +29490,7 @@ c001bd2c:	27b10018 	addiu	s1,sp,24
 c001bd30:	24050001 	li	a1,1
 c001bd34:	afb00048 	sw	s0,72(sp)
 c001bd38:	afbf0050 	sw	ra,80(sp)
-c001bd3c:	0c006c71 	jal	0xc001b1c4
+c001bd3c:	0c006c71 	jal	0xc001b1c4 <user_path_walk_mnt>
 c001bd40:	02203021 	move	a2,s1
 c001bd44:	1440002c 	bnez	v0,0xc001bdf8
 c001bd48:	00408021 	move	s0,v0
@@ -29354,7 +29526,7 @@ c001bdbc:	10400003 	beqz	v0,0xc001bdcc
 c001bdc0:	00000000 	nop
 c001bdc4:	0040f809 	jalr	v0
 c001bdc8:	02002021 	move	a0,s0
-c001bdcc:	0c006c97 	jal	0xc001b25c
+c001bdcc:	0c006c97 	jal	0xc001b25c <path_release>
 c001bdd0:	02202021 	move	a0,s1
 c001bdd4:	8fac0018 	lw	t4,24(sp)
 c001bdd8:	8d840044 	lw	a0,68(t4)
@@ -29412,6 +29584,8 @@ c001be9c:	8fbf0014 	lw	ra,20(sp)
 c001bea0:	8fb00010 	lw	s0,16(sp)
 c001bea4:	08007ca2 	j	0xc001f288 <kfree>
 c001bea8:	27bd0018 	addiu	sp,sp,24
+
+mntput:
 c001beac:	08006f93 	j	0xc001be4c <free_vfsmnt>
 c001beb0:	00000000 	nop
 
@@ -31035,6 +31209,8 @@ c001d728:	0c0045fb 	jal	0xc00117ec <strlcpy>
 c001d72c:	00009821 	move	s3,zero
 c001d730:	1000ffd1 	b	0xc001d678
 c001d734:	3c04c004 	lui	a0,0xc004
+
+is_disk_path:
 c001d738:	3c05c004 	lui	a1,0xc004
 c001d73c:	08004755 	j	0xc0011d54 <strstr>
 c001d740:	24a54024 	addiu	a1,a1,16420
@@ -31473,6 +31649,8 @@ remote_io_exit:
 c001dd54:	3c04c005 	lui	a0,0xc005
 c001dd58:	080066db 	j	0xc0019b6c <unregister_filesystem>
 c001dd5c:	248484b0 	addiu	a0,a0,-31568
+
+sdfs_alloc_priv:
 c001dd60:	27bdffe8 	addiu	sp,sp,-24
 c001dd64:	24040028 	li	a0,40
 c001dd68:	afb00010 	sw	s0,16(sp)
@@ -31680,7 +31858,7 @@ c001e084:	1000ffd1 	b	0xc001dfcc
 c001e088:	aec00000 	sw	zero,0(s6)
 c001e08c:	8ec90000 	lw	t1,0(s6)
 c001e090:	00092100 	sll	a0,t1,0x4
-c001e094:	0c007758 	jal	0xc001dd60
+c001e094:	0c007758 	jal	0xc001dd60 <sdfs_alloc_priv>
 c001e098:	00918021 	addu	s0,a0,s1
 c001e09c:	8e47001c 	lw	a3,28(s2)
 c001e0a0:	00402021 	move	a0,v0
@@ -31714,7 +31892,7 @@ c001e10c:	0c006669 	jal	0xc00199a4 <put_filp>
 c001e110:	02a02021 	move	a0,s5
 c001e114:	1000ff3c 	b	0xc001de08
 c001e118:	2405ff76 	li	a1,-138
-c001e11c:	0c007758 	jal	0xc001dd60
+c001e11c:	0c007758 	jal	0xc001dd60 <sdfs_alloc_priv>
 c001e120:	00000000 	nop
 c001e124:	00402021 	move	a0,v0
 c001e128:	240c0200 	li	t4,512
@@ -32652,7 +32830,7 @@ c001ef44:	ae240008 	sw	a0,8(s1)
 c001ef48:	1000fff0 	b	0xc001ef0c
 c001ef4c:	00002021 	move	a0,zero
 c001ef50:	8e500004 	lw	s0,4(s2)
-c001ef54:	0c003210 	jal	0xc000c840
+c001ef54:	0c003210 	jal	0xc000c840 <mem_alloc_by_type>
 c001ef58:	02002021 	move	a0,s0
 c001ef5c:	00501821 	addu	v1,v0,s0
 c001ef60:	00002021 	move	a0,zero
@@ -32704,7 +32882,7 @@ c001f00c:	14c0fff3 	bnez	a2,0xc001efdc
 c001f010:	2403fff4 	li	v1,-12
 c001f014:	1000fff4 	b	0xc001efe8
 c001f018:	8fbf001c 	lw	ra,28(sp)
-c001f01c:	0c003210 	jal	0xc000c840
+c001f01c:	0c003210 	jal	0xc000c840 <mem_alloc_by_type>
 c001f020:	00000000 	nop
 c001f024:	1000ffe6 	b	0xc001efc0
 c001f028:	00401821 	move	v1,v0
@@ -32867,7 +33045,7 @@ c001f270:	27bdfff8 	addiu	sp,sp,-8
 c001f274:	afbf0000 	sw	ra,0(sp)
 c001f278:	03e02821 	move	a1,ra
 c001f27c:	8fbf0000 	lw	ra,0(sp)
-c001f280:	08003b1e 	j	0xc000ec78
+c001f280:	08003b1e 	j	0xc000ec78 <kmalloc_caller>
 c001f284:	27bd0008 	addiu	sp,sp,8
 
 kfree:
@@ -32875,7 +33053,7 @@ c001f288:	27bdfff8 	addiu	sp,sp,-8
 c001f28c:	afbf0000 	sw	ra,0(sp)
 c001f290:	03e02821 	move	a1,ra
 c001f294:	8fbf0000 	lw	ra,0(sp)
-c001f298:	08003b8d 	j	0xc000ee34
+c001f298:	08003b8d 	j	0xc000ee34 <kfree_caller>
 c001f29c:	27bd0008 	addiu	sp,sp,8
 
 _spin_lock_irqsave:
@@ -33400,6 +33578,8 @@ c001fa54:	8c510004 	lw	s1,4(v0)
 c001fa58:	8e300000 	lw	s0,0(s1)
 c001fa5c:	1000fff6 	b	0xc001fa38
 c001fa60:	02001021 	move	v0,s0
+
+dump_kernel_symbols:
 c001fa64:	27bdffd8 	addiu	sp,sp,-40
 c001fa68:	3c02c005 	lui	v0,0xc005
 c001fa6c:	3c03c004 	lui	v1,0xc004
@@ -34263,7 +34443,7 @@ c00206e8:	11000015 	beqz	t0,0xc0020740
 c00206ec:	311a8000 	andi	k0,t0,0x8000
 c00206f0:	13400005 	beqz	k0,0xc0020708
 c00206f4:	00000000 	nop
-c00206f8:	0c000cc2 	jal	0xc0003308
+c00206f8:	0c000cc2 	jal	0xc0003308 <count_compare_interrupt>
 c00206fc:	00000000 	nop
 c0020700:	080081d0 	j	0xc0020740
 c0020704:	00000000 	nop
@@ -35413,6 +35593,8 @@ c0021828:	8fb10054 	lw	s1,84(sp)
 c002182c:	8fb00050 	lw	s0,80(sp)
 c0021830:	03e00008 	jr	ra
 c0021834:	27bd0078 	addiu	sp,sp,120
+
+atar_gz_open:
 c0021838:	27bdffd8 	addiu	sp,sp,-40
 c002183c:	afb20020 	sw	s2,32(sp)
 c0021840:	afb1001c 	sw	s1,28(sp)
@@ -35480,6 +35662,8 @@ c0021934:	8fb00018 	lw	s0,24(sp)
 c0021938:	00601021 	move	v0,v1
 c002193c:	03e00008 	jr	ra
 c0021940:	27bd0028 	addiu	sp,sp,40
+
+atar_gz_read:
 c0021944:	27bdffe0 	addiu	sp,sp,-32
 c0021948:	afb00010 	sw	s0,16(sp)
 c002194c:	00808021 	move	s0,a0
@@ -35525,6 +35709,8 @@ c00219e8:	03e00008 	jr	ra
 c00219ec:	27bd0020 	addiu	sp,sp,32
 c00219f0:	1000fff8 	b	0xc00219d4
 c00219f4:	2403fffa 	li	v1,-6
+
+atar_gz_close:
 c00219f8:	27bdffe0 	addiu	sp,sp,-32
 c00219fc:	afb00010 	sw	s0,16(sp)
 c0021a00:	afbf0018 	sw	ra,24(sp)
@@ -39392,6 +39578,8 @@ c0025534:	0c00924c 	jal	0xc0024930 <inflateEnd>
 c0025538:	ae280000 	sw	t0,0(s1)
 c002553c:	1000ffdd 	b	0xc00254b4
 c0025540:	00401821 	move	v1,v0
+
+gzio_unk_empty_c0025544:
 c0025544:	03e00008 	jr	ra
 c0025548:	00000000 	nop
 
@@ -39472,6 +39660,8 @@ c0025638:	27bd0018 	addiu	sp,sp,24
 gzio_clearerr:
 c002563c:	03e00008 	jr	ra
 c0025640:	00000000 	nop
+
+gzio_fflush:
 c0025644:	03e00008 	jr	ra
 c0025648:	00001021 	move	v0,zero
 
@@ -45555,6 +45745,8 @@ getpid:
 c002b2d4:	3c030007 	lui	v1,0x7
 c002b2d8:	34630016 	ori	v1,v1,0x16
 c002b2dc:	0000000c 	syscall
+
+udc_set_state:
 c002b2e0:	27bdfff8 	addiu	sp,sp,-8
 c002b2e4:	afbe0000 	sw	s8,0(sp)
 c002b2e8:	03a0f021 	move	s8,sp
@@ -45574,6 +45766,8 @@ c002b31c:	8fbe0000 	lw	s8,0(sp)
 c002b320:	27bd0008 	addiu	sp,sp,8
 c002b324:	03e00008 	jr	ra
 c002b328:	00000000 	nop
+
+ep_irq_disable:
 c002b32c:	27bdffe0 	addiu	sp,sp,-32
 c002b330:	afbf001c 	sw	ra,28(sp)
 c002b334:	afbe0018 	sw	s8,24(sp)
@@ -45602,7 +45796,7 @@ c002b38c:	304200ff 	andi	v0,v0,0xff
 c002b390:	00402021 	move	a0,v0
 c002b394:	3c02b029 	lui	v0,0xb029
 c002b398:	34450194 	ori	a1,v0,0x194
-c002b39c:	0c00acfa 	jal	0xc002b3e8
+c002b39c:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002b3a0:	00000000 	nop
 c002b3a4:	1000000a 	b	0xc002b3d0
 c002b3a8:	00000000 	nop
@@ -45613,7 +45807,7 @@ c002b3b8:	304200ff 	andi	v0,v0,0xff
 c002b3bc:	00402021 	move	a0,v0
 c002b3c0:	3c02b029 	lui	v0,0xb029
 c002b3c4:	34450196 	ori	a1,v0,0x196
-c002b3c8:	0c00acfa 	jal	0xc002b3e8
+c002b3c8:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002b3cc:	00000000 	nop
 c002b3d0:	03c0e821 	move	sp,s8
 c002b3d4:	8fbf001c 	lw	ra,28(sp)
@@ -45621,6 +45815,8 @@ c002b3d8:	8fbe0018 	lw	s8,24(sp)
 c002b3dc:	27bd0020 	addiu	sp,sp,32
 c002b3e0:	03e00008 	jr	ra
 c002b3e4:	00000000 	nop
+
+aotg_clearbits:
 c002b3e8:	27bdfff8 	addiu	sp,sp,-8
 c002b3ec:	afbe0000 	sw	s8,0(sp)
 c002b3f0:	03a0f021 	move	s8,sp
@@ -45639,6 +45835,8 @@ c002b420:	8fbe0000 	lw	s8,0(sp)
 c002b424:	27bd0008 	addiu	sp,sp,8
 c002b428:	03e00008 	jr	ra
 c002b42c:	00000000 	nop
+
+ep_irq_enable:
 c002b430:	27bdffe0 	addiu	sp,sp,-32
 c002b434:	afbf001c 	sw	ra,28(sp)
 c002b438:	afbe0018 	sw	s8,24(sp)
@@ -45662,7 +45860,7 @@ c002b47c:	304200ff 	andi	v0,v0,0xff
 c002b480:	00402021 	move	a0,v0
 c002b484:	3c02b029 	lui	v0,0xb029
 c002b488:	34450194 	ori	a1,v0,0x194
-c002b48c:	0c00ad36 	jal	0xc002b4d8
+c002b48c:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002b490:	00000000 	nop
 c002b494:	1000000a 	b	0xc002b4c0
 c002b498:	00000000 	nop
@@ -45673,7 +45871,7 @@ c002b4a8:	304200ff 	andi	v0,v0,0xff
 c002b4ac:	00402021 	move	a0,v0
 c002b4b0:	3c02b029 	lui	v0,0xb029
 c002b4b4:	34450196 	ori	a1,v0,0x196
-c002b4b8:	0c00ad36 	jal	0xc002b4d8
+c002b4b8:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002b4bc:	00000000 	nop
 c002b4c0:	03c0e821 	move	sp,s8
 c002b4c4:	8fbf001c 	lw	ra,28(sp)
@@ -45681,6 +45879,8 @@ c002b4c8:	8fbe0018 	lw	s8,24(sp)
 c002b4cc:	27bd0020 	addiu	sp,sp,32
 c002b4d0:	03e00008 	jr	ra
 c002b4d4:	00000000 	nop
+
+aotg_setbits:
 c002b4d8:	27bdfff8 	addiu	sp,sp,-8
 c002b4dc:	afbe0000 	sw	s8,0(sp)
 c002b4e0:	03a0f021 	move	s8,sp
@@ -45698,6 +45898,8 @@ c002b50c:	8fbe0000 	lw	s8,0(sp)
 c002b510:	27bd0008 	addiu	sp,sp,8
 c002b514:	03e00008 	jr	ra
 c002b518:	00000000 	nop
+
+ep_irq_clear:
 c002b51c:	27bdffe0 	addiu	sp,sp,-32
 c002b520:	afbf001c 	sw	ra,28(sp)
 c002b524:	afbe0018 	sw	s8,24(sp)
@@ -45721,7 +45923,7 @@ c002b568:	304200ff 	andi	v0,v0,0xff
 c002b56c:	00402021 	move	a0,v0
 c002b570:	3c02b029 	lui	v0,0xb029
 c002b574:	34450188 	ori	a1,v0,0x188
-c002b578:	0c00ad71 	jal	0xc002b5c4
+c002b578:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b57c:	00000000 	nop
 c002b580:	1000000a 	b	0xc002b5ac
 c002b584:	00000000 	nop
@@ -45732,7 +45934,7 @@ c002b594:	304200ff 	andi	v0,v0,0xff
 c002b598:	00402021 	move	a0,v0
 c002b59c:	3c02b029 	lui	v0,0xb029
 c002b5a0:	3445018a 	ori	a1,v0,0x18a
-c002b5a4:	0c00ad71 	jal	0xc002b5c4
+c002b5a4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b5a8:	00000000 	nop
 c002b5ac:	03c0e821 	move	sp,s8
 c002b5b0:	8fbf001c 	lw	ra,28(sp)
@@ -45740,6 +45942,8 @@ c002b5b4:	8fbe0018 	lw	s8,24(sp)
 c002b5b8:	27bd0020 	addiu	sp,sp,32
 c002b5bc:	03e00008 	jr	ra
 c002b5c0:	00000000 	nop
+
+aotg_writeb:
 c002b5c4:	27bdfff8 	addiu	sp,sp,-8
 c002b5c8:	afbe0000 	sw	s8,0(sp)
 c002b5cc:	03a0f021 	move	s8,sp
@@ -45754,6 +45958,8 @@ c002b5ec:	8fbe0000 	lw	s8,0(sp)
 c002b5f0:	27bd0008 	addiu	sp,sp,8
 c002b5f4:	03e00008 	jr	ra
 c002b5f8:	00000000 	nop
+
+nuke:
 c002b5fc:	27bdffe0 	addiu	sp,sp,-32
 c002b600:	afbf001c 	sw	ra,28(sp)
 c002b604:	afbe0018 	sw	s8,24(sp)
@@ -45763,7 +45969,7 @@ c002b610:	afc50024 	sw	a1,36(s8)
 c002b614:	8fc20020 	lw	v0,32(s8)
 c002b618:	24420008 	addiu	v0,v0,8
 c002b61c:	00402021 	move	a0,v0
-c002b620:	0c00ada8 	jal	0xc002b6a0
+c002b620:	0c00ada8 	jal	0xc002b6a0 <udc_list_empty>
 c002b624:	00000000 	nop
 c002b628:	1440000e 	bnez	v0,0xc002b664
 c002b62c:	00000000 	nop
@@ -45776,7 +45982,7 @@ c002b644:	afc20010 	sw	v0,16(s8)
 c002b648:	8fc40020 	lw	a0,32(s8)
 c002b64c:	8fc50010 	lw	a1,16(s8)
 c002b650:	8fc60024 	lw	a2,36(s8)
-c002b654:	0c00ae2e 	jal	0xc002b8b8
+c002b654:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c002b658:	00000000 	nop
 c002b65c:	1000ffed 	b	0xc002b614
 c002b660:	00000000 	nop
@@ -45787,7 +45993,7 @@ c002b670:	00000000 	nop
 c002b674:	8fc20020 	lw	v0,32(s8)
 c002b678:	90420014 	lbu	v0,20(v0)
 c002b67c:	00402021 	move	a0,v0
-c002b680:	0c00accb 	jal	0xc002b32c
+c002b680:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c002b684:	00000000 	nop
 c002b688:	03c0e821 	move	sp,s8
 c002b68c:	8fbf001c 	lw	ra,28(sp)
@@ -45795,6 +46001,8 @@ c002b690:	8fbe0018 	lw	s8,24(sp)
 c002b694:	27bd0020 	addiu	sp,sp,32
 c002b698:	03e00008 	jr	ra
 c002b69c:	00000000 	nop
+
+udc_list_empty:
 c002b6a0:	27bdfff8 	addiu	sp,sp,-8
 c002b6a4:	afbe0000 	sw	s8,0(sp)
 c002b6a8:	03a0f021 	move	s8,sp
@@ -45809,6 +46017,8 @@ c002b6c8:	8fbe0000 	lw	s8,0(sp)
 c002b6cc:	27bd0008 	addiu	sp,sp,8
 c002b6d0:	03e00008 	jr	ra
 c002b6d4:	00000000 	nop
+
+aotg_phy_write:
 c002b6d8:	27bdffe0 	addiu	sp,sp,-32
 c002b6dc:	afbf001c 	sw	ra,28(sp)
 c002b6e0:	afbe0018 	sw	s8,24(sp)
@@ -45826,7 +46036,7 @@ c002b70c:	3042000f 	andi	v0,v0,0xf
 c002b710:	a3c20011 	sb	v0,17(s8)
 c002b714:	3c02b029 	lui	v0,0xb029
 c002b718:	34440408 	ori	a0,v0,0x408
-c002b71c:	0c00ae22 	jal	0xc002b888
+c002b71c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002b720:	00000000 	nop
 c002b724:	a3c20012 	sb	v0,18(s8)
 c002b728:	2403ff80 	li	v1,-128
@@ -45837,7 +46047,7 @@ c002b738:	93c20024 	lbu	v0,36(s8)
 c002b73c:	00402021 	move	a0,v0
 c002b740:	3c02b029 	lui	v0,0xb029
 c002b744:	34450409 	ori	a1,v0,0x409
-c002b748:	0c00ad71 	jal	0xc002b5c4
+c002b748:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b74c:	00000000 	nop
 c002b750:	93c20010 	lbu	v0,16(s8)
 c002b754:	34420010 	ori	v0,v0,0x10
@@ -45849,7 +46059,7 @@ c002b768:	304200ff 	andi	v0,v0,0xff
 c002b76c:	00402021 	move	a0,v0
 c002b770:	3c02b029 	lui	v0,0xb029
 c002b774:	34450408 	ori	a1,v0,0x408
-c002b778:	0c00ad71 	jal	0xc002b5c4
+c002b778:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b77c:	00000000 	nop
 c002b780:	93c20010 	lbu	v0,16(s8)
 c002b784:	3042000f 	andi	v0,v0,0xf
@@ -45861,7 +46071,7 @@ c002b798:	304200ff 	andi	v0,v0,0xff
 c002b79c:	00402021 	move	a0,v0
 c002b7a0:	3c02b029 	lui	v0,0xb029
 c002b7a4:	34450408 	ori	a1,v0,0x408
-c002b7a8:	0c00ad71 	jal	0xc002b5c4
+c002b7a8:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b7ac:	00000000 	nop
 c002b7b0:	93c20010 	lbu	v0,16(s8)
 c002b7b4:	34420010 	ori	v0,v0,0x10
@@ -45873,7 +46083,7 @@ c002b7c8:	304200ff 	andi	v0,v0,0xff
 c002b7cc:	00402021 	move	a0,v0
 c002b7d0:	3c02b029 	lui	v0,0xb029
 c002b7d4:	34450408 	ori	a1,v0,0x408
-c002b7d8:	0c00ad71 	jal	0xc002b5c4
+c002b7d8:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b7dc:	00000000 	nop
 c002b7e0:	93c20011 	lbu	v0,17(s8)
 c002b7e4:	34420010 	ori	v0,v0,0x10
@@ -45885,7 +46095,7 @@ c002b7f8:	304200ff 	andi	v0,v0,0xff
 c002b7fc:	00402021 	move	a0,v0
 c002b800:	3c02b029 	lui	v0,0xb029
 c002b804:	34450408 	ori	a1,v0,0x408
-c002b808:	0c00ad71 	jal	0xc002b5c4
+c002b808:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b80c:	00000000 	nop
 c002b810:	93c20011 	lbu	v0,17(s8)
 c002b814:	3042000f 	andi	v0,v0,0xf
@@ -45897,7 +46107,7 @@ c002b828:	304200ff 	andi	v0,v0,0xff
 c002b82c:	00402021 	move	a0,v0
 c002b830:	3c02b029 	lui	v0,0xb029
 c002b834:	34450408 	ori	a1,v0,0x408
-c002b838:	0c00ad71 	jal	0xc002b5c4
+c002b838:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b83c:	00000000 	nop
 c002b840:	93c20011 	lbu	v0,17(s8)
 c002b844:	34420010 	ori	v0,v0,0x10
@@ -45909,7 +46119,7 @@ c002b858:	304200ff 	andi	v0,v0,0xff
 c002b85c:	00402021 	move	a0,v0
 c002b860:	3c02b029 	lui	v0,0xb029
 c002b864:	34450408 	ori	a1,v0,0x408
-c002b868:	0c00ad71 	jal	0xc002b5c4
+c002b868:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002b86c:	00000000 	nop
 c002b870:	03c0e821 	move	sp,s8
 c002b874:	8fbf001c 	lw	ra,28(sp)
@@ -45917,6 +46127,8 @@ c002b878:	8fbe0018 	lw	s8,24(sp)
 c002b87c:	27bd0020 	addiu	sp,sp,32
 c002b880:	03e00008 	jr	ra
 c002b884:	00000000 	nop
+
+aotg_readb:
 c002b888:	27bdfff8 	addiu	sp,sp,-8
 c002b88c:	afbe0000 	sw	s8,0(sp)
 c002b890:	03a0f021 	move	s8,sp
@@ -45929,6 +46141,8 @@ c002b8a8:	8fbe0000 	lw	s8,0(sp)
 c002b8ac:	27bd0008 	addiu	sp,sp,8
 c002b8b0:	03e00008 	jr	ra
 c002b8b4:	00000000 	nop
+
+udc_done:
 c002b8b8:	27bdffe0 	addiu	sp,sp,-32
 c002b8bc:	afbf001c 	sw	ra,28(sp)
 c002b8c0:	afbe0018 	sw	s8,24(sp)
@@ -45943,7 +46157,7 @@ c002b8e0:	afc20010 	sw	v0,16(s8)
 c002b8e4:	8fc20024 	lw	v0,36(s8)
 c002b8e8:	2442001c 	addiu	v0,v0,28
 c002b8ec:	00402021 	move	a0,v0
-c002b8f0:	0c00ae61 	jal	0xc002b984
+c002b8f0:	0c00ae61 	jal	0xc002b984 <udc_list_del_init>
 c002b8f4:	00000000 	nop
 c002b8f8:	8fc20024 	lw	v0,36(s8)
 c002b8fc:	8c43000c 	lw	v1,12(v0)
@@ -45980,6 +46194,8 @@ c002b974:	8fbe0018 	lw	s8,24(sp)
 c002b978:	27bd0020 	addiu	sp,sp,32
 c002b97c:	03e00008 	jr	ra
 c002b980:	00000000 	nop
+
+udc_list_del_init:
 c002b984:	27bdffe8 	addiu	sp,sp,-24
 c002b988:	afbf0014 	sw	ra,20(sp)
 c002b98c:	afbe0010 	sw	s8,16(sp)
@@ -45989,7 +46205,7 @@ c002b998:	8fc20018 	lw	v0,24(s8)
 c002b99c:	8fc30018 	lw	v1,24(s8)
 c002b9a0:	8c440004 	lw	a0,4(v0)
 c002b9a4:	8c650000 	lw	a1,0(v1)
-c002b9a8:	0c00ae78 	jal	0xc002b9e0
+c002b9a8:	0c00ae78 	jal	0xc002b9e0 <udc___list_del>
 c002b9ac:	00000000 	nop
 c002b9b0:	8fc30018 	lw	v1,24(s8)
 c002b9b4:	8fc20018 	lw	v0,24(s8)
@@ -46003,6 +46219,8 @@ c002b9d0:	8fbe0010 	lw	s8,16(sp)
 c002b9d4:	27bd0018 	addiu	sp,sp,24
 c002b9d8:	03e00008 	jr	ra
 c002b9dc:	00000000 	nop
+
+udc___list_del:
 c002b9e0:	27bdfff8 	addiu	sp,sp,-8
 c002b9e4:	afbe0000 	sw	s8,0(sp)
 c002b9e8:	03a0f021 	move	s8,sp
@@ -46019,6 +46237,8 @@ c002ba10:	8fbe0000 	lw	s8,0(sp)
 c002ba14:	27bd0008 	addiu	sp,sp,8
 c002ba18:	03e00008 	jr	ra
 c002ba1c:	00000000 	nop
+
+handle_status:
 c002ba20:	27bdffe8 	addiu	sp,sp,-24
 c002ba24:	afbf0014 	sw	ra,20(sp)
 c002ba28:	afbe0010 	sw	s8,16(sp)
@@ -46026,7 +46246,7 @@ c002ba2c:	03a0f021 	move	s8,sp
 c002ba30:	24040002 	li	a0,2
 c002ba34:	3c02b029 	lui	v0,0xb029
 c002ba38:	34450002 	ori	a1,v0,0x2
-c002ba3c:	0c00ad36 	jal	0xc002b4d8
+c002ba3c:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002ba40:	00000000 	nop
 c002ba44:	03c0e821 	move	sp,s8
 c002ba48:	8fbf0014 	lw	ra,20(sp)
@@ -46034,6 +46254,8 @@ c002ba4c:	8fbe0010 	lw	s8,16(sp)
 c002ba50:	27bd0018 	addiu	sp,sp,24
 c002ba54:	03e00008 	jr	ra
 c002ba58:	00000000 	nop
+
+write_ep0_packet:
 c002ba5c:	27bdffd0 	addiu	sp,sp,-48
 c002ba60:	afbf002c 	sw	ra,44(sp)
 c002ba64:	afbe0028 	sw	s8,40(sp)
@@ -46088,7 +46310,7 @@ c002bb24:	00000000 	nop
 c002bb28:	8fc20010 	lw	v0,16(s8)
 c002bb2c:	8c440000 	lw	a0,0(v0)
 c002bb30:	8fc5001c 	lw	a1,28(s8)
-c002bb34:	0c00aee8 	jal	0xc002bba0
+c002bb34:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002bb38:	00000000 	nop
 c002bb3c:	8fc20010 	lw	v0,16(s8)
 c002bb40:	24420004 	addiu	v0,v0,4
@@ -46106,7 +46328,7 @@ c002bb6c:	304200ff 	andi	v0,v0,0xff
 c002bb70:	00402021 	move	a0,v0
 c002bb74:	3c02b029 	lui	v0,0xb029
 c002bb78:	34450001 	ori	a1,v0,0x1
-c002bb7c:	0c00ad71 	jal	0xc002b5c4
+c002bb7c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002bb80:	00000000 	nop
 c002bb84:	8fc20014 	lw	v0,20(s8)
 c002bb88:	03c0e821 	move	sp,s8
@@ -46115,6 +46337,8 @@ c002bb90:	8fbe0028 	lw	s8,40(sp)
 c002bb94:	27bd0030 	addiu	sp,sp,48
 c002bb98:	03e00008 	jr	ra
 c002bb9c:	00000000 	nop
+
+aotg_writel:
 c002bba0:	27bdfff8 	addiu	sp,sp,-8
 c002bba4:	afbe0000 	sw	s8,0(sp)
 c002bba8:	03a0f021 	move	s8,sp
@@ -46128,6 +46352,8 @@ c002bbc4:	8fbe0000 	lw	s8,0(sp)
 c002bbc8:	27bd0008 	addiu	sp,sp,8
 c002bbcc:	03e00008 	jr	ra
 c002bbd0:	00000000 	nop
+
+read_ep0_fifo:
 c002bbd4:	27bdffc8 	addiu	sp,sp,-56
 c002bbd8:	afbf0034 	sw	ra,52(sp)
 c002bbdc:	afbe0030 	sw	s8,48(sp)
@@ -46135,7 +46361,7 @@ c002bbe0:	03a0f021 	move	s8,sp
 c002bbe4:	afc40038 	sw	a0,56(s8)
 c002bbe8:	3c02b029 	lui	v0,0xb029
 c002bbec:	34440002 	ori	a0,v0,0x2
-c002bbf0:	0c00ae22 	jal	0xc002b888
+c002bbf0:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002bbf4:	00000000 	nop
 c002bbf8:	30420008 	andi	v0,v0,0x8
 c002bbfc:	10400004 	beqz	v0,0xc002bc10
@@ -46156,7 +46382,7 @@ c002bc34:	8c620008 	lw	v0,8(v1)
 c002bc38:	00821023 	subu	v0,a0,v0
 c002bc3c:	afc20018 	sw	v0,24(s8)
 c002bc40:	3c04b029 	lui	a0,0xb029
-c002bc44:	0c00ae22 	jal	0xc002b888
+c002bc44:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002bc48:	00000000 	nop
 c002bc4c:	afc2001c 	sw	v0,28(s8)
 c002bc50:	8fc2001c 	lw	v0,28(s8)
@@ -46168,7 +46394,7 @@ c002bc64:	8fc2001c 	lw	v0,28(s8)
 c002bc68:	10400023 	beqz	v0,0xc002bcf8
 c002bc6c:	00000000 	nop
 c002bc70:	8fc40024 	lw	a0,36(s8)
-c002bc74:	0c00ae22 	jal	0xc002b888
+c002bc74:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002bc78:	00000000 	nop
 c002bc7c:	a3c20014 	sb	v0,20(s8)
 c002bc80:	8fc20018 	lw	v0,24(s8)
@@ -46220,6 +46446,8 @@ c002bd34:	8fbe0030 	lw	s8,48(sp)
 c002bd38:	27bd0038 	addiu	sp,sp,56
 c002bd3c:	03e00008 	jr	ra
 c002bd40:	00000000 	nop
+
+write_ep0_fifo:
 c002bd44:	27bdffe0 	addiu	sp,sp,-32
 c002bd48:	afbf001c 	sw	ra,28(sp)
 c002bd4c:	afbe0018 	sw	s8,24(sp)
@@ -46227,7 +46455,7 @@ c002bd50:	03a0f021 	move	s8,sp
 c002bd54:	afc40020 	sw	a0,32(s8)
 c002bd58:	8fc40020 	lw	a0,32(s8)
 c002bd5c:	24050040 	li	a1,64
-c002bd60:	0c00ae97 	jal	0xc002ba5c
+c002bd60:	0c00ae97 	jal	0xc002ba5c <write_ep0_packet>
 c002bd64:	00000000 	nop
 c002bd68:	afc20010 	sw	v0,16(s8)
 c002bd6c:	8fc30010 	lw	v1,16(s8)
@@ -46263,6 +46491,8 @@ c002bde0:	8fbe0018 	lw	s8,24(sp)
 c002bde4:	27bd0020 	addiu	sp,sp,32
 c002bde8:	03e00008 	jr	ra
 c002bdec:	00000000 	nop
+
+write_packet:
 c002bdf0:	27bdffd0 	addiu	sp,sp,-48
 c002bdf4:	afbf002c 	sw	ra,44(sp)
 c002bdf8:	afbe0028 	sw	s8,40(sp)
@@ -46316,7 +46546,7 @@ c002beb4:	8fc20010 	lw	v0,16(s8)
 c002beb8:	8fc30030 	lw	v1,48(s8)
 c002bebc:	8c440000 	lw	a0,0(v0)
 c002bec0:	8c650028 	lw	a1,40(v1)
-c002bec4:	0c00aee8 	jal	0xc002bba0
+c002bec4:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002bec8:	00000000 	nop
 c002becc:	8fc20010 	lw	v0,16(s8)
 c002bed0:	24420004 	addiu	v0,v0,4
@@ -46331,7 +46561,7 @@ c002bef0:	304200ff 	andi	v0,v0,0xff
 c002bef4:	8fc30030 	lw	v1,48(s8)
 c002bef8:	00402021 	move	a0,v0
 c002befc:	8c650024 	lw	a1,36(v1)
-c002bf00:	0c00ad71 	jal	0xc002b5c4
+c002bf00:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002bf04:	00000000 	nop
 c002bf08:	8fc20014 	lw	v0,20(s8)
 c002bf0c:	00021202 	srl	v0,v0,0x8
@@ -46341,12 +46571,12 @@ c002bf18:	8c420024 	lw	v0,36(v0)
 c002bf1c:	24420001 	addiu	v0,v0,1
 c002bf20:	00602021 	move	a0,v1
 c002bf24:	00402821 	move	a1,v0
-c002bf28:	0c00ad71 	jal	0xc002b5c4
+c002bf28:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002bf2c:	00000000 	nop
 c002bf30:	8fc20030 	lw	v0,48(s8)
 c002bf34:	00002021 	move	a0,zero
 c002bf38:	8c45001c 	lw	a1,28(v0)
-c002bf3c:	0c00ad71 	jal	0xc002b5c4
+c002bf3c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002bf40:	00000000 	nop
 c002bf44:	8fc20014 	lw	v0,20(s8)
 c002bf48:	03c0e821 	move	sp,s8
@@ -46355,6 +46585,8 @@ c002bf50:	8fbe0028 	lw	s8,40(sp)
 c002bf54:	27bd0030 	addiu	sp,sp,48
 c002bf58:	03e00008 	jr	ra
 c002bf5c:	00000000 	nop
+
+write_fifo:
 c002bf60:	27bdffd0 	addiu	sp,sp,-48
 c002bf64:	afbf002c 	sw	ra,44(sp)
 c002bf68:	afbe0028 	sw	s8,40(sp)
@@ -46374,7 +46606,7 @@ c002bf9c:	8c420010 	lw	v0,16(v0)
 c002bfa0:	afc20014 	sw	v0,20(s8)
 c002bfa4:	8fc20030 	lw	v0,48(s8)
 c002bfa8:	8c44001c 	lw	a0,28(v0)
-c002bfac:	0c00ae22 	jal	0xc002b888
+c002bfac:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002bfb0:	00000000 	nop
 c002bfb4:	30420002 	andi	v0,v0,0x2
 c002bfb8:	14400039 	bnez	v0,0xc002c0a0
@@ -46382,7 +46614,7 @@ c002bfbc:	00000000 	nop
 c002bfc0:	8fc40030 	lw	a0,48(s8)
 c002bfc4:	8fc50034 	lw	a1,52(s8)
 c002bfc8:	8fc60014 	lw	a2,20(s8)
-c002bfcc:	0c00af7c 	jal	0xc002bdf0
+c002bfcc:	0c00af7c 	jal	0xc002bdf0 <write_packet>
 c002bfd0:	00000000 	nop
 c002bfd4:	afc20018 	sw	v0,24(s8)
 c002bfd8:	8fc30018 	lw	v1,24(s8)
@@ -46417,19 +46649,19 @@ c002c048:	00000000 	nop
 c002c04c:	8fc40030 	lw	a0,48(s8)
 c002c050:	8fc50034 	lw	a1,52(s8)
 c002c054:	00003021 	move	a2,zero
-c002c058:	0c00ae2e 	jal	0xc002b8b8
+c002c058:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c002c05c:	00000000 	nop
 c002c060:	8fc20030 	lw	v0,48(s8)
 c002c064:	24420008 	addiu	v0,v0,8
 c002c068:	00402021 	move	a0,v0
-c002c06c:	0c00ada8 	jal	0xc002b6a0
+c002c06c:	0c00ada8 	jal	0xc002b6a0 <udc_list_empty>
 c002c070:	00000000 	nop
 c002c074:	10400006 	beqz	v0,0xc002c090
 c002c078:	00000000 	nop
 c002c07c:	8fc20030 	lw	v0,48(s8)
 c002c080:	90420014 	lbu	v0,20(v0)
 c002c084:	00402021 	move	a0,v0
-c002c088:	0c00accb 	jal	0xc002b32c
+c002c088:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c002c08c:	00000000 	nop
 c002c090:	24020001 	li	v0,1
 c002c094:	afc20020 	sw	v0,32(s8)
@@ -46443,6 +46675,8 @@ c002c0b0:	8fbe0028 	lw	s8,40(sp)
 c002c0b4:	27bd0030 	addiu	sp,sp,48
 c002c0b8:	03e00008 	jr	ra
 c002c0bc:	00000000 	nop
+
+read_fifo:
 c002c0c0:	27bdffb8 	addiu	sp,sp,-72
 c002c0c4:	afbf0044 	sw	ra,68(sp)
 c002c0c8:	afbe0040 	sw	s8,64(sp)
@@ -46451,7 +46685,7 @@ c002c0d0:	afc40048 	sw	a0,72(s8)
 c002c0d4:	afc5004c 	sw	a1,76(s8)
 c002c0d8:	8fc20048 	lw	v0,72(s8)
 c002c0dc:	8c44001c 	lw	a0,28(v0)
-c002c0e0:	0c00ae22 	jal	0xc002b888
+c002c0e0:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002c0e4:	00000000 	nop
 c002c0e8:	30420002 	andi	v0,v0,0x2
 c002c0ec:	14400096 	bnez	v0,0xc002c348
@@ -46470,7 +46704,7 @@ c002c11c:	00821023 	subu	v0,a0,v0
 c002c120:	afc20020 	sw	v0,32(s8)
 c002c124:	8fc20048 	lw	v0,72(s8)
 c002c128:	8c440024 	lw	a0,36(v0)
-c002c12c:	0c00b0e5 	jal	0xc002c394
+c002c12c:	0c00b0e5 	jal	0xc002c394 <aotg_readw>
 c002c130:	00000000 	nop
 c002c134:	afc2002c 	sw	v0,44(s8)
 c002c138:	8fc20048 	lw	v0,72(s8)
@@ -46508,7 +46742,7 @@ c002c1b4:	10400016 	beqz	v0,0xc002c210
 c002c1b8:	00000000 	nop
 c002c1bc:	8fc20048 	lw	v0,72(s8)
 c002c1c0:	8c440028 	lw	a0,40(v0)
-c002c1c4:	0c00b0da 	jal	0xc002c368
+c002c1c4:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002c1c8:	00000000 	nop
 c002c1cc:	afc2001c 	sw	v0,28(s8)
 c002c1d0:	8fc30018 	lw	v1,24(s8)
@@ -46546,7 +46780,7 @@ c002c24c:	0043102b 	sltu	v0,v0,v1
 c002c250:	10400018 	beqz	v0,0xc002c2b4
 c002c254:	00000000 	nop
 c002c258:	8fc40034 	lw	a0,52(s8)
-c002c25c:	0c00ae22 	jal	0xc002b888
+c002c25c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002c260:	00000000 	nop
 c002c264:	a3c20014 	sb	v0,20(s8)
 c002c268:	8fc20034 	lw	v0,52(s8)
@@ -46571,7 +46805,7 @@ c002c2b0:	00000000 	nop
 c002c2b4:	8fc20048 	lw	v0,72(s8)
 c002c2b8:	00002021 	move	a0,zero
 c002c2bc:	8c45001c 	lw	a1,28(v0)
-c002c2c0:	0c00ad71 	jal	0xc002b5c4
+c002c2c0:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002c2c4:	00000000 	nop
 c002c2c8:	8fc20030 	lw	v0,48(s8)
 c002c2cc:	14400009 	bnez	v0,0xc002c2f4
@@ -46587,19 +46821,19 @@ c002c2f0:	00000000 	nop
 c002c2f4:	8fc40048 	lw	a0,72(s8)
 c002c2f8:	8fc5004c 	lw	a1,76(s8)
 c002c2fc:	00003021 	move	a2,zero
-c002c300:	0c00ae2e 	jal	0xc002b8b8
+c002c300:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c002c304:	00000000 	nop
 c002c308:	8fc20048 	lw	v0,72(s8)
 c002c30c:	24420008 	addiu	v0,v0,8
 c002c310:	00402021 	move	a0,v0
-c002c314:	0c00ada8 	jal	0xc002b6a0
+c002c314:	0c00ada8 	jal	0xc002b6a0 <udc_list_empty>
 c002c318:	00000000 	nop
 c002c31c:	10400006 	beqz	v0,0xc002c338
 c002c320:	00000000 	nop
 c002c324:	8fc20048 	lw	v0,72(s8)
 c002c328:	90420014 	lbu	v0,20(v0)
 c002c32c:	00402021 	move	a0,v0
-c002c330:	0c00accb 	jal	0xc002b32c
+c002c330:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c002c334:	00000000 	nop
 c002c338:	24020001 	li	v0,1
 c002c33c:	afc2003c 	sw	v0,60(s8)
@@ -46613,6 +46847,8 @@ c002c358:	8fbe0040 	lw	s8,64(sp)
 c002c35c:	27bd0048 	addiu	sp,sp,72
 c002c360:	03e00008 	jr	ra
 c002c364:	00000000 	nop
+
+aotg_readl:
 c002c368:	27bdfff8 	addiu	sp,sp,-8
 c002c36c:	afbe0000 	sw	s8,0(sp)
 c002c370:	03a0f021 	move	s8,sp
@@ -46624,6 +46860,8 @@ c002c384:	8fbe0000 	lw	s8,0(sp)
 c002c388:	27bd0008 	addiu	sp,sp,8
 c002c38c:	03e00008 	jr	ra
 c002c390:	00000000 	nop
+
+aotg_readw:
 c002c394:	27bdfff8 	addiu	sp,sp,-8
 c002c398:	afbe0000 	sw	s8,0(sp)
 c002c39c:	03a0f021 	move	s8,sp
@@ -46636,6 +46874,8 @@ c002c3b4:	8fbe0000 	lw	s8,0(sp)
 c002c3b8:	27bd0008 	addiu	sp,sp,8
 c002c3bc:	03e00008 	jr	ra
 c002c3c0:	00000000 	nop
+
+read_fifo_buf:
 c002c3c4:	27bdffb8 	addiu	sp,sp,-72
 c002c3c8:	afbf0044 	sw	ra,68(sp)
 c002c3cc:	afbe0040 	sw	s8,64(sp)
@@ -46654,7 +46894,7 @@ c002c3fc:	00000000 	nop
 c002c400:	afc00028 	sw	zero,40(s8)
 c002c404:	8fc20048 	lw	v0,72(s8)
 c002c408:	8c44001c 	lw	a0,28(v0)
-c002c40c:	0c00ae22 	jal	0xc002b888
+c002c40c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002c410:	00000000 	nop
 c002c414:	30420002 	andi	v0,v0,0x2
 c002c418:	1440fffa 	bnez	v0,0xc002c404
@@ -46665,7 +46905,7 @@ c002c428:	00621021 	addu	v0,v1,v0
 c002c42c:	afc20018 	sw	v0,24(s8)
 c002c430:	8fc20048 	lw	v0,72(s8)
 c002c434:	8c440024 	lw	a0,36(v0)
-c002c438:	0c00b0e5 	jal	0xc002c394
+c002c438:	0c00b0e5 	jal	0xc002c394 <aotg_readw>
 c002c43c:	00000000 	nop
 c002c440:	afc2002c 	sw	v0,44(s8)
 c002c444:	8fc20048 	lw	v0,72(s8)
@@ -46699,7 +46939,7 @@ c002c4b0:	10400014 	beqz	v0,0xc002c504
 c002c4b4:	00000000 	nop
 c002c4b8:	8fc20048 	lw	v0,72(s8)
 c002c4bc:	8c440028 	lw	a0,40(v0)
-c002c4c0:	0c00b0da 	jal	0xc002c368
+c002c4c0:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002c4c4:	00000000 	nop
 c002c4c8:	afc2001c 	sw	v0,28(s8)
 c002c4cc:	8fc30018 	lw	v1,24(s8)
@@ -46733,7 +46973,7 @@ c002c538:	0043102b 	sltu	v0,v0,v1
 c002c53c:	10400016 	beqz	v0,0xc002c598
 c002c540:	00000000 	nop
 c002c544:	8fc40030 	lw	a0,48(s8)
-c002c548:	0c00ae22 	jal	0xc002b888
+c002c548:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002c54c:	00000000 	nop
 c002c550:	a3c20014 	sb	v0,20(s8)
 c002c554:	8fc20030 	lw	v0,48(s8)
@@ -46756,7 +46996,7 @@ c002c594:	00000000 	nop
 c002c598:	8fc20048 	lw	v0,72(s8)
 c002c59c:	00002021 	move	a0,zero
 c002c5a0:	8c45001c 	lw	a1,28(v0)
-c002c5a4:	0c00ad71 	jal	0xc002b5c4
+c002c5a4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002c5a8:	00000000 	nop
 c002c5ac:	93c20015 	lbu	v0,21(s8)
 c002c5b0:	1440000c 	bnez	v0,0xc002c5e4
@@ -46781,6 +47021,8 @@ c002c5f8:	8fbe0040 	lw	s8,64(sp)
 c002c5fc:	27bd0048 	addiu	sp,sp,72
 c002c600:	03e00008 	jr	ra
 c002c604:	00000000 	nop
+
+write_packet_buf:
 c002c608:	27bdffe0 	addiu	sp,sp,-32
 c002c60c:	afbf001c 	sw	ra,28(sp)
 c002c610:	afbe0018 	sw	s8,24(sp)
@@ -46807,7 +47049,7 @@ c002c660:	8fc20010 	lw	v0,16(s8)
 c002c664:	8fc30020 	lw	v1,32(s8)
 c002c668:	8c440000 	lw	a0,0(v0)
 c002c66c:	8c650028 	lw	a1,40(v1)
-c002c670:	0c00aee8 	jal	0xc002bba0
+c002c670:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002c674:	00000000 	nop
 c002c678:	8fc20010 	lw	v0,16(s8)
 c002c67c:	24420004 	addiu	v0,v0,4
@@ -46822,7 +47064,7 @@ c002c69c:	304200ff 	andi	v0,v0,0xff
 c002c6a0:	8fc30020 	lw	v1,32(s8)
 c002c6a4:	00402021 	move	a0,v0
 c002c6a8:	8c650024 	lw	a1,36(v1)
-c002c6ac:	0c00ad71 	jal	0xc002b5c4
+c002c6ac:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002c6b0:	00000000 	nop
 c002c6b4:	8fc20028 	lw	v0,40(s8)
 c002c6b8:	00021202 	srl	v0,v0,0x8
@@ -46832,12 +47074,12 @@ c002c6c4:	8c420024 	lw	v0,36(v0)
 c002c6c8:	24420001 	addiu	v0,v0,1
 c002c6cc:	00602021 	move	a0,v1
 c002c6d0:	00402821 	move	a1,v0
-c002c6d4:	0c00ad71 	jal	0xc002b5c4
+c002c6d4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002c6d8:	00000000 	nop
 c002c6dc:	8fc20020 	lw	v0,32(s8)
 c002c6e0:	00002021 	move	a0,zero
 c002c6e4:	8c45001c 	lw	a1,28(v0)
-c002c6e8:	0c00ad71 	jal	0xc002b5c4
+c002c6e8:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002c6ec:	00000000 	nop
 c002c6f0:	8fc20028 	lw	v0,40(s8)
 c002c6f4:	03c0e821 	move	sp,s8
@@ -46846,6 +47088,8 @@ c002c6fc:	8fbe0018 	lw	s8,24(sp)
 c002c700:	27bd0020 	addiu	sp,sp,32
 c002c704:	03e00008 	jr	ra
 c002c708:	00000000 	nop
+
+write_fifo_sync:
 c002c70c:	27bdffc8 	addiu	sp,sp,-56
 c002c710:	afbf0034 	sw	ra,52(sp)
 c002c714:	afbe0030 	sw	s8,48(sp)
@@ -46869,7 +47113,7 @@ c002c758:	8fc2003c 	lw	v0,60(s8)
 c002c75c:	afc20014 	sw	v0,20(s8)
 c002c760:	8fc20038 	lw	v0,56(s8)
 c002c764:	8c44001c 	lw	a0,28(v0)
-c002c768:	0c00ae22 	jal	0xc002b888
+c002c768:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002c76c:	00000000 	nop
 c002c770:	30420002 	andi	v0,v0,0x2
 c002c774:	1440fffa 	bnez	v0,0xc002c760
@@ -46890,7 +47134,7 @@ c002c7ac:	afc2001c 	sw	v0,28(s8)
 c002c7b0:	8fc40038 	lw	a0,56(s8)
 c002c7b4:	8fc50014 	lw	a1,20(s8)
 c002c7b8:	8fc6001c 	lw	a2,28(s8)
-c002c7bc:	0c00b182 	jal	0xc002c608
+c002c7bc:	0c00b182 	jal	0xc002c608 <write_packet_buf>
 c002c7c0:	00000000 	nop
 c002c7c4:	afc2001c 	sw	v0,28(s8)
 c002c7c8:	8fc30018 	lw	v1,24(s8)
@@ -46925,6 +47169,8 @@ c002c838:	8fbe0030 	lw	s8,48(sp)
 c002c83c:	27bd0038 	addiu	sp,sp,56
 c002c840:	03e00008 	jr	ra
 c002c844:	00000000 	nop
+
+aotg_ep_enable:
 c002c848:	27bdffe0 	addiu	sp,sp,-32
 c002c84c:	afbf001c 	sw	ra,28(sp)
 c002c850:	afbe0018 	sw	s8,24(sp)
@@ -47058,10 +47304,10 @@ c002ca4c:	ac620014 	sw	v0,20(v1)
 c002ca50:	8fc20020 	lw	v0,32(s8)
 c002ca54:	24040080 	li	a0,128
 c002ca58:	8c450020 	lw	a1,32(v0)
-c002ca5c:	0c00ad36 	jal	0xc002b4d8
+c002ca5c:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002ca60:	00000000 	nop
 c002ca64:	8fc40020 	lw	a0,32(s8)
-c002ca68:	0c00b58f 	jal	0xc002d63c
+c002ca68:	0c00b58f 	jal	0xc002d63c <aotg_ep_reset_toggle>
 c002ca6c:	00000000 	nop
 c002ca70:	8fc40010 	lw	a0,16(s8)
 c002ca74:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
@@ -47074,6 +47320,8 @@ c002ca8c:	8fbe0018 	lw	s8,24(sp)
 c002ca90:	27bd0020 	addiu	sp,sp,32
 c002ca94:	03e00008 	jr	ra
 c002ca98:	00000000 	nop
+
+aotg_ep_disable:
 c002ca9c:	27bdffe0 	addiu	sp,sp,-32
 c002caa0:	afbf001c 	sw	ra,28(sp)
 c002caa4:	afbe0018 	sw	s8,24(sp)
@@ -47095,17 +47343,17 @@ c002cae0:	00000000 	nop
 c002cae4:	afc20010 	sw	v0,16(s8)
 c002cae8:	8fc40020 	lw	a0,32(s8)
 c002caec:	2405ff71 	li	a1,-143
-c002caf0:	0c00ad7f 	jal	0xc002b5fc
+c002caf0:	0c00ad7f 	jal	0xc002b5fc <nuke>
 c002caf4:	00000000 	nop
 c002caf8:	8fc20020 	lw	v0,32(s8)
 c002cafc:	24040080 	li	a0,128
 c002cb00:	8c450020 	lw	a1,32(v0)
-c002cb04:	0c00acfa 	jal	0xc002b3e8
+c002cb04:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002cb08:	00000000 	nop
 c002cb0c:	8fc20020 	lw	v0,32(s8)
 c002cb10:	90420014 	lbu	v0,20(v0)
 c002cb14:	00402021 	move	a0,v0
-c002cb18:	0c00accb 	jal	0xc002b32c
+c002cb18:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c002cb1c:	00000000 	nop
 c002cb20:	8fc20020 	lw	v0,32(s8)
 c002cb24:	ac400004 	sw	zero,4(v0)
@@ -47125,6 +47373,8 @@ c002cb58:	8fbe0018 	lw	s8,24(sp)
 c002cb5c:	27bd0020 	addiu	sp,sp,32
 c002cb60:	03e00008 	jr	ra
 c002cb64:	00000000 	nop
+
+aotg_ep_alloc_request:
 c002cb68:	27bdffe0 	addiu	sp,sp,-32
 c002cb6c:	afbf001c 	sw	ra,28(sp)
 c002cb70:	afbe0018 	sw	s8,24(sp)
@@ -47162,6 +47412,8 @@ c002cbec:	8fbe0018 	lw	s8,24(sp)
 c002cbf0:	27bd0020 	addiu	sp,sp,32
 c002cbf4:	03e00008 	jr	ra
 c002cbf8:	00000000 	nop
+
+aotg_ep_free_request:
 c002cbfc:	27bdffe8 	addiu	sp,sp,-24
 c002cc00:	afbf0014 	sw	ra,20(sp)
 c002cc04:	afbe0010 	sw	s8,16(sp)
@@ -47177,6 +47429,8 @@ c002cc28:	8fbe0010 	lw	s8,16(sp)
 c002cc2c:	27bd0018 	addiu	sp,sp,24
 c002cc30:	03e00008 	jr	ra
 c002cc34:	00000000 	nop
+
+aotg_ep_reset:
 c002cc38:	27bdffe0 	addiu	sp,sp,-32
 c002cc3c:	afbf001c 	sw	ra,28(sp)
 c002cc40:	afbe0018 	sw	s8,24(sp)
@@ -47197,7 +47451,7 @@ c002cc78:	93c20010 	lbu	v0,16(s8)
 c002cc7c:	00402021 	move	a0,v0
 c002cc80:	3c02b029 	lui	v0,0xb029
 c002cc84:	344501a2 	ori	a1,v0,0x1a2
-c002cc88:	0c00ad71 	jal	0xc002b5c4
+c002cc88:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002cc8c:	00000000 	nop
 c002cc90:	8fc20024 	lw	v0,36(s8)
 c002cc94:	00401821 	move	v1,v0
@@ -47207,7 +47461,7 @@ c002cca0:	304200ff 	andi	v0,v0,0xff
 c002cca4:	00402021 	move	a0,v0
 c002cca8:	3c02b029 	lui	v0,0xb029
 c002ccac:	344501a2 	ori	a1,v0,0x1a2
-c002ccb0:	0c00ad71 	jal	0xc002b5c4
+c002ccb0:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002ccb4:	00000000 	nop
 c002ccb8:	03c0e821 	move	sp,s8
 c002ccbc:	8fbf001c 	lw	ra,28(sp)
@@ -47215,6 +47469,8 @@ c002ccc0:	8fbe0018 	lw	s8,24(sp)
 c002ccc4:	27bd0020 	addiu	sp,sp,32
 c002ccc8:	03e00008 	jr	ra
 c002cccc:	00000000 	nop
+
+aotg_alloc_buffer:
 c002ccd0:	27bdffe0 	addiu	sp,sp,-32
 c002ccd4:	afbf001c 	sw	ra,28(sp)
 c002ccd8:	afbe0018 	sw	s8,24(sp)
@@ -47254,6 +47510,8 @@ c002cd5c:	8fbe0018 	lw	s8,24(sp)
 c002cd60:	27bd0020 	addiu	sp,sp,32
 c002cd64:	03e00008 	jr	ra
 c002cd68:	00000000 	nop
+
+aotg_free_buffer:
 c002cd6c:	27bdffe8 	addiu	sp,sp,-24
 c002cd70:	afbf0014 	sw	ra,20(sp)
 c002cd74:	afbe0010 	sw	s8,16(sp)
@@ -47278,13 +47536,15 @@ c002cdbc:	8fbe0010 	lw	s8,16(sp)
 c002cdc0:	27bd0018 	addiu	sp,sp,24
 c002cdc4:	03e00008 	jr	ra
 c002cdc8:	00000000 	nop
+
+aotg_ep_alloc_buffer:
 c002cdcc:	27bdffe0 	addiu	sp,sp,-32
 c002cdd0:	afbf001c 	sw	ra,28(sp)
 c002cdd4:	afbe0018 	sw	s8,24(sp)
 c002cdd8:	03a0f021 	move	s8,sp
 c002cddc:	afc40020 	sw	a0,32(s8)
 c002cde0:	8fc40020 	lw	a0,32(s8)
-c002cde4:	0c00b334 	jal	0xc002ccd0
+c002cde4:	0c00b334 	jal	0xc002ccd0 <aotg_alloc_buffer>
 c002cde8:	00000000 	nop
 c002cdec:	afc20010 	sw	v0,16(s8)
 c002cdf0:	8fc20010 	lw	v0,16(s8)
@@ -47294,6 +47554,8 @@ c002cdfc:	8fbe0018 	lw	s8,24(sp)
 c002ce00:	27bd0020 	addiu	sp,sp,32
 c002ce04:	03e00008 	jr	ra
 c002ce08:	00000000 	nop
+
+aotg_ep_free_buffer:
 c002ce0c:	27bdffe8 	addiu	sp,sp,-24
 c002ce10:	afbf0014 	sw	ra,20(sp)
 c002ce14:	afbe0010 	sw	s8,16(sp)
@@ -47301,7 +47563,7 @@ c002ce18:	03a0f021 	move	s8,sp
 c002ce1c:	afc40018 	sw	a0,24(s8)
 c002ce20:	afc5001c 	sw	a1,28(s8)
 c002ce24:	8fc40018 	lw	a0,24(s8)
-c002ce28:	0c00b35b 	jal	0xc002cd6c
+c002ce28:	0c00b35b 	jal	0xc002cd6c <aotg_free_buffer>
 c002ce2c:	00000000 	nop
 c002ce30:	03c0e821 	move	sp,s8
 c002ce34:	8fbf0014 	lw	ra,20(sp)
@@ -47309,6 +47571,8 @@ c002ce38:	8fbe0010 	lw	s8,16(sp)
 c002ce3c:	27bd0018 	addiu	sp,sp,24
 c002ce40:	03e00008 	jr	ra
 c002ce44:	00000000 	nop
+
+aotg_ep_queue:
 c002ce48:	27bdffd8 	addiu	sp,sp,-40
 c002ce4c:	afbf0024 	sw	ra,36(sp)
 c002ce50:	afbe0020 	sw	s8,32(sp)
@@ -47329,7 +47593,7 @@ c002ce88:	00000000 	nop
 c002ce8c:	8fc2002c 	lw	v0,44(s8)
 c002ce90:	2442001c 	addiu	v0,v0,28
 c002ce94:	00402021 	move	a0,v0
-c002ce98:	0c00ada8 	jal	0xc002b6a0
+c002ce98:	0c00ada8 	jal	0xc002b6a0 <udc_list_empty>
 c002ce9c:	00000000 	nop
 c002cea0:	14400005 	bnez	v0,0xc002ceb8
 c002cea4:	00000000 	nop
@@ -47383,7 +47647,7 @@ c002cf60:	ac400008 	sw	zero,8(v0)
 c002cf64:	8fc20028 	lw	v0,40(s8)
 c002cf68:	24420008 	addiu	v0,v0,8
 c002cf6c:	00402021 	move	a0,v0
-c002cf70:	0c00ada8 	jal	0xc002b6a0
+c002cf70:	0c00ada8 	jal	0xc002b6a0 <udc_list_empty>
 c002cf74:	00000000 	nop
 c002cf78:	10400091 	beqz	v0,0xc002d1c0
 c002cf7c:	00000000 	nop
@@ -47427,7 +47691,7 @@ c002d010:	8fc2002c 	lw	v0,44(s8)
 c002d014:	8c420004 	lw	v0,4(v0)
 c002d018:	14400019 	bnez	v0,0xc002d080
 c002d01c:	00000000 	nop
-c002d020:	0c00ae88 	jal	0xc002ba20
+c002d020:	0c00ae88 	jal	0xc002ba20 <handle_status>
 c002d024:	00000000 	nop
 c002d028:	3c02c005 	lui	v0,0xc005
 c002d02c:	8c43881c 	lw	v1,-30692(v0)
@@ -47442,7 +47706,7 @@ c002d04c:	ac400004 	sw	zero,4(v0)
 c002d050:	8fc40028 	lw	a0,40(s8)
 c002d054:	8fc5002c 	lw	a1,44(s8)
 c002d058:	00003021 	move	a2,zero
-c002d05c:	0c00ae2e 	jal	0xc002b8b8
+c002d05c:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c002d060:	00000000 	nop
 c002d064:	afc0002c 	sw	zero,44(s8)
 c002d068:	8fc40010 	lw	a0,16(s8)
@@ -47453,12 +47717,12 @@ c002d078:	10000060 	b	0xc002d1fc
 c002d07c:	00000000 	nop
 c002d080:	00002021 	move	a0,zero
 c002d084:	3c05b029 	lui	a1,0xb029
-c002d088:	0c00ad71 	jal	0xc002b5c4
+c002d088:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002d08c:	00000000 	nop
 c002d090:	1000003f 	b	0xc002d190
 c002d094:	00000000 	nop
 c002d098:	8fc4002c 	lw	a0,44(s8)
-c002d09c:	0c00af51 	jal	0xc002bd44
+c002d09c:	0c00af51 	jal	0xc002bd44 <write_ep0_fifo>
 c002d0a0:	00000000 	nop
 c002d0a4:	1040003a 	beqz	v0,0xc002d190
 c002d0a8:	00000000 	nop
@@ -47481,7 +47745,7 @@ c002d0e8:	04410016 	bgez	v0,0xc002d144
 c002d0ec:	00000000 	nop
 c002d0f0:	8fc20028 	lw	v0,40(s8)
 c002d0f4:	8c44001c 	lw	a0,28(v0)
-c002d0f8:	0c00ae22 	jal	0xc002b888
+c002d0f8:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002d0fc:	00000000 	nop
 c002d100:	30420002 	andi	v0,v0,0x2
 c002d104:	14400022 	bnez	v0,0xc002d190
@@ -47489,11 +47753,11 @@ c002d108:	00000000 	nop
 c002d10c:	8fc20028 	lw	v0,40(s8)
 c002d110:	90420014 	lbu	v0,20(v0)
 c002d114:	00402021 	move	a0,v0
-c002d118:	0c00ad47 	jal	0xc002b51c
+c002d118:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c002d11c:	00000000 	nop
 c002d120:	8fc40028 	lw	a0,40(s8)
 c002d124:	8fc5002c 	lw	a1,44(s8)
-c002d128:	0c00afd8 	jal	0xc002bf60
+c002d128:	0c00afd8 	jal	0xc002bf60 <write_fifo>
 c002d12c:	00000000 	nop
 c002d130:	10400017 	beqz	v0,0xc002d190
 c002d134:	00000000 	nop
@@ -47502,7 +47766,7 @@ c002d13c:	10000014 	b	0xc002d190
 c002d140:	00000000 	nop
 c002d144:	8fc20028 	lw	v0,40(s8)
 c002d148:	8c44001c 	lw	a0,28(v0)
-c002d14c:	0c00ae22 	jal	0xc002b888
+c002d14c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002d150:	00000000 	nop
 c002d154:	30420002 	andi	v0,v0,0x2
 c002d158:	1440000d 	bnez	v0,0xc002d190
@@ -47510,11 +47774,11 @@ c002d15c:	00000000 	nop
 c002d160:	8fc20028 	lw	v0,40(s8)
 c002d164:	90420014 	lbu	v0,20(v0)
 c002d168:	00402021 	move	a0,v0
-c002d16c:	0c00ad47 	jal	0xc002b51c
+c002d16c:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c002d170:	00000000 	nop
 c002d174:	8fc40028 	lw	a0,40(s8)
 c002d178:	8fc5002c 	lw	a1,44(s8)
-c002d17c:	0c00b030 	jal	0xc002c0c0
+c002d17c:	0c00b030 	jal	0xc002c0c0 <read_fifo>
 c002d180:	00000000 	nop
 c002d184:	10400002 	beqz	v0,0xc002d190
 c002d188:	00000000 	nop
@@ -47529,7 +47793,7 @@ c002d1a8:	00000000 	nop
 c002d1ac:	8fc20028 	lw	v0,40(s8)
 c002d1b0:	90420014 	lbu	v0,20(v0)
 c002d1b4:	00402021 	move	a0,v0
-c002d1b8:	0c00ad0c 	jal	0xc002b430
+c002d1b8:	0c00ad0c 	jal	0xc002b430 <ep_irq_enable>
 c002d1bc:	00000000 	nop
 c002d1c0:	8fc2002c 	lw	v0,44(s8)
 c002d1c4:	10400009 	beqz	v0,0xc002d1ec
@@ -47540,7 +47804,7 @@ c002d1d4:	8fc20028 	lw	v0,40(s8)
 c002d1d8:	24420008 	addiu	v0,v0,8
 c002d1dc:	00602021 	move	a0,v1
 c002d1e0:	00402821 	move	a1,v0
-c002d1e4:	0c00b486 	jal	0xc002d218
+c002d1e4:	0c00b486 	jal	0xc002d218 <udc_list_add_tail>
 c002d1e8:	00000000 	nop
 c002d1ec:	8fc40010 	lw	a0,16(s8)
 c002d1f0:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
@@ -47553,6 +47817,8 @@ c002d208:	8fbe0020 	lw	s8,32(sp)
 c002d20c:	27bd0028 	addiu	sp,sp,40
 c002d210:	03e00008 	jr	ra
 c002d214:	00000000 	nop
+
+udc_list_add_tail:
 c002d218:	27bdffe8 	addiu	sp,sp,-24
 c002d21c:	afbf0014 	sw	ra,20(sp)
 c002d220:	afbe0010 	sw	s8,16(sp)
@@ -47563,7 +47829,7 @@ c002d230:	8fc2001c 	lw	v0,28(s8)
 c002d234:	8fc40018 	lw	a0,24(s8)
 c002d238:	8c450004 	lw	a1,4(v0)
 c002d23c:	8fc6001c 	lw	a2,28(s8)
-c002d240:	0c00b498 	jal	0xc002d260
+c002d240:	0c00b498 	jal	0xc002d260 <udc___list_add>
 c002d244:	00000000 	nop
 c002d248:	03c0e821 	move	sp,s8
 c002d24c:	8fbf0014 	lw	ra,20(sp)
@@ -47571,6 +47837,8 @@ c002d250:	8fbe0010 	lw	s8,16(sp)
 c002d254:	27bd0018 	addiu	sp,sp,24
 c002d258:	03e00008 	jr	ra
 c002d25c:	00000000 	nop
+
+udc___list_add:
 c002d260:	27bdfff8 	addiu	sp,sp,-8
 c002d264:	afbe0000 	sw	s8,0(sp)
 c002d268:	03a0f021 	move	s8,sp
@@ -47594,6 +47862,8 @@ c002d2ac:	8fbe0000 	lw	s8,0(sp)
 c002d2b0:	27bd0008 	addiu	sp,sp,8
 c002d2b4:	03e00008 	jr	ra
 c002d2b8:	00000000 	nop
+
+aotg_ep_dequeue:
 c002d2bc:	27bdffd8 	addiu	sp,sp,-40
 c002d2c0:	afbf0024 	sw	ra,36(sp)
 c002d2c4:	afbe0020 	sw	s8,32(sp)
@@ -47622,7 +47892,7 @@ c002d31c:	2442ffe4 	addiu	v0,v0,-28
 c002d320:	afc20010 	sw	v0,16(s8)
 c002d324:	8fc20010 	lw	v0,16(s8)
 c002d328:	8c44001c 	lw	a0,28(v0)
-c002d32c:	0c00b4fc 	jal	0xc002d3f0
+c002d32c:	0c00b4fc 	jal	0xc002d3f0 <prefetch>
 c002d330:	00000000 	nop
 c002d334:	8fc20010 	lw	v0,16(s8)
 c002d338:	2443001c 	addiu	v1,v0,28
@@ -47658,7 +47928,7 @@ c002d3ac:	00000000 	nop
 c002d3b0:	8fc40028 	lw	a0,40(s8)
 c002d3b4:	8fc5002c 	lw	a1,44(s8)
 c002d3b8:	2406ff7d 	li	a2,-131
-c002d3bc:	0c00ae2e 	jal	0xc002b8b8
+c002d3bc:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c002d3c0:	00000000 	nop
 c002d3c4:	8fc40014 	lw	a0,20(s8)
 c002d3c8:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
@@ -47671,6 +47941,8 @@ c002d3e0:	8fbe0020 	lw	s8,32(sp)
 c002d3e4:	27bd0028 	addiu	sp,sp,40
 c002d3e8:	03e00008 	jr	ra
 c002d3ec:	00000000 	nop
+
+prefetch:
 c002d3f0:	27bdfff8 	addiu	sp,sp,-8
 c002d3f4:	afbe0000 	sw	s8,0(sp)
 c002d3f8:	03a0f021 	move	s8,sp
@@ -47681,6 +47953,8 @@ c002d408:	03c0e821 	move	sp,s8
 c002d40c:	8fbe0000 	lw	s8,0(sp)
 c002d410:	03e00008 	jr	ra
 c002d414:	27bd0008 	addiu	sp,sp,8
+
+aotg_ep_set_halt:
 c002d418:	27bdffd8 	addiu	sp,sp,-40
 c002d41c:	afbf0024 	sw	ra,36(sp)
 c002d420:	afbe0020 	sw	s8,32(sp)
@@ -47719,7 +47993,7 @@ c002d4a0:	00000000 	nop
 c002d4a4:	24040001 	li	a0,1
 c002d4a8:	3c02b029 	lui	v0,0xb029
 c002d4ac:	34450002 	ori	a1,v0,0x2
-c002d4b0:	0c00ad36 	jal	0xc002b4d8
+c002d4b0:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002d4b4:	00000000 	nop
 c002d4b8:	3c02c005 	lui	v0,0xc005
 c002d4bc:	8c43881c 	lw	v1,-30692(v0)
@@ -47738,7 +48012,7 @@ c002d4ec:	00000000 	nop
 c002d4f0:	24040001 	li	a0,1
 c002d4f4:	3c02b029 	lui	v0,0xb029
 c002d4f8:	34450002 	ori	a1,v0,0x2
-c002d4fc:	0c00acfa 	jal	0xc002b3e8
+c002d4fc:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002d500:	00000000 	nop
 c002d504:	3c02c005 	lui	v0,0xc005
 c002d508:	8c42881c 	lw	v0,-30692(v0)
@@ -47761,7 +48035,7 @@ c002d548:	00000000 	nop
 c002d54c:	8fc20028 	lw	v0,40(s8)
 c002d550:	24040040 	li	a0,64
 c002d554:	8c450020 	lw	a1,32(v0)
-c002d558:	0c00ad36 	jal	0xc002b4d8
+c002d558:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002d55c:	00000000 	nop
 c002d560:	8fc40028 	lw	a0,40(s8)
 c002d564:	8c830014 	lw	v1,20(a0)
@@ -47773,7 +48047,7 @@ c002d578:	00000000 	nop
 c002d57c:	8fc20028 	lw	v0,40(s8)
 c002d580:	24040040 	li	a0,64
 c002d584:	8c450020 	lw	a1,32(v0)
-c002d588:	0c00acfa 	jal	0xc002b3e8
+c002d588:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002d58c:	00000000 	nop
 c002d590:	8fc30028 	lw	v1,40(s8)
 c002d594:	8c640014 	lw	a0,20(v1)
@@ -47794,6 +48068,8 @@ c002d5cc:	8fbe0020 	lw	s8,32(sp)
 c002d5d0:	27bd0028 	addiu	sp,sp,40
 c002d5d4:	03e00008 	jr	ra
 c002d5d8:	00000000 	nop
+
+aotg_ep_fifo_flush:
 c002d5dc:	27bdffe8 	addiu	sp,sp,-24
 c002d5e0:	afbf0014 	sw	ra,20(sp)
 c002d5e4:	afbe0010 	sw	s8,16(sp)
@@ -47810,7 +48086,7 @@ c002d60c:	10000005 	b	0xc002d624
 c002d610:	00000000 	nop
 c002d614:	8fc40018 	lw	a0,24(s8)
 c002d618:	24050040 	li	a1,64
-c002d61c:	0c00b30e 	jal	0xc002cc38
+c002d61c:	0c00b30e 	jal	0xc002cc38 <aotg_ep_reset>
 c002d620:	00000000 	nop
 c002d624:	03c0e821 	move	sp,s8
 c002d628:	8fbf0014 	lw	ra,20(sp)
@@ -47818,6 +48094,8 @@ c002d62c:	8fbe0010 	lw	s8,16(sp)
 c002d630:	27bd0018 	addiu	sp,sp,24
 c002d634:	03e00008 	jr	ra
 c002d638:	00000000 	nop
+
+aotg_ep_reset_toggle:
 c002d63c:	27bdffe8 	addiu	sp,sp,-24
 c002d640:	afbf0014 	sw	ra,20(sp)
 c002d644:	afbe0010 	sw	s8,16(sp)
@@ -47834,7 +48112,7 @@ c002d66c:	10000005 	b	0xc002d684
 c002d670:	00000000 	nop
 c002d674:	8fc40018 	lw	a0,24(s8)
 c002d678:	24050020 	li	a1,32
-c002d67c:	0c00b30e 	jal	0xc002cc38
+c002d67c:	0c00b30e 	jal	0xc002cc38 <aotg_ep_reset>
 c002d680:	00000000 	nop
 c002d684:	03c0e821 	move	sp,s8
 c002d688:	8fbf0014 	lw	ra,20(sp)
@@ -47842,6 +48120,8 @@ c002d68c:	8fbe0010 	lw	s8,16(sp)
 c002d690:	27bd0018 	addiu	sp,sp,24
 c002d694:	03e00008 	jr	ra
 c002d698:	00000000 	nop
+
+aotg_udc_get_frame:
 c002d69c:	27bdffe0 	addiu	sp,sp,-32
 c002d6a0:	afbf001c 	sw	ra,28(sp)
 c002d6a4:	afbe0018 	sw	s8,24(sp)
@@ -47854,14 +48134,14 @@ c002d6bc:	14620008 	bne	v1,v0,0xc002d6e0
 c002d6c0:	00000000 	nop
 c002d6c4:	3c02b029 	lui	v0,0xb029
 c002d6c8:	344401a4 	ori	a0,v0,0x1a4
-c002d6cc:	0c00b0e5 	jal	0xc002c394
+c002d6cc:	0c00b0e5 	jal	0xc002c394 <aotg_readw>
 c002d6d0:	00000000 	nop
 c002d6d4:	a7c20010 	sh	v0,16(s8)
 c002d6d8:	10000007 	b	0xc002d6f8
 c002d6dc:	00000000 	nop
 c002d6e0:	3c02b029 	lui	v0,0xb029
 c002d6e4:	344401a4 	ori	a0,v0,0x1a4
-c002d6e8:	0c00b0e5 	jal	0xc002c394
+c002d6e8:	0c00b0e5 	jal	0xc002c394 <aotg_readw>
 c002d6ec:	00000000 	nop
 c002d6f0:	000210c2 	srl	v0,v0,0x3
 c002d6f4:	a7c20010 	sh	v0,16(s8)
@@ -47872,6 +48152,8 @@ c002d704:	8fbe0018 	lw	s8,24(sp)
 c002d708:	27bd0020 	addiu	sp,sp,32
 c002d70c:	03e00008 	jr	ra
 c002d710:	00000000 	nop
+
+aotg_udc_pullup:
 c002d714:	27bdffe8 	addiu	sp,sp,-24
 c002d718:	afbf0014 	sw	ra,20(sp)
 c002d71c:	afbe0010 	sw	s8,16(sp)
@@ -47882,22 +48164,22 @@ c002d72c:	93c20018 	lbu	v0,24(s8)
 c002d730:	1040000b 	beqz	v0,0xc002d760
 c002d734:	00000000 	nop
 c002d738:	24040003 	li	a0,3
-c002d73c:	0c00acb8 	jal	0xc002b2e0
+c002d73c:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002d740:	00000000 	nop
 c002d744:	24040040 	li	a0,64
 c002d748:	3c02b029 	lui	v0,0xb029
 c002d74c:	344501a3 	ori	a1,v0,0x1a3
-c002d750:	0c00acfa 	jal	0xc002b3e8
+c002d750:	0c00acfa 	jal	0xc002b3e8 <aotg_clearbits>
 c002d754:	00000000 	nop
 c002d758:	10000009 	b	0xc002d780
 c002d75c:	00000000 	nop
 c002d760:	24040002 	li	a0,2
-c002d764:	0c00acb8 	jal	0xc002b2e0
+c002d764:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002d768:	00000000 	nop
 c002d76c:	24040040 	li	a0,64
 c002d770:	3c02b029 	lui	v0,0xb029
 c002d774:	344501a3 	ori	a1,v0,0x1a3
-c002d778:	0c00ad36 	jal	0xc002b4d8
+c002d778:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002d77c:	00000000 	nop
 c002d780:	03c0e821 	move	sp,s8
 c002d784:	8fbf0014 	lw	ra,20(sp)
@@ -47905,6 +48187,8 @@ c002d788:	8fbe0010 	lw	s8,16(sp)
 c002d78c:	27bd0018 	addiu	sp,sp,24
 c002d790:	03e00008 	jr	ra
 c002d794:	00000000 	nop
+
+gs_notify_disconnect:
 c002d798:	27bdffe8 	addiu	sp,sp,-24
 c002d79c:	afbf0014 	sw	ra,20(sp)
 c002d7a0:	afbe0010 	sw	s8,16(sp)
@@ -47916,7 +48200,7 @@ c002d7b4:	24020002 	li	v0,2
 c002d7b8:	10620007 	beq	v1,v0,0xc002d7d8
 c002d7bc:	00000000 	nop
 c002d7c0:	24040002 	li	a0,2
-c002d7c4:	0c00acb8 	jal	0xc002b2e0
+c002d7c4:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002d7c8:	00000000 	nop
 c002d7cc:	24040009 	li	a0,9
 c002d7d0:	0c004924 	jal	0xc0012490 <put_sysmsg>
@@ -47927,6 +48211,8 @@ c002d7e0:	8fbe0010 	lw	s8,16(sp)
 c002d7e4:	27bd0018 	addiu	sp,sp,24
 c002d7e8:	03e00008 	jr	ra
 c002d7ec:	00000000 	nop
+
+gs_post_sysmsg10:
 c002d7f0:	27bdffe8 	addiu	sp,sp,-24
 c002d7f4:	afbf0014 	sw	ra,20(sp)
 c002d7f8:	afbe0010 	sw	s8,16(sp)
@@ -47940,6 +48226,8 @@ c002d814:	8fbe0010 	lw	s8,16(sp)
 c002d818:	27bd0018 	addiu	sp,sp,24
 c002d81c:	03e00008 	jr	ra
 c002d820:	00000000 	nop
+
+gs_notify_configured:
 c002d824:	27bdffe8 	addiu	sp,sp,-24
 c002d828:	afbf0014 	sw	ra,20(sp)
 c002d82c:	afbe0010 	sw	s8,16(sp)
@@ -47953,6 +48241,8 @@ c002d848:	8fbe0010 	lw	s8,16(sp)
 c002d84c:	27bd0018 	addiu	sp,sp,24
 c002d850:	03e00008 	jr	ra
 c002d854:	00000000 	nop
+
+gs_notify_disconnect2:
 c002d858:	27bdffe8 	addiu	sp,sp,-24
 c002d85c:	afbf0014 	sw	ra,20(sp)
 c002d860:	afbe0010 	sw	s8,16(sp)
@@ -47964,7 +48254,7 @@ c002d874:	24020002 	li	v0,2
 c002d878:	10620007 	beq	v1,v0,0xc002d898
 c002d87c:	00000000 	nop
 c002d880:	24040002 	li	a0,2
-c002d884:	0c00acb8 	jal	0xc002b2e0
+c002d884:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002d888:	00000000 	nop
 c002d88c:	24040009 	li	a0,9
 c002d890:	0c004924 	jal	0xc0012490 <put_sysmsg>
@@ -47975,6 +48265,8 @@ c002d8a0:	8fbe0010 	lw	s8,16(sp)
 c002d8a4:	27bd0018 	addiu	sp,sp,24
 c002d8a8:	03e00008 	jr	ra
 c002d8ac:	00000000 	nop
+
+stub_vbus_present:
 c002d8b0:	27bdffe0 	addiu	sp,sp,-32
 c002d8b4:	afbf001c 	sw	ra,28(sp)
 c002d8b8:	afbe0018 	sw	s8,24(sp)
@@ -47985,7 +48277,7 @@ c002d8c8:	1440000a 	bnez	v0,0xc002d8f4
 c002d8cc:	00000000 	nop
 c002d8d0:	3c02b029 	lui	v0,0xb029
 c002d8d4:	344401bf 	ori	a0,v0,0x1bf
-c002d8d8:	0c00ae22 	jal	0xc002b888
+c002d8d8:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002d8dc:	00000000 	nop
 c002d8e0:	30420004 	andi	v0,v0,0x4
 c002d8e4:	00021083 	sra	v0,v0,0x2
@@ -48002,7 +48294,7 @@ c002d90c:	3c02c005 	lui	v0,0xc005
 c002d910:	2442c8f4 	addiu	v0,v0,-14092
 c002d914:	8c64c8f4 	lw	a0,-14092(v1)
 c002d918:	8c450004 	lw	a1,4(v0)
-c002d91c:	0c00b65b 	jal	0xc002d96c
+c002d91c:	0c00b65b 	jal	0xc002d96c <stub_read_vbus_gpio>
 c002d920:	00000000 	nop
 c002d924:	afc20010 	sw	v0,16(s8)
 c002d928:	10000009 	b	0xc002d950
@@ -48022,6 +48314,8 @@ c002d95c:	8fbe0018 	lw	s8,24(sp)
 c002d960:	27bd0020 	addiu	sp,sp,32
 c002d964:	03e00008 	jr	ra
 c002d968:	00000000 	nop
+
+stub_read_vbus_gpio:
 c002d96c:	27bdffe0 	addiu	sp,sp,-32
 c002d970:	afbf001c 	sw	ra,28(sp)
 c002d974:	afbe0018 	sw	s8,24(sp)
@@ -48048,7 +48342,7 @@ c002d9c4:	1462000e 	bne	v1,v0,0xc002da00
 c002d9c8:	00000000 	nop
 c002d9cc:	3c02b01c 	lui	v0,0xb01c
 c002d9d0:	34440008 	ori	a0,v0,0x8
-c002d9d4:	0c00b0da 	jal	0xc002c368
+c002d9d4:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002d9d8:	00000000 	nop
 c002d9dc:	afc20010 	sw	v0,16(s8)
 c002d9e0:	24030001 	li	v1,1
@@ -48065,7 +48359,7 @@ c002da08:	1462000e 	bne	v1,v0,0xc002da44
 c002da0c:	00000000 	nop
 c002da10:	3c02b01c 	lui	v0,0xb01c
 c002da14:	34440014 	ori	a0,v0,0x14
-c002da18:	0c00b0da 	jal	0xc002c368
+c002da18:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002da1c:	00000000 	nop
 c002da20:	afc20010 	sw	v0,16(s8)
 c002da24:	24030001 	li	v1,1
@@ -48089,7 +48383,7 @@ c002da68:	10000018 	b	0xc002dacc
 c002da6c:	00000000 	nop
 c002da70:	3c02b002 	lui	v0,0xb002
 c002da74:	34440018 	ori	a0,v0,0x18
-c002da78:	0c00b0da 	jal	0xc002c368
+c002da78:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002da7c:	00000000 	nop
 c002da80:	afc20010 	sw	v0,16(s8)
 c002da84:	8fc20010 	lw	v0,16(s8)
@@ -48117,6 +48411,8 @@ c002dad8:	8fbe0018 	lw	s8,24(sp)
 c002dadc:	27bd0020 	addiu	sp,sp,32
 c002dae0:	03e00008 	jr	ra
 c002dae4:	00000000 	nop
+
+aotg_udc_hw_init:
 c002dae8:	27bdffe0 	addiu	sp,sp,-32
 c002daec:	afbf001c 	sw	ra,28(sp)
 c002daf0:	afbe0018 	sw	s8,24(sp)
@@ -48124,7 +48420,7 @@ c002daf4:	03a0f021 	move	s8,sp
 c002daf8:	afc40020 	sw	a0,32(s8)
 c002dafc:	3c02b000 	lui	v0,0xb000
 c002db00:	3444002c 	ori	a0,v0,0x2c
-c002db04:	0c00b0da 	jal	0xc002c368
+c002db04:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002db08:	00000000 	nop
 c002db0c:	00401821 	move	v1,v0
 c002db10:	3c020400 	lui	v0,0x400
@@ -48132,10 +48428,10 @@ c002db14:	00621025 	or	v0,v1,v0
 c002db18:	00402021 	move	a0,v0
 c002db1c:	3c02b000 	lui	v0,0xb000
 c002db20:	3445002c 	ori	a1,v0,0x2c
-c002db24:	0c00aee8 	jal	0xc002bba0
+c002db24:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002db28:	00000000 	nop
 c002db2c:	24040001 	li	a0,1
-c002db30:	0c00b803 	jal	0xc002e00c
+c002db30:	0c00b803 	jal	0xc002e00c <pmu_usb_bit27_ctl>
 c002db34:	00000000 	nop
 c002db38:	3c02c005 	lui	v0,0xc005
 c002db3c:	8c43c8f0 	lw	v1,-14096(v0)
@@ -48151,7 +48447,7 @@ c002db60:	1000000d 	b	0xc002db98
 c002db64:	00000000 	nop
 c002db68:	3c02b000 	lui	v0,0xb000
 c002db6c:	3444002c 	ori	a0,v0,0x2c
-c002db70:	0c00b0da 	jal	0xc002c368
+c002db70:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002db74:	00000000 	nop
 c002db78:	00401821 	move	v1,v0
 c002db7c:	3c020100 	lui	v0,0x100
@@ -48159,21 +48455,21 @@ c002db80:	00621025 	or	v0,v1,v0
 c002db84:	00402021 	move	a0,v0
 c002db88:	3c02b000 	lui	v0,0xb000
 c002db8c:	3445002c 	ori	a1,v0,0x2c
-c002db90:	0c00aee8 	jal	0xc002bba0
+c002db90:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002db94:	00000000 	nop
 c002db98:	3c02b001 	lui	v0,0xb001
 c002db9c:	34440080 	ori	a0,v0,0x80
-c002dba0:	0c00b0da 	jal	0xc002c368
+c002dba0:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002dba4:	00000000 	nop
 c002dba8:	34422000 	ori	v0,v0,0x2000
 c002dbac:	00402021 	move	a0,v0
 c002dbb0:	3c02b001 	lui	v0,0xb001
 c002dbb4:	34450080 	ori	a1,v0,0x80
-c002dbb8:	0c00aee8 	jal	0xc002bba0
+c002dbb8:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dbbc:	00000000 	nop
 c002dbc0:	3c02b001 	lui	v0,0xb001
 c002dbc4:	34440080 	ori	a0,v0,0x80
-c002dbc8:	0c00b0da 	jal	0xc002c368
+c002dbc8:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002dbcc:	00000000 	nop
 c002dbd0:	00401821 	move	v1,v0
 c002dbd4:	3c020800 	lui	v0,0x800
@@ -48181,7 +48477,7 @@ c002dbd8:	00621025 	or	v0,v1,v0
 c002dbdc:	00402021 	move	a0,v0
 c002dbe0:	3c02b001 	lui	v0,0xb001
 c002dbe4:	34450080 	ori	a1,v0,0x80
-c002dbe8:	0c00aee8 	jal	0xc002bba0
+c002dbe8:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dbec:	00000000 	nop
 c002dbf0:	afc00010 	sw	zero,16(s8)
 c002dbf4:	8fc20010 	lw	v0,16(s8)
@@ -48195,7 +48491,7 @@ c002dc10:	1000fff8 	b	0xc002dbf4
 c002dc14:	00000000 	nop
 c002dc18:	3c02b001 	lui	v0,0xb001
 c002dc1c:	34440088 	ori	a0,v0,0x88
-c002dc20:	0c00b0da 	jal	0xc002c368
+c002dc20:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002dc24:	00000000 	nop
 c002dc28:	00401821 	move	v1,v0
 c002dc2c:	2402fdff 	li	v0,-513
@@ -48203,26 +48499,26 @@ c002dc30:	00621024 	and	v0,v1,v0
 c002dc34:	00402021 	move	a0,v0
 c002dc38:	3c02b001 	lui	v0,0xb001
 c002dc3c:	34450088 	ori	a1,v0,0x88
-c002dc40:	0c00aee8 	jal	0xc002bba0
+c002dc40:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dc44:	00000000 	nop
 c002dc48:	3c02b001 	lui	v0,0xb001
 c002dc4c:	34440088 	ori	a0,v0,0x88
-c002dc50:	0c00b0da 	jal	0xc002c368
+c002dc50:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002dc54:	00000000 	nop
 c002dc58:	34420200 	ori	v0,v0,0x200
 c002dc5c:	00402021 	move	a0,v0
 c002dc60:	3c02b001 	lui	v0,0xb001
 c002dc64:	34450088 	ori	a1,v0,0x88
-c002dc68:	0c00aee8 	jal	0xc002bba0
+c002dc68:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dc6c:	00000000 	nop
 c002dc70:	24040001 	li	a0,1
 c002dc74:	3c02b029 	lui	v0,0xb029
 c002dc78:	34450404 	ori	a1,v0,0x404
-c002dc7c:	0c00ad36 	jal	0xc002b4d8
+c002dc7c:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002dc80:	00000000 	nop
 c002dc84:	3c02b029 	lui	v0,0xb029
 c002dc88:	34440404 	ori	a0,v0,0x404
-c002dc8c:	0c00ae22 	jal	0xc002b888
+c002dc8c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002dc90:	00000000 	nop
 c002dc94:	30420001 	andi	v0,v0,0x1
 c002dc98:	1040000c 	beqz	v0,0xc002dccc
@@ -48240,7 +48536,7 @@ c002dcc4:	1000ffef 	b	0xc002dc84
 c002dcc8:	00000000 	nop
 c002dccc:	3c02b029 	lui	v0,0xb029
 c002dcd0:	34440404 	ori	a0,v0,0x404
-c002dcd4:	0c00ae22 	jal	0xc002b888
+c002dcd4:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002dcd8:	00000000 	nop
 c002dcdc:	30420001 	andi	v0,v0,0x1
 c002dce0:	10400005 	beqz	v0,0xc002dcf8
@@ -48252,51 +48548,51 @@ c002dcf4:	00000000 	nop
 c002dcf8:	24040010 	li	a0,16
 c002dcfc:	3c02b029 	lui	v0,0xb029
 c002dd00:	3445040b 	ori	a1,v0,0x40b
-c002dd04:	0c00ad71 	jal	0xc002b5c4
+c002dd04:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd08:	00000000 	nop
 c002dd0c:	24040040 	li	a0,64
 c002dd10:	3c02b029 	lui	v0,0xb029
 c002dd14:	344501a3 	ori	a1,v0,0x1a3
-c002dd18:	0c00ad36 	jal	0xc002b4d8
+c002dd18:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002dd1c:	00000000 	nop
 c002dd20:	240400ff 	li	a0,255
 c002dd24:	3c02b029 	lui	v0,0xb029
 c002dd28:	3445018c 	ori	a1,v0,0x18c
-c002dd2c:	0c00ad71 	jal	0xc002b5c4
+c002dd2c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd30:	00000000 	nop
 c002dd34:	240400ff 	li	a0,255
 c002dd38:	3c02b029 	lui	v0,0xb029
 c002dd3c:	344501bc 	ori	a1,v0,0x1bc
-c002dd40:	0c00ad71 	jal	0xc002b5c4
+c002dd40:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd44:	00000000 	nop
 c002dd48:	240400ff 	li	a0,255
 c002dd4c:	3c02b029 	lui	v0,0xb029
 c002dd50:	3445018a 	ori	a1,v0,0x18a
-c002dd54:	0c00ad71 	jal	0xc002b5c4
+c002dd54:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd58:	00000000 	nop
 c002dd5c:	240400ff 	li	a0,255
 c002dd60:	3c02b029 	lui	v0,0xb029
 c002dd64:	34450188 	ori	a1,v0,0x188
-c002dd68:	0c00ad71 	jal	0xc002b5c4
+c002dd68:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd6c:	00000000 	nop
 c002dd70:	3c02b029 	lui	v0,0xb029
 c002dd74:	34440400 	ori	a0,v0,0x400
-c002dd78:	0c00ae22 	jal	0xc002b888
+c002dd78:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002dd7c:	00000000 	nop
 c002dd80:	00402021 	move	a0,v0
 c002dd84:	3c02b029 	lui	v0,0xb029
 c002dd88:	34450400 	ori	a1,v0,0x400
-c002dd8c:	0c00ad71 	jal	0xc002b5c4
+c002dd8c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dd90:	00000000 	nop
 c002dd94:	240400ff 	li	a0,255
 c002dd98:	3c02b029 	lui	v0,0xb029
 c002dd9c:	344501c0 	ori	a1,v0,0x1c0
-c002dda0:	0c00ad71 	jal	0xc002b5c4
+c002dda0:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002dda4:	00000000 	nop
 c002dda8:	24040008 	li	a0,8
 c002ddac:	3c02b029 	lui	v0,0xb029
 c002ddb0:	34450400 	ori	a1,v0,0x400
-c002ddb4:	0c00ad36 	jal	0xc002b4d8
+c002ddb4:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002ddb8:	00000000 	nop
 c002ddbc:	8fc30020 	lw	v1,32(s8)
 c002ddc0:	24020002 	li	v0,2
@@ -48305,59 +48601,59 @@ c002ddc8:	00000000 	nop
 c002ddcc:	24040080 	li	a0,128
 c002ddd0:	3c02b029 	lui	v0,0xb029
 c002ddd4:	34450344 	ori	a1,v0,0x344
-c002ddd8:	0c00aee8 	jal	0xc002bba0
+c002ddd8:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dddc:	00000000 	nop
 c002dde0:	24040680 	li	a0,1664
 c002dde4:	3c02b029 	lui	v0,0xb029
 c002dde8:	34450304 	ori	a1,v0,0x304
-c002ddec:	0c00aee8 	jal	0xc002bba0
+c002ddec:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002ddf0:	00000000 	nop
 c002ddf4:	24040c80 	li	a0,3200
 c002ddf8:	3c02b029 	lui	v0,0xb029
 c002ddfc:	34450348 	ori	a1,v0,0x348
-c002de00:	0c00aee8 	jal	0xc002bba0
+c002de00:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002de04:	00000000 	nop
 c002de08:	10000015 	b	0xc002de60
 c002de0c:	00000000 	nop
 c002de10:	24040080 	li	a0,128
 c002de14:	3c02b029 	lui	v0,0xb029
 c002de18:	34450344 	ori	a1,v0,0x344
-c002de1c:	0c00aee8 	jal	0xc002bba0
+c002de1c:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002de20:	00000000 	nop
 c002de24:	24040480 	li	a0,1152
 c002de28:	3c02b029 	lui	v0,0xb029
 c002de2c:	34450304 	ori	a1,v0,0x304
-c002de30:	0c00aee8 	jal	0xc002bba0
+c002de30:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002de34:	00000000 	nop
 c002de38:	24040880 	li	a0,2176
 c002de3c:	3c02b029 	lui	v0,0xb029
 c002de40:	34450348 	ori	a1,v0,0x348
-c002de44:	0c00aee8 	jal	0xc002bba0
+c002de44:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002de48:	00000000 	nop
 c002de4c:	24040c80 	li	a0,3200
 c002de50:	3c02b029 	lui	v0,0xb029
 c002de54:	34450308 	ori	a1,v0,0x308
-c002de58:	0c00aee8 	jal	0xc002bba0
+c002de58:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002de5c:	00000000 	nop
 c002de60:	240400e2 	li	a0,226
 c002de64:	24050080 	li	a1,128
-c002de68:	0c00adb6 	jal	0xc002b6d8
+c002de68:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002de6c:	00000000 	nop
 c002de70:	240400e7 	li	a0,231
 c002de74:	2405000b 	li	a1,11
-c002de78:	0c00adb6 	jal	0xc002b6d8
+c002de78:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002de7c:	00000000 	nop
 c002de80:	240400e7 	li	a0,231
 c002de84:	2405001f 	li	a1,31
-c002de88:	0c00adb6 	jal	0xc002b6d8
+c002de88:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002de8c:	00000000 	nop
 c002de90:	240400e3 	li	a0,227
 c002de94:	2405009c 	li	a1,156
-c002de98:	0c00adb6 	jal	0xc002b6d8
+c002de98:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002de9c:	00000000 	nop
 c002dea0:	240400e3 	li	a0,227
 c002dea4:	240500dc 	li	a1,220
-c002dea8:	0c00adb6 	jal	0xc002b6d8
+c002dea8:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002deac:	00000000 	nop
 c002deb0:	afc00010 	sw	zero,16(s8)
 c002deb4:	8fc20010 	lw	v0,16(s8)
@@ -48371,9 +48667,9 @@ c002ded0:	1000fff8 	b	0xc002deb4
 c002ded4:	00000000 	nop
 c002ded8:	240400e2 	li	a0,226
 c002dedc:	2405008f 	li	a1,143
-c002dee0:	0c00adb6 	jal	0xc002b6d8
+c002dee0:	0c00adb6 	jal	0xc002b6d8 <aotg_phy_write>
 c002dee4:	00000000 	nop
-c002dee8:	0c00b62c 	jal	0xc002d8b0
+c002dee8:	0c00b62c 	jal	0xc002d8b0 <stub_vbus_present>
 c002deec:	00000000 	nop
 c002def0:	18400014 	blez	v0,0xc002df44
 c002def4:	00000000 	nop
@@ -48390,7 +48686,7 @@ c002df1c:	00000000 	nop
 c002df20:	10000004 	b	0xc002df34
 c002df24:	00000000 	nop
 c002df28:	24040001 	li	a0,1
-c002df2c:	0c00b7d9 	jal	0xc002df64
+c002df2c:	0c00b7d9 	jal	0xc002df64 <pmu_usb_bit25_ctl>
 c002df30:	00000000 	nop
 c002df34:	24020001 	li	v0,1
 c002df38:	afc20014 	sw	v0,20(s8)
@@ -48404,6 +48700,8 @@ c002df54:	8fbe0018 	lw	s8,24(sp)
 c002df58:	27bd0020 	addiu	sp,sp,32
 c002df5c:	03e00008 	jr	ra
 c002df60:	00000000 	nop
+
+pmu_usb_bit25_ctl:
 c002df64:	27bdffe8 	addiu	sp,sp,-24
 c002df68:	afbf0014 	sw	ra,20(sp)
 c002df6c:	afbe0010 	sw	s8,16(sp)
@@ -48415,7 +48713,7 @@ c002df80:	14400010 	bnez	v0,0xc002dfc4
 c002df84:	00000000 	nop
 c002df88:	3c02b000 	lui	v0,0xb000
 c002df8c:	3444002c 	ori	a0,v0,0x2c
-c002df90:	0c00b0da 	jal	0xc002c368
+c002df90:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002df94:	00000000 	nop
 c002df98:	00401821 	move	v1,v0
 c002df9c:	3c02fdff 	lui	v0,0xfdff
@@ -48424,13 +48722,13 @@ c002dfa4:	00621024 	and	v0,v1,v0
 c002dfa8:	00402021 	move	a0,v0
 c002dfac:	3c02b000 	lui	v0,0xb000
 c002dfb0:	3445002c 	ori	a1,v0,0x2c
-c002dfb4:	0c00aee8 	jal	0xc002bba0
+c002dfb4:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dfb8:	00000000 	nop
 c002dfbc:	1000000d 	b	0xc002dff4
 c002dfc0:	00000000 	nop
 c002dfc4:	3c02b000 	lui	v0,0xb000
 c002dfc8:	3444002c 	ori	a0,v0,0x2c
-c002dfcc:	0c00b0da 	jal	0xc002c368
+c002dfcc:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002dfd0:	00000000 	nop
 c002dfd4:	00401821 	move	v1,v0
 c002dfd8:	3c020200 	lui	v0,0x200
@@ -48438,7 +48736,7 @@ c002dfdc:	00621025 	or	v0,v1,v0
 c002dfe0:	00402021 	move	a0,v0
 c002dfe4:	3c02b000 	lui	v0,0xb000
 c002dfe8:	3445002c 	ori	a1,v0,0x2c
-c002dfec:	0c00aee8 	jal	0xc002bba0
+c002dfec:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002dff0:	00000000 	nop
 c002dff4:	03c0e821 	move	sp,s8
 c002dff8:	8fbf0014 	lw	ra,20(sp)
@@ -48446,6 +48744,8 @@ c002dffc:	8fbe0010 	lw	s8,16(sp)
 c002e000:	27bd0018 	addiu	sp,sp,24
 c002e004:	03e00008 	jr	ra
 c002e008:	00000000 	nop
+
+pmu_usb_bit27_ctl:
 c002e00c:	27bdffe8 	addiu	sp,sp,-24
 c002e010:	afbf0014 	sw	ra,20(sp)
 c002e014:	afbe0010 	sw	s8,16(sp)
@@ -48457,7 +48757,7 @@ c002e028:	14400010 	bnez	v0,0xc002e06c
 c002e02c:	00000000 	nop
 c002e030:	3c02b000 	lui	v0,0xb000
 c002e034:	3444002c 	ori	a0,v0,0x2c
-c002e038:	0c00b0da 	jal	0xc002c368
+c002e038:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002e03c:	00000000 	nop
 c002e040:	00401821 	move	v1,v0
 c002e044:	3c02f7ff 	lui	v0,0xf7ff
@@ -48466,13 +48766,13 @@ c002e04c:	00621024 	and	v0,v1,v0
 c002e050:	00402021 	move	a0,v0
 c002e054:	3c02b000 	lui	v0,0xb000
 c002e058:	3445002c 	ori	a1,v0,0x2c
-c002e05c:	0c00aee8 	jal	0xc002bba0
+c002e05c:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e060:	00000000 	nop
 c002e064:	1000000d 	b	0xc002e09c
 c002e068:	00000000 	nop
 c002e06c:	3c02b000 	lui	v0,0xb000
 c002e070:	3444002c 	ori	a0,v0,0x2c
-c002e074:	0c00b0da 	jal	0xc002c368
+c002e074:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002e078:	00000000 	nop
 c002e07c:	00401821 	move	v1,v0
 c002e080:	3c020800 	lui	v0,0x800
@@ -48480,7 +48780,7 @@ c002e084:	00621025 	or	v0,v1,v0
 c002e088:	00402021 	move	a0,v0
 c002e08c:	3c02b000 	lui	v0,0xb000
 c002e090:	3445002c 	ori	a1,v0,0x2c
-c002e094:	0c00aee8 	jal	0xc002bba0
+c002e094:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e098:	00000000 	nop
 c002e09c:	03c0e821 	move	sp,s8
 c002e0a0:	8fbf0014 	lw	ra,20(sp)
@@ -48488,28 +48788,30 @@ c002e0a4:	8fbe0010 	lw	s8,16(sp)
 c002e0a8:	27bd0018 	addiu	sp,sp,24
 c002e0ac:	03e00008 	jr	ra
 c002e0b0:	00000000 	nop
+
+aotg_udc_irq_reset:
 c002e0b4:	27bdffe8 	addiu	sp,sp,-24
 c002e0b8:	afbf0014 	sw	ra,20(sp)
 c002e0bc:	afbe0010 	sw	s8,16(sp)
 c002e0c0:	03a0f021 	move	s8,sp
 c002e0c4:	3c02b029 	lui	v0,0xb029
 c002e0c8:	34440400 	ori	a0,v0,0x400
-c002e0cc:	0c00ae22 	jal	0xc002b888
+c002e0cc:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002e0d0:	00000000 	nop
 c002e0d4:	00402021 	move	a0,v0
 c002e0d8:	3c02b029 	lui	v0,0xb029
 c002e0dc:	34450400 	ori	a1,v0,0x400
-c002e0e0:	0c00ad71 	jal	0xc002b5c4
+c002e0e0:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e0e4:	00000000 	nop
 c002e0e8:	240400ff 	li	a0,255
 c002e0ec:	3c02b029 	lui	v0,0xb029
 c002e0f0:	3445018a 	ori	a1,v0,0x18a
-c002e0f4:	0c00ad71 	jal	0xc002b5c4
+c002e0f4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e0f8:	00000000 	nop
 c002e0fc:	240400ff 	li	a0,255
 c002e100:	3c02b029 	lui	v0,0xb029
 c002e104:	34450188 	ori	a1,v0,0x188
-c002e108:	0c00ad71 	jal	0xc002b5c4
+c002e108:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e10c:	00000000 	nop
 c002e110:	03c0e821 	move	sp,s8
 c002e114:	8fbf0014 	lw	ra,20(sp)
@@ -48517,21 +48819,23 @@ c002e118:	8fbe0010 	lw	s8,16(sp)
 c002e11c:	27bd0018 	addiu	sp,sp,24
 c002e120:	03e00008 	jr	ra
 c002e124:	00000000 	nop
+
+aotg_udc_clear_all_irqs:
 c002e128:	27bdffe8 	addiu	sp,sp,-24
 c002e12c:	afbf0014 	sw	ra,20(sp)
 c002e130:	afbe0010 	sw	s8,16(sp)
 c002e134:	03a0f021 	move	s8,sp
-c002e138:	0c00b82d 	jal	0xc002e0b4
+c002e138:	0c00b82d 	jal	0xc002e0b4 <aotg_udc_irq_reset>
 c002e13c:	00000000 	nop
 c002e140:	240400ff 	li	a0,255
 c002e144:	3c02b029 	lui	v0,0xb029
 c002e148:	3445018c 	ori	a1,v0,0x18c
-c002e14c:	0c00ad71 	jal	0xc002b5c4
+c002e14c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e150:	00000000 	nop
 c002e154:	240400ff 	li	a0,255
 c002e158:	3c02b029 	lui	v0,0xb029
 c002e15c:	344501bc 	ori	a1,v0,0x1bc
-c002e160:	0c00ad71 	jal	0xc002b5c4
+c002e160:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e164:	00000000 	nop
 c002e168:	03c0e821 	move	sp,s8
 c002e16c:	8fbf0014 	lw	ra,20(sp)
@@ -48539,6 +48843,8 @@ c002e170:	8fbe0010 	lw	s8,16(sp)
 c002e174:	27bd0018 	addiu	sp,sp,24
 c002e178:	03e00008 	jr	ra
 c002e17c:	00000000 	nop
+
+aotg_udc_hw_stop:
 c002e180:	27bdffe8 	addiu	sp,sp,-24
 c002e184:	afbf0014 	sw	ra,20(sp)
 c002e188:	afbe0010 	sw	s8,16(sp)
@@ -48546,30 +48852,30 @@ c002e18c:	03a0f021 	move	s8,sp
 c002e190:	24040040 	li	a0,64
 c002e194:	3c02b029 	lui	v0,0xb029
 c002e198:	344501a3 	ori	a1,v0,0x1a3
-c002e19c:	0c00ad36 	jal	0xc002b4d8
+c002e19c:	0c00ad36 	jal	0xc002b4d8 <aotg_setbits>
 c002e1a0:	00000000 	nop
 c002e1a4:	240400ff 	li	a0,255
 c002e1a8:	3c02b029 	lui	v0,0xb029
 c002e1ac:	3445018c 	ori	a1,v0,0x18c
-c002e1b0:	0c00ad71 	jal	0xc002b5c4
+c002e1b0:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e1b4:	00000000 	nop
 c002e1b8:	240400ff 	li	a0,255
 c002e1bc:	3c02b029 	lui	v0,0xb029
 c002e1c0:	344501bc 	ori	a1,v0,0x1bc
-c002e1c4:	0c00ad71 	jal	0xc002b5c4
+c002e1c4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e1c8:	00000000 	nop
 c002e1cc:	3c02b029 	lui	v0,0xb029
 c002e1d0:	34440400 	ori	a0,v0,0x400
-c002e1d4:	0c00ae22 	jal	0xc002b888
+c002e1d4:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002e1d8:	00000000 	nop
 c002e1dc:	00402021 	move	a0,v0
 c002e1e0:	3c02b029 	lui	v0,0xb029
 c002e1e4:	34450400 	ori	a1,v0,0x400
-c002e1e8:	0c00ad71 	jal	0xc002b5c4
+c002e1e8:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002e1ec:	00000000 	nop
 c002e1f0:	3c02b001 	lui	v0,0xb001
 c002e1f4:	34440080 	ori	a0,v0,0x80
-c002e1f8:	0c00b0da 	jal	0xc002c368
+c002e1f8:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002e1fc:	00000000 	nop
 c002e200:	00401821 	move	v1,v0
 c002e204:	2402dfff 	li	v0,-8193
@@ -48577,11 +48883,11 @@ c002e208:	00621024 	and	v0,v1,v0
 c002e20c:	00402021 	move	a0,v0
 c002e210:	3c02b001 	lui	v0,0xb001
 c002e214:	34450080 	ori	a1,v0,0x80
-c002e218:	0c00aee8 	jal	0xc002bba0
+c002e218:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e21c:	00000000 	nop
 c002e220:	3c02b001 	lui	v0,0xb001
 c002e224:	34440080 	ori	a0,v0,0x80
-c002e228:	0c00b0da 	jal	0xc002c368
+c002e228:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002e22c:	00000000 	nop
 c002e230:	00401821 	move	v1,v0
 c002e234:	3c02f7ff 	lui	v0,0xf7ff
@@ -48590,7 +48896,7 @@ c002e23c:	00621024 	and	v0,v1,v0
 c002e240:	00402021 	move	a0,v0
 c002e244:	3c02b001 	lui	v0,0xb001
 c002e248:	34450080 	ori	a1,v0,0x80
-c002e24c:	0c00aee8 	jal	0xc002bba0
+c002e24c:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e250:	00000000 	nop
 c002e254:	00001021 	move	v0,zero
 c002e258:	03c0e821 	move	sp,s8
@@ -48599,6 +48905,8 @@ c002e260:	8fbe0010 	lw	s8,16(sp)
 c002e264:	27bd0018 	addiu	sp,sp,24
 c002e268:	03e00008 	jr	ra
 c002e26c:	00000000 	nop
+
+gs_unbind:
 c002e270:	27bdffe0 	addiu	sp,sp,-32
 c002e274:	afbf001c 	sw	ra,28(sp)
 c002e278:	afbe0018 	sw	s8,24(sp)
@@ -48614,7 +48922,7 @@ c002e29c:	8c43881c 	lw	v1,-30692(v0)
 c002e2a0:	24020001 	li	v0,1
 c002e2a4:	ac620000 	sw	v0,0(v1)
 c002e2a8:	00002021 	move	a0,zero
-c002e2ac:	0c00cac4 	jal	0xc0032b10
+c002e2ac:	0c00cac4 	jal	0xc0032b10 <do_set_config>
 c002e2b0:	00000000 	nop
 c002e2b4:	3c02c005 	lui	v0,0xc005
 c002e2b8:	2442ce80 	addiu	v0,v0,-12672
@@ -48647,7 +48955,7 @@ c002e320:	24828c94 	addiu	v0,a0,-29548
 c002e324:	00621021 	addu	v0,v1,v0
 c002e328:	8ca40000 	lw	a0,0(a1)
 c002e32c:	8c450000 	lw	a1,0(v0)
-c002e330:	0c00b383 	jal	0xc002ce0c
+c002e330:	0c00b383 	jal	0xc002ce0c <aotg_ep_free_buffer>
 c002e334:	00000000 	nop
 c002e338:	3c04c005 	lui	a0,0xc005
 c002e33c:	8fc20010 	lw	v0,16(s8)
@@ -48667,7 +48975,7 @@ c002e370:	3c02c005 	lui	v0,0xc005
 c002e374:	8c42881c 	lw	v0,-30692(v0)
 c002e378:	00602021 	move	a0,v1
 c002e37c:	8c450110 	lw	a1,272(v0)
-c002e380:	0c00b2ff 	jal	0xc002cbfc
+c002e380:	0c00b2ff 	jal	0xc002cbfc <aotg_ep_free_request>
 c002e384:	00000000 	nop
 c002e388:	3c02c005 	lui	v0,0xc005
 c002e38c:	8c42c900 	lw	v0,-14080(v0)
@@ -48691,6 +48999,8 @@ c002e3d0:	8fbe0018 	lw	s8,24(sp)
 c002e3d4:	27bd0020 	addiu	sp,sp,32
 c002e3d8:	03e00008 	jr	ra
 c002e3dc:	00000000 	nop
+
+gs_bind:
 c002e3e0:	27bdffc0 	addiu	sp,sp,-64
 c002e3e4:	afbf0038 	sw	ra,56(sp)
 c002e3e8:	afbe0034 	sw	s8,52(sp)
@@ -48744,7 +49054,7 @@ c002e4a4:	3c02c005 	lui	v0,0xc005
 c002e4a8:	8c42881c 	lw	v0,-30692(v0)
 c002e4ac:	ac400134 	sw	zero,308(v0)
 c002e4b0:	00002021 	move	a0,zero
-c002e4b4:	0c00acb8 	jal	0xc002b2e0
+c002e4b4:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002e4b8:	00000000 	nop
 c002e4bc:	afc00018 	sw	zero,24(s8)
 c002e4c0:	3c02c005 	lui	v0,0xc005
@@ -48815,7 +49125,7 @@ c002e5c0:	00021880 	sll	v1,v0,0x2
 c002e5c4:	24828c94 	addiu	v0,a0,-29548
 c002e5c8:	00621021 	addu	v0,v1,v0
 c002e5cc:	8c440000 	lw	a0,0(v0)
-c002e5d0:	0c00b373 	jal	0xc002cdcc
+c002e5d0:	0c00b373 	jal	0xc002cdcc <aotg_ep_alloc_buffer>
 c002e5d4:	00000000 	nop
 c002e5d8:	ae020000 	sw	v0,0(s0)
 c002e5dc:	3c04c005 	lui	a0,0xc005
@@ -48873,7 +49183,7 @@ c002e6a8:	3c02c005 	lui	v0,0xc005
 c002e6ac:	8c42881c 	lw	v0,-30692(v0)
 c002e6b0:	24420008 	addiu	v0,v0,8
 c002e6b4:	00402021 	move	a0,v0
-c002e6b8:	0c00b2da 	jal	0xc002cb68
+c002e6b8:	0c00b2da 	jal	0xc002cb68 <aotg_ep_alloc_request>
 c002e6bc:	00000000 	nop
 c002e6c0:	ae020110 	sw	v0,272(s0)
 c002e6c4:	3c02c005 	lui	v0,0xc005
@@ -48924,15 +49234,15 @@ c002e774:	00000000 	nop
 c002e778:	0c00cf29 	jal	0xc0033ca4 <gdb_stub_install>
 c002e77c:	00000000 	nop
 c002e780:	24040002 	li	a0,2
-c002e784:	0c00acb8 	jal	0xc002b2e0
+c002e784:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002e788:	00000000 	nop
 c002e78c:	afc00028 	sw	zero,40(s8)
 c002e790:	10000008 	b	0xc002e7b4
 c002e794:	00000000 	nop
 c002e798:	24040001 	li	a0,1
-c002e79c:	0c00acb8 	jal	0xc002b2e0
+c002e79c:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c002e7a0:	00000000 	nop
-c002e7a4:	0c00b89c 	jal	0xc002e270
+c002e7a4:	0c00b89c 	jal	0xc002e270 <gs_unbind>
 c002e7a8:	00000000 	nop
 c002e7ac:	2402fff4 	li	v0,-12
 c002e7b0:	afc20028 	sw	v0,40(s8)
@@ -48944,6 +49254,8 @@ c002e7c4:	8fb00030 	lw	s0,48(sp)
 c002e7c8:	27bd0040 	addiu	sp,sp,64
 c002e7cc:	03e00008 	jr	ra
 c002e7d0:	00000000 	nop
+
+stub_dma_request:
 c002e7d4:	27bdffd8 	addiu	sp,sp,-40
 c002e7d8:	afbf0024 	sw	ra,36(sp)
 c002e7dc:	afbe0020 	sw	s8,32(sp)
@@ -48989,13 +49301,13 @@ c002e878:	00000000 	nop
 c002e87c:	1000000a 	b	0xc002e8a8
 c002e880:	00000000 	nop
 c002e884:	8fc40018 	lw	a0,24(s8)
-c002e888:	0c00ba7d 	jal	0xc002e9f4
+c002e888:	0c00ba7d 	jal	0xc002e9f4 <stub_dma_reset>
 c002e88c:	00000000 	nop
 c002e890:	8fc40018 	lw	a0,24(s8)
-c002e894:	0c00ba52 	jal	0xc002e948
+c002e894:	0c00ba52 	jal	0xc002e948 <stub_dma_irq_enable>
 c002e898:	00000000 	nop
 c002e89c:	8fc40018 	lw	a0,24(s8)
-c002e8a0:	0c00ba31 	jal	0xc002e8c4
+c002e8a0:	0c00ba31 	jal	0xc002e8c4 <stub_dma_clear_pending>
 c002e8a4:	00000000 	nop
 c002e8a8:	8fc20018 	lw	v0,24(s8)
 c002e8ac:	03c0e821 	move	sp,s8
@@ -49004,6 +49316,8 @@ c002e8b4:	8fbe0020 	lw	s8,32(sp)
 c002e8b8:	27bd0028 	addiu	sp,sp,40
 c002e8bc:	03e00008 	jr	ra
 c002e8c0:	00000000 	nop
+
+stub_dma_clear_pending:
 c002e8c4:	27bdffe0 	addiu	sp,sp,-32
 c002e8c8:	afbf001c 	sw	ra,28(sp)
 c002e8cc:	afbe0018 	sw	s8,24(sp)
@@ -49027,7 +49341,7 @@ c002e910:	00621004 	sllv	v0,v0,v1
 c002e914:	00402021 	move	a0,v0
 c002e918:	3c02b022 	lui	v0,0xb022
 c002e91c:	34450008 	ori	a1,v0,0x8
-c002e920:	0c00aee8 	jal	0xc002bba0
+c002e920:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e924:	00000000 	nop
 c002e928:	afc00014 	sw	zero,20(s8)
 c002e92c:	8fc20014 	lw	v0,20(s8)
@@ -49037,6 +49351,8 @@ c002e938:	8fbe0018 	lw	s8,24(sp)
 c002e93c:	27bd0020 	addiu	sp,sp,32
 c002e940:	03e00008 	jr	ra
 c002e944:	00000000 	nop
+
+stub_dma_irq_enable:
 c002e948:	27bdffd8 	addiu	sp,sp,-40
 c002e94c:	afbf0024 	sw	ra,36(sp)
 c002e950:	afbe0020 	sw	s8,32(sp)
@@ -49055,7 +49371,7 @@ c002e980:	41626000 	di	v0
 c002e984:	000000c0 	ehb
 c002e988:	afc20014 	sw	v0,20(s8)
 c002e98c:	3c02b022 	lui	v0,0xb022
-c002e990:	0c00b0da 	jal	0xc002c368
+c002e990:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002e994:	34440004 	ori	a0,v0,0x4
 c002e998:	00402021 	move	a0,v0
 c002e99c:	8fc20028 	lw	v0,40(s8)
@@ -49065,7 +49381,7 @@ c002e9a8:	00621004 	sllv	v0,v0,v1
 c002e9ac:	00821025 	or	v0,a0,v0
 c002e9b0:	00402021 	move	a0,v0
 c002e9b4:	3c02b022 	lui	v0,0xb022
-c002e9b8:	0c00aee8 	jal	0xc002bba0
+c002e9b8:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002e9bc:	34450004 	ori	a1,v0,0x4
 c002e9c0:	8fc20014 	lw	v0,20(s8)
 c002e9c4:	40016000 	mfc0	at,c0_status
@@ -49080,6 +49396,8 @@ c002e9e4:	8fbf0024 	lw	ra,36(sp)
 c002e9e8:	8fbe0020 	lw	s8,32(sp)
 c002e9ec:	03e00008 	jr	ra
 c002e9f0:	27bd0028 	addiu	sp,sp,40
+
+stub_dma_reset:
 c002e9f4:	27bdffd8 	addiu	sp,sp,-40
 c002e9f8:	afbf0024 	sw	ra,36(sp)
 c002e9fc:	afbe0020 	sw	s8,32(sp)
@@ -49096,7 +49414,7 @@ c002ea24:	00000000 	nop
 c002ea28:	41626000 	di	v0
 c002ea2c:	000000c0 	ehb
 c002ea30:	afc20014 	sw	v0,20(s8)
-c002ea34:	0c00b0da 	jal	0xc002c368
+c002ea34:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002ea38:	3c04b022 	lui	a0,0xb022
 c002ea3c:	00402021 	move	a0,v0
 c002ea40:	3c030001 	lui	v1,0x1
@@ -49104,7 +49422,7 @@ c002ea44:	8fc20028 	lw	v0,40(s8)
 c002ea48:	00431004 	sllv	v0,v1,v0
 c002ea4c:	00821025 	or	v0,a0,v0
 c002ea50:	00402021 	move	a0,v0
-c002ea54:	0c00aee8 	jal	0xc002bba0
+c002ea54:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002ea58:	3c05b022 	lui	a1,0xb022
 c002ea5c:	8fc20014 	lw	v0,20(s8)
 c002ea60:	40016000 	mfc0	at,c0_status
@@ -49117,6 +49435,8 @@ c002ea78:	8fbf0024 	lw	ra,36(sp)
 c002ea7c:	8fbe0020 	lw	s8,32(sp)
 c002ea80:	03e00008 	jr	ra
 c002ea84:	27bd0028 	addiu	sp,sp,40
+
+stub_dma_free:
 c002ea88:	27bdffe8 	addiu	sp,sp,-24
 c002ea8c:	afbf0014 	sw	ra,20(sp)
 c002ea90:	afbe0010 	sw	s8,16(sp)
@@ -49164,27 +49484,27 @@ c002eb2c:	1062000b 	beq	v1,v0,0xc002eb5c
 c002eb30:	00000000 	nop
 c002eb34:	1000000d 	b	0xc002eb6c
 c002eb38:	00000000 	nop
-c002eb3c:	0c00ccaa 	jal	0xc00332a8
+c002eb3c:	0c00ccaa 	jal	0xc00332a8 <gs_select_serial>
 c002eb40:	00000000 	nop
 c002eb44:	1000000b 	b	0xc002eb74
 c002eb48:	00000000 	nop
-c002eb4c:	0c00ce3b 	jal	0xc00338ec
+c002eb4c:	0c00ce3b 	jal	0xc00338ec <gs_select_composite>
 c002eb50:	00000000 	nop
 c002eb54:	10000007 	b	0xc002eb74
 c002eb58:	00000000 	nop
-c002eb5c:	0c00cd5e 	jal	0xc0033578
+c002eb5c:	0c00cd5e 	jal	0xc0033578 <gs_select_shell>
 c002eb60:	00000000 	nop
 c002eb64:	10000003 	b	0xc002eb74
 c002eb68:	00000000 	nop
-c002eb6c:	0c00cda0 	jal	0xc0033680
+c002eb6c:	0c00cda0 	jal	0xc0033680 <gs_select_stub>
 c002eb70:	00000000 	nop
 c002eb74:	8fc40020 	lw	a0,32(s8)
-c002eb78:	0c00b6ba 	jal	0xc002dae8
+c002eb78:	0c00b6ba 	jal	0xc002dae8 <aotg_udc_hw_init>
 c002eb7c:	00000000 	nop
-c002eb80:	0c00b8f8 	jal	0xc002e3e0
+c002eb80:	0c00b8f8 	jal	0xc002e3e0 <gs_bind>
 c002eb84:	00000000 	nop
 c002eb88:	24040001 	li	a0,1
-c002eb8c:	0c00b5c5 	jal	0xc002d714
+c002eb8c:	0c00b5c5 	jal	0xc002d714 <aotg_udc_pullup>
 c002eb90:	00000000 	nop
 c002eb94:	8fc20020 	lw	v0,32(s8)
 c002eb98:	afc20014 	sw	v0,20(s8)
@@ -49198,13 +49518,13 @@ c002ebb4:	10620003 	beq	v1,v0,0xc002ebc4
 c002ebb8:	00000000 	nop
 c002ebbc:	1000000b 	b	0xc002ebec
 c002ebc0:	00000000 	nop
-c002ebc4:	0c00e99b 	jal	0xc003a66c
+c002ebc4:	0c00e99b 	jal	0xc003a66c <shell_init>
 c002ebc8:	00000000 	nop
 c002ebcc:	24040001 	li	a0,1
-c002ebd0:	0c00ad47 	jal	0xc002b51c
+c002ebd0:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c002ebd4:	00000000 	nop
 c002ebd8:	24040001 	li	a0,1
-c002ebdc:	0c00ad0c 	jal	0xc002b430
+c002ebdc:	0c00ad0c 	jal	0xc002b430 <ep_irq_enable>
 c002ebe0:	00000000 	nop
 c002ebe4:	1000000f 	b	0xc002ec24
 c002ebe8:	00000000 	nop
@@ -49220,7 +49540,7 @@ c002ec0c:	3c02c004 	lui	v0,0xc004
 c002ec10:	24441fb0 	addiu	a0,v0,8112
 c002ec14:	0c004400 	jal	0xc0011000 <printf>
 c002ec18:	00000000 	nop
-c002ec1c:	0c00de04 	jal	0xc0037810
+c002ec1c:	0c00de04 	jal	0xc0037810 <gdb_breakpoint>
 c002ec20:	00000000 	nop
 c002ec24:	00001021 	move	v0,zero
 c002ec28:	03c0e821 	move	sp,s8
@@ -49266,7 +49586,7 @@ c002ecbc:	3c03c005 	lui	v1,0xc005
 c002ecc0:	2463c8f4 	addiu	v1,v1,-14092
 c002ecc4:	8c44c8f4 	lw	a0,-14092(v0)
 c002ecc8:	8c650004 	lw	a1,4(v1)
-c002eccc:	0c00bb3d 	jal	0xc002ecf4
+c002eccc:	0c00bb3d 	jal	0xc002ecf4 <stub_config_vbus_pin>
 c002ecd0:	00000000 	nop
 c002ecd4:	afc00014 	sw	zero,20(s8)
 c002ecd8:	8fc20014 	lw	v0,20(s8)
@@ -49276,6 +49596,8 @@ c002ece4:	8fbe0018 	lw	s8,24(sp)
 c002ece8:	27bd0020 	addiu	sp,sp,32
 c002ecec:	03e00008 	jr	ra
 c002ecf0:	00000000 	nop
+
+stub_config_vbus_pin:
 c002ecf4:	27bdffe0 	addiu	sp,sp,-32
 c002ecf8:	afbf001c 	sw	ra,28(sp)
 c002ecfc:	afbe0018 	sw	s8,24(sp)
@@ -49300,7 +49622,7 @@ c002ed44:	24020001 	li	v0,1
 c002ed48:	14620022 	bne	v1,v0,0xc002edd4
 c002ed4c:	00000000 	nop
 c002ed50:	3c04b01c 	lui	a0,0xb01c
-c002ed54:	0c00b0da 	jal	0xc002c368
+c002ed54:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002ed58:	00000000 	nop
 c002ed5c:	afc20010 	sw	v0,16(s8)
 c002ed60:	24030001 	li	v1,1
@@ -49312,11 +49634,11 @@ c002ed74:	00431024 	and	v0,v0,v1
 c002ed78:	afc20010 	sw	v0,16(s8)
 c002ed7c:	8fc40010 	lw	a0,16(s8)
 c002ed80:	3c05b01c 	lui	a1,0xb01c
-c002ed84:	0c00aee8 	jal	0xc002bba0
+c002ed84:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002ed88:	00000000 	nop
 c002ed8c:	3c02b01c 	lui	v0,0xb01c
 c002ed90:	34440004 	ori	a0,v0,0x4
-c002ed94:	0c00b0da 	jal	0xc002c368
+c002ed94:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002ed98:	00000000 	nop
 c002ed9c:	afc20010 	sw	v0,16(s8)
 c002eda0:	24030001 	li	v1,1
@@ -49328,7 +49650,7 @@ c002edb4:	afc20010 	sw	v0,16(s8)
 c002edb8:	8fc40010 	lw	a0,16(s8)
 c002edbc:	3c02b01c 	lui	v0,0xb01c
 c002edc0:	34450004 	ori	a1,v0,0x4
-c002edc4:	0c00aee8 	jal	0xc002bba0
+c002edc4:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002edc8:	00000000 	nop
 c002edcc:	1000004b 	b	0xc002eefc
 c002edd0:	00000000 	nop
@@ -49338,7 +49660,7 @@ c002eddc:	14620024 	bne	v1,v0,0xc002ee70
 c002ede0:	00000000 	nop
 c002ede4:	3c02b01c 	lui	v0,0xb01c
 c002ede8:	3444000c 	ori	a0,v0,0xc
-c002edec:	0c00b0da 	jal	0xc002c368
+c002edec:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002edf0:	00000000 	nop
 c002edf4:	afc20010 	sw	v0,16(s8)
 c002edf8:	24030001 	li	v1,1
@@ -49351,11 +49673,11 @@ c002ee10:	afc20010 	sw	v0,16(s8)
 c002ee14:	8fc40010 	lw	a0,16(s8)
 c002ee18:	3c02b01c 	lui	v0,0xb01c
 c002ee1c:	3445000c 	ori	a1,v0,0xc
-c002ee20:	0c00aee8 	jal	0xc002bba0
+c002ee20:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002ee24:	00000000 	nop
 c002ee28:	3c02b01c 	lui	v0,0xb01c
 c002ee2c:	34440010 	ori	a0,v0,0x10
-c002ee30:	0c00b0da 	jal	0xc002c368
+c002ee30:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002ee34:	00000000 	nop
 c002ee38:	afc20010 	sw	v0,16(s8)
 c002ee3c:	24030001 	li	v1,1
@@ -49367,7 +49689,7 @@ c002ee50:	afc20010 	sw	v0,16(s8)
 c002ee54:	8fc40010 	lw	a0,16(s8)
 c002ee58:	3c02b01c 	lui	v0,0xb01c
 c002ee5c:	34450010 	ori	a1,v0,0x10
-c002ee60:	0c00aee8 	jal	0xc002bba0
+c002ee60:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002ee64:	00000000 	nop
 c002ee68:	10000024 	b	0xc002eefc
 c002ee6c:	00000000 	nop
@@ -49384,7 +49706,7 @@ c002ee94:	1000001a 	b	0xc002ef00
 c002ee98:	00000000 	nop
 c002ee9c:	3c02b002 	lui	v0,0xb002
 c002eea0:	34440018 	ori	a0,v0,0x18
-c002eea4:	0c00b0da 	jal	0xc002c368
+c002eea4:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002eea8:	00000000 	nop
 c002eeac:	afc20010 	sw	v0,16(s8)
 c002eeb0:	8fc30010 	lw	v1,16(s8)
@@ -49398,7 +49720,7 @@ c002eecc:	afc20010 	sw	v0,16(s8)
 c002eed0:	8fc40010 	lw	a0,16(s8)
 c002eed4:	3c02b002 	lui	v0,0xb002
 c002eed8:	34450018 	ori	a1,v0,0x18
-c002eedc:	0c00aee8 	jal	0xc002bba0
+c002eedc:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002eee0:	00000000 	nop
 c002eee4:	10000005 	b	0xc002eefc
 c002eee8:	00000000 	nop
@@ -49414,16 +49736,18 @@ c002ef0c:	8fbe0018 	lw	s8,24(sp)
 c002ef10:	27bd0020 	addiu	sp,sp,32
 c002ef14:	03e00008 	jr	ra
 c002ef18:	00000000 	nop
+
+stub_stop:
 c002ef1c:	27bdffe8 	addiu	sp,sp,-24
 c002ef20:	afbf0014 	sw	ra,20(sp)
 c002ef24:	afbe0010 	sw	s8,16(sp)
 c002ef28:	03a0f021 	move	s8,sp
 c002ef2c:	00002021 	move	a0,zero
-c002ef30:	0c00b5c5 	jal	0xc002d714
+c002ef30:	0c00b5c5 	jal	0xc002d714 <aotg_udc_pullup>
 c002ef34:	00000000 	nop
-c002ef38:	0c00b89c 	jal	0xc002e270
+c002ef38:	0c00b89c 	jal	0xc002e270 <gs_unbind>
 c002ef3c:	00000000 	nop
-c002ef40:	0c00b860 	jal	0xc002e180
+c002ef40:	0c00b860 	jal	0xc002e180 <aotg_udc_hw_stop>
 c002ef44:	00000000 	nop
 c002ef48:	03c0e821 	move	sp,s8
 c002ef4c:	8fbf0014 	lw	ra,20(sp)
@@ -49431,6 +49755,8 @@ c002ef50:	8fbe0010 	lw	s8,16(sp)
 c002ef54:	27bd0018 	addiu	sp,sp,24
 c002ef58:	03e00008 	jr	ra
 c002ef5c:	00000000 	nop
+
+stub_usb_read:
 c002ef60:	27bdffb8 	addiu	sp,sp,-72
 c002ef64:	afbf0044 	sw	ra,68(sp)
 c002ef68:	afbe0040 	sw	s8,64(sp)
@@ -49449,14 +49775,14 @@ c002ef98:	afc00020 	sw	zero,32(s8)
 c002ef9c:	afc0001c 	sw	zero,28(s8)
 c002efa0:	8fc2003c 	lw	v0,60(s8)
 c002efa4:	8c44001c 	lw	a0,28(v0)
-c002efa8:	0c00ae22 	jal	0xc002b888
+c002efa8:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002efac:	00000000 	nop
 c002efb0:	30420002 	andi	v0,v0,0x2
 c002efb4:	1440fffa 	bnez	v0,0xc002efa0
 c002efb8:	00000000 	nop
 c002efbc:	8fc2003c 	lw	v0,60(s8)
 c002efc0:	8c440024 	lw	a0,36(v0)
-c002efc4:	0c00b0e5 	jal	0xc002c394
+c002efc4:	0c00b0e5 	jal	0xc002c394 <aotg_readw>
 c002efc8:	00000000 	nop
 c002efcc:	afc2002c 	sw	v0,44(s8)
 c002efd0:	8fc2003c 	lw	v0,60(s8)
@@ -49498,7 +49824,7 @@ c002f05c:	10400037 	beqz	v0,0xc002f13c
 c002f060:	00000000 	nop
 c002f064:	8fc2003c 	lw	v0,60(s8)
 c002f068:	8c440028 	lw	a0,40(v0)
-c002f06c:	0c00b0da 	jal	0xc002c368
+c002f06c:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002f070:	00000000 	nop
 c002f074:	afc20018 	sw	v0,24(s8)
 c002f078:	8fc30010 	lw	v1,16(s8)
@@ -49520,7 +49846,7 @@ c002f0b4:	10400021 	beqz	v0,0xc002f13c
 c002f0b8:	00000000 	nop
 c002f0bc:	8fc2003c 	lw	v0,60(s8)
 c002f0c0:	8c440028 	lw	a0,40(v0)
-c002f0c4:	0c00b0da 	jal	0xc002c368
+c002f0c4:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002f0c8:	00000000 	nop
 c002f0cc:	afc20018 	sw	v0,24(s8)
 c002f0d0:	afc00038 	sw	zero,56(s8)
@@ -49563,7 +49889,7 @@ c002f160:	0043102b 	sltu	v0,v0,v1
 c002f164:	10400016 	beqz	v0,0xc002f1c0
 c002f168:	00000000 	nop
 c002f16c:	8fc40034 	lw	a0,52(s8)
-c002f170:	0c00ae22 	jal	0xc002b888
+c002f170:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f174:	00000000 	nop
 c002f178:	a3c20014 	sb	v0,20(s8)
 c002f17c:	8fc20034 	lw	v0,52(s8)
@@ -49586,7 +49912,7 @@ c002f1bc:	00000000 	nop
 c002f1c0:	8fc2003c 	lw	v0,60(s8)
 c002f1c4:	00002021 	move	a0,zero
 c002f1c8:	8c45001c 	lw	a1,28(v0)
-c002f1cc:	0c00ad71 	jal	0xc002b5c4
+c002f1cc:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f1d0:	00000000 	nop
 c002f1d4:	8fc20030 	lw	v0,48(s8)
 c002f1d8:	14400007 	bnez	v0,0xc002f1f8
@@ -49604,6 +49930,8 @@ c002f204:	8fbe0040 	lw	s8,64(sp)
 c002f208:	27bd0048 	addiu	sp,sp,72
 c002f20c:	03e00008 	jr	ra
 c002f210:	00000000 	nop
+
+stub_usb_write:
 c002f214:	27bdffb0 	addiu	sp,sp,-80
 c002f218:	afbf004c 	sw	ra,76(sp)
 c002f21c:	afbe0048 	sw	s8,72(sp)
@@ -49644,7 +49972,7 @@ c002f2a4:	8c420010 	lw	v0,16(v0)
 c002f2a8:	afc20014 	sw	v0,20(s8)
 c002f2ac:	8fc20018 	lw	v0,24(s8)
 c002f2b0:	8c44001c 	lw	a0,28(v0)
-c002f2b4:	0c00ae22 	jal	0xc002b888
+c002f2b4:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f2b8:	00000000 	nop
 c002f2bc:	30420002 	andi	v0,v0,0x2
 c002f2c0:	1440fffa 	bnez	v0,0xc002f2ac
@@ -49696,7 +50024,7 @@ c002f374:	8fc20030 	lw	v0,48(s8)
 c002f378:	8fc30018 	lw	v1,24(s8)
 c002f37c:	8c440000 	lw	a0,0(v0)
 c002f380:	8c650028 	lw	a1,40(v1)
-c002f384:	0c00aee8 	jal	0xc002bba0
+c002f384:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002f388:	00000000 	nop
 c002f38c:	8fc20030 	lw	v0,48(s8)
 c002f390:	24420004 	addiu	v0,v0,4
@@ -49735,7 +50063,7 @@ c002f410:	00000000 	nop
 c002f414:	8fc20018 	lw	v0,24(s8)
 c002f418:	8fc40038 	lw	a0,56(s8)
 c002f41c:	8c450028 	lw	a1,40(v0)
-c002f420:	0c00aee8 	jal	0xc002bba0
+c002f420:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002f424:	00000000 	nop
 c002f428:	1000ffdd 	b	0xc002f3a0
 c002f42c:	00000000 	nop
@@ -49744,7 +50072,7 @@ c002f434:	304200ff 	andi	v0,v0,0xff
 c002f438:	8fc30018 	lw	v1,24(s8)
 c002f43c:	00402021 	move	a0,v0
 c002f440:	8c650024 	lw	a1,36(v1)
-c002f444:	0c00ad71 	jal	0xc002b5c4
+c002f444:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f448:	00000000 	nop
 c002f44c:	8fc20020 	lw	v0,32(s8)
 c002f450:	00021202 	srl	v0,v0,0x8
@@ -49754,12 +50082,12 @@ c002f45c:	8c420024 	lw	v0,36(v0)
 c002f460:	24420001 	addiu	v0,v0,1
 c002f464:	00602021 	move	a0,v1
 c002f468:	00402821 	move	a1,v0
-c002f46c:	0c00ad71 	jal	0xc002b5c4
+c002f46c:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f470:	00000000 	nop
 c002f474:	8fc20018 	lw	v0,24(s8)
 c002f478:	00002021 	move	a0,zero
 c002f47c:	8c45001c 	lw	a1,28(v0)
-c002f480:	0c00ad71 	jal	0xc002b5c4
+c002f480:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f484:	00000000 	nop
 c002f488:	8fc30020 	lw	v1,32(s8)
 c002f48c:	8fc20014 	lw	v0,20(s8)
@@ -49778,7 +50106,7 @@ c002f4bc:	1000001d 	b	0xc002f534
 c002f4c0:	00000000 	nop
 c002f4c4:	8fc20018 	lw	v0,24(s8)
 c002f4c8:	8c44001c 	lw	a0,28(v0)
-c002f4cc:	0c00ae22 	jal	0xc002b888
+c002f4cc:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f4d0:	00000000 	nop
 c002f4d4:	30420002 	andi	v0,v0,0x2
 c002f4d8:	10400003 	beqz	v0,0xc002f4e8
@@ -49788,19 +50116,19 @@ c002f4e4:	00000000 	nop
 c002f4e8:	8fc20018 	lw	v0,24(s8)
 c002f4ec:	00002021 	move	a0,zero
 c002f4f0:	8c450024 	lw	a1,36(v0)
-c002f4f4:	0c00ad71 	jal	0xc002b5c4
+c002f4f4:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f4f8:	00000000 	nop
 c002f4fc:	8fc20018 	lw	v0,24(s8)
 c002f500:	8c420024 	lw	v0,36(v0)
 c002f504:	24420001 	addiu	v0,v0,1
 c002f508:	00002021 	move	a0,zero
 c002f50c:	00402821 	move	a1,v0
-c002f510:	0c00ad71 	jal	0xc002b5c4
+c002f510:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f514:	00000000 	nop
 c002f518:	8fc20018 	lw	v0,24(s8)
 c002f51c:	00002021 	move	a0,zero
 c002f520:	8c45001c 	lw	a1,28(v0)
-c002f524:	0c00ad71 	jal	0xc002b5c4
+c002f524:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f528:	00000000 	nop
 c002f52c:	24020001 	li	v0,1
 c002f530:	afc20028 	sw	v0,40(s8)
@@ -49814,6 +50142,8 @@ c002f54c:	8fbe0048 	lw	s8,72(sp)
 c002f550:	27bd0050 	addiu	sp,sp,80
 c002f554:	03e00008 	jr	ra
 c002f558:	00000000 	nop
+
+stub_dma_write_to_host:
 c002f55c:	27bdffc0 	addiu	sp,sp,-64
 c002f560:	afbf003c 	sw	ra,60(sp)
 c002f564:	afbe0038 	sw	s8,56(sp)
@@ -49880,7 +50210,7 @@ c002f654:	304200ff 	andi	v0,v0,0xff
 c002f658:	00402021 	move	a0,v0
 c002f65c:	3c02b029 	lui	v0,0xb029
 c002f660:	3445040c 	ori	a1,v0,0x40c
-c002f664:	0c00ad71 	jal	0xc002b5c4
+c002f664:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f668:	00000000 	nop
 c002f66c:	8fc20028 	lw	v0,40(s8)
 c002f670:	90420014 	lbu	v0,20(v0)
@@ -49892,10 +50222,10 @@ c002f684:	304200ff 	andi	v0,v0,0xff
 c002f688:	00402021 	move	a0,v0
 c002f68c:	3c02b029 	lui	v0,0xb029
 c002f690:	344501a8 	ori	a1,v0,0x1a8
-c002f694:	0c00ad71 	jal	0xc002b5c4
+c002f694:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f698:	00000000 	nop
 c002f69c:	8fc40048 	lw	a0,72(s8)
-c002f6a0:	0c00ba7d 	jal	0xc002e9f4
+c002f6a0:	0c00ba7d 	jal	0xc002e9f4 <stub_dma_reset>
 c002f6a4:	00000000 	nop
 c002f6a8:	8fc20028 	lw	v0,40(s8)
 c002f6ac:	8c430028 	lw	v1,40(v0)
@@ -49904,7 +50234,7 @@ c002f6b4:	3442ffff 	ori	v0,v0,0xffff
 c002f6b8:	00621024 	and	v0,v1,v0
 c002f6bc:	8fc40048 	lw	a0,72(s8)
 c002f6c0:	00402821 	move	a1,v0
-c002f6c4:	0c00beeb 	jal	0xc002fbac
+c002f6c4:	0c00beeb 	jal	0xc002fbac <stub_dma_set_dst>
 c002f6c8:	00000000 	nop
 c002f6cc:	8fc3002c 	lw	v1,44(s8)
 c002f6d0:	3c021fff 	lui	v0,0x1fff
@@ -49912,11 +50242,11 @@ c002f6d4:	3442ffff 	ori	v0,v0,0xffff
 c002f6d8:	00621024 	and	v0,v1,v0
 c002f6dc:	8fc40048 	lw	a0,72(s8)
 c002f6e0:	00402821 	move	a1,v0
-c002f6e4:	0c00becf 	jal	0xc002fb3c
+c002f6e4:	0c00becf 	jal	0xc002fb3c <stub_dma_set_src>
 c002f6e8:	00000000 	nop
 c002f6ec:	8fc40048 	lw	a0,72(s8)
 c002f6f0:	8fc50014 	lw	a1,20(s8)
-c002f6f4:	0c00beae 	jal	0xc002fab8
+c002f6f4:	0c00beae 	jal	0xc002fab8 <stub_dma_set_count>
 c002f6f8:	00000000 	nop
 c002f6fc:	8fc2002c 	lw	v0,44(s8)
 c002f700:	3042001f 	andi	v0,v0,0x1f
@@ -49925,7 +50255,7 @@ c002f708:	00000000 	nop
 c002f70c:	8fc40048 	lw	a0,72(s8)
 c002f710:	3c020057 	lui	v0,0x57
 c002f714:	34450512 	ori	a1,v0,0x512
-c002f718:	0c00be94 	jal	0xc002fa50
+c002f718:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002f71c:	00000000 	nop
 c002f720:	1000001c 	b	0xc002f794
 c002f724:	00000000 	nop
@@ -49936,7 +50266,7 @@ c002f734:	00000000 	nop
 c002f738:	8fc40048 	lw	a0,72(s8)
 c002f73c:	3c020057 	lui	v0,0x57
 c002f740:	34450312 	ori	a1,v0,0x312
-c002f744:	0c00be94 	jal	0xc002fa50
+c002f744:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002f748:	00000000 	nop
 c002f74c:	10000011 	b	0xc002f794
 c002f750:	00000000 	nop
@@ -49947,14 +50277,14 @@ c002f760:	00000000 	nop
 c002f764:	8fc40048 	lw	a0,72(s8)
 c002f768:	3c020057 	lui	v0,0x57
 c002f76c:	34450012 	ori	a1,v0,0x12
-c002f770:	0c00be94 	jal	0xc002fa50
+c002f770:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002f774:	00000000 	nop
 c002f778:	10000006 	b	0xc002f794
 c002f77c:	00000000 	nop
 c002f780:	8fc40048 	lw	a0,72(s8)
 c002f784:	3c020057 	lui	v0,0x57
 c002f788:	34450012 	ori	a1,v0,0x12
-c002f78c:	0c00be94 	jal	0xc002fa50
+c002f78c:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002f790:	00000000 	nop
 c002f794:	8fc4002c 	lw	a0,44(s8)
 c002f798:	8fc50014 	lw	a1,20(s8)
@@ -49962,20 +50292,20 @@ c002f79c:	0c002720 	jal	0xc0009c80 <r4k_dma_cache_wback_inv>
 c002f7a0:	00000000 	nop
 c002f7a4:	8fc40048 	lw	a0,72(s8)
 c002f7a8:	8fc50030 	lw	a1,48(s8)
-c002f7ac:	0c00be76 	jal	0xc002f9d8
+c002f7ac:	0c00be76 	jal	0xc002f9d8 <stub_dma_start>
 c002f7b0:	00000000 	nop
 c002f7b4:	8fc40048 	lw	a0,72(s8)
-c002f7b8:	0c00be57 	jal	0xc002f95c
+c002f7b8:	0c00be57 	jal	0xc002f95c <stub_dma_busy>
 c002f7bc:	00000000 	nop
 c002f7c0:	10400003 	beqz	v0,0xc002f7d0
 c002f7c4:	00000000 	nop
 c002f7c8:	1000fffa 	b	0xc002f7b4
 c002f7cc:	00000000 	nop
 c002f7d0:	8fc40048 	lw	a0,72(s8)
-c002f7d4:	0c00ba31 	jal	0xc002e8c4
+c002f7d4:	0c00ba31 	jal	0xc002e8c4 <stub_dma_clear_pending>
 c002f7d8:	00000000 	nop
 c002f7dc:	8fc40048 	lw	a0,72(s8)
-c002f7e0:	0c00be35 	jal	0xc002f8d4
+c002f7e0:	0c00be35 	jal	0xc002f8d4 <stub_dma_clear>
 c002f7e4:	00000000 	nop
 c002f7e8:	8fc30010 	lw	v1,16(s8)
 c002f7ec:	8fc20014 	lw	v0,20(s8)
@@ -49989,20 +50319,20 @@ c002f808:	1000ff7c 	b	0xc002f5fc
 c002f80c:	00000000 	nop
 c002f810:	8fc20028 	lw	v0,40(s8)
 c002f814:	8c440020 	lw	a0,32(v0)
-c002f818:	0c00ae22 	jal	0xc002b888
+c002f818:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f81c:	00000000 	nop
 c002f820:	30420003 	andi	v0,v0,0x3
 c002f824:	afc20024 	sw	v0,36(s8)
 c002f828:	8fc20028 	lw	v0,40(s8)
 c002f82c:	8c44001c 	lw	a0,28(v0)
-c002f830:	0c00ae22 	jal	0xc002b888
+c002f830:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f834:	00000000 	nop
 c002f838:	30420002 	andi	v0,v0,0x2
 c002f83c:	1440fffa 	bnez	v0,0xc002f828
 c002f840:	00000000 	nop
 c002f844:	8fc20028 	lw	v0,40(s8)
 c002f848:	8c44001c 	lw	a0,28(v0)
-c002f84c:	0c00ae22 	jal	0xc002b888
+c002f84c:	0c00ae22 	jal	0xc002b888 <aotg_readb>
 c002f850:	00000000 	nop
 c002f854:	3043000c 	andi	v1,v0,0xc
 c002f858:	8fc20024 	lw	v0,36(s8)
@@ -50019,7 +50349,7 @@ c002f880:	304200ff 	andi	v0,v0,0xff
 c002f884:	00402021 	move	a0,v0
 c002f888:	3c02b029 	lui	v0,0xb029
 c002f88c:	344501a8 	ori	a1,v0,0x1a8
-c002f890:	0c00ad71 	jal	0xc002b5c4
+c002f890:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002f894:	00000000 	nop
 c002f898:	8fc20018 	lw	v0,24(s8)
 c002f89c:	10400006 	beqz	v0,0xc002f8b8
@@ -50027,7 +50357,7 @@ c002f8a0:	00000000 	nop
 c002f8a4:	24040002 	li	a0,2
 c002f8a8:	8fc5002c 	lw	a1,44(s8)
 c002f8ac:	8fc60018 	lw	a2,24(s8)
-c002f8b0:	0c00bc85 	jal	0xc002f214
+c002f8b0:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c002f8b4:	00000000 	nop
 c002f8b8:	8fc20044 	lw	v0,68(s8)
 c002f8bc:	03c0e821 	move	sp,s8
@@ -50036,6 +50366,8 @@ c002f8c4:	8fbe0038 	lw	s8,56(sp)
 c002f8c8:	27bd0040 	addiu	sp,sp,64
 c002f8cc:	03e00008 	jr	ra
 c002f8d0:	00000000 	nop
+
+stub_dma_clear:
 c002f8d4:	27bdffe0 	addiu	sp,sp,-32
 c002f8d8:	afbf001c 	sw	ra,28(sp)
 c002f8dc:	afbe0018 	sw	s8,24(sp)
@@ -50060,7 +50392,7 @@ c002f924:	00621004 	sllv	v0,v0,v1
 c002f928:	00402021 	move	a0,v0
 c002f92c:	3c02b022 	lui	v0,0xb022
 c002f930:	34450008 	ori	a1,v0,0x8
-c002f934:	0c00aee8 	jal	0xc002bba0
+c002f934:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002f938:	00000000 	nop
 c002f93c:	afc00014 	sw	zero,20(s8)
 c002f940:	8fc20014 	lw	v0,20(s8)
@@ -50070,6 +50402,8 @@ c002f94c:	8fbe0018 	lw	s8,24(sp)
 c002f950:	27bd0020 	addiu	sp,sp,32
 c002f954:	03e00008 	jr	ra
 c002f958:	00000000 	nop
+
+stub_dma_busy:
 c002f95c:	27bdffe0 	addiu	sp,sp,-32
 c002f960:	afbf001c 	sw	ra,28(sp)
 c002f964:	afbe0018 	sw	s8,24(sp)
@@ -50090,7 +50424,7 @@ c002f99c:	8fc20010 	lw	v0,16(s8)
 c002f9a0:	8c420004 	lw	v0,4(v0)
 c002f9a4:	24420014 	addiu	v0,v0,20
 c002f9a8:	00402021 	move	a0,v0
-c002f9ac:	0c00b0da 	jal	0xc002c368
+c002f9ac:	0c00b0da 	jal	0xc002c368 <aotg_readl>
 c002f9b0:	00000000 	nop
 c002f9b4:	30420001 	andi	v0,v0,0x1
 c002f9b8:	afc20014 	sw	v0,20(s8)
@@ -50101,6 +50435,8 @@ c002f9c8:	8fbe0018 	lw	s8,24(sp)
 c002f9cc:	27bd0020 	addiu	sp,sp,32
 c002f9d0:	03e00008 	jr	ra
 c002f9d4:	00000000 	nop
+
+stub_dma_start:
 c002f9d8:	27bdffe0 	addiu	sp,sp,-32
 c002f9dc:	afbf001c 	sw	ra,28(sp)
 c002f9e0:	afbe0018 	sw	s8,24(sp)
@@ -50123,7 +50459,7 @@ c002fa20:	8c420004 	lw	v0,4(v0)
 c002fa24:	24420014 	addiu	v0,v0,20
 c002fa28:	00602021 	move	a0,v1
 c002fa2c:	00402821 	move	a1,v0
-c002fa30:	0c00aee8 	jal	0xc002bba0
+c002fa30:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002fa34:	00000000 	nop
 c002fa38:	03c0e821 	move	sp,s8
 c002fa3c:	8fbf001c 	lw	ra,28(sp)
@@ -50131,6 +50467,8 @@ c002fa40:	8fbe0018 	lw	s8,24(sp)
 c002fa44:	27bd0020 	addiu	sp,sp,32
 c002fa48:	03e00008 	jr	ra
 c002fa4c:	00000000 	nop
+
+stub_dma_set_mode:
 c002fa50:	27bdffe0 	addiu	sp,sp,-32
 c002fa54:	afbf001c 	sw	ra,28(sp)
 c002fa58:	afbe0018 	sw	s8,24(sp)
@@ -50149,7 +50487,7 @@ c002fa88:	00000000 	nop
 c002fa8c:	8fc20010 	lw	v0,16(s8)
 c002fa90:	8fc40024 	lw	a0,36(s8)
 c002fa94:	8c450004 	lw	a1,4(v0)
-c002fa98:	0c00aee8 	jal	0xc002bba0
+c002fa98:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002fa9c:	00000000 	nop
 c002faa0:	03c0e821 	move	sp,s8
 c002faa4:	8fbf001c 	lw	ra,28(sp)
@@ -50157,6 +50495,8 @@ c002faa8:	8fbe0018 	lw	s8,24(sp)
 c002faac:	27bd0020 	addiu	sp,sp,32
 c002fab0:	03e00008 	jr	ra
 c002fab4:	00000000 	nop
+
+stub_dma_set_count:
 c002fab8:	27bdffe0 	addiu	sp,sp,-32
 c002fabc:	afbf001c 	sw	ra,28(sp)
 c002fac0:	afbe0018 	sw	s8,24(sp)
@@ -50182,7 +50522,7 @@ c002fb0c:	8c420004 	lw	v0,4(v0)
 c002fb10:	2442000c 	addiu	v0,v0,12
 c002fb14:	8fc40024 	lw	a0,36(s8)
 c002fb18:	00402821 	move	a1,v0
-c002fb1c:	0c00aee8 	jal	0xc002bba0
+c002fb1c:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002fb20:	00000000 	nop
 c002fb24:	03c0e821 	move	sp,s8
 c002fb28:	8fbf001c 	lw	ra,28(sp)
@@ -50190,6 +50530,8 @@ c002fb2c:	8fbe0018 	lw	s8,24(sp)
 c002fb30:	27bd0020 	addiu	sp,sp,32
 c002fb34:	03e00008 	jr	ra
 c002fb38:	00000000 	nop
+
+stub_dma_set_src:
 c002fb3c:	27bdffe0 	addiu	sp,sp,-32
 c002fb40:	afbf001c 	sw	ra,28(sp)
 c002fb44:	afbe0018 	sw	s8,24(sp)
@@ -50210,7 +50552,7 @@ c002fb7c:	8c420004 	lw	v0,4(v0)
 c002fb80:	24420004 	addiu	v0,v0,4
 c002fb84:	8fc40024 	lw	a0,36(s8)
 c002fb88:	00402821 	move	a1,v0
-c002fb8c:	0c00aee8 	jal	0xc002bba0
+c002fb8c:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002fb90:	00000000 	nop
 c002fb94:	03c0e821 	move	sp,s8
 c002fb98:	8fbf001c 	lw	ra,28(sp)
@@ -50218,6 +50560,8 @@ c002fb9c:	8fbe0018 	lw	s8,24(sp)
 c002fba0:	27bd0020 	addiu	sp,sp,32
 c002fba4:	03e00008 	jr	ra
 c002fba8:	00000000 	nop
+
+stub_dma_set_dst:
 c002fbac:	27bdffe0 	addiu	sp,sp,-32
 c002fbb0:	afbf001c 	sw	ra,28(sp)
 c002fbb4:	afbe0018 	sw	s8,24(sp)
@@ -50238,7 +50582,7 @@ c002fbec:	8c420004 	lw	v0,4(v0)
 c002fbf0:	24420008 	addiu	v0,v0,8
 c002fbf4:	8fc40024 	lw	a0,36(s8)
 c002fbf8:	00402821 	move	a1,v0
-c002fbfc:	0c00aee8 	jal	0xc002bba0
+c002fbfc:	0c00aee8 	jal	0xc002bba0 <aotg_writel>
 c002fc00:	00000000 	nop
 c002fc04:	03c0e821 	move	sp,s8
 c002fc08:	8fbf001c 	lw	ra,28(sp)
@@ -50246,6 +50590,8 @@ c002fc0c:	8fbe0018 	lw	s8,24(sp)
 c002fc10:	27bd0020 	addiu	sp,sp,32
 c002fc14:	03e00008 	jr	ra
 c002fc18:	00000000 	nop
+
+stub_dma_read_from_host:
 c002fc1c:	27bdffc0 	addiu	sp,sp,-64
 c002fc20:	afbf003c 	sw	ra,60(sp)
 c002fc24:	afbe0038 	sw	s8,56(sp)
@@ -50313,7 +50659,7 @@ c002fd18:	304200ff 	andi	v0,v0,0xff
 c002fd1c:	00402021 	move	a0,v0
 c002fd20:	3c02b029 	lui	v0,0xb029
 c002fd24:	3445040c 	ori	a1,v0,0x40c
-c002fd28:	0c00ad71 	jal	0xc002b5c4
+c002fd28:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002fd2c:	00000000 	nop
 c002fd30:	8fc20024 	lw	v0,36(s8)
 c002fd34:	90420014 	lbu	v0,20(v0)
@@ -50325,10 +50671,10 @@ c002fd48:	304200ff 	andi	v0,v0,0xff
 c002fd4c:	00402021 	move	a0,v0
 c002fd50:	3c02b029 	lui	v0,0xb029
 c002fd54:	344501a8 	ori	a1,v0,0x1a8
-c002fd58:	0c00ad71 	jal	0xc002b5c4
+c002fd58:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002fd5c:	00000000 	nop
 c002fd60:	8fc40048 	lw	a0,72(s8)
-c002fd64:	0c00ba7d 	jal	0xc002e9f4
+c002fd64:	0c00ba7d 	jal	0xc002e9f4 <stub_dma_reset>
 c002fd68:	00000000 	nop
 c002fd6c:	8fc20024 	lw	v0,36(s8)
 c002fd70:	8c430028 	lw	v1,40(v0)
@@ -50337,7 +50683,7 @@ c002fd78:	3442ffff 	ori	v0,v0,0xffff
 c002fd7c:	00621024 	and	v0,v1,v0
 c002fd80:	8fc40048 	lw	a0,72(s8)
 c002fd84:	00402821 	move	a1,v0
-c002fd88:	0c00becf 	jal	0xc002fb3c
+c002fd88:	0c00becf 	jal	0xc002fb3c <stub_dma_set_src>
 c002fd8c:	00000000 	nop
 c002fd90:	8fc30028 	lw	v1,40(s8)
 c002fd94:	3c021fff 	lui	v0,0x1fff
@@ -50345,11 +50691,11 @@ c002fd98:	3442ffff 	ori	v0,v0,0xffff
 c002fd9c:	00621024 	and	v0,v1,v0
 c002fda0:	8fc40048 	lw	a0,72(s8)
 c002fda4:	00402821 	move	a1,v0
-c002fda8:	0c00beeb 	jal	0xc002fbac
+c002fda8:	0c00beeb 	jal	0xc002fbac <stub_dma_set_dst>
 c002fdac:	00000000 	nop
 c002fdb0:	8fc40048 	lw	a0,72(s8)
 c002fdb4:	8fc50014 	lw	a1,20(s8)
-c002fdb8:	0c00beae 	jal	0xc002fab8
+c002fdb8:	0c00beae 	jal	0xc002fab8 <stub_dma_set_count>
 c002fdbc:	00000000 	nop
 c002fdc0:	8fc20028 	lw	v0,40(s8)
 c002fdc4:	3042001f 	andi	v0,v0,0x1f
@@ -50358,7 +50704,7 @@ c002fdcc:	00000000 	nop
 c002fdd0:	8fc40048 	lw	a0,72(s8)
 c002fdd4:	3c020512 	lui	v0,0x512
 c002fdd8:	34450057 	ori	a1,v0,0x57
-c002fddc:	0c00be94 	jal	0xc002fa50
+c002fddc:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002fde0:	00000000 	nop
 c002fde4:	1000001c 	b	0xc002fe58
 c002fde8:	00000000 	nop
@@ -50369,7 +50715,7 @@ c002fdf8:	00000000 	nop
 c002fdfc:	8fc40048 	lw	a0,72(s8)
 c002fe00:	3c020312 	lui	v0,0x312
 c002fe04:	34450057 	ori	a1,v0,0x57
-c002fe08:	0c00be94 	jal	0xc002fa50
+c002fe08:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002fe0c:	00000000 	nop
 c002fe10:	10000011 	b	0xc002fe58
 c002fe14:	00000000 	nop
@@ -50380,14 +50726,14 @@ c002fe24:	00000000 	nop
 c002fe28:	8fc40048 	lw	a0,72(s8)
 c002fe2c:	3c020012 	lui	v0,0x12
 c002fe30:	34450057 	ori	a1,v0,0x57
-c002fe34:	0c00be94 	jal	0xc002fa50
+c002fe34:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002fe38:	00000000 	nop
 c002fe3c:	10000006 	b	0xc002fe58
 c002fe40:	00000000 	nop
 c002fe44:	8fc40048 	lw	a0,72(s8)
 c002fe48:	3c020012 	lui	v0,0x12
 c002fe4c:	34450057 	ori	a1,v0,0x57
-c002fe50:	0c00be94 	jal	0xc002fa50
+c002fe50:	0c00be94 	jal	0xc002fa50 <stub_dma_set_mode>
 c002fe54:	00000000 	nop
 c002fe58:	8fc40028 	lw	a0,40(s8)
 c002fe5c:	8fc50014 	lw	a1,20(s8)
@@ -50395,20 +50741,20 @@ c002fe60:	0c002720 	jal	0xc0009c80 <r4k_dma_cache_wback_inv>
 c002fe64:	00000000 	nop
 c002fe68:	8fc40048 	lw	a0,72(s8)
 c002fe6c:	8fc5002c 	lw	a1,44(s8)
-c002fe70:	0c00be76 	jal	0xc002f9d8
+c002fe70:	0c00be76 	jal	0xc002f9d8 <stub_dma_start>
 c002fe74:	00000000 	nop
 c002fe78:	8fc40048 	lw	a0,72(s8)
-c002fe7c:	0c00be57 	jal	0xc002f95c
+c002fe7c:	0c00be57 	jal	0xc002f95c <stub_dma_busy>
 c002fe80:	00000000 	nop
 c002fe84:	10400003 	beqz	v0,0xc002fe94
 c002fe88:	00000000 	nop
 c002fe8c:	1000fffa 	b	0xc002fe78
 c002fe90:	00000000 	nop
 c002fe94:	8fc40048 	lw	a0,72(s8)
-c002fe98:	0c00ba31 	jal	0xc002e8c4
+c002fe98:	0c00ba31 	jal	0xc002e8c4 <stub_dma_clear_pending>
 c002fe9c:	00000000 	nop
 c002fea0:	8fc40048 	lw	a0,72(s8)
-c002fea4:	0c00be35 	jal	0xc002f8d4
+c002fea4:	0c00be35 	jal	0xc002f8d4 <stub_dma_clear>
 c002fea8:	00000000 	nop
 c002feac:	8fc30010 	lw	v1,16(s8)
 c002feb0:	8fc20014 	lw	v0,20(s8)
@@ -50429,14 +50775,14 @@ c002fee8:	304200ff 	andi	v0,v0,0xff
 c002feec:	00402021 	move	a0,v0
 c002fef0:	3c02b029 	lui	v0,0xb029
 c002fef4:	344501a8 	ori	a1,v0,0x1a8
-c002fef8:	0c00ad71 	jal	0xc002b5c4
+c002fef8:	0c00ad71 	jal	0xc002b5c4 <aotg_writeb>
 c002fefc:	00000000 	nop
 c002ff00:	8fc20018 	lw	v0,24(s8)
 c002ff04:	10400005 	beqz	v0,0xc002ff1c
 c002ff08:	00000000 	nop
 c002ff0c:	8fc40028 	lw	a0,40(s8)
 c002ff10:	8fc50018 	lw	a1,24(s8)
-c002ff14:	0c00bbd8 	jal	0xc002ef60
+c002ff14:	0c00bbd8 	jal	0xc002ef60 <stub_usb_read>
 c002ff18:	00000000 	nop
 c002ff1c:	8fc20044 	lw	v0,68(s8)
 c002ff20:	03c0e821 	move	sp,s8
@@ -50445,6 +50791,8 @@ c002ff28:	8fbe0038 	lw	s8,56(sp)
 c002ff2c:	27bd0040 	addiu	sp,sp,64
 c002ff30:	03e00008 	jr	ra
 c002ff34:	00000000 	nop
+
+stub_rx_irq_enable:
 c002ff38:	27bdffe8 	addiu	sp,sp,-24
 c002ff3c:	afbf0014 	sw	ra,20(sp)
 c002ff40:	afbe0010 	sw	s8,16(sp)
@@ -50468,10 +50816,10 @@ c002ff84:	8c42c8fc 	lw	v0,-14084(v0)
 c002ff88:	14400018 	bnez	v0,0xc002ffec
 c002ff8c:	00000000 	nop
 c002ff90:	24040001 	li	a0,1
-c002ff94:	0c00ad47 	jal	0xc002b51c
+c002ff94:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c002ff98:	00000000 	nop
 c002ff9c:	24040001 	li	a0,1
-c002ffa0:	0c00ad0c 	jal	0xc002b430
+c002ffa0:	0c00ad0c 	jal	0xc002b430 <ep_irq_enable>
 c002ffa4:	00000000 	nop
 c002ffa8:	10000010 	b	0xc002ffec
 c002ffac:	00000000 	nop
@@ -50480,10 +50828,10 @@ c002ffb4:	8c42c8fc 	lw	v0,-14084(v0)
 c002ffb8:	14400007 	bnez	v0,0xc002ffd8
 c002ffbc:	00000000 	nop
 c002ffc0:	24040001 	li	a0,1
-c002ffc4:	0c00ad47 	jal	0xc002b51c
+c002ffc4:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c002ffc8:	00000000 	nop
 c002ffcc:	24040001 	li	a0,1
-c002ffd0:	0c00accb 	jal	0xc002b32c
+c002ffd0:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c002ffd4:	00000000 	nop
 c002ffd8:	3c03c005 	lui	v1,0xc005
 c002ffdc:	3c02c005 	lui	v0,0xc005
@@ -50496,6 +50844,8 @@ c002fff4:	8fbe0010 	lw	s8,16(sp)
 c002fff8:	27bd0018 	addiu	sp,sp,24
 c002fffc:	03e00008 	jr	ra
 c0030000:	00000000 	nop
+
+aotg_otg_idle:
 c0030004:	27bdffe8 	addiu	sp,sp,-24
 c0030008:	afbf0014 	sw	ra,20(sp)
 c003000c:	afbe0010 	sw	s8,16(sp)
@@ -50503,7 +50853,7 @@ c0030010:	03a0f021 	move	s8,sp
 c0030014:	24040039 	li	a0,57
 c0030018:	3c02b029 	lui	v0,0xb029
 c003001c:	34450198 	ori	a1,v0,0x198
-c0030020:	0c00c07a 	jal	0xc00301e8
+c0030020:	0c00c07a 	jal	0xc00301e8 <aotg_irq_clearbits>
 c0030024:	00000000 	nop
 c0030028:	3c02c005 	lui	v0,0xc005
 c003002c:	8c42881c 	lw	v0,-30692(v0)
@@ -50511,11 +50861,11 @@ c0030030:	8c420130 	lw	v0,304(v0)
 c0030034:	7c420600 	ext	v0,v0,0x18,0x1
 c0030038:	10400021 	beqz	v0,0xc00300c0
 c003003c:	00000000 	nop
-c0030040:	0c00b62c 	jal	0xc002d8b0
+c0030040:	0c00b62c 	jal	0xc002d8b0 <stub_vbus_present>
 c0030044:	00000000 	nop
 c0030048:	18400005 	blez	v0,0xc0030060
 c003004c:	00000000 	nop
-c0030050:	0c00b616 	jal	0xc002d858
+c0030050:	0c00b616 	jal	0xc002d858 <gs_notify_disconnect2>
 c0030054:	00000000 	nop
 c0030058:	10000012 	b	0xc00300a4
 c003005c:	00000000 	nop
@@ -50532,9 +50882,9 @@ c0030084:	00000000 	nop
 c0030088:	10000004 	b	0xc003009c
 c003008c:	00000000 	nop
 c0030090:	00002021 	move	a0,zero
-c0030094:	0c00c038 	jal	0xc00300e0
+c0030094:	0c00c038 	jal	0xc00300e0 <pmu_usb_bit25_ctl2>
 c0030098:	00000000 	nop
-c003009c:	0c00b5e6 	jal	0xc002d798
+c003009c:	0c00b5e6 	jal	0xc002d798 <gs_notify_disconnect>
 c00300a0:	00000000 	nop
 c00300a4:	3c02c005 	lui	v0,0xc005
 c00300a8:	8c43881c 	lw	v1,-30692(v0)
@@ -50551,6 +50901,8 @@ c00300d0:	8fbe0010 	lw	s8,16(sp)
 c00300d4:	27bd0018 	addiu	sp,sp,24
 c00300d8:	03e00008 	jr	ra
 c00300dc:	00000000 	nop
+
+pmu_usb_bit25_ctl2:
 c00300e0:	27bdffe8 	addiu	sp,sp,-24
 c00300e4:	afbf0014 	sw	ra,20(sp)
 c00300e8:	afbe0010 	sw	s8,16(sp)
@@ -50562,7 +50914,7 @@ c00300fc:	14400010 	bnez	v0,0xc0030140
 c0030100:	00000000 	nop
 c0030104:	3c02b000 	lui	v0,0xb000
 c0030108:	3444002c 	ori	a0,v0,0x2c
-c003010c:	0c00c06f 	jal	0xc00301bc
+c003010c:	0c00c06f 	jal	0xc00301bc <aotg_irq_readl>
 c0030110:	00000000 	nop
 c0030114:	00401821 	move	v1,v0
 c0030118:	3c02fdff 	lui	v0,0xfdff
@@ -50571,13 +50923,13 @@ c0030120:	00621024 	and	v0,v1,v0
 c0030124:	00402021 	move	a0,v0
 c0030128:	3c02b000 	lui	v0,0xb000
 c003012c:	3445002c 	ori	a1,v0,0x2c
-c0030130:	0c00c062 	jal	0xc0030188
+c0030130:	0c00c062 	jal	0xc0030188 <aotg_irq_writel>
 c0030134:	00000000 	nop
 c0030138:	1000000d 	b	0xc0030170
 c003013c:	00000000 	nop
 c0030140:	3c02b000 	lui	v0,0xb000
 c0030144:	3444002c 	ori	a0,v0,0x2c
-c0030148:	0c00c06f 	jal	0xc00301bc
+c0030148:	0c00c06f 	jal	0xc00301bc <aotg_irq_readl>
 c003014c:	00000000 	nop
 c0030150:	00401821 	move	v1,v0
 c0030154:	3c020200 	lui	v0,0x200
@@ -50585,7 +50937,7 @@ c0030158:	00621025 	or	v0,v1,v0
 c003015c:	00402021 	move	a0,v0
 c0030160:	3c02b000 	lui	v0,0xb000
 c0030164:	3445002c 	ori	a1,v0,0x2c
-c0030168:	0c00c062 	jal	0xc0030188
+c0030168:	0c00c062 	jal	0xc0030188 <aotg_irq_writel>
 c003016c:	00000000 	nop
 c0030170:	03c0e821 	move	sp,s8
 c0030174:	8fbf0014 	lw	ra,20(sp)
@@ -50593,6 +50945,8 @@ c0030178:	8fbe0010 	lw	s8,16(sp)
 c003017c:	27bd0018 	addiu	sp,sp,24
 c0030180:	03e00008 	jr	ra
 c0030184:	00000000 	nop
+
+aotg_irq_writel:
 c0030188:	27bdfff8 	addiu	sp,sp,-8
 c003018c:	afbe0000 	sw	s8,0(sp)
 c0030190:	03a0f021 	move	s8,sp
@@ -50606,6 +50960,8 @@ c00301ac:	8fbe0000 	lw	s8,0(sp)
 c00301b0:	27bd0008 	addiu	sp,sp,8
 c00301b4:	03e00008 	jr	ra
 c00301b8:	00000000 	nop
+
+aotg_irq_readl:
 c00301bc:	27bdfff8 	addiu	sp,sp,-8
 c00301c0:	afbe0000 	sw	s8,0(sp)
 c00301c4:	03a0f021 	move	s8,sp
@@ -50617,6 +50973,8 @@ c00301d8:	8fbe0000 	lw	s8,0(sp)
 c00301dc:	27bd0008 	addiu	sp,sp,8
 c00301e0:	03e00008 	jr	ra
 c00301e4:	00000000 	nop
+
+aotg_irq_clearbits:
 c00301e8:	27bdfff8 	addiu	sp,sp,-8
 c00301ec:	afbe0000 	sw	s8,0(sp)
 c00301f0:	03a0f021 	move	s8,sp
@@ -50635,6 +50993,8 @@ c0030220:	8fbe0000 	lw	s8,0(sp)
 c0030224:	27bd0008 	addiu	sp,sp,8
 c0030228:	03e00008 	jr	ra
 c003022c:	00000000 	nop
+
+aotg_otg_connect:
 c0030230:	27bdffe8 	addiu	sp,sp,-24
 c0030234:	afbf0014 	sw	ra,20(sp)
 c0030238:	afbe0010 	sw	s8,16(sp)
@@ -50642,7 +51002,7 @@ c003023c:	03a0f021 	move	s8,sp
 c0030240:	24040039 	li	a0,57
 c0030244:	3c02b029 	lui	v0,0xb029
 c0030248:	34450198 	ori	a1,v0,0x198
-c003024c:	0c00c09e 	jal	0xc0030278
+c003024c:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0030250:	00000000 	nop
 c0030254:	3c03c005 	lui	v1,0xc005
 c0030258:	24020001 	li	v0,1
@@ -50653,6 +51013,8 @@ c0030268:	8fbe0010 	lw	s8,16(sp)
 c003026c:	27bd0018 	addiu	sp,sp,24
 c0030270:	03e00008 	jr	ra
 c0030274:	00000000 	nop
+
+aotg_irq_setbits:
 c0030278:	27bdfff8 	addiu	sp,sp,-8
 c003027c:	afbe0000 	sw	s8,0(sp)
 c0030280:	03a0f021 	move	s8,sp
@@ -50670,6 +51032,8 @@ c00302ac:	8fbe0000 	lw	s8,0(sp)
 c00302b0:	27bd0008 	addiu	sp,sp,8
 c00302b4:	03e00008 	jr	ra
 c00302b8:	00000000 	nop
+
+handle_ep0_in:
 c00302bc:	27bdffd8 	addiu	sp,sp,-40
 c00302c0:	afbf0024 	sw	ra,36(sp)
 c00302c4:	afbe0020 	sw	s8,32(sp)
@@ -50681,7 +51045,7 @@ c00302d8:	afc20010 	sw	v0,16(s8)
 c00302dc:	8fc20010 	lw	v0,16(s8)
 c00302e0:	24420008 	addiu	v0,v0,8
 c00302e4:	00402021 	move	a0,v0
-c00302e8:	0c00c113 	jal	0xc003044c
+c00302e8:	0c00c113 	jal	0xc003044c <udc_irq_list_empty>
 c00302ec:	00000000 	nop
 c00302f0:	10400004 	beqz	v0,0xc0030304
 c00302f4:	00000000 	nop
@@ -50722,7 +51086,7 @@ c003037c:	8fc20014 	lw	v0,20(s8)
 c0030380:	1040002c 	beqz	v0,0xc0030434
 c0030384:	00000000 	nop
 c0030388:	8fc40014 	lw	a0,20(s8)
-c003038c:	0c00af51 	jal	0xc002bd44
+c003038c:	0c00af51 	jal	0xc002bd44 <write_ep0_fifo>
 c0030390:	00000000 	nop
 c0030394:	10400027 	beqz	v0,0xc0030434
 c0030398:	00000000 	nop
@@ -50732,7 +51096,7 @@ c00303a4:	24020003 	li	v0,3
 c00303a8:	ac620004 	sw	v0,4(v1)
 c00303ac:	10000021 	b	0xc0030434
 c00303b0:	00000000 	nop
-c00303b4:	0c00ae88 	jal	0xc002ba20
+c00303b4:	0c00ae88 	jal	0xc002ba20 <handle_status>
 c00303b8:	00000000 	nop
 c00303bc:	3c02c005 	lui	v0,0xc005
 c00303c0:	8c43881c 	lw	v1,-30692(v0)
@@ -50750,7 +51114,7 @@ c00303ec:	00000000 	nop
 c00303f0:	8fc40010 	lw	a0,16(s8)
 c00303f4:	8fc50014 	lw	a1,20(s8)
 c00303f8:	00003021 	move	a2,zero
-c00303fc:	0c00ae2e 	jal	0xc002b8b8
+c00303fc:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c0030400:	00000000 	nop
 c0030404:	afc00014 	sw	zero,20(s8)
 c0030408:	1000000a 	b	0xc0030434
@@ -50761,7 +51125,7 @@ c0030418:	00000000 	nop
 c003041c:	8fc40010 	lw	a0,16(s8)
 c0030420:	8fc50014 	lw	a1,20(s8)
 c0030424:	2406ff71 	li	a2,-143
-c0030428:	0c00ae2e 	jal	0xc002b8b8
+c0030428:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c003042c:	00000000 	nop
 c0030430:	afc00014 	sw	zero,20(s8)
 c0030434:	03c0e821 	move	sp,s8
@@ -50770,6 +51134,8 @@ c003043c:	8fbe0020 	lw	s8,32(sp)
 c0030440:	27bd0028 	addiu	sp,sp,40
 c0030444:	03e00008 	jr	ra
 c0030448:	00000000 	nop
+
+udc_irq_list_empty:
 c003044c:	27bdfff8 	addiu	sp,sp,-8
 c0030450:	afbe0000 	sw	s8,0(sp)
 c0030454:	03a0f021 	move	s8,sp
@@ -50784,6 +51150,8 @@ c0030474:	8fbe0000 	lw	s8,0(sp)
 c0030478:	27bd0008 	addiu	sp,sp,8
 c003047c:	03e00008 	jr	ra
 c0030480:	00000000 	nop
+
+handle_ep0_out:
 c0030484:	27bdffd8 	addiu	sp,sp,-40
 c0030488:	afbf0024 	sw	ra,36(sp)
 c003048c:	afbe0020 	sw	s8,32(sp)
@@ -50795,7 +51163,7 @@ c00304a0:	afc20010 	sw	v0,16(s8)
 c00304a4:	8fc20010 	lw	v0,16(s8)
 c00304a8:	24420008 	addiu	v0,v0,8
 c00304ac:	00402021 	move	a0,v0
-c00304b0:	0c00c113 	jal	0xc003044c
+c00304b0:	0c00c113 	jal	0xc003044c <udc_irq_list_empty>
 c00304b4:	00000000 	nop
 c00304b8:	10400004 	beqz	v0,0xc00304cc
 c00304bc:	00000000 	nop
@@ -50826,11 +51194,11 @@ c003051c:	8fc20014 	lw	v0,20(s8)
 c0030520:	10400029 	beqz	v0,0xc00305c8
 c0030524:	00000000 	nop
 c0030528:	8fc40014 	lw	a0,20(s8)
-c003052c:	0c00aef5 	jal	0xc002bbd4
+c003052c:	0c00aef5 	jal	0xc002bbd4 <read_ep0_fifo>
 c0030530:	00000000 	nop
 c0030534:	10400015 	beqz	v0,0xc003058c
 c0030538:	00000000 	nop
-c003053c:	0c00ae88 	jal	0xc002ba20
+c003053c:	0c00ae88 	jal	0xc002ba20 <handle_status>
 c0030540:	00000000 	nop
 c0030544:	3c02c005 	lui	v0,0xc005
 c0030548:	8c43881c 	lw	v1,-30692(v0)
@@ -50845,14 +51213,14 @@ c0030568:	ac400004 	sw	zero,4(v0)
 c003056c:	8fc40010 	lw	a0,16(s8)
 c0030570:	8fc50014 	lw	a1,20(s8)
 c0030574:	00003021 	move	a2,zero
-c0030578:	0c00ae2e 	jal	0xc002b8b8
+c0030578:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c003057c:	00000000 	nop
 c0030580:	afc00014 	sw	zero,20(s8)
 c0030584:	10000010 	b	0xc00305c8
 c0030588:	00000000 	nop
 c003058c:	00002021 	move	a0,zero
 c0030590:	3c05b029 	lui	a1,0xb029
-c0030594:	0c00c178 	jal	0xc00305e0
+c0030594:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0030598:	00000000 	nop
 c003059c:	1000000a 	b	0xc00305c8
 c00305a0:	00000000 	nop
@@ -50862,7 +51230,7 @@ c00305ac:	00000000 	nop
 c00305b0:	8fc40010 	lw	a0,16(s8)
 c00305b4:	8fc50014 	lw	a1,20(s8)
 c00305b8:	2406ff71 	li	a2,-143
-c00305bc:	0c00ae2e 	jal	0xc002b8b8
+c00305bc:	0c00ae2e 	jal	0xc002b8b8 <udc_done>
 c00305c0:	00000000 	nop
 c00305c4:	afc00014 	sw	zero,20(s8)
 c00305c8:	03c0e821 	move	sp,s8
@@ -50871,6 +51239,8 @@ c00305d0:	8fbe0020 	lw	s8,32(sp)
 c00305d4:	27bd0028 	addiu	sp,sp,40
 c00305d8:	03e00008 	jr	ra
 c00305dc:	00000000 	nop
+
+aotg_irq_writeb:
 c00305e0:	27bdfff8 	addiu	sp,sp,-8
 c00305e4:	afbe0000 	sw	s8,0(sp)
 c00305e8:	03a0f021 	move	s8,sp
@@ -50885,6 +51255,8 @@ c0030608:	8fbe0000 	lw	s8,0(sp)
 c003060c:	27bd0008 	addiu	sp,sp,8
 c0030610:	03e00008 	jr	ra
 c0030614:	00000000 	nop
+
+handle_setup:
 c0030618:	27bdffb0 	addiu	sp,sp,-80
 c003061c:	afbf0048 	sw	ra,72(sp)
 c0030620:	afbe0044 	sw	s8,68(sp)
@@ -50907,7 +51279,7 @@ c0030660:	1040000a 	beqz	v0,0xc003068c
 c0030664:	00000000 	nop
 c0030668:	8fc40018 	lw	a0,24(s8)
 c003066c:	2405ff71 	li	a1,-143
-c0030670:	0c00ad7f 	jal	0xc002b5fc
+c0030670:	0c00ad7f 	jal	0xc002b5fc <nuke>
 c0030674:	00000000 	nop
 c0030678:	3c02c005 	lui	v0,0xc005
 c003067c:	8c42881c 	lw	v0,-30692(v0)
@@ -50916,7 +51288,7 @@ c0030684:	10000005 	b	0xc003069c
 c0030688:	00000000 	nop
 c003068c:	8fc40018 	lw	a0,24(s8)
 c0030690:	2405ffb9 	li	a1,-71
-c0030694:	0c00ad7f 	jal	0xc002b5fc
+c0030694:	0c00ad7f 	jal	0xc002b5fc <nuke>
 c0030698:	00000000 	nop
 c003069c:	afc0001c 	sw	zero,28(s8)
 c00306a0:	8fc2001c 	lw	v0,28(s8)
@@ -50927,7 +51299,7 @@ c00306b0:	8fc3001c 	lw	v1,28(s8)
 c00306b4:	27c20010 	addiu	v0,s8,16
 c00306b8:	00438021 	addu	s0,v0,v1
 c00306bc:	8fc40034 	lw	a0,52(s8)
-c00306c0:	0c00c34f 	jal	0xc0030d3c
+c00306c0:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c00306c4:	00000000 	nop
 c00306c8:	a2020000 	sb	v0,0(s0)
 c00306cc:	8fc20034 	lw	v0,52(s8)
@@ -51040,7 +51412,7 @@ c0030874:	1440000c 	bnez	v0,0xc00308a8
 c0030878:	00000000 	nop
 c003087c:	3c02b029 	lui	v0,0xb029
 c0030880:	34440002 	ori	a0,v0,0x2
-c0030884:	0c00c34f 	jal	0xc0030d3c
+c0030884:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0030888:	00000000 	nop
 c003088c:	30420001 	andi	v0,v0,0x1
 c0030890:	00021843 	sra	v1,v0,0x1
@@ -51051,7 +51423,7 @@ c00308a0:	1000000a 	b	0xc00308cc
 c00308a4:	00000000 	nop
 c00308a8:	8fc20030 	lw	v0,48(s8)
 c00308ac:	8c440020 	lw	a0,32(v0)
-c00308b0:	0c00c34f 	jal	0xc0030d3c
+c00308b0:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c00308b4:	00000000 	nop
 c00308b8:	30420040 	andi	v0,v0,0x40
 c00308bc:	00021983 	sra	v1,v0,0x6
@@ -51061,12 +51433,12 @@ c00308c8:	afc20028 	sw	v0,40(s8)
 c00308cc:	8fc40028 	lw	a0,40(s8)
 c00308d0:	3c02b029 	lui	v0,0xb029
 c00308d4:	34450100 	ori	a1,v0,0x100
-c00308d8:	0c00c062 	jal	0xc0030188
+c00308d8:	0c00c062 	jal	0xc0030188 <aotg_irq_writel>
 c00308dc:	00000000 	nop
 c00308e0:	24040002 	li	a0,2
 c00308e4:	3c02b029 	lui	v0,0xb029
 c00308e8:	34450001 	ori	a1,v0,0x1
-c00308ec:	0c00c178 	jal	0xc00305e0
+c00308ec:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00308f0:	00000000 	nop
 c00308f4:	3c02c005 	lui	v0,0xc005
 c00308f8:	8c43881c 	lw	v1,-30692(v0)
@@ -51122,14 +51494,14 @@ c00309bc:	00000000 	nop
 c00309c0:	24040001 	li	a0,1
 c00309c4:	3c02b029 	lui	v0,0xb029
 c00309c8:	34450002 	ori	a1,v0,0x2
-c00309cc:	0c00c07a 	jal	0xc00301e8
+c00309cc:	0c00c07a 	jal	0xc00301e8 <aotg_irq_clearbits>
 c00309d0:	00000000 	nop
 c00309d4:	1000000f 	b	0xc0030a14
 c00309d8:	00000000 	nop
 c00309dc:	8fc20030 	lw	v0,48(s8)
 c00309e0:	24040040 	li	a0,64
 c00309e4:	8c450020 	lw	a1,32(v0)
-c00309e8:	0c00c07a 	jal	0xc00301e8
+c00309e8:	0c00c07a 	jal	0xc00301e8 <aotg_irq_clearbits>
 c00309ec:	00000000 	nop
 c00309f0:	8fc30030 	lw	v1,48(s8)
 c00309f4:	8c640014 	lw	a0,20(v1)
@@ -51138,9 +51510,9 @@ c00309fc:	3442ffff 	ori	v0,v0,0xffff
 c0030a00:	00821024 	and	v0,a0,v0
 c0030a04:	ac620014 	sw	v0,20(v1)
 c0030a08:	8fc40030 	lw	a0,48(s8)
-c0030a0c:	0c00b58f 	jal	0xc002d63c
+c0030a0c:	0c00b58f 	jal	0xc002d63c <aotg_ep_reset_toggle>
 c0030a10:	00000000 	nop
-c0030a14:	0c00ae88 	jal	0xc002ba20
+c0030a14:	0c00ae88 	jal	0xc002ba20 <handle_status>
 c0030a18:	00000000 	nop
 c0030a1c:	100000c0 	b	0xc0030d20
 c0030a20:	00000000 	nop
@@ -51197,7 +51569,7 @@ c0030ae8:	00000000 	nop
 c0030aec:	24040001 	li	a0,1
 c0030af0:	3c02b029 	lui	v0,0xb029
 c0030af4:	34450002 	ori	a1,v0,0x2
-c0030af8:	0c00c09e 	jal	0xc0030278
+c0030af8:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0030afc:	00000000 	nop
 c0030b00:	3c02c005 	lui	v0,0xc005
 c0030b04:	8c43881c 	lw	v1,-30692(v0)
@@ -51208,9 +51580,9 @@ c0030b14:	00000000 	nop
 c0030b18:	8fc20030 	lw	v0,48(s8)
 c0030b1c:	24040040 	li	a0,64
 c0030b20:	8c450020 	lw	a1,32(v0)
-c0030b24:	0c00c09e 	jal	0xc0030278
+c0030b24:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0030b28:	00000000 	nop
-c0030b2c:	0c00ae88 	jal	0xc002ba20
+c0030b2c:	0c00ae88 	jal	0xc002ba20 <handle_status>
 c0030b30:	00000000 	nop
 c0030b34:	1000007a 	b	0xc0030d20
 c0030b38:	00000000 	nop
@@ -51268,7 +51640,7 @@ c0030c04:	70621002 	mul	v0,v1,v0
 c0030c08:	00441021 	addu	v0,v0,a0
 c0030c0c:	24040080 	li	a0,128
 c0030c10:	8c450028 	lw	a1,40(v0)
-c0030c14:	0c00c07a 	jal	0xc00301e8
+c0030c14:	0c00c07a 	jal	0xc00301e8 <aotg_irq_clearbits>
 c0030c18:	00000000 	nop
 c0030c1c:	8fc2001c 	lw	v0,28(s8)
 c0030c20:	24420001 	addiu	v0,v0,1
@@ -51292,7 +51664,7 @@ c0030c64:	70621002 	mul	v0,v1,v0
 c0030c68:	00441021 	addu	v0,v0,a0
 c0030c6c:	24040080 	li	a0,128
 c0030c70:	8c450028 	lw	a1,40(v0)
-c0030c74:	0c00c09e 	jal	0xc0030278
+c0030c74:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0030c78:	00000000 	nop
 c0030c7c:	8fc2001c 	lw	v0,28(s8)
 c0030c80:	24420001 	addiu	v0,v0,1
@@ -51313,7 +51685,7 @@ c0030cb8:	8c43881c 	lw	v1,-30692(v0)
 c0030cbc:	24020002 	li	v0,2
 c0030cc0:	ac620004 	sw	v0,4(v1)
 c0030cc4:	27c40010 	addiu	a0,s8,16
-c0030cc8:	0c00cbe3 	jal	0xc0032f8c
+c0030cc8:	0c00cbe3 	jal	0xc0032f8c <gs_setup>
 c0030ccc:	00000000 	nop
 c0030cd0:	afc20020 	sw	v0,32(s8)
 c0030cd4:	8fc20020 	lw	v0,32(s8)
@@ -51322,7 +51694,7 @@ c0030cdc:	00000000 	nop
 c0030ce0:	24040001 	li	a0,1
 c0030ce4:	3c02b029 	lui	v0,0xb029
 c0030ce8:	34450002 	ori	a1,v0,0x2
-c0030cec:	0c00c09e 	jal	0xc0030278
+c0030cec:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0030cf0:	00000000 	nop
 c0030cf4:	3c02c005 	lui	v0,0xc005
 c0030cf8:	8c43881c 	lw	v1,-30692(v0)
@@ -51342,6 +51714,8 @@ c0030d2c:	8fb00040 	lw	s0,64(sp)
 c0030d30:	27bd0050 	addiu	sp,sp,80
 c0030d34:	03e00008 	jr	ra
 c0030d38:	00000000 	nop
+
+aotg_irq_readb:
 c0030d3c:	27bdfff8 	addiu	sp,sp,-8
 c0030d40:	afbe0000 	sw	s8,0(sp)
 c0030d44:	03a0f021 	move	s8,sp
@@ -51354,6 +51728,8 @@ c0030d5c:	8fbe0000 	lw	s8,0(sp)
 c0030d60:	27bd0008 	addiu	sp,sp,8
 c0030d64:	03e00008 	jr	ra
 c0030d68:	00000000 	nop
+
+shell_rx_irq:
 c0030d6c:	27bdffd8 	addiu	sp,sp,-40
 c0030d70:	afbf0024 	sw	ra,36(sp)
 c0030d74:	afbe0020 	sw	s8,32(sp)
@@ -51361,7 +51737,7 @@ c0030d78:	03a0f021 	move	s8,sp
 c0030d7c:	24021388 	li	v0,5000
 c0030d80:	afc2001c 	sw	v0,28(s8)
 c0030d84:	24040001 	li	a0,1
-c0030d88:	0c00accb 	jal	0xc002b32c
+c0030d88:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c0030d8c:	00000000 	nop
 c0030d90:	8fc2001c 	lw	v0,28(s8)
 c0030d94:	1840000b 	blez	v0,0xc0030dc4
@@ -51371,7 +51747,7 @@ c0030da0:	2442ffff 	addiu	v0,v0,-1
 c0030da4:	afc2001c 	sw	v0,28(s8)
 c0030da8:	3c02b029 	lui	v0,0xb029
 c0030dac:	3444000b 	ori	a0,v0,0xb
-c0030db0:	0c00c34f 	jal	0xc0030d3c
+c0030db0:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0030db4:	00000000 	nop
 c0030db8:	30420002 	andi	v0,v0,0x2
 c0030dbc:	1440fff4 	bnez	v0,0xc0030d90
@@ -51383,7 +51759,7 @@ c0030dd0:	1000006c 	b	0xc0030f84
 c0030dd4:	00000000 	nop
 c0030dd8:	3c02b029 	lui	v0,0xb029
 c0030ddc:	34440008 	ori	a0,v0,0x8
-c0030de0:	0c00c3e7 	jal	0xc0030f9c
+c0030de0:	0c00c3e7 	jal	0xc0030f9c <aotg_irq_readw>
 c0030de4:	00000000 	nop
 c0030de8:	afc20010 	sw	v0,16(s8)
 c0030dec:	8fc20010 	lw	v0,16(s8)
@@ -51392,7 +51768,7 @@ c0030df4:	14400010 	bnez	v0,0xc0030e38
 c0030df8:	00000000 	nop
 c0030dfc:	3c02b029 	lui	v0,0xb029
 c0030e00:	34440084 	ori	a0,v0,0x84
-c0030e04:	0c00c06f 	jal	0xc00301bc
+c0030e04:	0c00c06f 	jal	0xc00301bc <aotg_irq_readl>
 c0030e08:	00000000 	nop
 c0030e0c:	afc20018 	sw	v0,24(s8)
 c0030e10:	8fc20010 	lw	v0,16(s8)
@@ -51401,7 +51777,7 @@ c0030e18:	afc20010 	sw	v0,16(s8)
 c0030e1c:	27c20018 	addiu	v0,s8,24
 c0030e20:	00402021 	move	a0,v0
 c0030e24:	24050004 	li	a1,4
-c0030e28:	0c00e9f5 	jal	0xc003a7d4
+c0030e28:	0c00e9f5 	jal	0xc003a7d4 <shell_rb_put>
 c0030e2c:	00000000 	nop
 c0030e30:	1000ffee 	b	0xc0030dec
 c0030e34:	00000000 	nop
@@ -51410,7 +51786,7 @@ c0030e3c:	10400016 	beqz	v0,0xc0030e98
 c0030e40:	00000000 	nop
 c0030e44:	3c02b029 	lui	v0,0xb029
 c0030e48:	34440084 	ori	a0,v0,0x84
-c0030e4c:	0c00c34f 	jal	0xc0030d3c
+c0030e4c:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0030e50:	00000000 	nop
 c0030e54:	a3c20014 	sb	v0,20(s8)
 c0030e58:	8fc20010 	lw	v0,16(s8)
@@ -51419,34 +51795,34 @@ c0030e60:	afc20010 	sw	v0,16(s8)
 c0030e64:	27c20014 	addiu	v0,s8,20
 c0030e68:	00402021 	move	a0,v0
 c0030e6c:	24050001 	li	a1,1
-c0030e70:	0c00e9f5 	jal	0xc003a7d4
+c0030e70:	0c00e9f5 	jal	0xc003a7d4 <shell_rb_put>
 c0030e74:	00000000 	nop
 c0030e78:	93c30014 	lbu	v1,20(s8)
 c0030e7c:	2402000d 	li	v0,13
 c0030e80:	1462ffed 	bne	v1,v0,0xc0030e38
 c0030e84:	00000000 	nop
-c0030e88:	0c00ec97 	jal	0xc003b25c
+c0030e88:	0c00ec97 	jal	0xc003b25c <shell_line_ready>
 c0030e8c:	00000000 	nop
 c0030e90:	1000ffe9 	b	0xc0030e38
 c0030e94:	00000000 	nop
 c0030e98:	00002021 	move	a0,zero
 c0030e9c:	3c02b029 	lui	v0,0xb029
 c0030ea0:	3445000b 	ori	a1,v0,0xb
-c0030ea4:	0c00c178 	jal	0xc00305e0
+c0030ea4:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0030ea8:	00000000 	nop
 c0030eac:	24040003 	li	a0,3
 c0030eb0:	0c000e6f 	jal	0xc00039bc <udelay>
 c0030eb4:	00000000 	nop
 c0030eb8:	3c02b029 	lui	v0,0xb029
 c0030ebc:	3444000b 	ori	a0,v0,0xb
-c0030ec0:	0c00c34f 	jal	0xc0030d3c
+c0030ec0:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0030ec4:	00000000 	nop
 c0030ec8:	30420002 	andi	v0,v0,0x2
 c0030ecc:	14400028 	bnez	v0,0xc0030f70
 c0030ed0:	00000000 	nop
 c0030ed4:	3c02b029 	lui	v0,0xb029
 c0030ed8:	34440008 	ori	a0,v0,0x8
-c0030edc:	0c00c3e7 	jal	0xc0030f9c
+c0030edc:	0c00c3e7 	jal	0xc0030f9c <aotg_irq_readw>
 c0030ee0:	00000000 	nop
 c0030ee4:	afc20010 	sw	v0,16(s8)
 c0030ee8:	8fc20010 	lw	v0,16(s8)
@@ -51454,7 +51830,7 @@ c0030eec:	10400016 	beqz	v0,0xc0030f48
 c0030ef0:	00000000 	nop
 c0030ef4:	3c02b029 	lui	v0,0xb029
 c0030ef8:	34440084 	ori	a0,v0,0x84
-c0030efc:	0c00c34f 	jal	0xc0030d3c
+c0030efc:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0030f00:	00000000 	nop
 c0030f04:	a3c20014 	sb	v0,20(s8)
 c0030f08:	8fc20010 	lw	v0,16(s8)
@@ -51463,30 +51839,30 @@ c0030f10:	afc20010 	sw	v0,16(s8)
 c0030f14:	27c20014 	addiu	v0,s8,20
 c0030f18:	00402021 	move	a0,v0
 c0030f1c:	24050001 	li	a1,1
-c0030f20:	0c00e9f5 	jal	0xc003a7d4
+c0030f20:	0c00e9f5 	jal	0xc003a7d4 <shell_rb_put>
 c0030f24:	00000000 	nop
 c0030f28:	93c30014 	lbu	v1,20(s8)
 c0030f2c:	2402000d 	li	v0,13
 c0030f30:	1462ffed 	bne	v1,v0,0xc0030ee8
 c0030f34:	00000000 	nop
-c0030f38:	0c00ec97 	jal	0xc003b25c
+c0030f38:	0c00ec97 	jal	0xc003b25c <shell_line_ready>
 c0030f3c:	00000000 	nop
 c0030f40:	1000ffe9 	b	0xc0030ee8
 c0030f44:	00000000 	nop
 c0030f48:	00002021 	move	a0,zero
 c0030f4c:	3c02b029 	lui	v0,0xb029
 c0030f50:	3445000b 	ori	a1,v0,0xb
-c0030f54:	0c00c178 	jal	0xc00305e0
+c0030f54:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0030f58:	00000000 	nop
 c0030f5c:	24040003 	li	a0,3
 c0030f60:	0c000e6f 	jal	0xc00039bc <udelay>
 c0030f64:	00000000 	nop
 c0030f68:	1000ffd3 	b	0xc0030eb8
 c0030f6c:	00000000 	nop
-c0030f70:	0c00ecb4 	jal	0xc003b2d0
+c0030f70:	0c00ecb4 	jal	0xc003b2d0 <shell_toggle_block>
 c0030f74:	00000000 	nop
 c0030f78:	24040001 	li	a0,1
-c0030f7c:	0c00ad0c 	jal	0xc002b430
+c0030f7c:	0c00ad0c 	jal	0xc002b430 <ep_irq_enable>
 c0030f80:	00000000 	nop
 c0030f84:	03c0e821 	move	sp,s8
 c0030f88:	8fbf0024 	lw	ra,36(sp)
@@ -51494,6 +51870,8 @@ c0030f8c:	8fbe0020 	lw	s8,32(sp)
 c0030f90:	27bd0028 	addiu	sp,sp,40
 c0030f94:	03e00008 	jr	ra
 c0030f98:	00000000 	nop
+
+aotg_irq_readw:
 c0030f9c:	27bdfff8 	addiu	sp,sp,-8
 c0030fa0:	afbe0000 	sw	s8,0(sp)
 c0030fa4:	03a0f021 	move	s8,sp
@@ -51506,6 +51884,8 @@ c0030fbc:	8fbe0000 	lw	s8,0(sp)
 c0030fc0:	27bd0008 	addiu	sp,sp,8
 c0030fc4:	03e00008 	jr	ra
 c0030fc8:	00000000 	nop
+
+aotg_udc_irq:
 c0030fcc:	27bdffc8 	addiu	sp,sp,-56
 c0030fd0:	afbf0030 	sw	ra,48(sp)
 c0030fd4:	afbe002c 	sw	s8,44(sp)
@@ -51519,13 +51899,13 @@ c0030ff0:	8c42881c 	lw	v0,-30692(v0)
 c0030ff4:	afc20010 	sw	v0,16(s8)
 c0030ff8:	3c02b029 	lui	v0,0xb029
 c0030ffc:	344401a0 	ori	a0,v0,0x1a0
-c0031000:	0c00c34f 	jal	0xc0030d3c
+c0031000:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0031004:	00000000 	nop
 c0031008:	a3c20014 	sb	v0,20(s8)
 c003100c:	24040080 	li	a0,128
 c0031010:	3c02b029 	lui	v0,0xb029
 c0031014:	34450400 	ori	a1,v0,0x400
-c0031018:	0c00c09e 	jal	0xc0030278
+c0031018:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c003101c:	00000000 	nop
 c0031020:	93c20014 	lbu	v0,20(s8)
 c0031024:	afc20024 	sw	v0,36(s8)
@@ -51586,12 +51966,12 @@ c00310fc:	100001ad 	b	0xc00317b4
 c0031100:	00000000 	nop
 c0031104:	3c02b029 	lui	v0,0xb029
 c0031108:	344401c0 	ori	a0,v0,0x1c0
-c003110c:	0c00c34f 	jal	0xc0030d3c
+c003110c:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0031110:	00000000 	nop
 c0031114:	00408021 	move	s0,v0
 c0031118:	3c02b029 	lui	v0,0xb029
 c003111c:	344401bc 	ori	a0,v0,0x1bc
-c0031120:	0c00c34f 	jal	0xc0030d3c
+c0031120:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c0031124:	00000000 	nop
 c0031128:	02021024 	and	v0,s0,v0
 c003112c:	a3c20015 	sb	v0,21(s8)
@@ -51599,7 +51979,7 @@ c0031130:	93c20015 	lbu	v0,21(s8)
 c0031134:	00402021 	move	a0,v0
 c0031138:	3c02b029 	lui	v0,0xb029
 c003113c:	344501bc 	ori	a1,v0,0x1bc
-c0031140:	0c00c09e 	jal	0xc0030278
+c0031140:	0c00c09e 	jal	0xc0030278 <aotg_irq_setbits>
 c0031144:	00000000 	nop
 c0031148:	93c20015 	lbu	v0,21(s8)
 c003114c:	afc20020 	sw	v0,32(s8)
@@ -51623,16 +52003,16 @@ c0031190:	10620003 	beq	v1,v0,0xc00311a0
 c0031194:	00000000 	nop
 c0031198:	10000186 	b	0xc00317b4
 c003119c:	00000000 	nop
-c00311a0:	0c00c001 	jal	0xc0030004
+c00311a0:	0c00c001 	jal	0xc0030004 <aotg_otg_idle>
 c00311a4:	00000000 	nop
 c00311a8:	10000182 	b	0xc00317b4
 c00311ac:	00000000 	nop
-c00311b0:	0c00c08c 	jal	0xc0030230
+c00311b0:	0c00c08c 	jal	0xc0030230 <aotg_otg_connect>
 c00311b4:	00000000 	nop
 c00311b8:	1000017e 	b	0xc00317b4
 c00311bc:	00000000 	nop
 c00311c0:	24040004 	li	a0,4
-c00311c4:	0c00acb8 	jal	0xc002b2e0
+c00311c4:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c00311c8:	00000000 	nop
 c00311cc:	8fc30010 	lw	v1,16(s8)
 c00311d0:	8c640130 	lw	a0,304(v1)
@@ -51643,32 +52023,32 @@ c00311e0:	ac620130 	sw	v0,304(v1)
 c00311e4:	240400df 	li	a0,223
 c00311e8:	3c02b029 	lui	v0,0xb029
 c00311ec:	3445018c 	ori	a1,v0,0x18c
-c00311f0:	0c00c178 	jal	0xc00305e0
+c00311f0:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00311f4:	00000000 	nop
 c00311f8:	240400ff 	li	a0,255
 c00311fc:	3c02b029 	lui	v0,0xb029
 c0031200:	344501bc 	ori	a1,v0,0x1bc
-c0031204:	0c00c178 	jal	0xc00305e0
+c0031204:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031208:	00000000 	nop
 c003120c:	240400ff 	li	a0,255
 c0031210:	3c02b029 	lui	v0,0xb029
 c0031214:	34450188 	ori	a1,v0,0x188
-c0031218:	0c00c178 	jal	0xc00305e0
+c0031218:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c003121c:	00000000 	nop
 c0031220:	240400ff 	li	a0,255
 c0031224:	3c02b029 	lui	v0,0xb029
 c0031228:	3445018a 	ori	a1,v0,0x18a
-c003122c:	0c00c178 	jal	0xc00305e0
+c003122c:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031230:	00000000 	nop
 c0031234:	24040001 	li	a0,1
 c0031238:	3c02b029 	lui	v0,0xb029
 c003123c:	34450194 	ori	a1,v0,0x194
-c0031240:	0c00c178 	jal	0xc00305e0
+c0031240:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031244:	00000000 	nop
 c0031248:	24040001 	li	a0,1
 c003124c:	3c02b029 	lui	v0,0xb029
 c0031250:	34450196 	ori	a1,v0,0x196
-c0031254:	0c00c178 	jal	0xc00305e0
+c0031254:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031258:	00000000 	nop
 c003125c:	8fc30010 	lw	v1,16(s8)
 c0031260:	24020002 	li	v0,2
@@ -51676,17 +52056,17 @@ c0031264:	ac620134 	sw	v0,308(v1)
 c0031268:	24040040 	li	a0,64
 c003126c:	3c02b029 	lui	v0,0xb029
 c0031270:	344503e2 	ori	a1,v0,0x3e2
-c0031274:	0c00c5f5 	jal	0xc00317d4
+c0031274:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c0031278:	00000000 	nop
 c003127c:	24040040 	li	a0,64
 c0031280:	3c02b029 	lui	v0,0xb029
 c0031284:	344501e2 	ori	a1,v0,0x1e2
-c0031288:	0c00c5f5 	jal	0xc00317d4
+c0031288:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c003128c:	00000000 	nop
 c0031290:	24040040 	li	a0,64
 c0031294:	3c02b029 	lui	v0,0xb029
 c0031298:	344503e4 	ori	a1,v0,0x3e4
-c003129c:	0c00c5f5 	jal	0xc00317d4
+c003129c:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c00312a0:	00000000 	nop
 c00312a4:	3c02c005 	lui	v0,0xc005
 c00312a8:	8c42881c 	lw	v0,-30692(v0)
@@ -51697,54 +52077,54 @@ c00312b8:	00000000 	nop
 c00312bc:	24040040 	li	a0,64
 c00312c0:	3c02b029 	lui	v0,0xb029
 c00312c4:	344503e4 	ori	a1,v0,0x3e4
-c00312c8:	0c00c5f5 	jal	0xc00317d4
+c00312c8:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c00312cc:	00000000 	nop
 c00312d0:	24040040 	li	a0,64
 c00312d4:	3c02b029 	lui	v0,0xb029
 c00312d8:	344501e4 	ori	a1,v0,0x1e4
-c00312dc:	0c00c5f5 	jal	0xc00317d4
+c00312dc:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c00312e0:	00000000 	nop
 c00312e4:	8fc20010 	lw	v0,16(s8)
 c00312e8:	24040009 	li	a0,9
 c00312ec:	8c450054 	lw	a1,84(v0)
-c00312f0:	0c00c178 	jal	0xc00305e0
+c00312f0:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00312f4:	00000000 	nop
 c00312f8:	8fc20010 	lw	v0,16(s8)
 c00312fc:	24040009 	li	a0,9
 c0031300:	8c450080 	lw	a1,128(v0)
-c0031304:	0c00c178 	jal	0xc00305e0
+c0031304:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031308:	00000000 	nop
 c003130c:	8fc20010 	lw	v0,16(s8)
 c0031310:	2404000c 	li	a0,12
 c0031314:	8c4500ac 	lw	a1,172(v0)
-c0031318:	0c00c178 	jal	0xc00305e0
+c0031318:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c003131c:	00000000 	nop
 c0031320:	8fc20010 	lw	v0,16(s8)
 c0031324:	24040009 	li	a0,9
 c0031328:	8c4500d8 	lw	a1,216(v0)
-c003132c:	0c00c178 	jal	0xc00305e0
+c003132c:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031330:	00000000 	nop
 c0031334:	8fc20010 	lw	v0,16(s8)
 c0031338:	24040009 	li	a0,9
 c003133c:	8c450104 	lw	a1,260(v0)
-c0031340:	0c00c178 	jal	0xc00305e0
+c0031340:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031344:	00000000 	nop
 c0031348:	10000010 	b	0xc003138c
 c003134c:	00000000 	nop
 c0031350:	8fc20010 	lw	v0,16(s8)
 c0031354:	2404000a 	li	a0,10
 c0031358:	8c450054 	lw	a1,84(v0)
-c003135c:	0c00c178 	jal	0xc00305e0
+c003135c:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031360:	00000000 	nop
 c0031364:	8fc20010 	lw	v0,16(s8)
 c0031368:	2404000a 	li	a0,10
 c003136c:	8c450080 	lw	a1,128(v0)
-c0031370:	0c00c178 	jal	0xc00305e0
+c0031370:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031374:	00000000 	nop
 c0031378:	8fc20010 	lw	v0,16(s8)
 c003137c:	2404000c 	li	a0,12
 c0031380:	8c4500ac 	lw	a1,172(v0)
-c0031384:	0c00c178 	jal	0xc00305e0
+c0031384:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031388:	00000000 	nop
 c003138c:	24020001 	li	v0,1
 c0031390:	afc2001c 	sw	v0,28(s8)
@@ -51763,7 +52143,7 @@ c00313c0:	00621021 	addu	v0,v1,v0
 c00313c4:	24420008 	addiu	v0,v0,8
 c00313c8:	00402021 	move	a0,v0
 c00313cc:	24050060 	li	a1,96
-c00313d0:	0c00b30e 	jal	0xc002cc38
+c00313d0:	0c00b30e 	jal	0xc002cc38 <aotg_ep_reset>
 c00313d4:	00000000 	nop
 c00313d8:	8fc2001c 	lw	v0,28(s8)
 c00313dc:	24420001 	addiu	v0,v0,1
@@ -51773,7 +52153,7 @@ c00313e8:	00000000 	nop
 c00313ec:	24040020 	li	a0,32
 c00313f0:	3c02b029 	lui	v0,0xb029
 c00313f4:	3445018c 	ori	a1,v0,0x18c
-c00313f8:	0c00c178 	jal	0xc00305e0
+c00313f8:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00313fc:	00000000 	nop
 c0031400:	8fc30010 	lw	v1,16(s8)
 c0031404:	24020003 	li	v0,3
@@ -51790,17 +52170,17 @@ c003142c:	ac62009c 	sw	v0,156(v1)
 c0031430:	24040200 	li	a0,512
 c0031434:	3c02b029 	lui	v0,0xb029
 c0031438:	344503e2 	ori	a1,v0,0x3e2
-c003143c:	0c00c5f5 	jal	0xc00317d4
+c003143c:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c0031440:	00000000 	nop
 c0031444:	24040200 	li	a0,512
 c0031448:	3c02b029 	lui	v0,0xb029
 c003144c:	344501e2 	ori	a1,v0,0x1e2
-c0031450:	0c00c5f5 	jal	0xc00317d4
+c0031450:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c0031454:	00000000 	nop
 c0031458:	24040400 	li	a0,1024
 c003145c:	3c02b029 	lui	v0,0xb029
 c0031460:	344503e4 	ori	a1,v0,0x3e4
-c0031464:	0c00c5f5 	jal	0xc00317d4
+c0031464:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c0031468:	00000000 	nop
 c003146c:	3c02c005 	lui	v0,0xc005
 c0031470:	8c42881c 	lw	v0,-30692(v0)
@@ -51811,54 +52191,54 @@ c0031480:	00000000 	nop
 c0031484:	24040200 	li	a0,512
 c0031488:	3c02b029 	lui	v0,0xb029
 c003148c:	344503e4 	ori	a1,v0,0x3e4
-c0031490:	0c00c5f5 	jal	0xc00317d4
+c0031490:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c0031494:	00000000 	nop
 c0031498:	24040200 	li	a0,512
 c003149c:	3c02b029 	lui	v0,0xb029
 c00314a0:	344501e4 	ori	a1,v0,0x1e4
-c00314a4:	0c00c5f5 	jal	0xc00317d4
+c00314a4:	0c00c5f5 	jal	0xc00317d4 <aotg_irq_writew>
 c00314a8:	00000000 	nop
 c00314ac:	8fc20010 	lw	v0,16(s8)
 c00314b0:	24040009 	li	a0,9
 c00314b4:	8c450054 	lw	a1,84(v0)
-c00314b8:	0c00c178 	jal	0xc00305e0
+c00314b8:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00314bc:	00000000 	nop
 c00314c0:	8fc20010 	lw	v0,16(s8)
 c00314c4:	24040009 	li	a0,9
 c00314c8:	8c450080 	lw	a1,128(v0)
-c00314cc:	0c00c178 	jal	0xc00305e0
+c00314cc:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00314d0:	00000000 	nop
 c00314d4:	8fc20010 	lw	v0,16(s8)
 c00314d8:	2404000c 	li	a0,12
 c00314dc:	8c4500ac 	lw	a1,172(v0)
-c00314e0:	0c00c178 	jal	0xc00305e0
+c00314e0:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00314e4:	00000000 	nop
 c00314e8:	8fc20010 	lw	v0,16(s8)
 c00314ec:	24040009 	li	a0,9
 c00314f0:	8c4500d8 	lw	a1,216(v0)
-c00314f4:	0c00c178 	jal	0xc00305e0
+c00314f4:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00314f8:	00000000 	nop
 c00314fc:	8fc20010 	lw	v0,16(s8)
 c0031500:	24040009 	li	a0,9
 c0031504:	8c450104 	lw	a1,260(v0)
-c0031508:	0c00c178 	jal	0xc00305e0
+c0031508:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c003150c:	00000000 	nop
 c0031510:	10000010 	b	0xc0031554
 c0031514:	00000000 	nop
 c0031518:	8fc20010 	lw	v0,16(s8)
 c003151c:	2404000a 	li	a0,10
 c0031520:	8c450054 	lw	a1,84(v0)
-c0031524:	0c00c178 	jal	0xc00305e0
+c0031524:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031528:	00000000 	nop
 c003152c:	8fc20010 	lw	v0,16(s8)
 c0031530:	2404000a 	li	a0,10
 c0031534:	8c450080 	lw	a1,128(v0)
-c0031538:	0c00c178 	jal	0xc00305e0
+c0031538:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c003153c:	00000000 	nop
 c0031540:	8fc20010 	lw	v0,16(s8)
 c0031544:	2404000c 	li	a0,12
 c0031548:	8c4500ac 	lw	a1,172(v0)
-c003154c:	0c00c178 	jal	0xc00305e0
+c003154c:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031550:	00000000 	nop
 c0031554:	24020001 	li	v0,1
 c0031558:	afc2001c 	sw	v0,28(s8)
@@ -51877,7 +52257,7 @@ c0031588:	00621021 	addu	v0,v1,v0
 c003158c:	24420008 	addiu	v0,v0,8
 c0031590:	00402021 	move	a0,v0
 c0031594:	24050060 	li	a1,96
-c0031598:	0c00b30e 	jal	0xc002cc38
+c0031598:	0c00b30e 	jal	0xc002cc38 <aotg_ep_reset>
 c003159c:	00000000 	nop
 c00315a0:	8fc2001c 	lw	v0,28(s8)
 c00315a4:	24420001 	addiu	v0,v0,1
@@ -51887,14 +52267,14 @@ c00315b0:	00000000 	nop
 c00315b4:	24040008 	li	a0,8
 c00315b8:	3c02b029 	lui	v0,0xb029
 c00315bc:	3445018c 	ori	a1,v0,0x18c
-c00315c0:	0c00c178 	jal	0xc00305e0
+c00315c0:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00315c4:	00000000 	nop
 c00315c8:	1000007a 	b	0xc00317b4
 c00315cc:	00000000 	nop
 c00315d0:	24040002 	li	a0,2
 c00315d4:	3c02b029 	lui	v0,0xb029
 c00315d8:	3445018a 	ori	a1,v0,0x18a
-c00315dc:	0c00c178 	jal	0xc00305e0
+c00315dc:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00315e0:	00000000 	nop
 c00315e4:	3c02c005 	lui	v0,0xc005
 c00315e8:	8c42881c 	lw	v0,-30692(v0)
@@ -51902,12 +52282,12 @@ c00315ec:	8c430138 	lw	v1,312(v0)
 c00315f0:	24020003 	li	v0,3
 c00315f4:	14620005 	bne	v1,v0,0xc003160c
 c00315f8:	00000000 	nop
-c00315fc:	0c00c35b 	jal	0xc0030d6c
+c00315fc:	0c00c35b 	jal	0xc0030d6c <shell_rx_irq>
 c0031600:	00000000 	nop
 c0031604:	1000006b 	b	0xc00317b4
 c0031608:	00000000 	nop
 c003160c:	24040001 	li	a0,1
-c0031610:	0c00accb 	jal	0xc002b32c
+c0031610:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c0031614:	00000000 	nop
 c0031618:	3c03c005 	lui	v1,0xc005
 c003161c:	8fc20040 	lw	v0,64(s8)
@@ -51916,7 +52296,7 @@ c0031624:	ac62cb58 	sw	v0,-13480(v1)
 c0031628:	3c03c005 	lui	v1,0xc005
 c003162c:	24020001 	li	v0,1
 c0031630:	ac62cb54 	sw	v0,-13484(v1)
-c0031634:	0c00de04 	jal	0xc0037810
+c0031634:	0c00de04 	jal	0xc0037810 <gdb_breakpoint>
 c0031638:	00000000 	nop
 c003163c:	3c02c005 	lui	v0,0xc005
 c0031640:	ac40cb54 	sw	zero,-13484(v0)
@@ -51937,21 +52317,21 @@ c0031678:	00000000 	nop
 c003167c:	24040004 	li	a0,4
 c0031680:	3c02b029 	lui	v0,0xb029
 c0031684:	3445018a 	ori	a1,v0,0x18a
-c0031688:	0c00c178 	jal	0xc00305e0
+c0031688:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c003168c:	00000000 	nop
 c0031690:	24040002 	li	a0,2
-c0031694:	0c00accb 	jal	0xc002b32c
+c0031694:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c0031698:	00000000 	nop
 c003169c:	3c02b029 	lui	v0,0xb029
 c00316a0:	34440013 	ori	a0,v0,0x13
-c00316a4:	0c00c34f 	jal	0xc0030d3c
+c00316a4:	0c00c34f 	jal	0xc0030d3c <aotg_irq_readb>
 c00316a8:	00000000 	nop
 c00316ac:	30420002 	andi	v0,v0,0x2
 c00316b0:	14400017 	bnez	v0,0xc0031710
 c00316b4:	00000000 	nop
 c00316b8:	3c02b029 	lui	v0,0xb029
 c00316bc:	34440010 	ori	a0,v0,0x10
-c00316c0:	0c00c3e7 	jal	0xc0030f9c
+c00316c0:	0c00c3e7 	jal	0xc0030f9c <aotg_irq_readw>
 c00316c4:	00000000 	nop
 c00316c8:	afc20018 	sw	v0,24(s8)
 c00316cc:	8fc20018 	lw	v0,24(s8)
@@ -51974,7 +52354,7 @@ c003170c:	00000000 	nop
 c0031710:	00002021 	move	a0,zero
 c0031714:	3c02b029 	lui	v0,0xb029
 c0031718:	34450013 	ori	a1,v0,0x13
-c003171c:	0c00c178 	jal	0xc00305e0
+c003171c:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031720:	00000000 	nop
 c0031724:	3c02c005 	lui	v0,0xc005
 c0031728:	8c44881c 	lw	a0,-30692(v0)
@@ -51987,30 +52367,30 @@ c0031740:	00000000 	nop
 c0031744:	24040001 	li	a0,1
 c0031748:	3c02b029 	lui	v0,0xb029
 c003174c:	3445018c 	ori	a1,v0,0x18c
-c0031750:	0c00c178 	jal	0xc00305e0
+c0031750:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031754:	00000000 	nop
 c0031758:	24040005 	li	a0,5
-c003175c:	0c00acb8 	jal	0xc002b2e0
+c003175c:	0c00acb8 	jal	0xc002b2e0 <udc_set_state>
 c0031760:	00000000 	nop
-c0031764:	0c00c186 	jal	0xc0030618
+c0031764:	0c00c186 	jal	0xc0030618 <handle_setup>
 c0031768:	00000000 	nop
 c003176c:	10000011 	b	0xc00317b4
 c0031770:	00000000 	nop
 c0031774:	24040001 	li	a0,1
 c0031778:	3c02b029 	lui	v0,0xb029
 c003177c:	34450188 	ori	a1,v0,0x188
-c0031780:	0c00c178 	jal	0xc00305e0
+c0031780:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c0031784:	00000000 	nop
-c0031788:	0c00c0af 	jal	0xc00302bc
+c0031788:	0c00c0af 	jal	0xc00302bc <handle_ep0_in>
 c003178c:	00000000 	nop
 c0031790:	10000008 	b	0xc00317b4
 c0031794:	00000000 	nop
 c0031798:	24040001 	li	a0,1
 c003179c:	3c02b029 	lui	v0,0xb029
 c00317a0:	3445018a 	ori	a1,v0,0x18a
-c00317a4:	0c00c178 	jal	0xc00305e0
+c00317a4:	0c00c178 	jal	0xc00305e0 <aotg_irq_writeb>
 c00317a8:	00000000 	nop
-c00317ac:	0c00c121 	jal	0xc0030484
+c00317ac:	0c00c121 	jal	0xc0030484 <handle_ep0_out>
 c00317b0:	00000000 	nop
 c00317b4:	00001021 	move	v0,zero
 c00317b8:	03c0e821 	move	sp,s8
@@ -52020,6 +52400,8 @@ c00317c4:	8fb00028 	lw	s0,40(sp)
 c00317c8:	27bd0038 	addiu	sp,sp,56
 c00317cc:	03e00008 	jr	ra
 c00317d0:	00000000 	nop
+
+aotg_irq_writew:
 c00317d4:	27bdfff8 	addiu	sp,sp,-8
 c00317d8:	afbe0000 	sw	s8,0(sp)
 c00317dc:	03a0f021 	move	s8,sp
@@ -52034,6 +52416,8 @@ c00317fc:	8fbe0000 	lw	s8,0(sp)
 c0031800:	27bd0008 	addiu	sp,sp,8
 c0031804:	03e00008 	jr	ra
 c0031808:	00000000 	nop
+
+usb_serial_ready:
 c003180c:	27bdfff0 	addiu	sp,sp,-16
 c0031810:	afbe0008 	sw	s8,8(sp)
 c0031814:	03a0f021 	move	s8,sp
@@ -52056,6 +52440,8 @@ c0031854:	8fbe0008 	lw	s8,8(sp)
 c0031858:	27bd0010 	addiu	sp,sp,16
 c003185c:	03e00008 	jr	ra
 c0031860:	00000000 	nop
+
+usb_serial_copy_crlf:
 c0031864:	27bdffe8 	addiu	sp,sp,-24
 c0031868:	afbe0010 	sw	s8,16(sp)
 c003186c:	03a0f021 	move	s8,sp
@@ -52126,6 +52512,8 @@ c003196c:	8fbe0010 	lw	s8,16(sp)
 c0031970:	27bd0018 	addiu	sp,sp,24
 c0031974:	03e00008 	jr	ra
 c0031978:	00000000 	nop
+
+usb_serial_send:
 c003197c:	27bdffa8 	addiu	sp,sp,-88
 c0031980:	afbf0054 	sw	ra,84(sp)
 c0031984:	afbe0050 	sw	s8,80(sp)
@@ -52189,7 +52577,7 @@ c0031a68:	8c420010 	lw	v0,16(v0)
 c0031a6c:	afc20014 	sw	v0,20(s8)
 c0031a70:	8fc20018 	lw	v0,24(s8)
 c0031a74:	8c44001c 	lw	a0,28(v0)
-c0031a78:	0c00c765 	jal	0xc0031d94
+c0031a78:	0c00c765 	jal	0xc0031d94 <__raw_readb>
 c0031a7c:	00000000 	nop
 c0031a80:	30420002 	andi	v0,v0,0x2
 c0031a84:	1440fffa 	bnez	v0,0xc0031a70
@@ -52241,7 +52629,7 @@ c0031b38:	8fc20020 	lw	v0,32(s8)
 c0031b3c:	8fc30018 	lw	v1,24(s8)
 c0031b40:	8c440000 	lw	a0,0(v0)
 c0031b44:	8c650028 	lw	a1,40(v1)
-c0031b48:	0c00c758 	jal	0xc0031d60
+c0031b48:	0c00c758 	jal	0xc0031d60 <__raw_writel>
 c0031b4c:	00000000 	nop
 c0031b50:	8fc20020 	lw	v0,32(s8)
 c0031b54:	24420004 	addiu	v0,v0,4
@@ -52280,7 +52668,7 @@ c0031bd4:	00000000 	nop
 c0031bd8:	8fc20018 	lw	v0,24(s8)
 c0031bdc:	8fc40038 	lw	a0,56(s8)
 c0031be0:	8c450028 	lw	a1,40(v0)
-c0031be4:	0c00c758 	jal	0xc0031d60
+c0031be4:	0c00c758 	jal	0xc0031d60 <__raw_writel>
 c0031be8:	00000000 	nop
 c0031bec:	1000ffdd 	b	0xc0031b64
 c0031bf0:	00000000 	nop
@@ -52289,7 +52677,7 @@ c0031bf8:	304200ff 	andi	v0,v0,0xff
 c0031bfc:	8fc30018 	lw	v1,24(s8)
 c0031c00:	00402021 	move	a0,v0
 c0031c04:	8c650024 	lw	a1,36(v1)
-c0031c08:	0c00c74a 	jal	0xc0031d28
+c0031c08:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031c0c:	00000000 	nop
 c0031c10:	8fc2002c 	lw	v0,44(s8)
 c0031c14:	00021202 	srl	v0,v0,0x8
@@ -52299,12 +52687,12 @@ c0031c20:	8c420024 	lw	v0,36(v0)
 c0031c24:	24420001 	addiu	v0,v0,1
 c0031c28:	00602021 	move	a0,v1
 c0031c2c:	00402821 	move	a1,v0
-c0031c30:	0c00c74a 	jal	0xc0031d28
+c0031c30:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031c34:	00000000 	nop
 c0031c38:	8fc20018 	lw	v0,24(s8)
 c0031c3c:	00002021 	move	a0,zero
 c0031c40:	8c45001c 	lw	a1,28(v0)
-c0031c44:	0c00c74a 	jal	0xc0031d28
+c0031c44:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031c48:	00000000 	nop
 c0031c4c:	8fc3002c 	lw	v1,44(s8)
 c0031c50:	8fc20014 	lw	v0,20(s8)
@@ -52323,7 +52711,7 @@ c0031c80:	1000001d 	b	0xc0031cf8
 c0031c84:	00000000 	nop
 c0031c88:	8fc20018 	lw	v0,24(s8)
 c0031c8c:	8c44001c 	lw	a0,28(v0)
-c0031c90:	0c00c765 	jal	0xc0031d94
+c0031c90:	0c00c765 	jal	0xc0031d94 <__raw_readb>
 c0031c94:	00000000 	nop
 c0031c98:	30420002 	andi	v0,v0,0x2
 c0031c9c:	10400003 	beqz	v0,0xc0031cac
@@ -52333,19 +52721,19 @@ c0031ca8:	00000000 	nop
 c0031cac:	8fc20018 	lw	v0,24(s8)
 c0031cb0:	00002021 	move	a0,zero
 c0031cb4:	8c450024 	lw	a1,36(v0)
-c0031cb8:	0c00c74a 	jal	0xc0031d28
+c0031cb8:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031cbc:	00000000 	nop
 c0031cc0:	8fc20018 	lw	v0,24(s8)
 c0031cc4:	8c420024 	lw	v0,36(v0)
 c0031cc8:	24420001 	addiu	v0,v0,1
 c0031ccc:	00002021 	move	a0,zero
 c0031cd0:	00402821 	move	a1,v0
-c0031cd4:	0c00c74a 	jal	0xc0031d28
+c0031cd4:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031cd8:	00000000 	nop
 c0031cdc:	8fc20018 	lw	v0,24(s8)
 c0031ce0:	00002021 	move	a0,zero
 c0031ce4:	8c45001c 	lw	a1,28(v0)
-c0031ce8:	0c00c74a 	jal	0xc0031d28
+c0031ce8:	0c00c74a 	jal	0xc0031d28 <__raw_writeb>
 c0031cec:	00000000 	nop
 c0031cf0:	24020001 	li	v0,1
 c0031cf4:	afc20034 	sw	v0,52(s8)
@@ -52361,6 +52749,8 @@ c0031d18:	8fbe0050 	lw	s8,80(sp)
 c0031d1c:	27bd0058 	addiu	sp,sp,88
 c0031d20:	03e00008 	jr	ra
 c0031d24:	00000000 	nop
+
+__raw_writeb:
 c0031d28:	27bdfff8 	addiu	sp,sp,-8
 c0031d2c:	afbe0000 	sw	s8,0(sp)
 c0031d30:	03a0f021 	move	s8,sp
@@ -52375,6 +52765,8 @@ c0031d50:	8fbe0000 	lw	s8,0(sp)
 c0031d54:	27bd0008 	addiu	sp,sp,8
 c0031d58:	03e00008 	jr	ra
 c0031d5c:	00000000 	nop
+
+__raw_writel:
 c0031d60:	27bdfff8 	addiu	sp,sp,-8
 c0031d64:	afbe0000 	sw	s8,0(sp)
 c0031d68:	03a0f021 	move	s8,sp
@@ -52388,6 +52780,8 @@ c0031d84:	8fbe0000 	lw	s8,0(sp)
 c0031d88:	27bd0008 	addiu	sp,sp,8
 c0031d8c:	03e00008 	jr	ra
 c0031d90:	00000000 	nop
+
+__raw_readb:
 c0031d94:	27bdfff8 	addiu	sp,sp,-8
 c0031d98:	afbe0000 	sw	s8,0(sp)
 c0031d9c:	03a0f021 	move	s8,sp
@@ -52400,6 +52794,8 @@ c0031db4:	8fbe0000 	lw	s8,0(sp)
 c0031db8:	27bd0008 	addiu	sp,sp,8
 c0031dbc:	03e00008 	jr	ra
 c0031dc0:	00000000 	nop
+
+printf_fifo_put:
 c0031dc4:	27bdffd8 	addiu	sp,sp,-40
 c0031dc8:	afbf0024 	sw	ra,36(sp)
 c0031dcc:	afbe0020 	sw	s8,32(sp)
@@ -52429,7 +52825,7 @@ c0031e28:	00621023 	subu	v0,v1,v0
 c0031e2c:	8fc40010 	lw	a0,16(s8)
 c0031e30:	8fc50028 	lw	a1,40(s8)
 c0031e34:	00403021 	move	a2,v0
-c0031e38:	0c00c619 	jal	0xc0031864
+c0031e38:	0c00c619 	jal	0xc0031864 <usb_serial_copy_crlf>
 c0031e3c:	00000000 	nop
 c0031e40:	afc20014 	sw	v0,20(s8)
 c0031e44:	3c04c005 	lui	a0,0xc005
@@ -52447,6 +52843,8 @@ c0031e70:	8fbe0020 	lw	s8,32(sp)
 c0031e74:	27bd0028 	addiu	sp,sp,40
 c0031e78:	03e00008 	jr	ra
 c0031e7c:	00000000 	nop
+
+printf_fifo_flush:
 c0031e80:	27bdffd8 	addiu	sp,sp,-40
 c0031e84:	afbf0024 	sw	ra,36(sp)
 c0031e88:	afbe0020 	sw	s8,32(sp)
@@ -52456,7 +52854,7 @@ c0031e94:	3c02c005 	lui	v0,0xc005
 c0031e98:	8c42c90c 	lw	v0,-14068(v0)
 c0031e9c:	10400005 	beqz	v0,0xc0031eb4
 c0031ea0:	00000000 	nop
-c0031ea4:	0c00c603 	jal	0xc003180c
+c0031ea4:	0c00c603 	jal	0xc003180c <usb_serial_ready>
 c0031ea8:	00000000 	nop
 c0031eac:	14400004 	bnez	v0,0xc0031ec0
 c0031eb0:	00000000 	nop
@@ -52480,7 +52878,7 @@ c0031ef4:	8c42c90c 	lw	v0,-14068(v0)
 c0031ef8:	afc20010 	sw	v0,16(s8)
 c0031efc:	8fc40014 	lw	a0,20(s8)
 c0031f00:	8fc50010 	lw	a1,16(s8)
-c0031f04:	0c00c65f 	jal	0xc003197c
+c0031f04:	0c00c65f 	jal	0xc003197c <usb_serial_send>
 c0031f08:	00000000 	nop
 c0031f0c:	00401821 	move	v1,v0
 c0031f10:	8fc20018 	lw	v0,24(s8)
@@ -52523,6 +52921,8 @@ c0031fa0:	8fbe0020 	lw	s8,32(sp)
 c0031fa4:	27bd0028 	addiu	sp,sp,40
 c0031fa8:	03e00008 	jr	ra
 c0031fac:	00000000 	nop
+
+usb_serial_puts:
 c0031fb0:	27bdffe0 	addiu	sp,sp,-32
 c0031fb4:	afbf001c 	sw	ra,28(sp)
 c0031fb8:	afbe0018 	sw	s8,24(sp)
@@ -52532,13 +52932,13 @@ c0031fc4:	3c02c005 	lui	v0,0xc005
 c0031fc8:	2444c910 	addiu	a0,v0,-14064
 c0031fcc:	8fc50020 	lw	a1,32(s8)
 c0031fd0:	24060200 	li	a2,512
-c0031fd4:	0c00c619 	jal	0xc0031864
+c0031fd4:	0c00c619 	jal	0xc0031864 <usb_serial_copy_crlf>
 c0031fd8:	00000000 	nop
 c0031fdc:	afc20010 	sw	v0,16(s8)
 c0031fe0:	3c02c005 	lui	v0,0xc005
 c0031fe4:	2444c910 	addiu	a0,v0,-14064
 c0031fe8:	8fc50010 	lw	a1,16(s8)
-c0031fec:	0c00c65f 	jal	0xc003197c
+c0031fec:	0c00c65f 	jal	0xc003197c <usb_serial_send>
 c0031ff0:	00000000 	nop
 c0031ff4:	8fc20010 	lw	v0,16(s8)
 c0031ff8:	03c0e821 	move	sp,s8
@@ -52547,12 +52947,14 @@ c0032000:	8fbe0018 	lw	s8,24(sp)
 c0032004:	27bd0020 	addiu	sp,sp,32
 c0032008:	03e00008 	jr	ra
 c003200c:	00000000 	nop
+
+usb_printf_output:
 c0032010:	27bdffe0 	addiu	sp,sp,-32
 c0032014:	afbf001c 	sw	ra,28(sp)
 c0032018:	afbe0018 	sw	s8,24(sp)
 c003201c:	03a0f021 	move	s8,sp
 c0032020:	afc40020 	sw	a0,32(s8)
-c0032024:	0c00c603 	jal	0xc003180c
+c0032024:	0c00c603 	jal	0xc003180c <usb_serial_ready>
 c0032028:	00000000 	nop
 c003202c:	10400007 	beqz	v0,0xc003204c
 c0032030:	00000000 	nop
@@ -52570,12 +52972,12 @@ c003205c:	afc00014 	sw	zero,20(s8)
 c0032060:	10000015 	b	0xc00320b8
 c0032064:	00000000 	nop
 c0032068:	8fc40020 	lw	a0,32(s8)
-c003206c:	0c00c771 	jal	0xc0031dc4
+c003206c:	0c00c771 	jal	0xc0031dc4 <printf_fifo_put>
 c0032070:	00000000 	nop
 c0032074:	afc20014 	sw	v0,20(s8)
 c0032078:	1000000f 	b	0xc00320b8
 c003207c:	00000000 	nop
-c0032080:	0c00c7a0 	jal	0xc0031e80
+c0032080:	0c00c7a0 	jal	0xc0031e80 <printf_fifo_flush>
 c0032084:	00000000 	nop
 c0032088:	afc20010 	sw	v0,16(s8)
 c003208c:	8fc20010 	lw	v0,16(s8)
@@ -52583,10 +52985,10 @@ c0032090:	10400005 	beqz	v0,0xc00320a8
 c0032094:	00000000 	nop
 c0032098:	3c02c004 	lui	v0,0xc004
 c003209c:	24442034 	addiu	a0,v0,8244
-c00320a0:	0c00c7ec 	jal	0xc0031fb0
+c00320a0:	0c00c7ec 	jal	0xc0031fb0 <usb_serial_puts>
 c00320a4:	00000000 	nop
 c00320a8:	8fc40020 	lw	a0,32(s8)
-c00320ac:	0c00c7ec 	jal	0xc0031fb0
+c00320ac:	0c00c7ec 	jal	0xc0031fb0 <usb_serial_puts>
 c00320b0:	00000000 	nop
 c00320b4:	afc20014 	sw	v0,20(s8)
 c00320b8:	8fc20014 	lw	v0,20(s8)
@@ -52596,6 +52998,8 @@ c00320c4:	8fbe0018 	lw	s8,24(sp)
 c00320c8:	27bd0020 	addiu	sp,sp,32
 c00320cc:	03e00008 	jr	ra
 c00320d0:	00000000 	nop
+
+usb_descriptor_fillbuf:
 c00320d4:	27bdffd8 	addiu	sp,sp,-40
 c00320d8:	afbf0024 	sw	ra,36(sp)
 c00320dc:	afbe0020 	sw	s8,32(sp)
@@ -52659,6 +53063,8 @@ c00321c0:	8fbe0020 	lw	s8,32(sp)
 c00321c4:	27bd0028 	addiu	sp,sp,40
 c00321c8:	03e00008 	jr	ra
 c00321cc:	00000000 	nop
+
+usb_gadget_config_buf:
 c00321d0:	27bdffd8 	addiu	sp,sp,-40
 c00321d4:	afbf0024 	sw	ra,36(sp)
 c00321d8:	afbe0020 	sw	s8,32(sp)
@@ -52700,7 +53106,7 @@ c0032264:	2442fff7 	addiu	v0,v0,-9
 c0032268:	00602021 	move	a0,v1
 c003226c:	00402821 	move	a1,v0
 c0032270:	8fc60034 	lw	a2,52(s8)
-c0032274:	0c00c835 	jal	0xc00320d4
+c0032274:	0c00c835 	jal	0xc00320d4 <usb_descriptor_fillbuf>
 c0032278:	00000000 	nop
 c003227c:	afc20014 	sw	v0,20(s8)
 c0032280:	8fc20014 	lw	v0,20(s8)
@@ -52762,6 +53168,8 @@ c003235c:	8fbe0020 	lw	s8,32(sp)
 c0032360:	27bd0028 	addiu	sp,sp,40
 c0032364:	03e00008 	jr	ra
 c0032368:	00000000 	nop
+
+gs_build_config_buf:
 c003236c:	27bdffd8 	addiu	sp,sp,-40
 c0032370:	afbf0024 	sw	ra,36(sp)
 c0032374:	afbe0020 	sw	s8,32(sp)
@@ -52806,7 +53214,7 @@ c003240c:	8c44cb14 	lw	a0,-13548(v0)
 c0032410:	8fc50028 	lw	a1,40(s8)
 c0032414:	24060200 	li	a2,512
 c0032418:	8fc70018 	lw	a3,24(s8)
-c003241c:	0c00c874 	jal	0xc00321d0
+c003241c:	0c00c874 	jal	0xc00321d0 <usb_gadget_config_buf>
 c0032420:	00000000 	nop
 c0032424:	afc20014 	sw	v0,20(s8)
 c0032428:	8fc30028 	lw	v1,40(s8)
@@ -52821,6 +53229,8 @@ c0032448:	8fbe0020 	lw	s8,32(sp)
 c003244c:	27bd0028 	addiu	sp,sp,40
 c0032450:	03e00008 	jr	ra
 c0032454:	00000000 	nop
+
+utf8_to_utf16le:
 c0032458:	27bdffe8 	addiu	sp,sp,-24
 c003245c:	afbe0010 	sw	s8,16(sp)
 c0032460:	03a0f021 	move	s8,sp
@@ -52962,6 +53372,8 @@ c003267c:	8fbe0010 	lw	s8,16(sp)
 c0032680:	27bd0018 	addiu	sp,sp,24
 c0032684:	03e00008 	jr	ra
 c0032688:	00000000 	nop
+
+usb_gadget_get_string:
 c003268c:	27bdffd8 	addiu	sp,sp,-40
 c0032690:	afbf0024 	sw	ra,36(sp)
 c0032694:	afbe0020 	sw	s8,32(sp)
@@ -53058,7 +53470,7 @@ c00327fc:	24420002 	addiu	v0,v0,2
 c0032800:	8c640004 	lw	a0,4(v1)
 c0032804:	00402821 	move	a1,v0
 c0032808:	8fc60014 	lw	a2,20(s8)
-c003280c:	0c00c916 	jal	0xc0032458
+c003280c:	0c00c916 	jal	0xc0032458 <utf8_to_utf16le>
 c0032810:	00000000 	nop
 c0032814:	afc20014 	sw	v0,20(s8)
 c0032818:	8fc20014 	lw	v0,20(s8)
@@ -53086,6 +53498,8 @@ c003286c:	8fbe0020 	lw	s8,32(sp)
 c0032870:	27bd0028 	addiu	sp,sp,40
 c0032874:	03e00008 	jr	ra
 c0032878:	00000000 	nop
+
+do_set_interface:
 c003287c:	27bdffd0 	addiu	sp,sp,-48
 c0032880:	afbf002c 	sw	ra,44(sp)
 c0032884:	afbe0028 	sw	s8,40(sp)
@@ -53110,7 +53524,7 @@ c00328cc:	8c42881c 	lw	v0,-30692(v0)
 c00328d0:	00621021 	addu	v0,v1,v0
 c00328d4:	24420008 	addiu	v0,v0,8
 c00328d8:	00402021 	move	a0,v0
-c00328dc:	0c00b2a7 	jal	0xc002ca9c
+c00328dc:	0c00b2a7 	jal	0xc002ca9c <aotg_ep_disable>
 c00328e0:	00000000 	nop
 c00328e4:	8fc20014 	lw	v0,20(s8)
 c00328e8:	24420001 	addiu	v0,v0,1
@@ -53147,7 +53561,7 @@ c0032960:	8fc20014 	lw	v0,20(s8)
 c0032964:	00021080 	sll	v0,v0,0x2
 c0032968:	00431021 	addu	v0,v0,v1
 c003296c:	8c450110 	lw	a1,272(v0)
-c0032970:	0c00b2ff 	jal	0xc002cbfc
+c0032970:	0c00b2ff 	jal	0xc002cbfc <aotg_ep_free_request>
 c0032974:	00000000 	nop
 c0032978:	3c02c005 	lui	v0,0xc005
 c003297c:	8c43881c 	lw	v1,-30692(v0)
@@ -53221,7 +53635,7 @@ c0032a88:	00621021 	addu	v0,v1,v0
 c0032a8c:	24420008 	addiu	v0,v0,8
 c0032a90:	00402021 	move	a0,v0
 c0032a94:	8fc50018 	lw	a1,24(s8)
-c0032a98:	0c00b212 	jal	0xc002c848
+c0032a98:	0c00b212 	jal	0xc002c848 <aotg_ep_enable>
 c0032a9c:	00000000 	nop
 c0032aa0:	afc20010 	sw	v0,16(s8)
 c0032aa4:	8fc20010 	lw	v0,16(s8)
@@ -53240,7 +53654,7 @@ c0032ad4:	8c830130 	lw	v1,304(a0)
 c0032ad8:	3c020200 	lui	v0,0x200
 c0032adc:	00621025 	or	v0,v1,v0
 c0032ae0:	ac820130 	sw	v0,304(a0)
-c0032ae4:	0c00b609 	jal	0xc002d824
+c0032ae4:	0c00b609 	jal	0xc002d824 <gs_notify_configured>
 c0032ae8:	00000000 	nop
 c0032aec:	8fc20010 	lw	v0,16(s8)
 c0032af0:	afc2001c 	sw	v0,28(s8)
@@ -53251,6 +53665,8 @@ c0032b00:	8fbe0028 	lw	s8,40(sp)
 c0032b04:	27bd0030 	addiu	sp,sp,48
 c0032b08:	03e00008 	jr	ra
 c0032b0c:	00000000 	nop
+
+do_set_config:
 c0032b10:	27bdffe0 	addiu	sp,sp,-32
 c0032b14:	afbf001c 	sw	ra,28(sp)
 c0032b18:	afbe0018 	sw	s8,24(sp)
@@ -53282,7 +53698,7 @@ c0032b7c:	00821024 	and	v0,a0,v0
 c0032b80:	ac620130 	sw	v0,304(v1)
 c0032b84:	2404ffff 	li	a0,-1
 c0032b88:	2405ffff 	li	a1,-1
-c0032b8c:	0c00ca1f 	jal	0xc003287c
+c0032b8c:	0c00ca1f 	jal	0xc003287c <do_set_interface>
 c0032b90:	00000000 	nop
 c0032b94:	afc20010 	sw	v0,16(s8)
 c0032b98:	93c20020 	lbu	v0,32(s8)
@@ -53290,7 +53706,7 @@ c0032b9c:	10400019 	beqz	v0,0xc0032c04
 c0032ba0:	00000000 	nop
 c0032ba4:	00002021 	move	a0,zero
 c0032ba8:	00002821 	move	a1,zero
-c0032bac:	0c00ca1f 	jal	0xc003287c
+c0032bac:	0c00ca1f 	jal	0xc003287c <do_set_interface>
 c0032bb0:	00000000 	nop
 c0032bb4:	afc20010 	sw	v0,16(s8)
 c0032bb8:	8fc20010 	lw	v0,16(s8)
@@ -53325,6 +53741,8 @@ c0032c28:	8fbe0018 	lw	s8,24(sp)
 c0032c2c:	27bd0020 	addiu	sp,sp,32
 c0032c30:	03e00008 	jr	ra
 c0032c34:	00000000 	nop
+
+gs_setup_standard:
 c0032c38:	27bdffd0 	addiu	sp,sp,-48
 c0032c3c:	afbf002c 	sw	ra,44(sp)
 c0032c40:	afbe0028 	sw	s8,40(sp)
@@ -53418,7 +53836,7 @@ c0032d9c:	304200ff 	andi	v0,v0,0xff
 c0032da0:	8c840000 	lw	a0,0(a0)
 c0032da4:	00602821 	move	a1,v1
 c0032da8:	00403021 	move	a2,v0
-c0032dac:	0c00c8db 	jal	0xc003236c
+c0032dac:	0c00c8db 	jal	0xc003236c <gs_build_config_buf>
 c0032db0:	00000000 	nop
 c0032db4:	afc20014 	sw	v0,20(s8)
 c0032db8:	1000006d 	b	0xc0032f70
@@ -53431,7 +53849,7 @@ c0032dd0:	24448874 	addiu	a0,v0,-30604
 c0032dd4:	00602821 	move	a1,v1
 c0032dd8:	8cc60000 	lw	a2,0(a2)
 c0032ddc:	00003821 	move	a3,zero
-c0032de0:	0c00c9a3 	jal	0xc003268c
+c0032de0:	0c00c9a3 	jal	0xc003268c <usb_gadget_get_string>
 c0032de4:	00000000 	nop
 c0032de8:	afc20014 	sw	v0,20(s8)
 c0032dec:	10000060 	b	0xc0032f70
@@ -53445,7 +53863,7 @@ c0032e08:	00000000 	nop
 c0032e0c:	97c2001a 	lhu	v0,26(s8)
 c0032e10:	304200ff 	andi	v0,v0,0xff
 c0032e14:	00402021 	move	a0,v0
-c0032e18:	0c00cac4 	jal	0xc0032b10
+c0032e18:	0c00cac4 	jal	0xc0032b10 <do_set_config>
 c0032e1c:	00000000 	nop
 c0032e20:	afc20014 	sw	v0,20(s8)
 c0032e24:	10000052 	b	0xc0032f70
@@ -53496,7 +53914,7 @@ c0032ed4:	8c42881c 	lw	v0,-30692(v0)
 c0032ed8:	90420132 	lbu	v0,306(v0)
 c0032edc:	00602021 	move	a0,v1
 c0032ee0:	00402821 	move	a1,v0
-c0032ee4:	0c00ca1f 	jal	0xc003287c
+c0032ee4:	0c00ca1f 	jal	0xc003287c <do_set_interface>
 c0032ee8:	00000000 	nop
 c0032eec:	afc20014 	sw	v0,20(s8)
 c0032ef0:	1000001f 	b	0xc0032f70
@@ -53538,6 +53956,8 @@ c0032f7c:	8fbe0028 	lw	s8,40(sp)
 c0032f80:	27bd0030 	addiu	sp,sp,48
 c0032f84:	03e00008 	jr	ra
 c0032f88:	00000000 	nop
+
+gs_setup:
 c0032f8c:	27bdffd8 	addiu	sp,sp,-40
 c0032f90:	afbf0024 	sw	ra,36(sp)
 c0032f94:	afbe0020 	sw	s8,32(sp)
@@ -53585,7 +54005,7 @@ c0033038:	afc20010 	sw	v0,16(s8)
 c003303c:	10000005 	b	0xc0033054
 c0033040:	00000000 	nop
 c0033044:	8fc40028 	lw	a0,40(s8)
-c0033048:	0c00cb0e 	jal	0xc0032c38
+c0033048:	0c00cb0e 	jal	0xc0032c38 <gs_setup_standard>
 c003304c:	00000000 	nop
 c0033050:	afc20010 	sw	v0,16(s8)
 c0033054:	8fc20010 	lw	v0,16(s8)
@@ -53618,7 +54038,7 @@ c00330bc:	0062182a 	slt	v1,v1,v0
 c00330c0:	8c820010 	lw	v0,16(a0)
 c00330c4:	7c620004 	ins	v0,v1,0x0,0x1
 c00330c8:	ac820010 	sw	v0,16(a0)
-c00330cc:	0c00ecf8 	jal	0xc003b3e0
+c00330cc:	0c00ecf8 	jal	0xc003b3e0 <gs_ep0_queue>
 c00330d0:	00000000 	nop
 c00330d4:	afc20010 	sw	v0,16(s8)
 c00330d8:	8fc20010 	lw	v0,16(s8)
@@ -53628,6 +54048,8 @@ c00330e4:	8fbe0020 	lw	s8,32(sp)
 c00330e8:	27bd0028 	addiu	sp,sp,40
 c00330ec:	03e00008 	jr	ra
 c00330f0:	00000000 	nop
+
+gs_serial_class_setup:
 c00330f4:	27bdffc8 	addiu	sp,sp,-56
 c00330f8:	afbf0034 	sw	ra,52(sp)
 c00330fc:	afbe0030 	sw	s8,48(sp)
@@ -53737,6 +54159,8 @@ c0033298:	8fbe0030 	lw	s8,48(sp)
 c003329c:	27bd0038 	addiu	sp,sp,56
 c00332a0:	03e00008 	jr	ra
 c00332a4:	00000000 	nop
+
+gs_select_serial:
 c00332a8:	27bdffe0 	addiu	sp,sp,-32
 c00332ac:	afbf0018 	sw	ra,24(sp)
 c00332b0:	afbe0014 	sw	s8,20(sp)
@@ -53793,6 +54217,8 @@ c0033378:	8fb00010 	lw	s0,16(sp)
 c003337c:	27bd0020 	addiu	sp,sp,32
 c0033380:	03e00008 	jr	ra
 c0033384:	00000000 	nop
+
+gs_shell_class_setup:
 c0033388:	27bdffc8 	addiu	sp,sp,-56
 c003338c:	afbf0034 	sw	ra,52(sp)
 c0033390:	afbe0030 	sw	s8,48(sp)
@@ -53892,19 +54318,19 @@ c0033504:	97c20016 	lhu	v0,22(s8)
 c0033508:	304200ff 	andi	v0,v0,0xff
 c003350c:	ac62c908 	sw	v0,-14072(v1)
 c0033510:	24040001 	li	a0,1
-c0033514:	0c00ad47 	jal	0xc002b51c
+c0033514:	0c00ad47 	jal	0xc002b51c <ep_irq_clear>
 c0033518:	00000000 	nop
 c003351c:	3c02c005 	lui	v0,0xc005
 c0033520:	8c42c908 	lw	v0,-14072(v0)
 c0033524:	14400006 	bnez	v0,0xc0033540
 c0033528:	00000000 	nop
 c003352c:	24040001 	li	a0,1
-c0033530:	0c00accb 	jal	0xc002b32c
+c0033530:	0c00accb 	jal	0xc002b32c <ep_irq_disable>
 c0033534:	00000000 	nop
 c0033538:	10000004 	b	0xc003354c
 c003353c:	00000000 	nop
 c0033540:	24040001 	li	a0,1
-c0033544:	0c00ad0c 	jal	0xc002b430
+c0033544:	0c00ad0c 	jal	0xc002b430 <ep_irq_enable>
 c0033548:	00000000 	nop
 c003354c:	afc00010 	sw	zero,16(s8)
 c0033550:	10000002 	b	0xc003355c
@@ -53917,6 +54343,8 @@ c0033568:	8fbe0030 	lw	s8,48(sp)
 c003356c:	27bd0038 	addiu	sp,sp,56
 c0033570:	03e00008 	jr	ra
 c0033574:	00000000 	nop
+
+gs_select_shell:
 c0033578:	27bdffe0 	addiu	sp,sp,-32
 c003357c:	afbf0018 	sw	ra,24(sp)
 c0033580:	afbe0014 	sw	s8,20(sp)
@@ -53973,6 +54401,8 @@ c0033648:	8fb00010 	lw	s0,16(sp)
 c003364c:	27bd0020 	addiu	sp,sp,32
 c0033650:	03e00008 	jr	ra
 c0033654:	00000000 	nop
+
+gs_stub_class_setup:
 c0033658:	27bdfff8 	addiu	sp,sp,-8
 c003365c:	afbe0000 	sw	s8,0(sp)
 c0033660:	03a0f021 	move	s8,sp
@@ -53983,6 +54413,8 @@ c0033670:	8fbe0000 	lw	s8,0(sp)
 c0033674:	27bd0008 	addiu	sp,sp,8
 c0033678:	03e00008 	jr	ra
 c003367c:	00000000 	nop
+
+gs_select_stub:
 c0033680:	27bdfff8 	addiu	sp,sp,-8
 c0033684:	afbe0000 	sw	s8,0(sp)
 c0033688:	03a0f021 	move	s8,sp
@@ -54029,6 +54461,8 @@ c0033728:	8fbe0000 	lw	s8,0(sp)
 c003372c:	27bd0008 	addiu	sp,sp,8
 c0033730:	03e00008 	jr	ra
 c0033734:	00000000 	nop
+
+gs_composite_class_setup:
 c0033738:	27bdffc8 	addiu	sp,sp,-56
 c003373c:	afbf0034 	sw	ra,52(sp)
 c0033740:	afbe0030 	sw	s8,48(sp)
@@ -54138,6 +54572,8 @@ c00338dc:	8fbe0030 	lw	s8,48(sp)
 c00338e0:	27bd0038 	addiu	sp,sp,56
 c00338e4:	03e00008 	jr	ra
 c00338e8:	00000000 	nop
+
+gs_select_composite:
 c00338ec:	27bdffe0 	addiu	sp,sp,-32
 c00338f0:	afbf0018 	sw	ra,24(sp)
 c00338f4:	afbe0014 	sw	s8,20(sp)
@@ -54194,6 +54630,8 @@ c00339bc:	8fb00010 	lw	s0,16(sp)
 c00339c0:	27bd0020 	addiu	sp,sp,32
 c00339c4:	03e00008 	jr	ra
 c00339c8:	00000000 	nop
+
+gdb_unknown_exception_hook:
 c00339cc:	27bdfff8 	addiu	sp,sp,-8
 c00339d0:	afbe0000 	sw	s8,0(sp)
 c00339d4:	03a0f021 	move	s8,sp
@@ -54203,6 +54641,8 @@ c00339e0:	8fbe0000 	lw	s8,0(sp)
 c00339e4:	27bd0008 	addiu	sp,sp,8
 c00339e8:	03e00008 	jr	ra
 c00339ec:	00000000 	nop
+
+gdb_wait_ack:
 c00339f0:	27bdffe8 	addiu	sp,sp,-24
 c00339f4:	afbf0014 	sw	ra,20(sp)
 c00339f8:	afbe0010 	sw	s8,16(sp)
@@ -54210,7 +54650,7 @@ c00339fc:	03a0f021 	move	s8,sp
 c0033a00:	afc40018 	sw	a0,24(s8)
 c0033a04:	8fc40018 	lw	a0,24(s8)
 c0033a08:	24054200 	li	a1,16896
-c0033a0c:	0c00bbd8 	jal	0xc002ef60
+c0033a0c:	0c00bbd8 	jal	0xc002ef60 <stub_usb_read>
 c0033a10:	00000000 	nop
 c0033a14:	8fc20018 	lw	v0,24(s8)
 c0033a18:	80430000 	lb	v1,0(v0)
@@ -54225,6 +54665,8 @@ c0033a38:	8fbe0010 	lw	s8,16(sp)
 c0033a3c:	27bd0018 	addiu	sp,sp,24
 c0033a40:	03e00008 	jr	ra
 c0033a44:	00000000 	nop
+
+gdb_getpacket:
 c0033a48:	27bdffd0 	addiu	sp,sp,-48
 c0033a4c:	afbf002c 	sw	ra,44(sp)
 c0033a50:	afbe0028 	sw	s8,40(sp)
@@ -54232,7 +54674,7 @@ c0033a54:	03a0f021 	move	s8,sp
 c0033a58:	afc40030 	sw	a0,48(s8)
 c0033a5c:	8fc40030 	lw	a0,48(s8)
 c0033a60:	24054200 	li	a1,16896
-c0033a64:	0c00bbd8 	jal	0xc002ef60
+c0033a64:	0c00bbd8 	jal	0xc002ef60 <stub_usb_read>
 c0033a68:	00000000 	nop
 c0033a6c:	afc20018 	sw	v0,24(s8)
 c0033a70:	8fc20030 	lw	v0,48(s8)
@@ -54246,7 +54688,7 @@ c0033a8c:	3c02c004 	lui	v0,0xc004
 c0033a90:	244422f0 	addiu	a0,v0,8944
 c0033a94:	8fc50030 	lw	a1,48(s8)
 c0033a98:	24060040 	li	a2,64
-c0033a9c:	0c00ed40 	jal	0xc003b500
+c0033a9c:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0033aa0:	00000000 	nop
 c0033aa4:	8fc20030 	lw	v0,48(s8)
 c0033aa8:	90430001 	lbu	v1,1(v0)
@@ -54271,7 +54713,7 @@ c0033af0:	27c20020 	addiu	v0,s8,32
 c0033af4:	24040002 	li	a0,2
 c0033af8:	00402821 	move	a1,v0
 c0033afc:	24060001 	li	a2,1
-c0033b00:	0c00bc85 	jal	0xc002f214
+c0033b00:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0033b04:	00000000 	nop
 c0033b08:	1000005f 	b	0xc0033c88
 c0033b0c:	00000000 	nop
@@ -54361,7 +54803,7 @@ c0033c58:	27c20020 	addiu	v0,s8,32
 c0033c5c:	24040002 	li	a0,2
 c0033c60:	00402821 	move	a1,v0
 c0033c64:	24060001 	li	a2,1
-c0033c68:	0c00bc85 	jal	0xc002f214
+c0033c68:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0033c6c:	00000000 	nop
 c0033c70:	93c30010 	lbu	v1,16(s8)
 c0033c74:	93c20011 	lbu	v0,17(s8)
@@ -54501,6 +54943,8 @@ c0033e78:	8fbe0018 	lw	s8,24(sp)
 c0033e7c:	27bd0020 	addiu	sp,sp,32
 c0033e80:	03e00008 	jr	ra
 c0033e84:	00000000 	nop
+
+computeSignal:
 c0033e88:	27bdfff0 	addiu	sp,sp,-16
 c0033e8c:	afbe0008 	sw	s8,8(sp)
 c0033e90:	03a0f021 	move	s8,sp
@@ -54615,13 +55059,13 @@ c0034038:	a0400000 	sb	zero,0(v0)
 c003403c:	24040002 	li	a0,2
 c0034040:	8fc50028 	lw	a1,40(s8)
 c0034044:	8fc60014 	lw	a2,20(s8)
-c0034048:	0c00bc85 	jal	0xc002f214
+c0034048:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c003404c:	00000000 	nop
 c0034050:	93c2002c 	lbu	v0,44(s8)
 c0034054:	10400004 	beqz	v0,0xc0034068
 c0034058:	00000000 	nop
 c003405c:	8fc40028 	lw	a0,40(s8)
-c0034060:	0c00ce7c 	jal	0xc00339f0
+c0034060:	0c00ce7c 	jal	0xc00339f0 <gdb_wait_ack>
 c0034064:	00000000 	nop
 c0034068:	03c0e821 	move	sp,s8
 c003406c:	8fbf0024 	lw	ra,36(sp)
@@ -54629,6 +55073,8 @@ c0034070:	8fbe0020 	lw	s8,32(sp)
 c0034074:	27bd0028 	addiu	sp,sp,40
 c0034078:	03e00008 	jr	ra
 c003407c:	00000000 	nop
+
+gdb_reset_target:
 c0034080:	27bdffe8 	addiu	sp,sp,-24
 c0034084:	afbf0014 	sw	ra,20(sp)
 c0034088:	afbe0010 	sw	s8,16(sp)
@@ -54636,12 +55082,12 @@ c003408c:	03a0f021 	move	s8,sp
 c0034090:	24040024 	li	a0,36
 c0034094:	3c02b001 	lui	v0,0xb001
 c0034098:	3445801c 	ori	a1,v0,0x801c
-c003409c:	0c00d034 	jal	0xc00340d0
+c003409c:	0c00d034 	jal	0xc00340d0 <gdb_writel>
 c00340a0:	00000000 	nop
 c00340a4:	24040034 	li	a0,52
 c00340a8:	3c02b001 	lui	v0,0xb001
 c00340ac:	3445801c 	ori	a1,v0,0x801c
-c00340b0:	0c00d034 	jal	0xc00340d0
+c00340b0:	0c00d034 	jal	0xc00340d0 <gdb_writel>
 c00340b4:	00000000 	nop
 c00340b8:	03c0e821 	move	sp,s8
 c00340bc:	8fbf0014 	lw	ra,20(sp)
@@ -54649,6 +55095,8 @@ c00340c0:	8fbe0010 	lw	s8,16(sp)
 c00340c4:	27bd0018 	addiu	sp,sp,24
 c00340c8:	03e00008 	jr	ra
 c00340cc:	00000000 	nop
+
+gdb_writel:
 c00340d0:	27bdfff8 	addiu	sp,sp,-8
 c00340d4:	afbe0000 	sw	s8,0(sp)
 c00340d8:	03a0f021 	move	s8,sp
@@ -54733,6 +55181,8 @@ c0034200:	8fbe0010 	lw	s8,16(sp)
 c0034204:	27bd0018 	addiu	sp,sp,24
 c0034208:	03e00008 	jr	ra
 c003420c:	00000000 	nop
+
+gdb_handle_debug_mode:
 c0034210:	27bdffe8 	addiu	sp,sp,-24
 c0034214:	afbe0010 	sw	s8,16(sp)
 c0034218:	03a0f021 	move	s8,sp
@@ -54792,11 +55242,11 @@ c00342e4:	00021083 	sra	v0,v0,0x2
 c00342e8:	afc20014 	sw	v0,20(s8)
 c00342ec:	3c10c005 	lui	s0,0xc005
 c00342f0:	8fc40014 	lw	a0,20(s8)
-c00342f4:	0c00cfa2 	jal	0xc0033e88
+c00342f4:	0c00cfa2 	jal	0xc0033e88 <computeSignal>
 c00342f8:	00000000 	nop
 c00342fc:	ae02cba0 	sw	v0,-13408(s0)
 c0034300:	8fc40050 	lw	a0,80(s8)
-c0034304:	0c00ce73 	jal	0xc00339cc
+c0034304:	0c00ce73 	jal	0xc00339cc <gdb_unknown_exception_hook>
 c0034308:	00000000 	nop
 c003430c:	8fc20050 	lw	v0,80(s8)
 c0034310:	8c4200ac 	lw	v0,172(v0)
@@ -54928,7 +55378,7 @@ c0034504:	00621021 	addu	v0,v1,v0
 c0034508:	8c440000 	lw	a0,0(v0)
 c003450c:	8c450004 	lw	a1,4(v0)
 c0034510:	8fc6001c 	lw	a2,28(s8)
-c0034514:	0c00e68f 	jal	0xc0039a3c
+c0034514:	0c00e68f 	jal	0xc0039a3c <gdb_put_hex64>
 c0034518:	00000000 	nop
 c003451c:	afc2001c 	sw	v0,28(s8)
 c0034520:	8fc20028 	lw	v0,40(s8)
@@ -54944,7 +55394,7 @@ c0034544:	00000000 	nop
 c0034548:	8fc20024 	lw	v0,36(s8)
 c003454c:	304200ff 	andi	v0,v0,0xff
 c0034550:	00402021 	move	a0,v0
-c0034554:	0c00f583 	jal	0xc003d60c
+c0034554:	0c00f583 	jal	0xc003d60c <gdb_rearm_prof_point>
 c0034558:	00000000 	nop
 c003455c:	24020001 	li	v0,1
 c0034560:	afc20030 	sw	v0,48(s8)
@@ -55050,21 +55500,21 @@ c00346ec:	24020017 	li	v0,23
 c00346f0:	14620085 	bne	v1,v0,0xc0034908
 c00346f4:	00000000 	nop
 c00346f8:	afc00024 	sw	zero,36(s8)
-c00346fc:	0c00f3a0 	jal	0xc003ce80
+c00346fc:	0c00f3a0 	jal	0xc003ce80 <gdb_hw_break_hit>
 c0034700:	00000000 	nop
 c0034704:	afc20028 	sw	v0,40(s8)
 c0034708:	8fc40028 	lw	a0,40(s8)
-c003470c:	0c00f3e9 	jal	0xc003cfa4
+c003470c:	0c00f3e9 	jal	0xc003cfa4 <gdb_hw_break_hit_type>
 c0034710:	00000000 	nop
 c0034714:	afc20024 	sw	v0,36(s8)
-c0034718:	0c00f23f 	jal	0xc003c8fc
+c0034718:	0c00f23f 	jal	0xc003c8fc <gdb_disable_hw_breaks>
 c003471c:	00000000 	nop
 c0034720:	8fc20028 	lw	v0,40(s8)
 c0034724:	0440006f 	bltz	v0,0xc00348e4
 c0034728:	00000000 	nop
 c003472c:	afc0002c 	sw	zero,44(s8)
 c0034730:	8fc40028 	lw	a0,40(s8)
-c0034734:	0c00f3d7 	jal	0xc003cf5c
+c0034734:	0c00f3d7 	jal	0xc003cf5c <gdb_hw_break_hit_addr>
 c0034738:	00000000 	nop
 c003473c:	afc20034 	sw	v0,52(s8)
 c0034740:	8fc30034 	lw	v1,52(s8)
@@ -55161,7 +55611,7 @@ c00348a8:	3c02c004 	lui	v0,0xc004
 c00348ac:	24442354 	addiu	a0,v0,9044
 c00348b0:	8c65cb98 	lw	a1,-13416(v1)
 c00348b4:	24060040 	li	a2,64
-c00348b8:	0c00ed40 	jal	0xc003b500
+c00348b8:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00348bc:	00000000 	nop
 c00348c0:	3c02c005 	lui	v0,0xc005
 c00348c4:	8c44cb98 	lw	a0,-13416(v0)
@@ -55173,13 +55623,13 @@ c00348d8:	afc20030 	sw	v0,48(s8)
 c00348dc:	100000ad 	b	0xc0034b94
 c00348e0:	00000000 	nop
 c00348e4:	24040001 	li	a0,1
-c00348e8:	0c00f393 	jal	0xc003ce4c
+c00348e8:	0c00f393 	jal	0xc003ce4c <gdb_set_breakpoints_enabled>
 c00348ec:	00000000 	nop
 c00348f0:	24040001 	li	a0,1
-c00348f4:	0c00f1da 	jal	0xc003c768
+c00348f4:	0c00f1da 	jal	0xc003c768 <gdb_deactivate_sw_breakpoints>
 c00348f8:	00000000 	nop
 c00348fc:	24040001 	li	a0,1
-c0034900:	0c00f51d 	jal	0xc003d474
+c0034900:	0c00f51d 	jal	0xc003d474 <gdb_deactivate_prof_points>
 c0034904:	00000000 	nop
 c0034908:	27c5001c 	addiu	a1,s8,28
 c003490c:	8ca30000 	lw	v1,0(a1)
@@ -55212,7 +55662,7 @@ c0034974:	00402021 	move	a0,v0
 c0034978:	8fc5001c 	lw	a1,28(s8)
 c003497c:	24060004 	li	a2,4
 c0034980:	24070001 	li	a3,1
-c0034984:	0c00e14a 	jal	0xc0038528
+c0034984:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c0034988:	00000000 	nop
 c003498c:	afc2001c 	sw	v0,28(s8)
 c0034990:	27c5001c 	addiu	a1,s8,28
@@ -55253,7 +55703,7 @@ c0034a18:	00402021 	move	a0,v0
 c0034a1c:	8fc5001c 	lw	a1,28(s8)
 c0034a20:	24060004 	li	a2,4
 c0034a24:	24070001 	li	a3,1
-c0034a28:	0c00e14a 	jal	0xc0038528
+c0034a28:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c0034a2c:	00000000 	nop
 c0034a30:	afc2001c 	sw	v0,28(s8)
 c0034a34:	27c5001c 	addiu	a1,s8,28
@@ -55294,7 +55744,7 @@ c0034abc:	00402021 	move	a0,v0
 c0034ac0:	8fc5001c 	lw	a1,28(s8)
 c0034ac4:	24060004 	li	a2,4
 c0034ac8:	24070001 	li	a3,1
-c0034acc:	0c00e14a 	jal	0xc0038528
+c0034acc:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c0034ad0:	00000000 	nop
 c0034ad4:	afc2001c 	sw	v0,28(s8)
 c0034ad8:	27c5001c 	addiu	a1,s8,28
@@ -55315,7 +55765,7 @@ c0034b10:	3c02c004 	lui	v0,0xc004
 c0034b14:	24442354 	addiu	a0,v0,9044
 c0034b18:	8c65cb98 	lw	a1,-13416(v1)
 c0034b1c:	24060040 	li	a2,64
-c0034b20:	0c00ed40 	jal	0xc003b500
+c0034b20:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0034b24:	00000000 	nop
 c0034b28:	3c02c005 	lui	v0,0xc005
 c0034b2c:	8c44cb98 	lw	a0,-13416(v0)
@@ -55323,12 +55773,12 @@ c0034b30:	00002821 	move	a1,zero
 c0034b34:	0c00cfc8 	jal	0xc0033f20 <gdb_putpacket>
 c0034b38:	00000000 	nop
 c0034b3c:	00002021 	move	a0,zero
-c0034b40:	0c00f1da 	jal	0xc003c768
+c0034b40:	0c00f1da 	jal	0xc003c768 <gdb_deactivate_sw_breakpoints>
 c0034b44:	00000000 	nop
 c0034b48:	00002021 	move	a0,zero
-c0034b4c:	0c00f51d 	jal	0xc003d474
+c0034b4c:	0c00f51d 	jal	0xc003d474 <gdb_deactivate_prof_points>
 c0034b50:	00000000 	nop
-c0034b54:	0c00f23f 	jal	0xc003c8fc
+c0034b54:	0c00f23f 	jal	0xc003c8fc <gdb_disable_hw_breaks>
 c0034b58:	00000000 	nop
 c0034b5c:	1000000b 	b	0xc0034b8c
 c0034b60:	00000000 	nop
@@ -55338,7 +55788,7 @@ c0034b6c:	8fc50014 	lw	a1,20(s8)
 c0034b70:	0c004400 	jal	0xc0011000 <printf>
 c0034b74:	00000000 	nop
 c0034b78:	8fc40050 	lw	a0,80(s8)
-c0034b7c:	0c00ce73 	jal	0xc00339cc
+c0034b7c:	0c00ce73 	jal	0xc00339cc <gdb_unknown_exception_hook>
 c0034b80:	00000000 	nop
 c0034b84:	1000ffff 	b	0xc0034b84
 c0034b88:	00000000 	nop
@@ -55394,7 +55844,7 @@ c0034c44:	a0400000 	sb	zero,0(v0)
 c0034c48:	3c02c005 	lui	v0,0xc005
 c0034c4c:	8c42cb9c 	lw	v0,-13412(v0)
 c0034c50:	a0400000 	sb	zero,0(v0)
-c0034c54:	0c00bfce 	jal	0xc002ff38
+c0034c54:	0c00bfce 	jal	0xc002ff38 <stub_rx_irq_enable>
 c0034c58:	00002021 	move	a0,zero
 c0034c5c:	4002b800 	mfc0	v0,c0_debug
 c0034c60:	afc20028 	sw	v0,40(s8)
@@ -55405,7 +55855,7 @@ c0034c70:	3c024000 	lui	v0,0x4000
 c0034c74:	00621024 	and	v0,v1,v0
 c0034c78:	10400005 	beqz	v0,0xc0034c90
 c0034c7c:	00000000 	nop
-c0034c80:	0c00d084 	jal	0xc0034210
+c0034c80:	0c00d084 	jal	0xc0034210 <gdb_handle_debug_mode>
 c0034c84:	8fc40060 	lw	a0,96(s8)
 c0034c88:	10000007 	b	0xc0034ca8
 c0034c8c:	00000000 	nop
@@ -55423,7 +55873,7 @@ c0034cb8:	3c02c005 	lui	v0,0xc005
 c0034cbc:	8c42cb98 	lw	v0,-13416(v0)
 c0034cc0:	a0400001 	sb	zero,1(v0)
 c0034cc4:	3c02c005 	lui	v0,0xc005
-c0034cc8:	0c00ce92 	jal	0xc0033a48
+c0034cc8:	0c00ce92 	jal	0xc0033a48 <gdb_getpacket>
 c0034ccc:	8c44cb9c 	lw	a0,-13412(v0)
 c0034cd0:	afc20024 	sw	v0,36(s8)
 c0034cd4:	3c02c005 	lui	v0,0xc005
@@ -55578,7 +56028,7 @@ c0034f24:	1000047c 	b	0xc0036118
 c0034f28:	00000000 	nop
 c0034f2c:	0c0074ac 	jal	0xc001d2b0 <set_load_from_pc>
 c0034f30:	00002021 	move	a0,zero
-c0034f34:	0c00f393 	jal	0xc003ce4c
+c0034f34:	0c00f393 	jal	0xc003ce4c <gdb_set_breakpoints_enabled>
 c0034f38:	00002021 	move	a0,zero
 c0034f3c:	3c02c005 	lui	v0,0xc005
 c0034f40:	8c42cb98 	lw	v0,-13416(v0)
@@ -55602,7 +56052,7 @@ c0034f84:	24420018 	addiu	v0,v0,24
 c0034f88:	00402021 	move	a0,v0
 c0034f8c:	8fc5001c 	lw	a1,28(s8)
 c0034f90:	24060098 	li	a2,152
-c0034f94:	0c00df6c 	jal	0xc0037db0
+c0034f94:	0c00df6c 	jal	0xc0037db0 <mem2hex>
 c0034f98:	00003821 	move	a3,zero
 c0034f9c:	afc2001c 	sw	v0,28(s8)
 c0034fa0:	8fc2001c 	lw	v0,28(s8)
@@ -55617,7 +56067,7 @@ c0034fc0:	24420018 	addiu	v0,v0,24
 c0034fc4:	8fc4001c 	lw	a0,28(s8)
 c0034fc8:	00402821 	move	a1,v0
 c0034fcc:	24060080 	li	a2,128
-c0034fd0:	0c00e074 	jal	0xc00381d0
+c0034fd0:	0c00e074 	jal	0xc00381d0 <hex2mem>
 c0034fd4:	00003821 	move	a3,zero
 c0034fd8:	8fc2001c 	lw	v0,28(s8)
 c0034fdc:	24420100 	addiu	v0,v0,256
@@ -55627,7 +56077,7 @@ c0034fe8:	24420098 	addiu	v0,v0,152
 c0034fec:	8fc4001c 	lw	a0,28(s8)
 c0034ff0:	00402821 	move	a1,v0
 c0034ff4:	24060018 	li	a2,24
-c0034ff8:	0c00e074 	jal	0xc00381d0
+c0034ff8:	0c00e074 	jal	0xc00381d0 <hex2mem>
 c0034ffc:	00003821 	move	a3,zero
 c0035000:	3c02c005 	lui	v0,0xc005
 c0035004:	8c42cb98 	lw	v0,-13416(v0)
@@ -55646,7 +56096,7 @@ c0035034:	afc2001c 	sw	v0,28(s8)
 c0035038:	27c2001c 	addiu	v0,s8,28
 c003503c:	27c3002c 	addiu	v1,s8,44
 c0035040:	00402021 	move	a0,v0
-c0035044:	0c00e822 	jal	0xc003a088
+c0035044:	0c00e822 	jal	0xc003a088 <hexToInt>
 c0035048:	00602821 	move	a1,v1
 c003504c:	3c02c005 	lui	v0,0xc005
 c0035050:	8c42cb98 	lw	v0,-13416(v0)
@@ -55664,7 +56114,7 @@ c003507c:	24420018 	addiu	v0,v0,24
 c0035080:	00402021 	move	a0,v0
 c0035084:	8fc5001c 	lw	a1,28(s8)
 c0035088:	24060004 	li	a2,4
-c003508c:	0c00e14a 	jal	0xc0038528
+c003508c:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c0035090:	24070001 	li	a3,1
 c0035094:	afc2001c 	sw	v0,28(s8)
 c0035098:	8fc2001c 	lw	v0,28(s8)
@@ -55685,7 +56135,7 @@ c00350d0:	afc2001c 	sw	v0,28(s8)
 c00350d4:	27c2001c 	addiu	v0,s8,28
 c00350d8:	27c30028 	addiu	v1,s8,40
 c00350dc:	00402021 	move	a0,v0
-c00350e0:	0c00e822 	jal	0xc003a088
+c00350e0:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00350e4:	00602821 	move	a1,v1
 c00350e8:	afc20030 	sw	v0,48(s8)
 c00350ec:	3c02c005 	lui	v0,0xc005
@@ -55706,7 +56156,7 @@ c0035124:	24420018 	addiu	v0,v0,24
 c0035128:	8fc4001c 	lw	a0,28(s8)
 c003512c:	00402821 	move	a1,v0
 c0035130:	24060004 	li	a2,4
-c0035134:	0c00e3ff 	jal	0xc0038ffc
+c0035134:	0c00e3ff 	jal	0xc0038ffc <hex2mem_nofault>
 c0035138:	24070001 	li	a3,1
 c003513c:	3c02c005 	lui	v0,0xc005
 c0035140:	8c42cb98 	lw	v0,-13416(v0)
@@ -55732,7 +56182,7 @@ c003518c:	24420002 	addiu	v0,v0,2
 c0035190:	afc2001c 	sw	v0,28(s8)
 c0035194:	27c2001c 	addiu	v0,s8,28
 c0035198:	00402021 	move	a0,v0
-c003519c:	0c00e87c 	jal	0xc003a1f0
+c003519c:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c00351a0:	27c50010 	addiu	a1,s8,16
 c00351a4:	10400029 	beqz	v0,0xc003524c
 c00351a8:	00000000 	nop
@@ -55748,7 +56198,7 @@ c00351cc:	00000000 	nop
 c00351d0:	27c2001c 	addiu	v0,s8,28
 c00351d4:	27c30014 	addiu	v1,s8,20
 c00351d8:	00402021 	move	a0,v0
-c00351dc:	0c00e822 	jal	0xc003a088
+c00351dc:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00351e0:	00602821 	move	a1,v1
 c00351e4:	10400019 	beqz	v0,0xc003524c
 c00351e8:	00000000 	nop
@@ -55758,14 +56208,14 @@ c00351f4:	24420001 	addiu	v0,v0,1
 c00351f8:	8fc40010 	lw	a0,16(s8)
 c00351fc:	00402821 	move	a1,v0
 c0035200:	8fc60014 	lw	a2,20(s8)
-c0035204:	0c00df6c 	jal	0xc0037db0
+c0035204:	0c00df6c 	jal	0xc0037db0 <mem2hex>
 c0035208:	24070001 	li	a3,1
 c003520c:	afc2001c 	sw	v0,28(s8)
-c0035210:	0c00d863 	jal	0xc003618c
+c0035210:	0c00d863 	jal	0xc003618c <IS_ERR>
 c0035214:	8fc4001c 	lw	a0,28(s8)
 c0035218:	104003bf 	beqz	v0,0xc0036118
 c003521c:	00000000 	nop
-c0035220:	0c00d859 	jal	0xc0036164
+c0035220:	0c00d859 	jal	0xc0036164 <PTR_ERR>
 c0035224:	8fc4001c 	lw	a0,28(s8)
 c0035228:	00401821 	move	v1,v0
 c003522c:	3c02c005 	lui	v0,0xc005
@@ -55791,7 +56241,7 @@ c0035278:	24420002 	addiu	v0,v0,2
 c003527c:	afc2001c 	sw	v0,28(s8)
 c0035280:	27c2001c 	addiu	v0,s8,28
 c0035284:	00402021 	move	a0,v0
-c0035288:	0c00e87c 	jal	0xc003a1f0
+c0035288:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c003528c:	27c50010 	addiu	a1,s8,16
 c0035290:	10400038 	beqz	v0,0xc0035374
 c0035294:	00000000 	nop
@@ -55807,7 +56257,7 @@ c00352b8:	00000000 	nop
 c00352bc:	27c2001c 	addiu	v0,s8,28
 c00352c0:	27c30014 	addiu	v1,s8,20
 c00352c4:	00402021 	move	a0,v0
-c00352c8:	0c00e822 	jal	0xc003a088
+c00352c8:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00352cc:	00602821 	move	a1,v1
 c00352d0:	10400028 	beqz	v0,0xc0035374
 c00352d4:	00000000 	nop
@@ -55823,14 +56273,14 @@ c00352f8:	00000000 	nop
 c00352fc:	8fc4001c 	lw	a0,28(s8)
 c0035300:	8fc50010 	lw	a1,16(s8)
 c0035304:	8fc60014 	lw	a2,20(s8)
-c0035308:	0c00e2e4 	jal	0xc0038b90
+c0035308:	0c00e2e4 	jal	0xc0038b90 <ebin2mem>
 c003530c:	24070001 	li	a3,1
 c0035310:	afc2001c 	sw	v0,28(s8)
-c0035314:	0c00d863 	jal	0xc003618c
+c0035314:	0c00d863 	jal	0xc003618c <IS_ERR>
 c0035318:	8fc4001c 	lw	a0,28(s8)
 c003531c:	1040000c 	beqz	v0,0xc0035350
 c0035320:	00000000 	nop
-c0035324:	0c00d859 	jal	0xc0036164
+c0035324:	0c00d859 	jal	0xc0036164 <PTR_ERR>
 c0035328:	8fc4001c 	lw	a0,28(s8)
 c003532c:	00401821 	move	v1,v0
 c0035330:	3c02c005 	lui	v0,0xc005
@@ -55865,7 +56315,7 @@ c00353a0:	24420002 	addiu	v0,v0,2
 c00353a4:	afc2001c 	sw	v0,28(s8)
 c00353a8:	27c2001c 	addiu	v0,s8,28
 c00353ac:	00402021 	move	a0,v0
-c00353b0:	0c00e87c 	jal	0xc003a1f0
+c00353b0:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c00353b4:	27c50010 	addiu	a1,s8,16
 c00353b8:	1040004a 	beqz	v0,0xc00354e4
 c00353bc:	00000000 	nop
@@ -55881,7 +56331,7 @@ c00353e0:	00000000 	nop
 c00353e4:	27c2001c 	addiu	v0,s8,28
 c00353e8:	27c30014 	addiu	v1,s8,20
 c00353ec:	00402021 	move	a0,v0
-c00353f0:	0c00e822 	jal	0xc003a088
+c00353f0:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00353f4:	00602821 	move	a1,v1
 c00353f8:	1040003a 	beqz	v0,0xc00354e4
 c00353fc:	00000000 	nop
@@ -55901,7 +56351,7 @@ c0035430:	a0620000 	sb	v0,0(v1)
 c0035434:	3c02c005 	lui	v0,0xc005
 c0035438:	24040002 	li	a0,2
 c003543c:	8c45cb98 	lw	a1,-13416(v0)
-c0035440:	0c00bc85 	jal	0xc002f214
+c0035440:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0035444:	24060001 	li	a2,1
 c0035448:	3c02c005 	lui	v0,0xc005
 c003544c:	8c42cb98 	lw	v0,-13416(v0)
@@ -55909,14 +56359,14 @@ c0035450:	afc2001c 	sw	v0,28(s8)
 c0035454:	8fc40010 	lw	a0,16(s8)
 c0035458:	8fc5001c 	lw	a1,28(s8)
 c003545c:	8fc60014 	lw	a2,20(s8)
-c0035460:	0c00e3cb 	jal	0xc0038f2c
+c0035460:	0c00e3cb 	jal	0xc0038f2c <mem2bin>
 c0035464:	24070001 	li	a3,1
 c0035468:	afc2001c 	sw	v0,28(s8)
-c003546c:	0c00d863 	jal	0xc003618c
+c003546c:	0c00d863 	jal	0xc003618c <IS_ERR>
 c0035470:	8fc4001c 	lw	a0,28(s8)
 c0035474:	1040000a 	beqz	v0,0xc00354a0
 c0035478:	00000000 	nop
-c003547c:	0c00d859 	jal	0xc0036164
+c003547c:	0c00d859 	jal	0xc0036164 <PTR_ERR>
 c0035480:	8fc4001c 	lw	a0,28(s8)
 c0035484:	00401821 	move	v1,v0
 c0035488:	3c02c005 	lui	v0,0xc005
@@ -55928,7 +56378,7 @@ c003549c:	00000000 	nop
 c00354a0:	3c02c005 	lui	v0,0xc005
 c00354a4:	24040002 	li	a0,2
 c00354a8:	8c45cb98 	lw	a1,-13416(v0)
-c00354ac:	0c00bc85 	jal	0xc002f214
+c00354ac:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c00354b0:	8fc60014 	lw	a2,20(s8)
 c00354b4:	3c02c005 	lui	v0,0xc005
 c00354b8:	8c44cb98 	lw	a0,-13416(v0)
@@ -55938,7 +56388,7 @@ c00354c4:	244523d0 	addiu	a1,v0,9168
 c00354c8:	3c02c005 	lui	v0,0xc005
 c00354cc:	24040002 	li	a0,2
 c00354d0:	8c45cb98 	lw	a1,-13416(v0)
-c00354d4:	0c00bc85 	jal	0xc002f214
+c00354d4:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c00354d8:	24060003 	li	a2,3
 c00354dc:	10000312 	b	0xc0036128
 c00354e0:	00000000 	nop
@@ -55961,7 +56411,7 @@ c0035520:	24420002 	addiu	v0,v0,2
 c0035524:	afc2001c 	sw	v0,28(s8)
 c0035528:	27c2001c 	addiu	v0,s8,28
 c003552c:	00402021 	move	a0,v0
-c0035530:	0c00e87c 	jal	0xc003a1f0
+c0035530:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c0035534:	27c50010 	addiu	a1,s8,16
 c0035538:	10400073 	beqz	v0,0xc0035708
 c003553c:	00000000 	nop
@@ -55986,7 +56436,7 @@ c0035584:	00000000 	nop
 c0035588:	27c2001c 	addiu	v0,s8,28
 c003558c:	27c30014 	addiu	v1,s8,20
 c0035590:	00402021 	move	a0,v0
-c0035594:	0c00e822 	jal	0xc003a088
+c0035594:	0c00e822 	jal	0xc003a088 <hexToInt>
 c0035598:	00602821 	move	a1,v1
 c003559c:	1040005a 	beqz	v0,0xc0035708
 c00355a0:	00000000 	nop
@@ -56002,14 +56452,14 @@ c00355c4:	00000000 	nop
 c00355c8:	27c2001c 	addiu	v0,s8,28
 c00355cc:	27c30034 	addiu	v1,s8,52
 c00355d0:	00402021 	move	a0,v0
-c00355d4:	0c00e822 	jal	0xc003a088
+c00355d4:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00355d8:	00602821 	move	a1,v1
 c00355dc:	1040004a 	beqz	v0,0xc0035708
 c00355e0:	00000000 	nop
 c00355e4:	8fc20034 	lw	v0,52(s8)
 c00355e8:	04410006 	bgez	v0,0xc0035604
 c00355ec:	00000000 	nop
-c00355f0:	0c00b9f5 	jal	0xc002e7d4
+c00355f0:	0c00b9f5 	jal	0xc002e7d4 <stub_dma_request>
 c00355f4:	00000000 	nop
 c00355f8:	afc20034 	sw	v0,52(s8)
 c00355fc:	24020001 	li	v0,1
@@ -56025,11 +56475,11 @@ c0035620:	244523d4 	addiu	a1,v0,9172
 c0035624:	3c02c005 	lui	v0,0xc005
 c0035628:	24040002 	li	a0,2
 c003562c:	8c45cb98 	lw	a1,-13416(v0)
-c0035630:	0c00bc85 	jal	0xc002f214
+c0035630:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0035634:	24060006 	li	a2,6
 c0035638:	27c20030 	addiu	v0,s8,48
 c003563c:	00402021 	move	a0,v0
-c0035640:	0c00bbd8 	jal	0xc002ef60
+c0035640:	0c00bbd8 	jal	0xc002ef60 <stub_usb_read>
 c0035644:	24050001 	li	a1,1
 c0035648:	8fc30030 	lw	v1,48(s8)
 c003564c:	2402002b 	li	v0,43
@@ -56037,7 +56487,7 @@ c0035650:	14620016 	bne	v1,v0,0xc00356ac
 c0035654:	00000000 	nop
 c0035658:	8fc40010 	lw	a0,16(s8)
 c003565c:	8fc50014 	lw	a1,20(s8)
-c0035660:	0c00bf07 	jal	0xc002fc1c
+c0035660:	0c00bf07 	jal	0xc002fc1c <stub_dma_read_from_host>
 c0035664:	8fc60034 	lw	a2,52(s8)
 c0035668:	3c02c005 	lui	v0,0xc005
 c003566c:	8c44cb98 	lw	a0,-13416(v0)
@@ -56047,19 +56497,19 @@ c0035678:	244523d4 	addiu	a1,v0,9172
 c003567c:	3c02c005 	lui	v0,0xc005
 c0035680:	24040002 	li	a0,2
 c0035684:	8c45cb98 	lw	a1,-13416(v0)
-c0035688:	0c00bc85 	jal	0xc002f214
+c0035688:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c003568c:	24060006 	li	a2,6
 c0035690:	93c20038 	lbu	v0,56(s8)
 c0035694:	104002a4 	beqz	v0,0xc0036128
 c0035698:	00000000 	nop
-c003569c:	0c00baa2 	jal	0xc002ea88
+c003569c:	0c00baa2 	jal	0xc002ea88 <stub_dma_free>
 c00356a0:	8fc40034 	lw	a0,52(s8)
 c00356a4:	100002a0 	b	0xc0036128
 c00356a8:	00000000 	nop
 c00356ac:	93c20038 	lbu	v0,56(s8)
 c00356b0:	10400003 	beqz	v0,0xc00356c0
 c00356b4:	00000000 	nop
-c00356b8:	0c00baa2 	jal	0xc002ea88
+c00356b8:	0c00baa2 	jal	0xc002ea88 <stub_dma_free>
 c00356bc:	8fc40034 	lw	a0,52(s8)
 c00356c0:	3c02c005 	lui	v0,0xc005
 c00356c4:	8c42cb98 	lw	v0,-13416(v0)
@@ -56097,7 +56547,7 @@ c0035740:	24420002 	addiu	v0,v0,2
 c0035744:	afc2001c 	sw	v0,28(s8)
 c0035748:	27c2001c 	addiu	v0,s8,28
 c003574c:	00402021 	move	a0,v0
-c0035750:	0c00e87c 	jal	0xc003a1f0
+c0035750:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c0035754:	27c50010 	addiu	a1,s8,16
 c0035758:	1040005c 	beqz	v0,0xc00358cc
 c003575c:	00000000 	nop
@@ -56122,7 +56572,7 @@ c00357a4:	00000000 	nop
 c00357a8:	27c2001c 	addiu	v0,s8,28
 c00357ac:	27c30014 	addiu	v1,s8,20
 c00357b0:	00402021 	move	a0,v0
-c00357b4:	0c00e822 	jal	0xc003a088
+c00357b4:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00357b8:	00602821 	move	a1,v1
 c00357bc:	10400043 	beqz	v0,0xc00358cc
 c00357c0:	00000000 	nop
@@ -56138,14 +56588,14 @@ c00357e4:	00000000 	nop
 c00357e8:	27c2001c 	addiu	v0,s8,28
 c00357ec:	27c30034 	addiu	v1,s8,52
 c00357f0:	00402021 	move	a0,v0
-c00357f4:	0c00e822 	jal	0xc003a088
+c00357f4:	0c00e822 	jal	0xc003a088 <hexToInt>
 c00357f8:	00602821 	move	a1,v1
 c00357fc:	10400033 	beqz	v0,0xc00358cc
 c0035800:	00000000 	nop
 c0035804:	8fc20034 	lw	v0,52(s8)
 c0035808:	04410006 	bgez	v0,0xc0035824
 c003580c:	00000000 	nop
-c0035810:	0c00b9f5 	jal	0xc002e7d4
+c0035810:	0c00b9f5 	jal	0xc002e7d4 <stub_dma_request>
 c0035814:	00000000 	nop
 c0035818:	afc20034 	sw	v0,52(s8)
 c003581c:	24020001 	li	v0,1
@@ -56160,11 +56610,11 @@ c003583c:	a0620000 	sb	v0,0(v1)
 c0035840:	3c02c005 	lui	v0,0xc005
 c0035844:	24040002 	li	a0,2
 c0035848:	8c45cb98 	lw	a1,-13416(v0)
-c003584c:	0c00bc85 	jal	0xc002f214
+c003584c:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0035850:	24060001 	li	a2,1
 c0035854:	8fc40010 	lw	a0,16(s8)
 c0035858:	8fc50014 	lw	a1,20(s8)
-c003585c:	0c00bd57 	jal	0xc002f55c
+c003585c:	0c00bd57 	jal	0xc002f55c <stub_dma_write_to_host>
 c0035860:	8fc60034 	lw	a2,52(s8)
 c0035864:	3c02c005 	lui	v0,0xc005
 c0035868:	8c44cb98 	lw	a0,-13416(v0)
@@ -56174,12 +56624,12 @@ c0035874:	244523d0 	addiu	a1,v0,9168
 c0035878:	3c02c005 	lui	v0,0xc005
 c003587c:	24040002 	li	a0,2
 c0035880:	8c45cb98 	lw	a1,-13416(v0)
-c0035884:	0c00bc85 	jal	0xc002f214
+c0035884:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0035888:	24060003 	li	a2,3
 c003588c:	93c20038 	lbu	v0,56(s8)
 c0035890:	10400225 	beqz	v0,0xc0036128
 c0035894:	00000000 	nop
-c0035898:	0c00baa2 	jal	0xc002ea88
+c0035898:	0c00baa2 	jal	0xc002ea88 <stub_dma_free>
 c003589c:	8fc40034 	lw	a0,52(s8)
 c00358a0:	10000221 	b	0xc0036128
 c00358a4:	00000000 	nop
@@ -56207,7 +56657,7 @@ c00358f8:	24420002 	addiu	v0,v0,2
 c00358fc:	afc2001c 	sw	v0,28(s8)
 c0035900:	27c2001c 	addiu	v0,s8,28
 c0035904:	00402021 	move	a0,v0
-c0035908:	0c00e87c 	jal	0xc003a1f0
+c0035908:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c003590c:	27c50010 	addiu	a1,s8,16
 c0035910:	10400038 	beqz	v0,0xc00359f4
 c0035914:	00000000 	nop
@@ -56223,7 +56673,7 @@ c0035938:	00000000 	nop
 c003593c:	27c2001c 	addiu	v0,s8,28
 c0035940:	27c30014 	addiu	v1,s8,20
 c0035944:	00402021 	move	a0,v0
-c0035948:	0c00e822 	jal	0xc003a088
+c0035948:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003594c:	00602821 	move	a1,v1
 c0035950:	10400028 	beqz	v0,0xc00359f4
 c0035954:	00000000 	nop
@@ -56239,14 +56689,14 @@ c0035978:	00000000 	nop
 c003597c:	8fc4001c 	lw	a0,28(s8)
 c0035980:	8fc50010 	lw	a1,16(s8)
 c0035984:	8fc60014 	lw	a2,20(s8)
-c0035988:	0c00e074 	jal	0xc00381d0
+c0035988:	0c00e074 	jal	0xc00381d0 <hex2mem>
 c003598c:	24070001 	li	a3,1
 c0035990:	afc2001c 	sw	v0,28(s8)
-c0035994:	0c00d863 	jal	0xc003618c
+c0035994:	0c00d863 	jal	0xc003618c <IS_ERR>
 c0035998:	8fc4001c 	lw	a0,28(s8)
 c003599c:	1040000c 	beqz	v0,0xc00359d0
 c00359a0:	00000000 	nop
-c00359a4:	0c00d859 	jal	0xc0036164
+c00359a4:	0c00d859 	jal	0xc0036164 <PTR_ERR>
 c00359a8:	8fc4001c 	lw	a0,28(s8)
 c00359ac:	00401821 	move	v1,v0
 c00359b0:	3c02c005 	lui	v0,0xc005
@@ -56281,7 +56731,7 @@ c0035a20:	24420002 	addiu	v0,v0,2
 c0035a24:	afc2001c 	sw	v0,28(s8)
 c0035a28:	27c2001c 	addiu	v0,s8,28
 c0035a2c:	00402021 	move	a0,v0
-c0035a30:	0c00e87c 	jal	0xc003a1f0
+c0035a30:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c0035a34:	27c50010 	addiu	a1,s8,16
 c0035a38:	10400011 	beqz	v0,0xc0035a80
 c0035a3c:	00000000 	nop
@@ -56314,11 +56764,11 @@ c0035aa4:	8c42cb90 	lw	v0,-13424(v0)
 c0035aa8:	10400004 	beqz	v0,0xc0035abc
 c0035aac:	00000000 	nop
 c0035ab0:	3c02c005 	lui	v0,0xc005
-c0035ab4:	0c00f0e1 	jal	0xc003c384
+c0035ab4:	0c00f0e1 	jal	0xc003c384 <gdb_correct_hw_break>
 c0035ab8:	ac40cb90 	sw	zero,-13424(v0)
-c0035abc:	0c00f082 	jal	0xc003c208
+c0035abc:	0c00f082 	jal	0xc003c208 <gdb_activate_sw_breakpoints>
 c0035ac0:	00000000 	nop
-c0035ac4:	0c00f4bb 	jal	0xc003d2ec
+c0035ac4:	0c00f4bb 	jal	0xc003d2ec <gdb_activate_prof_points>
 c0035ac8:	00000000 	nop
 c0035acc:	1000019d 	b	0xc0036144
 c0035ad0:	00000000 	nop
@@ -56327,7 +56777,7 @@ c0035ad8:	3c03c005 	lui	v1,0xc005
 c0035adc:	3c02c004 	lui	v0,0xc004
 c0035ae0:	244423dc 	addiu	a0,v0,9180
 c0035ae4:	8c65cb9c 	lw	a1,-13412(v1)
-c0035ae8:	0c00ed40 	jal	0xc003b500
+c0035ae8:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0035aec:	24060040 	li	a2,64
 c0035af0:	3c02c005 	lui	v0,0xc005
 c0035af4:	8c42cb9c 	lw	v0,-13412(v0)
@@ -56340,7 +56790,7 @@ c0035b0c:	8c42cb9c 	lw	v0,-13412(v0)
 c0035b10:	24420002 	addiu	v0,v0,2
 c0035b14:	afc2001c 	sw	v0,28(s8)
 c0035b18:	27c2001c 	addiu	v0,s8,28
-c0035b1c:	0c00e854 	jal	0xc003a150
+c0035b1c:	0c00e854 	jal	0xc003a150 <hex_digit_count>
 c0035b20:	00402021 	move	a0,v0
 c0035b24:	28420009 	slti	v0,v0,9
 c0035b28:	10400012 	beqz	v0,0xc0035b74
@@ -56353,7 +56803,7 @@ c0035b40:	afc2001c 	sw	v0,28(s8)
 c0035b44:	27c2001c 	addiu	v0,s8,28
 c0035b48:	27c30030 	addiu	v1,s8,48
 c0035b4c:	00402021 	move	a0,v0
-c0035b50:	0c00e822 	jal	0xc003a088
+c0035b50:	0c00e822 	jal	0xc003a088 <hexToInt>
 c0035b54:	00602821 	move	a1,v1
 c0035b58:	8fc30060 	lw	v1,96(s8)
 c0035b5c:	8fc20030 	lw	v0,48(s8)
@@ -56373,7 +56823,7 @@ c0035b90:	afc2001c 	sw	v0,28(s8)
 c0035b94:	27c2001c 	addiu	v0,s8,28
 c0035b98:	27c30040 	addiu	v1,s8,64
 c0035b9c:	00402021 	move	a0,v0
-c0035ba0:	0c00e8ae 	jal	0xc003a2b8
+c0035ba0:	0c00e8ae 	jal	0xc003a2b8 <hexToInt64>
 c0035ba4:	00602821 	move	a1,v1
 c0035ba8:	8fc40060 	lw	a0,96(s8)
 c0035bac:	2403ffff 	li	v1,-1
@@ -56403,7 +56853,7 @@ c0035c08:	afc2001c 	sw	v0,28(s8)
 c0035c0c:	27c2001c 	addiu	v0,s8,28
 c0035c10:	27c30040 	addiu	v1,s8,64
 c0035c14:	00402021 	move	a0,v0
-c0035c18:	0c00e8ae 	jal	0xc003a2b8
+c0035c18:	0c00e8ae 	jal	0xc003a2b8 <hexToInt64>
 c0035c1c:	00602821 	move	a1,v1
 c0035c20:	8fc20044 	lw	v0,68(s8)
 c0035c24:	1c400009 	bgtz	v0,0xc0035c4c
@@ -56489,7 +56939,7 @@ c0035d60:	100000ed 	b	0xc0036118
 c0035d64:	00000000 	nop
 c0035d68:	27c2001c 	addiu	v0,s8,28
 c0035d6c:	00402021 	move	a0,v0
-c0035d70:	0c00e87c 	jal	0xc003a1f0
+c0035d70:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c0035d74:	27c50010 	addiu	a1,s8,16
 c0035d78:	10400019 	beqz	v0,0xc0035de0
 c0035d7c:	00000000 	nop
@@ -56505,7 +56955,7 @@ c0035da0:	00000000 	nop
 c0035da4:	27c2001c 	addiu	v0,s8,28
 c0035da8:	27c30014 	addiu	v1,s8,20
 c0035dac:	00402021 	move	a0,v0
-c0035db0:	0c00e87c 	jal	0xc003a1f0
+c0035db0:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c0035db4:	00602821 	move	a1,v1
 c0035db8:	14400011 	bnez	v0,0xc0035e00
 c0035dbc:	00000000 	nop
@@ -56536,7 +56986,7 @@ c0035e1c:	90430000 	lbu	v1,0(v0)
 c0035e20:	24020030 	li	v0,48
 c0035e24:	14620005 	bne	v1,v0,0xc0035e3c
 c0035e28:	00000000 	nop
-c0035e2c:	0c00f11f 	jal	0xc003c47c
+c0035e2c:	0c00f11f 	jal	0xc003c47c <gdb_set_sw_break>
 c0035e30:	8fc40010 	lw	a0,16(s8)
 c0035e34:	1000007b 	b	0xc0036024
 c0035e38:	afc20018 	sw	v0,24(s8)
@@ -56551,7 +57001,7 @@ c0035e58:	90430000 	lbu	v1,0(v0)
 c0035e5c:	24020030 	li	v0,48
 c0035e60:	14620005 	bne	v1,v0,0xc0035e78
 c0035e64:	00000000 	nop
-c0035e68:	0c00f2a3 	jal	0xc003ca8c
+c0035e68:	0c00f2a3 	jal	0xc003ca8c <gdb_remove_sw_break>
 c0035e6c:	8fc40010 	lw	a0,16(s8)
 c0035e70:	1000006c 	b	0xc0036024
 c0035e74:	afc20018 	sw	v0,24(s8)
@@ -56582,7 +57032,7 @@ c0035ed4:	a2020000 	sb	v0,0(s0)
 c0035ed8:	8fc20034 	lw	v0,52(s8)
 c0035edc:	90420000 	lbu	v0,0(v0)
 c0035ee0:	8fc40010 	lw	a0,16(s8)
-c0035ee4:	0c00f3fb 	jal	0xc003cfec
+c0035ee4:	0c00f3fb 	jal	0xc003cfec <gdb_set_prof_point>
 c0035ee8:	00402821 	move	a1,v0
 c0035eec:	1000004d 	b	0xc0036024
 c0035ef0:	afc20018 	sw	v0,24(s8)
@@ -56613,7 +57063,7 @@ c0035f50:	a2020000 	sb	v0,0(s0)
 c0035f54:	8fc20034 	lw	v0,52(s8)
 c0035f58:	90420000 	lbu	v0,0(v0)
 c0035f5c:	8fc40010 	lw	a0,16(s8)
-c0035f60:	0c00f476 	jal	0xc003d1d8
+c0035f60:	0c00f476 	jal	0xc003d1d8 <gdb_remove_prof_point>
 c0035f64:	00402821 	move	a1,v0
 c0035f68:	1000002e 	b	0xc0036024
 c0035f6c:	afc20018 	sw	v0,24(s8)
@@ -56633,7 +57083,7 @@ c0035fa0:	8fc20034 	lw	v0,52(s8)
 c0035fa4:	90420000 	lbu	v0,0(v0)
 c0035fa8:	8fc40010 	lw	a0,16(s8)
 c0035fac:	8fc50014 	lw	a1,20(s8)
-c0035fb0:	0c00ee65 	jal	0xc003b994
+c0035fb0:	0c00ee65 	jal	0xc003b994 <gdb_set_hw_break>
 c0035fb4:	00403021 	move	a2,v0
 c0035fb8:	afc20018 	sw	v0,24(s8)
 c0035fbc:	3c03c005 	lui	v1,0xc005
@@ -56656,7 +57106,7 @@ c0035ffc:	8fc20034 	lw	v0,52(s8)
 c0036000:	90420000 	lbu	v0,0(v0)
 c0036004:	8fc40010 	lw	a0,16(s8)
 c0036008:	8fc50014 	lw	a1,20(s8)
-c003600c:	0c00eeca 	jal	0xc003bb28
+c003600c:	0c00eeca 	jal	0xc003bb28 <gdb_remove_hw_break>
 c0036010:	00403021 	move	a2,v0
 c0036014:	afc20018 	sw	v0,24(s8)
 c0036018:	3c03c005 	lui	v1,0xc005
@@ -56682,7 +57132,7 @@ c0036064:	0c00d041 	jal	0xc0034104 <gdb_put_error>
 c0036068:	8fc50018 	lw	a1,24(s8)
 c003606c:	1000002a 	b	0xc0036118
 c0036070:	00000000 	nop
-c0036074:	0c00d020 	jal	0xc0034080
+c0036074:	0c00d020 	jal	0xc0034080 <gdb_reset_target>
 c0036078:	00000000 	nop
 c003607c:	10000026 	b	0xc0036118
 c0036080:	00000000 	nop
@@ -56694,7 +57144,7 @@ c0036094:	8c42cb98 	lw	v0,-13416(v0)
 c0036098:	24420001 	addiu	v0,v0,1
 c003609c:	8fc40060 	lw	a0,96(s8)
 c00360a0:	00602821 	move	a1,v1
-c00360a4:	0c00fbe6 	jal	0xc003ef98
+c00360a4:	0c00fbe6 	jal	0xc003ef98 <gdb_monitor_star_cmd>
 c00360a8:	00403021 	move	a2,v0
 c00360ac:	1000001a 	b	0xc0036118
 c00360b0:	00000000 	nop
@@ -56707,7 +57157,7 @@ c00360c8:	8c42cb98 	lw	v0,-13416(v0)
 c00360cc:	24420001 	addiu	v0,v0,1
 c00360d0:	8fc40060 	lw	a0,96(s8)
 c00360d4:	00602821 	move	a1,v1
-c00360d8:	0c00fc5e 	jal	0xc003f178
+c00360d8:	0c00fc5e 	jal	0xc003f178 <gdb_monitor_at_cmd>
 c00360dc:	00403021 	move	a2,v0
 c00360e0:	afc20034 	sw	v0,52(s8)
 c00360e4:	8fc30034 	lw	v1,52(s8)
@@ -56734,7 +57184,7 @@ c0036134:	0c0084f0 	jal	0xc00213c0 <memset>
 c0036138:	8fc60024 	lw	a2,36(s8)
 c003613c:	1000fada 	b	0xc0034ca8
 c0036140:	00000000 	nop
-c0036144:	0c00bfce 	jal	0xc002ff38
+c0036144:	0c00bfce 	jal	0xc002ff38 <stub_rx_irq_enable>
 c0036148:	24040001 	li	a0,1
 c003614c:	03c0e821 	move	sp,s8
 c0036150:	8fbf0058 	lw	ra,88(sp)
@@ -56742,6 +57192,8 @@ c0036154:	8fbe0054 	lw	s8,84(sp)
 c0036158:	8fb00050 	lw	s0,80(sp)
 c003615c:	03e00008 	jr	ra
 c0036160:	27bd0060 	addiu	sp,sp,96
+
+PTR_ERR:
 c0036164:	27bdfff8 	addiu	sp,sp,-8
 c0036168:	afbe0000 	sw	s8,0(sp)
 c003616c:	03a0f021 	move	s8,sp
@@ -56752,6 +57204,8 @@ c003617c:	8fbe0000 	lw	s8,0(sp)
 c0036180:	27bd0008 	addiu	sp,sp,8
 c0036184:	03e00008 	jr	ra
 c0036188:	00000000 	nop
+
+IS_ERR:
 c003618c:	27bdfff8 	addiu	sp,sp,-8
 c0036190:	afbe0000 	sw	s8,0(sp)
 c0036194:	03a0f021 	move	s8,sp
@@ -56893,7 +57347,7 @@ c00363a8:	3c02c004 	lui	v0,0xc004
 c00363ac:	2444255c 	addiu	a0,v0,9564
 c00363b0:	8c65cb98 	lw	a1,-13416(v1)
 c00363b4:	24060040 	li	a2,64
-c00363b8:	0c00ed40 	jal	0xc003b500
+c00363b8:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00363bc:	00000000 	nop
 c00363c0:	100004fa 	b	0xc00377ac
 c00363c4:	00000000 	nop
@@ -56949,7 +57403,7 @@ c0036488:	3c02c004 	lui	v0,0xc004
 c003648c:	2444256c 	addiu	a0,v0,9580
 c0036490:	8c65cb98 	lw	a1,-13416(v1)
 c0036494:	24060040 	li	a2,64
-c0036498:	0c00ed40 	jal	0xc003b500
+c0036498:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c003649c:	00000000 	nop
 c00364a0:	100004c2 	b	0xc00377ac
 c00364a4:	00000000 	nop
@@ -57005,7 +57459,7 @@ c0036568:	3c02c004 	lui	v0,0xc004
 c003656c:	2444257c 	addiu	a0,v0,9596
 c0036570:	8c65cb98 	lw	a1,-13416(v1)
 c0036574:	24060040 	li	a2,64
-c0036578:	0c00ed40 	jal	0xc003b500
+c0036578:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c003657c:	00000000 	nop
 c0036580:	1000048a 	b	0xc00377ac
 c0036584:	00000000 	nop
@@ -57035,7 +57489,7 @@ c00365e0:	3c02c004 	lui	v0,0xc004
 c00365e4:	2444258c 	addiu	a0,v0,9612
 c00365e8:	8c65cb98 	lw	a1,-13416(v1)
 c00365ec:	24060040 	li	a2,64
-c00365f0:	0c00ed40 	jal	0xc003b500
+c00365f0:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00365f4:	00000000 	nop
 c00365f8:	1000046c 	b	0xc00377ac
 c00365fc:	00000000 	nop
@@ -57090,7 +57544,7 @@ c00366bc:	8fc20038 	lw	v0,56(s8)
 c00366c0:	8c42008c 	lw	v0,140(v0)
 c00366c4:	24420010 	addiu	v0,v0,16
 c00366c8:	00402021 	move	a0,v0
-c00366cc:	0c00ddf9 	jal	0xc00377e4
+c00366cc:	0c00ddf9 	jal	0xc00377e4 <deref_word>
 c00366d0:	00000000 	nop
 c00366d4:	00402021 	move	a0,v0
 c00366d8:	8fc50018 	lw	a1,24(s8)
@@ -57102,7 +57556,7 @@ c00366ec:	3c02c004 	lui	v0,0xc004
 c00366f0:	2444259c 	addiu	a0,v0,9628
 c00366f4:	8c65cb98 	lw	a1,-13416(v1)
 c00366f8:	24060040 	li	a2,64
-c00366fc:	0c00ed40 	jal	0xc003b500
+c00366fc:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036700:	00000000 	nop
 c0036704:	10000429 	b	0xc00377ac
 c0036708:	00000000 	nop
@@ -57150,7 +57604,7 @@ c00367ac:	3c02c004 	lui	v0,0xc004
 c00367b0:	244425b0 	addiu	a0,v0,9648
 c00367b4:	8c65cb98 	lw	a1,-13416(v1)
 c00367b8:	24060040 	li	a2,64
-c00367bc:	0c00ed40 	jal	0xc003b500
+c00367bc:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00367c0:	00000000 	nop
 c00367c4:	100003f9 	b	0xc00377ac
 c00367c8:	00000000 	nop
@@ -57198,7 +57652,7 @@ c003686c:	3c02c004 	lui	v0,0xc004
 c0036870:	244425c0 	addiu	a0,v0,9664
 c0036874:	8c65cb98 	lw	a1,-13416(v1)
 c0036878:	24060040 	li	a2,64
-c003687c:	0c00ed40 	jal	0xc003b500
+c003687c:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036880:	00000000 	nop
 c0036884:	100003c9 	b	0xc00377ac
 c0036888:	00000000 	nop
@@ -57228,7 +57682,7 @@ c00368e4:	3c02c004 	lui	v0,0xc004
 c00368e8:	244425d0 	addiu	a0,v0,9680
 c00368ec:	8c65cb98 	lw	a1,-13416(v1)
 c00368f0:	24060040 	li	a2,64
-c00368f4:	0c00ed40 	jal	0xc003b500
+c00368f4:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00368f8:	00000000 	nop
 c00368fc:	100003ab 	b	0xc00377ac
 c0036900:	00000000 	nop
@@ -57289,7 +57743,7 @@ c00369d8:	3c02c004 	lui	v0,0xc004
 c00369dc:	244425e0 	addiu	a0,v0,9696
 c00369e0:	8c65cb98 	lw	a1,-13416(v1)
 c00369e4:	24060040 	li	a2,64
-c00369e8:	0c00ed40 	jal	0xc003b500
+c00369e8:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00369ec:	00000000 	nop
 c00369f0:	1000036e 	b	0xc00377ac
 c00369f4:	00000000 	nop
@@ -57332,7 +57786,7 @@ c0036a84:	3c02c004 	lui	v0,0xc004
 c0036a88:	244425f0 	addiu	a0,v0,9712
 c0036a8c:	8c65cb98 	lw	a1,-13416(v1)
 c0036a90:	24060040 	li	a2,64
-c0036a94:	0c00ed40 	jal	0xc003b500
+c0036a94:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036a98:	00000000 	nop
 c0036a9c:	10000343 	b	0xc00377ac
 c0036aa0:	00000000 	nop
@@ -57393,7 +57847,7 @@ c0036b78:	3c02c004 	lui	v0,0xc004
 c0036b7c:	24442604 	addiu	a0,v0,9732
 c0036b80:	8c65cb98 	lw	a1,-13416(v1)
 c0036b84:	24060040 	li	a2,64
-c0036b88:	0c00ed40 	jal	0xc003b500
+c0036b88:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036b8c:	00000000 	nop
 c0036b90:	10000306 	b	0xc00377ac
 c0036b94:	00000000 	nop
@@ -57448,7 +57902,7 @@ c0036c54:	8fc20038 	lw	v0,56(s8)
 c0036c58:	8c42008c 	lw	v0,140(v0)
 c0036c5c:	24420010 	addiu	v0,v0,16
 c0036c60:	00402021 	move	a0,v0
-c0036c64:	0c00ddf9 	jal	0xc00377e4
+c0036c64:	0c00ddf9 	jal	0xc00377e4 <deref_word>
 c0036c68:	00000000 	nop
 c0036c6c:	00402021 	move	a0,v0
 c0036c70:	8fc50018 	lw	a1,24(s8)
@@ -57466,7 +57920,7 @@ c0036c9c:	8fc20038 	lw	v0,56(s8)
 c0036ca0:	8c42008c 	lw	v0,140(v0)
 c0036ca4:	24420014 	addiu	v0,v0,20
 c0036ca8:	00402021 	move	a0,v0
-c0036cac:	0c00ddf9 	jal	0xc00377e4
+c0036cac:	0c00ddf9 	jal	0xc00377e4 <deref_word>
 c0036cb0:	00000000 	nop
 c0036cb4:	00402021 	move	a0,v0
 c0036cb8:	8fc50018 	lw	a1,24(s8)
@@ -57478,7 +57932,7 @@ c0036ccc:	3c02c004 	lui	v0,0xc004
 c0036cd0:	24442618 	addiu	a0,v0,9752
 c0036cd4:	8c65cb98 	lw	a1,-13416(v1)
 c0036cd8:	24060040 	li	a2,64
-c0036cdc:	0c00ed40 	jal	0xc003b500
+c0036cdc:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036ce0:	00000000 	nop
 c0036ce4:	100002b1 	b	0xc00377ac
 c0036ce8:	00000000 	nop
@@ -57533,7 +57987,7 @@ c0036da8:	8fc20038 	lw	v0,56(s8)
 c0036dac:	8c42008c 	lw	v0,140(v0)
 c0036db0:	24420010 	addiu	v0,v0,16
 c0036db4:	00402021 	move	a0,v0
-c0036db8:	0c00ddf9 	jal	0xc00377e4
+c0036db8:	0c00ddf9 	jal	0xc00377e4 <deref_word>
 c0036dbc:	00000000 	nop
 c0036dc0:	00402021 	move	a0,v0
 c0036dc4:	8fc50018 	lw	a1,24(s8)
@@ -57551,7 +58005,7 @@ c0036df0:	8fc20038 	lw	v0,56(s8)
 c0036df4:	8c42008c 	lw	v0,140(v0)
 c0036df8:	24420014 	addiu	v0,v0,20
 c0036dfc:	00402021 	move	a0,v0
-c0036e00:	0c00ddf9 	jal	0xc00377e4
+c0036e00:	0c00ddf9 	jal	0xc00377e4 <deref_word>
 c0036e04:	00000000 	nop
 c0036e08:	00402021 	move	a0,v0
 c0036e0c:	8fc50018 	lw	a1,24(s8)
@@ -57563,7 +58017,7 @@ c0036e20:	3c02c004 	lui	v0,0xc004
 c0036e24:	24442630 	addiu	a0,v0,9776
 c0036e28:	8c65cb98 	lw	a1,-13416(v1)
 c0036e2c:	24060040 	li	a2,64
-c0036e30:	0c00ed40 	jal	0xc003b500
+c0036e30:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036e34:	00000000 	nop
 c0036e38:	1000025c 	b	0xc00377ac
 c0036e3c:	00000000 	nop
@@ -57612,7 +58066,7 @@ c0036ee4:	3c02c004 	lui	v0,0xc004
 c0036ee8:	24442648 	addiu	a0,v0,9800
 c0036eec:	8c65cb98 	lw	a1,-13416(v1)
 c0036ef0:	24060040 	li	a2,64
-c0036ef4:	0c00ed40 	jal	0xc003b500
+c0036ef4:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036ef8:	00000000 	nop
 c0036efc:	1000022b 	b	0xc00377ac
 c0036f00:	00000000 	nop
@@ -57642,7 +58096,7 @@ c0036f5c:	3c02c004 	lui	v0,0xc004
 c0036f60:	24442660 	addiu	a0,v0,9824
 c0036f64:	8c65cb98 	lw	a1,-13416(v1)
 c0036f68:	24060040 	li	a2,64
-c0036f6c:	0c00ed40 	jal	0xc003b500
+c0036f6c:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036f70:	00000000 	nop
 c0036f74:	1000020d 	b	0xc00377ac
 c0036f78:	00000000 	nop
@@ -57672,7 +58126,7 @@ c0036fd4:	3c02c004 	lui	v0,0xc004
 c0036fd8:	24442678 	addiu	a0,v0,9848
 c0036fdc:	8c65cb98 	lw	a1,-13416(v1)
 c0036fe0:	24060040 	li	a2,64
-c0036fe4:	0c00ed40 	jal	0xc003b500
+c0036fe4:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0036fe8:	00000000 	nop
 c0036fec:	100001ef 	b	0xc00377ac
 c0036ff0:	00000000 	nop
@@ -57702,7 +58156,7 @@ c003704c:	3c02c004 	lui	v0,0xc004
 c0037050:	24442698 	addiu	a0,v0,9880
 c0037054:	8c65cb98 	lw	a1,-13416(v1)
 c0037058:	24060040 	li	a2,64
-c003705c:	0c00ed40 	jal	0xc003b500
+c003705c:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0037060:	00000000 	nop
 c0037064:	100001d1 	b	0xc00377ac
 c0037068:	00000000 	nop
@@ -57763,7 +58217,7 @@ c0037140:	3c02c004 	lui	v0,0xc004
 c0037144:	244426b4 	addiu	a0,v0,9908
 c0037148:	8c65cb98 	lw	a1,-13416(v1)
 c003714c:	24060040 	li	a2,64
-c0037150:	0c00ed40 	jal	0xc003b500
+c0037150:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0037154:	00000000 	nop
 c0037158:	10000194 	b	0xc00377ac
 c003715c:	00000000 	nop
@@ -57811,7 +58265,7 @@ c0037200:	3c02c004 	lui	v0,0xc004
 c0037204:	244426c4 	addiu	a0,v0,9924
 c0037208:	8c65cb98 	lw	a1,-13416(v1)
 c003720c:	24060040 	li	a2,64
-c0037210:	0c00ed40 	jal	0xc003b500
+c0037210:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0037214:	00000000 	nop
 c0037218:	10000164 	b	0xc00377ac
 c003721c:	00000000 	nop
@@ -57859,7 +58313,7 @@ c00372c0:	3c02c004 	lui	v0,0xc004
 c00372c4:	244426d8 	addiu	a0,v0,9944
 c00372c8:	8c65cb98 	lw	a1,-13416(v1)
 c00372cc:	24060040 	li	a2,64
-c00372d0:	0c00ed40 	jal	0xc003b500
+c00372d0:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00372d4:	00000000 	nop
 c00372d8:	10000134 	b	0xc00377ac
 c00372dc:	00000000 	nop
@@ -57938,7 +58392,7 @@ c00373fc:	3c02c004 	lui	v0,0xc004
 c0037400:	244426ec 	addiu	a0,v0,9964
 c0037404:	8c65cb98 	lw	a1,-13416(v1)
 c0037408:	24060040 	li	a2,64
-c003740c:	0c00ed40 	jal	0xc003b500
+c003740c:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c0037410:	00000000 	nop
 c0037414:	100000e5 	b	0xc00377ac
 c0037418:	00000000 	nop
@@ -58005,7 +58459,7 @@ c0037508:	3c02c004 	lui	v0,0xc004
 c003750c:	24442700 	addiu	a0,v0,9984
 c0037510:	8c65cb98 	lw	a1,-13416(v1)
 c0037514:	24060040 	li	a2,64
-c0037518:	0c00ed40 	jal	0xc003b500
+c0037518:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c003751c:	00000000 	nop
 c0037520:	100000a2 	b	0xc00377ac
 c0037524:	00000000 	nop
@@ -58054,7 +58508,7 @@ c00375cc:	3c02c004 	lui	v0,0xc004
 c00375d0:	24442718 	addiu	a0,v0,10008
 c00375d4:	8c65cb98 	lw	a1,-13416(v1)
 c00375d8:	24060040 	li	a2,64
-c00375dc:	0c00ed40 	jal	0xc003b500
+c00375dc:	0c00ed40 	jal	0xc003b500 <gdb_debug_nop>
 c00375e0:	00000000 	nop
 c00375e4:	10000071 	b	0xc00377ac
 c00375e8:	00000000 	nop
@@ -58160,11 +58614,11 @@ c0037774:	2442000c 	addiu	v0,v0,12
 c0037778:	24040002 	li	a0,2
 c003777c:	8c65cb98 	lw	a1,-13416(v1)
 c0037780:	00403021 	move	a2,v0
-c0037784:	0c00bc85 	jal	0xc002f214
+c0037784:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c0037788:	00000000 	nop
 c003778c:	3c02c005 	lui	v0,0xc005
 c0037790:	8c44cb98 	lw	a0,-13416(v0)
-c0037794:	0c00ce7c 	jal	0xc00339f0
+c0037794:	0c00ce7c 	jal	0xc00339f0 <gdb_wait_ack>
 c0037798:	00000000 	nop
 c003779c:	24020001 	li	v0,1
 c00377a0:	afc20028 	sw	v0,40(s8)
@@ -58184,6 +58638,8 @@ c00377d4:	8fbe0030 	lw	s8,48(sp)
 c00377d8:	27bd0038 	addiu	sp,sp,56
 c00377dc:	03e00008 	jr	ra
 c00377e0:	00000000 	nop
+
+deref_word:
 c00377e4:	27bdfff8 	addiu	sp,sp,-8
 c00377e8:	afbe0000 	sw	s8,0(sp)
 c00377ec:	03a0f021 	move	s8,sp
@@ -58195,6 +58651,8 @@ c0037800:	8fbe0000 	lw	s8,0(sp)
 c0037804:	27bd0008 	addiu	sp,sp,8
 c0037808:	03e00008 	jr	ra
 c003780c:	00000000 	nop
+
+gdb_breakpoint:
 c0037810:	27bdfff0 	addiu	sp,sp,-16
 c0037814:	afbe0008 	sw	s8,8(sp)
 c0037818:	03a0f021 	move	s8,sp
@@ -58563,6 +59021,8 @@ c0037da0:	8fbe0008 	lw	s8,8(sp)
 c0037da4:	27bd0010 	addiu	sp,sp,16
 c0037da8:	03e00008 	jr	ra
 c0037dac:	00000000 	nop
+
+mem2hex:
 c0037db0:	27bdffc0 	addiu	sp,sp,-64
 c0037db4:	afbf003c 	sw	ra,60(sp)
 c0037db8:	afbe0038 	sw	s8,56(sp)
@@ -58603,7 +59063,7 @@ c0037e40:	24050061 	li	a1,97
 c0037e44:	0c004400 	jal	0xc0011000 <printf>
 c0037e48:	00000000 	nop
 c0037e4c:	2404ffea 	li	a0,-22
-c0037e50:	0c00e06a 	jal	0xc00381a8
+c0037e50:	0c00e06a 	jal	0xc00381a8 <return_arg>
 c0037e54:	00000000 	nop
 c0037e58:	afc20030 	sw	v0,48(s8)
 c0037e5c:	100000cb 	b	0xc003818c
@@ -58817,6 +59277,8 @@ c0038198:	8fbe0038 	lw	s8,56(sp)
 c003819c:	27bd0040 	addiu	sp,sp,64
 c00381a0:	03e00008 	jr	ra
 c00381a4:	00000000 	nop
+
+return_arg:
 c00381a8:	27bdfff8 	addiu	sp,sp,-8
 c00381ac:	afbe0000 	sw	s8,0(sp)
 c00381b0:	03a0f021 	move	s8,sp
@@ -58827,6 +59289,8 @@ c00381c0:	8fbe0000 	lw	s8,0(sp)
 c00381c4:	27bd0008 	addiu	sp,sp,8
 c00381c8:	03e00008 	jr	ra
 c00381cc:	00000000 	nop
+
+hex2mem:
 c00381d0:	27bdffd0 	addiu	sp,sp,-48
 c00381d4:	afbf002c 	sw	ra,44(sp)
 c00381d8:	afbe0028 	sw	s8,40(sp)
@@ -58863,7 +59327,7 @@ c0038250:	00000000 	nop
 c0038254:	3c02c005 	lui	v0,0xc005
 c0038258:	ac40cb50 	sw	zero,-13488(v0)
 c003825c:	2404ffea 	li	a0,-22
-c0038260:	0c00e06a 	jal	0xc00381a8
+c0038260:	0c00e06a 	jal	0xc00381a8 <return_arg>
 c0038264:	00000000 	nop
 c0038268:	afc20020 	sw	v0,32(s8)
 c003826c:	100000a7 	b	0xc003850c
@@ -59041,6 +59505,8 @@ c0038518:	8fbe0028 	lw	s8,40(sp)
 c003851c:	27bd0030 	addiu	sp,sp,48
 c0038520:	03e00008 	jr	ra
 c0038524:	00000000 	nop
+
+mem2hex_nofault:
 c0038528:	27bdffe8 	addiu	sp,sp,-24
 c003852c:	afbe0010 	sw	s8,16(sp)
 c0038530:	03a0f021 	move	s8,sp
@@ -59451,6 +59917,8 @@ c0038b80:	8fbe0010 	lw	s8,16(sp)
 c0038b84:	27bd0018 	addiu	sp,sp,24
 c0038b88:	03e00008 	jr	ra
 c0038b8c:	00000000 	nop
+
+ebin2mem:
 c0038b90:	27bdffc0 	addiu	sp,sp,-64
 c0038b94:	afbf003c 	sw	ra,60(sp)
 c0038b98:	afbe0038 	sw	s8,56(sp)
@@ -59480,7 +59948,7 @@ c0038bf4:	00000000 	nop
 c0038bf8:	3c02c005 	lui	v0,0xc005
 c0038bfc:	ac40cb50 	sw	zero,-13488(v0)
 c0038c00:	2404ffea 	li	a0,-22
-c0038c04:	0c00e06a 	jal	0xc00381a8
+c0038c04:	0c00e06a 	jal	0xc00381a8 <return_arg>
 c0038c08:	00000000 	nop
 c0038c0c:	afc2001c 	sw	v0,28(s8)
 c0038c10:	100000bf 	b	0xc0038f10
@@ -59682,6 +60150,8 @@ c0038f1c:	8fbe0038 	lw	s8,56(sp)
 c0038f20:	27bd0040 	addiu	sp,sp,64
 c0038f24:	03e00008 	jr	ra
 c0038f28:	00000000 	nop
+
+mem2bin:
 c0038f2c:	27bdffe0 	addiu	sp,sp,-32
 c0038f30:	afbf001c 	sw	ra,28(sp)
 c0038f34:	afbe0018 	sw	s8,24(sp)
@@ -59710,7 +60180,7 @@ c0038f8c:	00000000 	nop
 c0038f90:	3c02c005 	lui	v0,0xc005
 c0038f94:	ac40cb50 	sw	zero,-13488(v0)
 c0038f98:	2404ffea 	li	a0,-22
-c0038f9c:	0c00e06a 	jal	0xc00381a8
+c0038f9c:	0c00e06a 	jal	0xc00381a8 <return_arg>
 c0038fa0:	00000000 	nop
 c0038fa4:	afc20010 	sw	v0,16(s8)
 c0038fa8:	1000000d 	b	0xc0038fe0
@@ -59734,6 +60204,8 @@ c0038fec:	8fbe0018 	lw	s8,24(sp)
 c0038ff0:	27bd0020 	addiu	sp,sp,32
 c0038ff4:	03e00008 	jr	ra
 c0038ff8:	00000000 	nop
+
+hex2mem_nofault:
 c0038ffc:	27bdffd8 	addiu	sp,sp,-40
 c0039000:	afbf0024 	sw	ra,36(sp)
 c0039004:	afbe0020 	sw	s8,32(sp)
@@ -60354,6 +60826,8 @@ c003998c:	8fbe0000 	lw	s8,0(sp)
 c0039990:	27bd0008 	addiu	sp,sp,8
 c0039994:	03e00008 	jr	ra
 c0039998:	00000000 	nop
+
+gdb_byte_to_hex_unused:
 c003999c:	27bdfff8 	addiu	sp,sp,-8
 c00399a0:	afbe0000 	sw	s8,0(sp)
 c00399a4:	03a0f021 	move	s8,sp
@@ -60394,6 +60868,8 @@ c0039a2c:	8fbe0000 	lw	s8,0(sp)
 c0039a30:	27bd0008 	addiu	sp,sp,8
 c0039a34:	03e00008 	jr	ra
 c0039a38:	00000000 	nop
+
+gdb_put_hex64:
 c0039a3c:	27bdffe8 	addiu	sp,sp,-24
 c0039a40:	afbf0014 	sw	ra,20(sp)
 c0039a44:	afbe0010 	sw	s8,16(sp)
@@ -60797,6 +61273,8 @@ c003a078:	8fbe0010 	lw	s8,16(sp)
 c003a07c:	27bd0018 	addiu	sp,sp,24
 c003a080:	03e00008 	jr	ra
 c003a084:	00000000 	nop
+
+hexToInt:
 c003a088:	27bdffe0 	addiu	sp,sp,-32
 c003a08c:	afbf001c 	sw	ra,28(sp)
 c003a090:	afbe0018 	sw	s8,24(sp)
@@ -60847,6 +61325,8 @@ c003a140:	8fbe0018 	lw	s8,24(sp)
 c003a144:	27bd0020 	addiu	sp,sp,32
 c003a148:	03e00008 	jr	ra
 c003a14c:	00000000 	nop
+
+hex_digit_count:
 c003a150:	27bdffe0 	addiu	sp,sp,-32
 c003a154:	afbf001c 	sw	ra,28(sp)
 c003a158:	afbe0018 	sw	s8,24(sp)
@@ -60887,6 +61367,8 @@ c003a1e0:	8fbe0018 	lw	s8,24(sp)
 c003a1e4:	27bd0020 	addiu	sp,sp,32
 c003a1e8:	03e00008 	jr	ra
 c003a1ec:	00000000 	nop
+
+hexToAddr:
 c003a1f0:	27bdffe0 	addiu	sp,sp,-32
 c003a1f4:	afbf001c 	sw	ra,28(sp)
 c003a1f8:	afbe0018 	sw	s8,24(sp)
@@ -60937,6 +61419,8 @@ c003a2a8:	8fbe0018 	lw	s8,24(sp)
 c003a2ac:	27bd0020 	addiu	sp,sp,32
 c003a2b0:	03e00008 	jr	ra
 c003a2b4:	00000000 	nop
+
+hexToInt64:
 c003a2b8:	27bdffe0 	addiu	sp,sp,-32
 c003a2bc:	afbf001c 	sw	ra,28(sp)
 c003a2c0:	afbe0018 	sw	s8,24(sp)
@@ -60999,6 +61483,8 @@ c003a3a0:	8fbe0018 	lw	s8,24(sp)
 c003a3a4:	27bd0020 	addiu	sp,sp,32
 c003a3a8:	03e00008 	jr	ra
 c003a3ac:	00000000 	nop
+
+hexToIntN:
 c003a3b0:	27bdffe0 	addiu	sp,sp,-32
 c003a3b4:	afbf001c 	sw	ra,28(sp)
 c003a3b8:	afbe0018 	sw	s8,24(sp)
@@ -61057,6 +61543,8 @@ c003a488:	8fbe0018 	lw	s8,24(sp)
 c003a48c:	27bd0020 	addiu	sp,sp,32
 c003a490:	03e00008 	jr	ra
 c003a494:	00000000 	nop
+
+gdb_hex_to_long_unused:
 c003a498:	27bdffe0 	addiu	sp,sp,-32
 c003a49c:	afbf001c 	sw	ra,28(sp)
 c003a4a0:	afbe0018 	sw	s8,24(sp)
@@ -61118,6 +61606,8 @@ c003a57c:	8fbe0018 	lw	s8,24(sp)
 c003a580:	27bd0020 	addiu	sp,sp,32
 c003a584:	03e00008 	jr	ra
 c003a588:	00000000 	nop
+
+hex2byte:
 c003a58c:	27bdffe0 	addiu	sp,sp,-32
 c003a590:	afbf001c 	sw	ra,28(sp)
 c003a594:	afbe0018 	sw	s8,24(sp)
@@ -61174,6 +61664,8 @@ c003a65c:	8fbe0018 	lw	s8,24(sp)
 c003a660:	27bd0020 	addiu	sp,sp,32
 c003a664:	03e00008 	jr	ra
 c003a668:	00000000 	nop
+
+shell_init:
 c003a66c:	27bdffe0 	addiu	sp,sp,-32
 c003a670:	afbf0018 	sw	ra,24(sp)
 c003a674:	afbe0014 	sw	s8,20(sp)
@@ -61213,6 +61705,8 @@ c003a6f8:	8fb00010 	lw	s0,16(sp)
 c003a6fc:	27bd0020 	addiu	sp,sp,32
 c003a700:	03e00008 	jr	ra
 c003a704:	00000000 	nop
+
+shell_rb_count:
 c003a708:	27bdfff8 	addiu	sp,sp,-8
 c003a70c:	afbe0000 	sw	s8,0(sp)
 c003a710:	03a0f021 	move	s8,sp
@@ -61238,6 +61732,8 @@ c003a75c:	8fbe0000 	lw	s8,0(sp)
 c003a760:	27bd0008 	addiu	sp,sp,8
 c003a764:	03e00008 	jr	ra
 c003a768:	00000000 	nop
+
+shell_rb_space:
 c003a76c:	27bdfff8 	addiu	sp,sp,-8
 c003a770:	afbe0000 	sw	s8,0(sp)
 c003a774:	03a0f021 	move	s8,sp
@@ -61264,13 +61760,15 @@ c003a7c4:	8fbe0000 	lw	s8,0(sp)
 c003a7c8:	27bd0008 	addiu	sp,sp,8
 c003a7cc:	03e00008 	jr	ra
 c003a7d0:	00000000 	nop
+
+shell_rb_put:
 c003a7d4:	27bdffe0 	addiu	sp,sp,-32
 c003a7d8:	afbf001c 	sw	ra,28(sp)
 c003a7dc:	afbe0018 	sw	s8,24(sp)
 c003a7e0:	03a0f021 	move	s8,sp
 c003a7e4:	afc40020 	sw	a0,32(s8)
 c003a7e8:	afc50024 	sw	a1,36(s8)
-c003a7ec:	0c00e9db 	jal	0xc003a76c
+c003a7ec:	0c00e9db 	jal	0xc003a76c <shell_rb_space>
 c003a7f0:	00000000 	nop
 c003a7f4:	afc20010 	sw	v0,16(s8)
 c003a7f8:	8fc30024 	lw	v1,36(s8)
@@ -61371,13 +61869,15 @@ c003a970:	8fbe0018 	lw	s8,24(sp)
 c003a974:	27bd0020 	addiu	sp,sp,32
 c003a978:	03e00008 	jr	ra
 c003a97c:	00000000 	nop
+
+shell_rb_get:
 c003a980:	27bdffe0 	addiu	sp,sp,-32
 c003a984:	afbf001c 	sw	ra,28(sp)
 c003a988:	afbe0018 	sw	s8,24(sp)
 c003a98c:	03a0f021 	move	s8,sp
 c003a990:	afc40020 	sw	a0,32(s8)
 c003a994:	afc50024 	sw	a1,36(s8)
-c003a998:	0c00e9c2 	jal	0xc003a708
+c003a998:	0c00e9c2 	jal	0xc003a708 <shell_rb_count>
 c003a99c:	00000000 	nop
 c003a9a0:	afc20010 	sw	v0,16(s8)
 c003a9a4:	8fc30024 	lw	v1,36(s8)
@@ -61478,12 +61978,14 @@ c003ab1c:	8fbe0018 	lw	s8,24(sp)
 c003ab20:	27bd0020 	addiu	sp,sp,32
 c003ab24:	03e00008 	jr	ra
 c003ab28:	00000000 	nop
+
+shell_read_buf:
 c003ab2c:	27bdffe0 	addiu	sp,sp,-32
 c003ab30:	afbf001c 	sw	ra,28(sp)
 c003ab34:	afbe0018 	sw	s8,24(sp)
 c003ab38:	03a0f021 	move	s8,sp
 c003ab3c:	afc40020 	sw	a0,32(s8)
-c003ab40:	0c00e9c2 	jal	0xc003a708
+c003ab40:	0c00e9c2 	jal	0xc003a708 <shell_rb_count>
 c003ab44:	00000000 	nop
 c003ab48:	afc20010 	sw	v0,16(s8)
 c003ab4c:	8fc30020 	lw	v1,32(s8)
@@ -61564,6 +62066,8 @@ c003ac74:	8fbe0018 	lw	s8,24(sp)
 c003ac78:	27bd0020 	addiu	sp,sp,32
 c003ac7c:	03e00008 	jr	ra
 c003ac80:	00000000 	nop
+
+shell_copy_lf_to_crlf:
 c003ac84:	27bdffe8 	addiu	sp,sp,-24
 c003ac88:	afbe0010 	sw	s8,16(sp)
 c003ac8c:	03a0f021 	move	s8,sp
@@ -61633,6 +62137,8 @@ c003ad88:	8fbe0010 	lw	s8,16(sp)
 c003ad8c:	27bd0018 	addiu	sp,sp,24
 c003ad90:	03e00008 	jr	ra
 c003ad94:	00000000 	nop
+
+shell_char_class:
 c003ad98:	27bdfff0 	addiu	sp,sp,-16
 c003ad9c:	afbe0008 	sw	s8,8(sp)
 c003ada0:	03a0f021 	move	s8,sp
@@ -61681,6 +62187,8 @@ c003ae48:	8fbe0008 	lw	s8,8(sp)
 c003ae4c:	27bd0010 	addiu	sp,sp,16
 c003ae50:	03e00008 	jr	ra
 c003ae54:	00000000 	nop
+
+shell_strcmp:
 c003ae58:	27bdfff0 	addiu	sp,sp,-16
 c003ae5c:	afbe0008 	sw	s8,8(sp)
 c003ae60:	03a0f021 	move	s8,sp
@@ -61751,28 +62259,28 @@ c003af58:	00000000 	nop
 c003af5c:	3c02c004 	lui	v0,0xc004
 c003af60:	24442878 	addiu	a0,v0,10360
 c003af64:	8fc50028 	lw	a1,40(s8)
-c003af68:	0c00eb96 	jal	0xc003ae58
+c003af68:	0c00eb96 	jal	0xc003ae58 <shell_strcmp>
 c003af6c:	00000000 	nop
 c003af70:	1440001c 	bnez	v0,0xc003afe4
 c003af74:	00000000 	nop
 c003af78:	3c02c004 	lui	v0,0xc004
 c003af7c:	24442880 	addiu	a0,v0,10368
-c003af80:	0c00c804 	jal	0xc0032010
+c003af80:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c003af84:	00000000 	nop
 c003af88:	3c02c004 	lui	v0,0xc004
 c003af8c:	244428a0 	addiu	a0,v0,10400
-c003af90:	0c00c804 	jal	0xc0032010
+c003af90:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c003af94:	00000000 	nop
 c003af98:	3c02c004 	lui	v0,0xc004
 c003af9c:	244428a8 	addiu	a0,v0,10408
-c003afa0:	0c00c804 	jal	0xc0032010
+c003afa0:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c003afa4:	00000000 	nop
 c003afa8:	1000000a 	b	0xc003afd4
 c003afac:	00000000 	nop
 c003afb0:	3c02c004 	lui	v0,0xc004
 c003afb4:	244428b0 	addiu	a0,v0,10416
 c003afb8:	8fc50028 	lw	a1,40(s8)
-c003afbc:	0c00eb96 	jal	0xc003ae58
+c003afbc:	0c00eb96 	jal	0xc003ae58 <shell_strcmp>
 c003afc0:	00000000 	nop
 c003afc4:	14400007 	bnez	v0,0xc003afe4
 c003afc8:	00000000 	nop
@@ -61784,7 +62292,7 @@ c003afdc:	10000007 	b	0xc003affc
 c003afe0:	00000000 	nop
 c003afe4:	3c02c004 	lui	v0,0xc004
 c003afe8:	244428b8 	addiu	a0,v0,10424
-c003afec:	0c00c804 	jal	0xc0032010
+c003afec:	0c00c804 	jal	0xc0032010 <usb_printf_output>
 c003aff0:	00000000 	nop
 c003aff4:	8fc20014 	lw	v0,20(s8)
 c003aff8:	afc20018 	sw	v0,24(s8)
@@ -61795,6 +62303,8 @@ c003b008:	8fbe0020 	lw	s8,32(sp)
 c003b00c:	27bd0028 	addiu	sp,sp,40
 c003b010:	03e00008 	jr	ra
 c003b014:	00000000 	nop
+
+shell_process_line:
 c003b018:	27bdffd0 	addiu	sp,sp,-48
 c003b01c:	afbf002c 	sw	ra,44(sp)
 c003b020:	afbe0028 	sw	s8,40(sp)
@@ -61808,7 +62318,7 @@ c003b03c:	afc0001c 	sw	zero,28(s8)
 c003b040:	3c02c005 	lui	v0,0xc005
 c003b044:	2444cc78 	addiu	a0,v0,-13192
 c003b048:	24050100 	li	a1,256
-c003b04c:	0c00ea60 	jal	0xc003a980
+c003b04c:	0c00ea60 	jal	0xc003a980 <shell_rb_get>
 c003b050:	00000000 	nop
 c003b054:	afc20010 	sw	v0,16(s8)
 c003b058:	8fc20010 	lw	v0,16(s8)
@@ -61822,7 +62332,7 @@ c003b074:	2443cc78 	addiu	v1,v0,-13192
 c003b078:	8fc20010 	lw	v0,16(s8)
 c003b07c:	00621021 	addu	v0,v1,v0
 c003b080:	a0400000 	sb	zero,0(v0)
-c003b084:	0c00e99b 	jal	0xc003a66c
+c003b084:	0c00e99b 	jal	0xc003a66c <shell_init>
 c003b088:	00000000 	nop
 c003b08c:	afc00014 	sw	zero,20(s8)
 c003b090:	8fc20014 	lw	v0,20(s8)
@@ -61868,6 +62378,8 @@ c003b12c:	8fbe0028 	lw	s8,40(sp)
 c003b130:	27bd0030 	addiu	sp,sp,48
 c003b134:	03e00008 	jr	ra
 c003b138:	00000000 	nop
+
+shell_wait_line:
 c003b13c:	27bdffd8 	addiu	sp,sp,-40
 c003b140:	afbf0024 	sw	ra,36(sp)
 c003b144:	afbe0020 	sw	s8,32(sp)
@@ -61881,7 +62393,7 @@ c003b160:	00000000 	nop
 c003b164:	afc20018 	sw	v0,24(s8)
 c003b168:	8fc40028 	lw	a0,40(s8)
 c003b16c:	8fc5002c 	lw	a1,44(s8)
-c003b170:	0c00ea60 	jal	0xc003a980
+c003b170:	0c00ea60 	jal	0xc003a980 <shell_rb_get>
 c003b174:	00000000 	nop
 c003b178:	afc20010 	sw	v0,16(s8)
 c003b17c:	8fc20010 	lw	v0,16(s8)
@@ -61897,7 +62409,7 @@ c003b1a0:	8c43cd78 	lw	v1,-12936(v0)
 c003b1a4:	24020001 	li	v0,1
 c003b1a8:	14620003 	bne	v1,v0,0xc003b1b8
 c003b1ac:	00000000 	nop
-c003b1b0:	0c00e99b 	jal	0xc003a66c
+c003b1b0:	0c00e99b 	jal	0xc003a66c <shell_init>
 c003b1b4:	00000000 	nop
 c003b1b8:	8fc40018 	lw	a0,24(s8)
 c003b1bc:	0c0082de 	jal	0xc0020b78 <os_cpu_store_sr>
@@ -61920,7 +62432,7 @@ c003b1fc:	00000000 	nop
 c003b200:	afc20018 	sw	v0,24(s8)
 c003b204:	8fc40028 	lw	a0,40(s8)
 c003b208:	8fc5002c 	lw	a1,44(s8)
-c003b20c:	0c00ea60 	jal	0xc003a980
+c003b20c:	0c00ea60 	jal	0xc003a980 <shell_rb_get>
 c003b210:	00000000 	nop
 c003b214:	afc20010 	sw	v0,16(s8)
 c003b218:	8fc40018 	lw	a0,24(s8)
@@ -61940,6 +62452,8 @@ c003b24c:	8fbe0020 	lw	s8,32(sp)
 c003b250:	27bd0028 	addiu	sp,sp,40
 c003b254:	03e00008 	jr	ra
 c003b258:	00000000 	nop
+
+shell_line_ready:
 c003b25c:	27bdffe8 	addiu	sp,sp,-24
 c003b260:	afbf0014 	sw	ra,20(sp)
 c003b264:	afbe0010 	sw	s8,16(sp)
@@ -61969,6 +62483,8 @@ c003b2c0:	8fbe0010 	lw	s8,16(sp)
 c003b2c4:	27bd0018 	addiu	sp,sp,24
 c003b2c8:	03e00008 	jr	ra
 c003b2cc:	00000000 	nop
+
+shell_toggle_block:
 c003b2d0:	27bdffe8 	addiu	sp,sp,-24
 c003b2d4:	afbf0014 	sw	ra,20(sp)
 c003b2d8:	afbe0010 	sw	s8,16(sp)
@@ -61991,7 +62507,7 @@ c003b318:	14620017 	bne	v1,v0,0xc003b378
 c003b31c:	00000000 	nop
 c003b320:	3c02c004 	lui	v0,0xc004
 c003b324:	244428d8 	addiu	a0,v0,10456
-c003b328:	0c00c7ec 	jal	0xc0031fb0
+c003b328:	0c00c7ec 	jal	0xc0031fb0 <usb_serial_puts>
 c003b32c:	00000000 	nop
 c003b330:	10000011 	b	0xc003b378
 c003b334:	00000000 	nop
@@ -62009,7 +62525,7 @@ c003b360:	14620005 	bne	v1,v0,0xc003b378
 c003b364:	00000000 	nop
 c003b368:	3c02c004 	lui	v0,0xc004
 c003b36c:	2444290c 	addiu	a0,v0,10508
-c003b370:	0c00c7ec 	jal	0xc0031fb0
+c003b370:	0c00c7ec 	jal	0xc0031fb0 <usb_serial_puts>
 c003b374:	00000000 	nop
 c003b378:	03c0e821 	move	sp,s8
 c003b37c:	8fbf0014 	lw	ra,20(sp)
@@ -62017,6 +62533,8 @@ c003b380:	8fbe0010 	lw	s8,16(sp)
 c003b384:	27bd0018 	addiu	sp,sp,24
 c003b388:	03e00008 	jr	ra
 c003b38c:	00000000 	nop
+
+gs_setup_complete:
 c003b390:	27bdffe8 	addiu	sp,sp,-24
 c003b394:	afbf0014 	sw	ra,20(sp)
 c003b398:	afbe0010 	sw	s8,16(sp)
@@ -62029,7 +62547,7 @@ c003b3b0:	2402ff7d 	li	v0,-131
 c003b3b4:	14620004 	bne	v1,v0,0xc003b3c8
 c003b3b8:	00000000 	nop
 c003b3bc:	8fc40018 	lw	a0,24(s8)
-c003b3c0:	0c00b577 	jal	0xc002d5dc
+c003b3c0:	0c00b577 	jal	0xc002d5dc <aotg_ep_fifo_flush>
 c003b3c4:	00000000 	nop
 c003b3c8:	03c0e821 	move	sp,s8
 c003b3cc:	8fbf0014 	lw	ra,20(sp)
@@ -62037,6 +62555,8 @@ c003b3d0:	8fbe0010 	lw	s8,16(sp)
 c003b3d4:	27bd0018 	addiu	sp,sp,24
 c003b3d8:	03e00008 	jr	ra
 c003b3dc:	00000000 	nop
+
+gs_ep0_queue:
 c003b3e0:	27bdffe0 	addiu	sp,sp,-32
 c003b3e4:	afbf001c 	sw	ra,28(sp)
 c003b3e8:	afbe0018 	sw	s8,24(sp)
@@ -62048,7 +62568,7 @@ c003b3fc:	3c02c005 	lui	v0,0xc005
 c003b400:	8c42881c 	lw	v0,-30692(v0)
 c003b404:	00602021 	move	a0,v1
 c003b408:	8c450110 	lw	a1,272(v0)
-c003b40c:	0c00b392 	jal	0xc002ce48
+c003b40c:	0c00b392 	jal	0xc002ce48 <aotg_ep_queue>
 c003b410:	00000000 	nop
 c003b414:	afc20010 	sw	v0,16(s8)
 c003b418:	8fc20010 	lw	v0,16(s8)
@@ -62058,6 +62578,8 @@ c003b424:	8fbe0018 	lw	s8,24(sp)
 c003b428:	27bd0020 	addiu	sp,sp,32
 c003b42c:	03e00008 	jr	ra
 c003b430:	00000000 	nop
+
+gs_ep0_queue_busy:
 c003b434:	27bdffe0 	addiu	sp,sp,-32
 c003b438:	afbf001c 	sw	ra,28(sp)
 c003b43c:	afbe0018 	sw	s8,24(sp)
@@ -62071,7 +62593,7 @@ c003b458:	24020001 	li	v0,1
 c003b45c:	ac620000 	sw	v0,0(v1)
 c003b460:	8fc40020 	lw	a0,32(s8)
 c003b464:	8fc50024 	lw	a1,36(s8)
-c003b468:	0c00b392 	jal	0xc002ce48
+c003b468:	0c00b392 	jal	0xc002ce48 <aotg_ep_queue>
 c003b46c:	00000000 	nop
 c003b470:	afc20010 	sw	v0,16(s8)
 c003b474:	8fc20010 	lw	v0,16(s8)
@@ -62086,6 +62608,8 @@ c003b494:	8fbe0018 	lw	s8,24(sp)
 c003b498:	27bd0020 	addiu	sp,sp,32
 c003b49c:	03e00008 	jr	ra
 c003b4a0:	00000000 	nop
+
+gdb_state_below_6:
 c003b4a4:	27bdfff8 	addiu	sp,sp,-8
 c003b4a8:	afbe0000 	sw	s8,0(sp)
 c003b4ac:	03a0f021 	move	s8,sp
@@ -62098,6 +62622,8 @@ c003b4c4:	8fbe0000 	lw	s8,0(sp)
 c003b4c8:	27bd0008 	addiu	sp,sp,8
 c003b4cc:	03e00008 	jr	ra
 c003b4d0:	00000000 	nop
+
+gdb_empty_c003b4d4:
 c003b4d4:	27bdfff8 	addiu	sp,sp,-8
 c003b4d8:	afbe0000 	sw	s8,0(sp)
 c003b4dc:	03a0f021 	move	s8,sp
@@ -62109,6 +62635,8 @@ c003b4f0:	8fbe0000 	lw	s8,0(sp)
 c003b4f4:	27bd0008 	addiu	sp,sp,8
 c003b4f8:	03e00008 	jr	ra
 c003b4fc:	00000000 	nop
+
+gdb_debug_nop:
 c003b500:	27bdfff8 	addiu	sp,sp,-8
 c003b504:	afbe0000 	sw	s8,0(sp)
 c003b508:	03a0f021 	move	s8,sp
@@ -62120,6 +62648,8 @@ c003b51c:	8fbe0000 	lw	s8,0(sp)
 c003b520:	27bd0008 	addiu	sp,sp,8
 c003b524:	03e00008 	jr	ra
 c003b528:	00000000 	nop
+
+gdb_in_debug_mode:
 c003b52c:	27bdffe8 	addiu	sp,sp,-24
 c003b530:	afbe0010 	sw	s8,16(sp)
 c003b534:	03a0f021 	move	s8,sp
@@ -62274,6 +62804,8 @@ c003b774:	8fbe0018 	lw	s8,24(sp)
 c003b778:	27bd0020 	addiu	sp,sp,32
 c003b77c:	03e00008 	jr	ra
 c003b780:	00000000 	nop
+
+gdb_hw_break_alloc:
 c003b784:	27bdffe8 	addiu	sp,sp,-24
 c003b788:	afbe0010 	sw	s8,16(sp)
 c003b78c:	03a0f021 	move	s8,sp
@@ -62406,6 +62938,8 @@ c003b984:	8fbe0010 	lw	s8,16(sp)
 c003b988:	27bd0018 	addiu	sp,sp,24
 c003b98c:	03e00008 	jr	ra
 c003b990:	00000000 	nop
+
+gdb_set_hw_break:
 c003b994:	27bdffd0 	addiu	sp,sp,-48
 c003b998:	afbf002c 	sw	ra,44(sp)
 c003b99c:	afbe0028 	sw	s8,40(sp)
@@ -62453,7 +62987,7 @@ c003ba40:	00000000 	nop
 c003ba44:	8fc40030 	lw	a0,48(s8)
 c003ba48:	8fc50018 	lw	a1,24(s8)
 c003ba4c:	8fc60014 	lw	a2,20(s8)
-c003ba50:	0c00ede1 	jal	0xc003b784
+c003ba50:	0c00ede1 	jal	0xc003b784 <gdb_hw_break_alloc>
 c003ba54:	00000000 	nop
 c003ba58:	afc20010 	sw	v0,16(s8)
 c003ba5c:	8fc20010 	lw	v0,16(s8)
@@ -62507,6 +63041,8 @@ c003bb18:	8fbe0028 	lw	s8,40(sp)
 c003bb1c:	27bd0030 	addiu	sp,sp,48
 c003bb20:	03e00008 	jr	ra
 c003bb24:	00000000 	nop
+
+gdb_remove_hw_break:
 c003bb28:	27bdfff0 	addiu	sp,sp,-16
 c003bb2c:	afbe0008 	sw	s8,8(sp)
 c003bb30:	03a0f021 	move	s8,sp
@@ -62639,6 +63175,8 @@ c003bd28:	8fbe0008 	lw	s8,8(sp)
 c003bd2c:	27bd0010 	addiu	sp,sp,16
 c003bd30:	03e00008 	jr	ra
 c003bd34:	00000000 	nop
+
+gdb_empty_c003bd38:
 c003bd38:	27bdfff8 	addiu	sp,sp,-8
 c003bd3c:	afbe0000 	sw	s8,0(sp)
 c003bd40:	03a0f021 	move	s8,sp
@@ -62647,6 +63185,8 @@ c003bd48:	8fbe0000 	lw	s8,0(sp)
 c003bd4c:	27bd0008 	addiu	sp,sp,8
 c003bd50:	03e00008 	jr	ra
 c003bd54:	00000000 	nop
+
+gdb_arch_read_instr:
 c003bd58:	27bdffd8 	addiu	sp,sp,-40
 c003bd5c:	afbf0024 	sw	ra,36(sp)
 c003bd60:	afbe0020 	sw	s8,32(sp)
@@ -62668,6 +63208,8 @@ c003bd9c:	8fbe0020 	lw	s8,32(sp)
 c003bda0:	27bd0028 	addiu	sp,sp,40
 c003bda4:	03e00008 	jr	ra
 c003bda8:	00000000 	nop
+
+gdb_arch_set_breakpoint:
 c003bdac:	27bdffe0 	addiu	sp,sp,-32
 c003bdb0:	afbf001c 	sw	ra,28(sp)
 c003bdb4:	afbe0018 	sw	s8,24(sp)
@@ -62711,6 +63253,8 @@ c003be48:	8fbe0018 	lw	s8,24(sp)
 c003be4c:	27bd0020 	addiu	sp,sp,32
 c003be50:	03e00008 	jr	ra
 c003be54:	00000000 	nop
+
+gdb_arch_remove_breakpoint:
 c003be58:	27bdffe0 	addiu	sp,sp,-32
 c003be5c:	afbf001c 	sw	ra,28(sp)
 c003be60:	afbe0018 	sw	s8,24(sp)
@@ -62739,6 +63283,8 @@ c003beb8:	8fbe0018 	lw	s8,24(sp)
 c003bebc:	27bd0020 	addiu	sp,sp,32
 c003bec0:	03e00008 	jr	ra
 c003bec4:	00000000 	nop
+
+gdb_write_watch_regs:
 c003bec8:	27bdffe8 	addiu	sp,sp,-24
 c003becc:	afbe0010 	sw	s8,16(sp)
 c003bed0:	03a0f021 	move	s8,sp
@@ -62764,6 +63310,8 @@ c003bf1c:	03c0e821 	move	sp,s8
 c003bf20:	8fbe0010 	lw	s8,16(sp)
 c003bf24:	03e00008 	jr	ra
 c003bf28:	27bd0018 	addiu	sp,sp,24
+
+gdb_read_watch_status:
 c003bf2c:	27bdffe8 	addiu	sp,sp,-24
 c003bf30:	afbe0010 	sw	s8,16(sp)
 c003bf34:	03a0f021 	move	s8,sp
@@ -62825,6 +63373,8 @@ c003c010:	03c0e821 	move	sp,s8
 c003c014:	8fbe0010 	lw	s8,16(sp)
 c003c018:	03e00008 	jr	ra
 c003c01c:	27bd0018 	addiu	sp,sp,24
+
+gdb_hw_slot_disarm:
 c003c020:	27bdffe8 	addiu	sp,sp,-24
 c003c024:	afbf0014 	sw	ra,20(sp)
 c003c028:	afbe0010 	sw	s8,16(sp)
@@ -62833,7 +63383,7 @@ c003c030:	afc40018 	sw	a0,24(s8)
 c003c034:	8fc20018 	lw	v0,24(s8)
 c003c038:	8c440010 	lw	a0,16(v0)
 c003c03c:	00002821 	move	a1,zero
-c003c040:	0c00efb2 	jal	0xc003bec8
+c003c040:	0c00efb2 	jal	0xc003bec8 <gdb_write_watch_regs>
 c003c044:	00000000 	nop
 c003c048:	00001021 	move	v0,zero
 c003c04c:	03c0e821 	move	sp,s8
@@ -62842,6 +63392,8 @@ c003c054:	8fbe0010 	lw	s8,16(sp)
 c003c058:	27bd0018 	addiu	sp,sp,24
 c003c05c:	03e00008 	jr	ra
 c003c060:	00000000 	nop
+
+gdb_hw_slot_arm:
 c003c064:	27bdffe0 	addiu	sp,sp,-32
 c003c068:	afbf001c 	sw	ra,28(sp)
 c003c06c:	afbe0018 	sw	s8,24(sp)
@@ -62864,7 +63416,7 @@ c003c0ac:	34420004 	ori	v0,v0,0x4
 c003c0b0:	afc20010 	sw	v0,16(s8)
 c003c0b4:	8fc40024 	lw	a0,36(s8)
 c003c0b8:	8fc50010 	lw	a1,16(s8)
-c003c0bc:	0c00efb2 	jal	0xc003bec8
+c003c0bc:	0c00efb2 	jal	0xc003bec8 <gdb_write_watch_regs>
 c003c0c0:	00000000 	nop
 c003c0c4:	00001021 	move	v0,zero
 c003c0c8:	03c0e821 	move	sp,s8
@@ -62873,6 +63425,8 @@ c003c0d0:	8fbe0018 	lw	s8,24(sp)
 c003c0d4:	27bd0020 	addiu	sp,sp,32
 c003c0d8:	03e00008 	jr	ra
 c003c0dc:	00000000 	nop
+
+gdb_set_hw_slot_variant_unused:
 c003c0e0:	27bdffd8 	addiu	sp,sp,-40
 c003c0e4:	afbf0024 	sw	ra,36(sp)
 c003c0e8:	afbe0020 	sw	s8,32(sp)
@@ -62937,7 +63491,7 @@ c003c1d0:	10000006 	b	0xc003c1ec
 c003c1d4:	00000000 	nop
 c003c1d8:	8fc4002c 	lw	a0,44(s8)
 c003c1dc:	8fc50010 	lw	a1,16(s8)
-c003c1e0:	0c00efb2 	jal	0xc003bec8
+c003c1e0:	0c00efb2 	jal	0xc003bec8 <gdb_write_watch_regs>
 c003c1e4:	00000000 	nop
 c003c1e8:	afc00014 	sw	zero,20(s8)
 c003c1ec:	8fc20014 	lw	v0,20(s8)
@@ -62947,6 +63501,8 @@ c003c1f8:	8fbe0020 	lw	s8,32(sp)
 c003c1fc:	27bd0028 	addiu	sp,sp,40
 c003c200:	03e00008 	jr	ra
 c003c204:	00000000 	nop
+
+gdb_activate_sw_breakpoints:
 c003c208:	27bdffd8 	addiu	sp,sp,-40
 c003c20c:	afbf0024 	sw	ra,36(sp)
 c003c210:	afbe0020 	sw	s8,32(sp)
@@ -63001,7 +63557,7 @@ c003c2d0:	8fc40018 	lw	a0,24(s8)
 c003c2d4:	00402821 	move	a1,v0
 c003c2d8:	3c02c005 	lui	v0,0xc005
 c003c2dc:	24468cac 	addiu	a2,v0,-29524
-c003c2e0:	0c00ef6b 	jal	0xc003bdac
+c003c2e0:	0c00ef6b 	jal	0xc003bdac <gdb_arch_set_breakpoint>
 c003c2e4:	00000000 	nop
 c003c2e8:	afc20014 	sw	v0,20(s8)
 c003c2ec:	8fc20014 	lw	v0,20(s8)
@@ -63013,11 +63569,11 @@ c003c300:	10000019 	b	0xc003c368
 c003c304:	00000000 	nop
 c003c308:	8fc40018 	lw	a0,24(s8)
 c003c30c:	24050004 	li	a1,4
-c003c310:	0c00fd04 	jal	0xc003f410
+c003c310:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003c314:	00000000 	nop
 c003c318:	8fc40018 	lw	a0,24(s8)
 c003c31c:	24050004 	li	a1,4
-c003c320:	0c00fcf4 	jal	0xc003f3d0
+c003c320:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003c324:	00000000 	nop
 c003c328:	3c04c005 	lui	a0,0xc005
 c003c32c:	8fc30010 	lw	v1,16(s8)
@@ -63042,6 +63598,8 @@ c003c374:	8fbe0020 	lw	s8,32(sp)
 c003c378:	27bd0028 	addiu	sp,sp,40
 c003c37c:	03e00008 	jr	ra
 c003c380:	00000000 	nop
+
+gdb_correct_hw_break:
 c003c384:	27bdffe0 	addiu	sp,sp,-32
 c003c388:	afbf001c 	sw	ra,28(sp)
 c003c38c:	afbe0018 	sw	s8,24(sp)
@@ -63067,7 +63625,7 @@ c003c3d8:	1000001c 	b	0xc003c44c
 c003c3dc:	00000000 	nop
 c003c3e0:	8fc40010 	lw	a0,16(s8)
 c003c3e4:	8fc50014 	lw	a1,20(s8)
-c003c3e8:	0c00f019 	jal	0xc003c064
+c003c3e8:	0c00f019 	jal	0xc003c064 <gdb_hw_slot_arm>
 c003c3ec:	00000000 	nop
 c003c3f0:	3c04c005 	lui	a0,0xc005
 c003c3f4:	8fc30010 	lw	v1,16(s8)
@@ -63104,6 +63662,8 @@ c003c46c:	8fbe0018 	lw	s8,24(sp)
 c003c470:	27bd0020 	addiu	sp,sp,32
 c003c474:	03e00008 	jr	ra
 c003c478:	00000000 	nop
+
+gdb_set_sw_break:
 c003c47c:	27bdffe8 	addiu	sp,sp,-24
 c003c480:	afbe0010 	sw	s8,16(sp)
 c003c484:	03a0f021 	move	s8,sp
@@ -63291,6 +63851,8 @@ c003c758:	8fbe0010 	lw	s8,16(sp)
 c003c75c:	27bd0018 	addiu	sp,sp,24
 c003c760:	03e00008 	jr	ra
 c003c764:	00000000 	nop
+
+gdb_deactivate_sw_breakpoints:
 c003c768:	27bdffd8 	addiu	sp,sp,-40
 c003c76c:	afbf0024 	sw	ra,36(sp)
 c003c770:	afbe0020 	sw	s8,32(sp)
@@ -63356,7 +63918,7 @@ c003c85c:	2442cea0 	addiu	v0,v0,-12640
 c003c860:	00621021 	addu	v0,v1,v0
 c003c864:	8fc40018 	lw	a0,24(s8)
 c003c868:	00402821 	move	a1,v0
-c003c86c:	0c00ef96 	jal	0xc003be58
+c003c86c:	0c00ef96 	jal	0xc003be58 <gdb_arch_remove_breakpoint>
 c003c870:	00000000 	nop
 c003c874:	afc20014 	sw	v0,20(s8)
 c003c878:	8fc20014 	lw	v0,20(s8)
@@ -63364,11 +63926,11 @@ c003c87c:	14400009 	bnez	v0,0xc003c8a4
 c003c880:	00000000 	nop
 c003c884:	8fc40018 	lw	a0,24(s8)
 c003c888:	24050004 	li	a1,4
-c003c88c:	0c00fd04 	jal	0xc003f410
+c003c88c:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003c890:	00000000 	nop
 c003c894:	8fc40018 	lw	a0,24(s8)
 c003c898:	24050004 	li	a1,4
-c003c89c:	0c00fcf4 	jal	0xc003f3d0
+c003c89c:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003c8a0:	00000000 	nop
 c003c8a4:	3c04c005 	lui	a0,0xc005
 c003c8a8:	8fc30010 	lw	v1,16(s8)
@@ -63392,6 +63954,8 @@ c003c8ec:	8fbe0020 	lw	s8,32(sp)
 c003c8f0:	27bd0028 	addiu	sp,sp,40
 c003c8f4:	03e00008 	jr	ra
 c003c8f8:	00000000 	nop
+
+gdb_disable_hw_breaks:
 c003c8fc:	27bdffe0 	addiu	sp,sp,-32
 c003c900:	afbf001c 	sw	ra,28(sp)
 c003c904:	afbe0018 	sw	s8,24(sp)
@@ -63423,7 +63987,7 @@ c003c968:	3c02c005 	lui	v0,0xc005
 c003c96c:	2442d66c 	addiu	v0,v0,-10644
 c003c970:	00621021 	addu	v0,v1,v0
 c003c974:	00402021 	move	a0,v0
-c003c978:	0c00f008 	jal	0xc003c020
+c003c978:	0c00f008 	jal	0xc003c020 <gdb_hw_slot_disarm>
 c003c97c:	00000000 	nop
 c003c980:	3c04c005 	lui	a0,0xc005
 c003c984:	8fc30010 	lw	v1,16(s8)
@@ -63468,7 +64032,7 @@ c003ca1c:	3c02c005 	lui	v0,0xc005
 c003ca20:	2442d680 	addiu	v0,v0,-10624
 c003ca24:	00621021 	addu	v0,v1,v0
 c003ca28:	00402021 	move	a0,v0
-c003ca2c:	0c00f008 	jal	0xc003c020
+c003ca2c:	0c00f008 	jal	0xc003c020 <gdb_hw_slot_disarm>
 c003ca30:	00000000 	nop
 c003ca34:	3c04c005 	lui	a0,0xc005
 c003ca38:	8fc30010 	lw	v1,16(s8)
@@ -63492,6 +64056,8 @@ c003ca7c:	8fbe0018 	lw	s8,24(sp)
 c003ca80:	27bd0020 	addiu	sp,sp,32
 c003ca84:	03e00008 	jr	ra
 c003ca88:	00000000 	nop
+
+gdb_remove_sw_break:
 c003ca8c:	27bdfff0 	addiu	sp,sp,-16
 c003ca90:	afbe0008 	sw	s8,8(sp)
 c003ca94:	03a0f021 	move	s8,sp
@@ -63583,6 +64149,8 @@ c003cbe8:	8fbe0008 	lw	s8,8(sp)
 c003cbec:	27bd0010 	addiu	sp,sp,16
 c003cbf0:	03e00008 	jr	ra
 c003cbf4:	00000000 	nop
+
+gdb_isremovedbreak:
 c003cbf8:	27bdfff0 	addiu	sp,sp,-16
 c003cbfc:	afbe0008 	sw	s8,8(sp)
 c003cc00:	03a0f021 	move	s8,sp
@@ -63632,6 +64200,8 @@ c003ccac:	8fbe0008 	lw	s8,8(sp)
 c003ccb0:	27bd0010 	addiu	sp,sp,16
 c003ccb4:	03e00008 	jr	ra
 c003ccb8:	00000000 	nop
+
+gdb_remove_all_break:
 c003ccbc:	27bdffd8 	addiu	sp,sp,-40
 c003ccc0:	afbf0024 	sw	ra,36(sp)
 c003ccc4:	afbe0020 	sw	s8,32(sp)
@@ -63676,7 +64246,7 @@ c003cd5c:	2442cea0 	addiu	v0,v0,-12640
 c003cd60:	00621021 	addu	v0,v1,v0
 c003cd64:	8fc40018 	lw	a0,24(s8)
 c003cd68:	00402821 	move	a1,v0
-c003cd6c:	0c00ef96 	jal	0xc003be58
+c003cd6c:	0c00ef96 	jal	0xc003be58 <gdb_arch_remove_breakpoint>
 c003cd70:	00000000 	nop
 c003cd74:	afc20014 	sw	v0,20(s8)
 c003cd78:	8fc20014 	lw	v0,20(s8)
@@ -63684,11 +64254,11 @@ c003cd7c:	14400009 	bnez	v0,0xc003cda4
 c003cd80:	00000000 	nop
 c003cd84:	8fc40018 	lw	a0,24(s8)
 c003cd88:	24050004 	li	a1,4
-c003cd8c:	0c00fd04 	jal	0xc003f410
+c003cd8c:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003cd90:	00000000 	nop
 c003cd94:	8fc40018 	lw	a0,24(s8)
 c003cd98:	24050004 	li	a1,4
-c003cd9c:	0c00fcf4 	jal	0xc003f3d0
+c003cd9c:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003cda0:	00000000 	nop
 c003cda4:	3c04c005 	lui	a0,0xc005
 c003cda8:	8fc30010 	lw	v1,16(s8)
@@ -63705,7 +64275,7 @@ c003cdd0:	24420001 	addiu	v0,v0,1
 c003cdd4:	afc20010 	sw	v0,16(s8)
 c003cdd8:	1000ffbe 	b	0xc003ccd4
 c003cddc:	00000000 	nop
-c003cde0:	0c00ef4e 	jal	0xc003bd38
+c003cde0:	0c00ef4e 	jal	0xc003bd38 <gdb_empty_c003bd38>
 c003cde4:	00000000 	nop
 c003cde8:	00001021 	move	v0,zero
 c003cdec:	03c0e821 	move	sp,s8
@@ -63714,6 +64284,8 @@ c003cdf4:	8fbe0020 	lw	s8,32(sp)
 c003cdf8:	27bd0028 	addiu	sp,sp,40
 c003cdfc:	03e00008 	jr	ra
 c003ce00:	00000000 	nop
+
+gdb_sdbbp:
 c003ce04:	27bdfff8 	addiu	sp,sp,-8
 c003ce08:	afbe0000 	sw	s8,0(sp)
 c003ce0c:	03a0f021 	move	s8,sp
@@ -63724,6 +64296,8 @@ c003ce1c:	03c0e821 	move	sp,s8
 c003ce20:	8fbe0000 	lw	s8,0(sp)
 c003ce24:	03e00008 	jr	ra
 c003ce28:	27bd0008 	addiu	sp,sp,8
+
+gdb_empty_c003ce2c:
 c003ce2c:	27bdfff8 	addiu	sp,sp,-8
 c003ce30:	afbe0000 	sw	s8,0(sp)
 c003ce34:	03a0f021 	move	s8,sp
@@ -63732,6 +64306,8 @@ c003ce3c:	8fbe0000 	lw	s8,0(sp)
 c003ce40:	27bd0008 	addiu	sp,sp,8
 c003ce44:	03e00008 	jr	ra
 c003ce48:	00000000 	nop
+
+gdb_set_breakpoints_enabled:
 c003ce4c:	27bdfff8 	addiu	sp,sp,-8
 c003ce50:	afbe0000 	sw	s8,0(sp)
 c003ce54:	03a0f021 	move	s8,sp
@@ -63745,6 +64321,8 @@ c003ce70:	8fbe0000 	lw	s8,0(sp)
 c003ce74:	27bd0008 	addiu	sp,sp,8
 c003ce78:	03e00008 	jr	ra
 c003ce7c:	00000000 	nop
+
+gdb_hw_break_hit:
 c003ce80:	27bdffd8 	addiu	sp,sp,-40
 c003ce84:	afbf0024 	sw	ra,36(sp)
 c003ce88:	afbe0020 	sw	s8,32(sp)
@@ -63776,7 +64354,7 @@ c003ceec:	00021880 	sll	v1,v0,0x2
 c003cef0:	2482d680 	addiu	v0,a0,-10624
 c003cef4:	00621021 	addu	v0,v1,v0
 c003cef8:	8c440010 	lw	a0,16(v0)
-c003cefc:	0c00efcb 	jal	0xc003bf2c
+c003cefc:	0c00efcb 	jal	0xc003bf2c <gdb_read_watch_status>
 c003cf00:	00000000 	nop
 c003cf04:	afc20014 	sw	v0,20(s8)
 c003cf08:	8fc20014 	lw	v0,20(s8)
@@ -63800,6 +64378,8 @@ c003cf4c:	8fbe0020 	lw	s8,32(sp)
 c003cf50:	27bd0028 	addiu	sp,sp,40
 c003cf54:	03e00008 	jr	ra
 c003cf58:	00000000 	nop
+
+gdb_hw_break_hit_addr:
 c003cf5c:	27bdfff8 	addiu	sp,sp,-8
 c003cf60:	afbe0000 	sw	s8,0(sp)
 c003cf64:	03a0f021 	move	s8,sp
@@ -63818,6 +64398,8 @@ c003cf94:	8fbe0000 	lw	s8,0(sp)
 c003cf98:	27bd0008 	addiu	sp,sp,8
 c003cf9c:	03e00008 	jr	ra
 c003cfa0:	00000000 	nop
+
+gdb_hw_break_hit_type:
 c003cfa4:	27bdfff8 	addiu	sp,sp,-8
 c003cfa8:	afbe0000 	sw	s8,0(sp)
 c003cfac:	03a0f021 	move	s8,sp
@@ -63836,6 +64418,8 @@ c003cfdc:	8fbe0000 	lw	s8,0(sp)
 c003cfe0:	27bd0008 	addiu	sp,sp,8
 c003cfe4:	03e00008 	jr	ra
 c003cfe8:	00000000 	nop
+
+gdb_set_prof_point:
 c003cfec:	27bdffe8 	addiu	sp,sp,-24
 c003cff0:	afbe0010 	sw	s8,16(sp)
 c003cff4:	03a0f021 	move	s8,sp
@@ -63959,6 +64543,8 @@ c003d1c8:	8fbe0010 	lw	s8,16(sp)
 c003d1cc:	27bd0018 	addiu	sp,sp,24
 c003d1d0:	03e00008 	jr	ra
 c003d1d4:	00000000 	nop
+
+gdb_remove_prof_point:
 c003d1d8:	27bdfff0 	addiu	sp,sp,-16
 c003d1dc:	afbe0008 	sw	s8,8(sp)
 c003d1e0:	03a0f021 	move	s8,sp
@@ -64028,6 +64614,8 @@ c003d2dc:	8fbe0008 	lw	s8,8(sp)
 c003d2e0:	27bd0010 	addiu	sp,sp,16
 c003d2e4:	03e00008 	jr	ra
 c003d2e8:	00000000 	nop
+
+gdb_activate_prof_points:
 c003d2ec:	27bdffd8 	addiu	sp,sp,-40
 c003d2f0:	afbf0024 	sw	ra,36(sp)
 c003d2f4:	afbe0020 	sw	s8,32(sp)
@@ -64085,7 +64673,7 @@ c003d3c0:	24428cb4 	addiu	v0,v0,-29516
 c003d3c4:	00621021 	addu	v0,v1,v0
 c003d3c8:	8fc40018 	lw	a0,24(s8)
 c003d3cc:	00403021 	move	a2,v0
-c003d3d0:	0c00ef6b 	jal	0xc003bdac
+c003d3d0:	0c00ef6b 	jal	0xc003bdac <gdb_arch_set_breakpoint>
 c003d3d4:	00000000 	nop
 c003d3d8:	afc20014 	sw	v0,20(s8)
 c003d3dc:	8fc20014 	lw	v0,20(s8)
@@ -64097,11 +64685,11 @@ c003d3f0:	10000019 	b	0xc003d458
 c003d3f4:	00000000 	nop
 c003d3f8:	8fc40018 	lw	a0,24(s8)
 c003d3fc:	24050004 	li	a1,4
-c003d400:	0c00fd04 	jal	0xc003f410
+c003d400:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003d404:	00000000 	nop
 c003d408:	8fc40018 	lw	a0,24(s8)
 c003d40c:	24050004 	li	a1,4
-c003d410:	0c00fcf4 	jal	0xc003f3d0
+c003d410:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003d414:	00000000 	nop
 c003d418:	3c04c005 	lui	a0,0xc005
 c003d41c:	8fc30010 	lw	v1,16(s8)
@@ -64126,6 +64714,8 @@ c003d464:	8fbe0020 	lw	s8,32(sp)
 c003d468:	27bd0028 	addiu	sp,sp,40
 c003d46c:	03e00008 	jr	ra
 c003d470:	00000000 	nop
+
+gdb_deactivate_prof_points:
 c003d474:	27bdffd8 	addiu	sp,sp,-40
 c003d478:	afbf0024 	sw	ra,36(sp)
 c003d47c:	afbe0020 	sw	s8,32(sp)
@@ -64192,7 +64782,7 @@ c003d56c:	2442d6c0 	addiu	v0,v0,-10560
 c003d570:	00621021 	addu	v0,v1,v0
 c003d574:	8fc4001c 	lw	a0,28(s8)
 c003d578:	00402821 	move	a1,v0
-c003d57c:	0c00ef96 	jal	0xc003be58
+c003d57c:	0c00ef96 	jal	0xc003be58 <gdb_arch_remove_breakpoint>
 c003d580:	00000000 	nop
 c003d584:	afc20014 	sw	v0,20(s8)
 c003d588:	8fc20014 	lw	v0,20(s8)
@@ -64200,11 +64790,11 @@ c003d58c:	14400009 	bnez	v0,0xc003d5b4
 c003d590:	00000000 	nop
 c003d594:	8fc4001c 	lw	a0,28(s8)
 c003d598:	24050004 	li	a1,4
-c003d59c:	0c00fd04 	jal	0xc003f410
+c003d59c:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003d5a0:	00000000 	nop
 c003d5a4:	8fc4001c 	lw	a0,28(s8)
 c003d5a8:	24050004 	li	a1,4
-c003d5ac:	0c00fcf4 	jal	0xc003f3d0
+c003d5ac:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003d5b0:	00000000 	nop
 c003d5b4:	3c04c005 	lui	a0,0xc005
 c003d5b8:	8fc30010 	lw	v1,16(s8)
@@ -64228,6 +64818,8 @@ c003d5fc:	8fbe0020 	lw	s8,32(sp)
 c003d600:	27bd0028 	addiu	sp,sp,40
 c003d604:	03e00008 	jr	ra
 c003d608:	00000000 	nop
+
+gdb_rearm_prof_point:
 c003d60c:	27bdffd8 	addiu	sp,sp,-40
 c003d610:	afbf0024 	sw	ra,36(sp)
 c003d614:	afbe0020 	sw	s8,32(sp)
@@ -64270,7 +64862,7 @@ c003d6a4:	2442d6c0 	addiu	v0,v0,-10560
 c003d6a8:	00621021 	addu	v0,v1,v0
 c003d6ac:	8fc40014 	lw	a0,20(s8)
 c003d6b0:	00402821 	move	a1,v0
-c003d6b4:	0c00ef96 	jal	0xc003be58
+c003d6b4:	0c00ef96 	jal	0xc003be58 <gdb_arch_remove_breakpoint>
 c003d6b8:	00000000 	nop
 c003d6bc:	afc20010 	sw	v0,16(s8)
 c003d6c0:	8fc20010 	lw	v0,16(s8)
@@ -64282,11 +64874,11 @@ c003d6d4:	10000014 	b	0xc003d728
 c003d6d8:	00000000 	nop
 c003d6dc:	8fc40014 	lw	a0,20(s8)
 c003d6e0:	24050004 	li	a1,4
-c003d6e4:	0c00fd04 	jal	0xc003f410
+c003d6e4:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003d6e8:	00000000 	nop
 c003d6ec:	8fc40014 	lw	a0,20(s8)
 c003d6f0:	24050004 	li	a1,4
-c003d6f4:	0c00fcf4 	jal	0xc003f3d0
+c003d6f4:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003d6f8:	00000000 	nop
 c003d6fc:	3c04c005 	lui	a0,0xc005
 c003d700:	93c30028 	lbu	v1,40(s8)
@@ -64306,6 +64898,8 @@ c003d734:	8fbe0020 	lw	s8,32(sp)
 c003d738:	27bd0028 	addiu	sp,sp,40
 c003d73c:	03e00008 	jr	ra
 c003d740:	00000000 	nop
+
+gdb_mon_at14:
 c003d744:	27bdffe0 	addiu	sp,sp,-32
 c003d748:	afbf001c 	sw	ra,28(sp)
 c003d74c:	afbe0018 	sw	s8,24(sp)
@@ -64319,7 +64913,7 @@ c003d768:	27c20014 	addiu	v0,s8,20
 c003d76c:	27c40010 	addiu	a0,s8,16
 c003d770:	00402821 	move	a1,v0
 c003d774:	24060002 	li	a2,2
-c003d778:	0c00e8ec 	jal	0xc003a3b0
+c003d778:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003d77c:	00000000 	nop
 c003d780:	8fc40024 	lw	a0,36(s8)
 c003d784:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -64331,6 +64925,8 @@ c003d798:	8fbe0018 	lw	s8,24(sp)
 c003d79c:	27bd0020 	addiu	sp,sp,32
 c003d7a0:	03e00008 	jr	ra
 c003d7a4:	00000000 	nop
+
+gdb_mon_fb_send:
 c003d7a8:	27bdffa8 	addiu	sp,sp,-88
 c003d7ac:	afbf0054 	sw	ra,84(sp)
 c003d7b0:	afbe0050 	sw	s8,80(sp)
@@ -64382,7 +64978,7 @@ c003d864:	27c20018 	addiu	v0,s8,24
 c003d868:	24040002 	li	a0,2
 c003d86c:	00402821 	move	a1,v0
 c003d870:	2406002c 	li	a2,44
-c003d874:	0c00bc85 	jal	0xc002f214
+c003d874:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c003d878:	00000000 	nop
 c003d87c:	8fc4005c 	lw	a0,92(s8)
 c003d880:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -64395,6 +64991,8 @@ c003d898:	8fbe0050 	lw	s8,80(sp)
 c003d89c:	27bd0058 	addiu	sp,sp,88
 c003d8a0:	03e00008 	jr	ra
 c003d8a4:	00000000 	nop
+
+gdb_mon_fb_send2:
 c003d8a8:	27bdffd0 	addiu	sp,sp,-48
 c003d8ac:	afbf002c 	sw	ra,44(sp)
 c003d8b0:	afbe0028 	sw	s8,40(sp)
@@ -64449,12 +65047,12 @@ c003d970:	27c2001c 	addiu	v0,s8,28
 c003d974:	27c40010 	addiu	a0,s8,16
 c003d978:	00402821 	move	a1,v0
 c003d97c:	24060008 	li	a2,8
-c003d980:	0c00e8ec 	jal	0xc003a3b0
+c003d980:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003d984:	00000000 	nop
 c003d988:	24040002 	li	a0,2
 c003d98c:	8fc50020 	lw	a1,32(s8)
 c003d990:	8fc6001c 	lw	a2,28(s8)
-c003d994:	0c00bc85 	jal	0xc002f214
+c003d994:	0c00bc85 	jal	0xc002f214 <stub_usb_write>
 c003d998:	00000000 	nop
 c003d99c:	8fc40034 	lw	a0,52(s8)
 c003d9a0:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -64467,6 +65065,8 @@ c003d9b8:	8fbe0028 	lw	s8,40(sp)
 c003d9bc:	27bd0030 	addiu	sp,sp,48
 c003d9c0:	03e00008 	jr	ra
 c003d9c4:	00000000 	nop
+
+gdb_mon_at8:
 c003d9c8:	27bdffd0 	addiu	sp,sp,-48
 c003d9cc:	afbf002c 	sw	ra,44(sp)
 c003d9d0:	afbe0028 	sw	s8,40(sp)
@@ -64482,13 +65082,13 @@ c003d9f4:	27c20014 	addiu	v0,s8,20
 c003d9f8:	27c40010 	addiu	a0,s8,16
 c003d9fc:	00402821 	move	a1,v0
 c003da00:	24060008 	li	a2,8
-c003da04:	0c00e8ec 	jal	0xc003a3b0
+c003da04:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003da08:	00000000 	nop
 c003da0c:	27c20018 	addiu	v0,s8,24
 c003da10:	27c40010 	addiu	a0,s8,16
 c003da14:	00402821 	move	a1,v0
 c003da18:	24060008 	li	a2,8
-c003da1c:	0c00e8ec 	jal	0xc003a3b0
+c003da1c:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003da20:	00000000 	nop
 c003da24:	8fc20018 	lw	v0,24(s8)
 c003da28:	2c420002 	sltiu	v0,v0,2
@@ -64515,6 +65115,8 @@ c003da78:	8fbe0028 	lw	s8,40(sp)
 c003da7c:	27bd0030 	addiu	sp,sp,48
 c003da80:	03e00008 	jr	ra
 c003da84:	00000000 	nop
+
+gdb_mon_post_sysmsg10:
 c003da88:	27bdffe0 	addiu	sp,sp,-32
 c003da8c:	afbf001c 	sw	ra,28(sp)
 c003da90:	afbe0018 	sw	s8,24(sp)
@@ -64528,12 +65130,12 @@ c003daac:	27c20014 	addiu	v0,s8,20
 c003dab0:	27c40010 	addiu	a0,s8,16
 c003dab4:	00402821 	move	a1,v0
 c003dab8:	24060002 	li	a2,2
-c003dabc:	0c00e8ec 	jal	0xc003a3b0
+c003dabc:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003dac0:	00000000 	nop
 c003dac4:	8fc20014 	lw	v0,20(s8)
 c003dac8:	14400003 	bnez	v0,0xc003dad8
 c003dacc:	00000000 	nop
-c003dad0:	0c00b5fc 	jal	0xc002d7f0
+c003dad0:	0c00b5fc 	jal	0xc002d7f0 <gs_post_sysmsg10>
 c003dad4:	00000000 	nop
 c003dad8:	8fc40024 	lw	a0,36(s8)
 c003dadc:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -64545,6 +65147,8 @@ c003daf0:	8fbe0018 	lw	s8,24(sp)
 c003daf4:	27bd0020 	addiu	sp,sp,32
 c003daf8:	03e00008 	jr	ra
 c003dafc:	00000000 	nop
+
+gdb_mon_exec_slot:
 c003db00:	27bdfff0 	addiu	sp,sp,-16
 c003db04:	afbe0008 	sw	s8,8(sp)
 c003db08:	03a0f021 	move	s8,sp
@@ -64560,6 +65164,8 @@ c003db2c:	03c0e821 	move	sp,s8
 c003db30:	8fbe0008 	lw	s8,8(sp)
 c003db34:	03e00008 	jr	ra
 c003db38:	27bd0010 	addiu	sp,sp,16
+
+gdb_mon_exec_read:
 c003db3c:	27bdffd8 	addiu	sp,sp,-40
 c003db40:	afbf0024 	sw	ra,36(sp)
 c003db44:	afbe0020 	sw	s8,32(sp)
@@ -64571,7 +65177,7 @@ c003db58:	afc20010 	sw	v0,16(s8)
 c003db5c:	27c20014 	addiu	v0,s8,20
 c003db60:	27c40010 	addiu	a0,s8,16
 c003db64:	00402821 	move	a1,v0
-c003db68:	0c00e822 	jal	0xc003a088
+c003db68:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003db6c:	00000000 	nop
 c003db70:	1040001c 	beqz	v0,0xc003dbe4
 c003db74:	00000000 	nop
@@ -64581,15 +65187,15 @@ c003db80:	ac62db1c 	sw	v0,-9444(v1)
 c003db84:	3c02c004 	lui	v0,0xc004
 c003db88:	2444db1c 	addiu	a0,v0,-9444
 c003db8c:	24050004 	li	a1,4
-c003db90:	0c00fd04 	jal	0xc003f410
+c003db90:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003db94:	00000000 	nop
 c003db98:	3c02c004 	lui	v0,0xc004
 c003db9c:	2444db1c 	addiu	a0,v0,-9444
 c003dba0:	24050004 	li	a1,4
-c003dba4:	0c00fcf4 	jal	0xc003f3d0
+c003dba4:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003dba8:	00000000 	nop
 c003dbac:	00002021 	move	a0,zero
-c003dbb0:	0c00f6c0 	jal	0xc003db00
+c003dbb0:	0c00f6c0 	jal	0xc003db00 <gdb_mon_exec_slot>
 c003dbb4:	00000000 	nop
 c003dbb8:	afc20018 	sw	v0,24(s8)
 c003dbbc:	27c20018 	addiu	v0,s8,24
@@ -64597,7 +65203,7 @@ c003dbc0:	00402021 	move	a0,v0
 c003dbc4:	8fc5002c 	lw	a1,44(s8)
 c003dbc8:	24060004 	li	a2,4
 c003dbcc:	24070001 	li	a3,1
-c003dbd0:	0c00e14a 	jal	0xc0038528
+c003dbd0:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003dbd4:	00000000 	nop
 c003dbd8:	afc0001c 	sw	zero,28(s8)
 c003dbdc:	10000006 	b	0xc003dbf8
@@ -64614,6 +65220,8 @@ c003dc04:	8fbe0020 	lw	s8,32(sp)
 c003dc08:	27bd0028 	addiu	sp,sp,40
 c003dc0c:	03e00008 	jr	ra
 c003dc10:	00000000 	nop
+
+gdb_mon_exec_write:
 c003dc14:	27bdffd8 	addiu	sp,sp,-40
 c003dc18:	afbf0024 	sw	ra,36(sp)
 c003dc1c:	afbe0020 	sw	s8,32(sp)
@@ -64625,7 +65233,7 @@ c003dc30:	afc20010 	sw	v0,16(s8)
 c003dc34:	27c20014 	addiu	v0,s8,20
 c003dc38:	27c40010 	addiu	a0,s8,16
 c003dc3c:	00402821 	move	a1,v0
-c003dc40:	0c00e822 	jal	0xc003a088
+c003dc40:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003dc44:	00000000 	nop
 c003dc48:	10400026 	beqz	v0,0xc003dce4
 c003dc4c:	00000000 	nop
@@ -64640,7 +65248,7 @@ c003dc6c:	00000000 	nop
 c003dc70:	27c20018 	addiu	v0,s8,24
 c003dc74:	27c40010 	addiu	a0,s8,16
 c003dc78:	00402821 	move	a1,v0
-c003dc7c:	0c00e822 	jal	0xc003a088
+c003dc7c:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003dc80:	00000000 	nop
 c003dc84:	10400017 	beqz	v0,0xc003dce4
 c003dc88:	00000000 	nop
@@ -64650,15 +65258,15 @@ c003dc94:	ac62db1c 	sw	v0,-9444(v1)
 c003dc98:	3c02c004 	lui	v0,0xc004
 c003dc9c:	2444db1c 	addiu	a0,v0,-9444
 c003dca0:	24050004 	li	a1,4
-c003dca4:	0c00fd04 	jal	0xc003f410
+c003dca4:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003dca8:	00000000 	nop
 c003dcac:	3c02c004 	lui	v0,0xc004
 c003dcb0:	2444db1c 	addiu	a0,v0,-9444
 c003dcb4:	24050004 	li	a1,4
-c003dcb8:	0c00fcf4 	jal	0xc003f3d0
+c003dcb8:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003dcbc:	00000000 	nop
 c003dcc0:	8fc40018 	lw	a0,24(s8)
-c003dcc4:	0c00f6c0 	jal	0xc003db00
+c003dcc4:	0c00f6c0 	jal	0xc003db00 <gdb_mon_exec_slot>
 c003dcc8:	00000000 	nop
 c003dccc:	8fc4002c 	lw	a0,44(s8)
 c003dcd0:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -64678,6 +65286,8 @@ c003dd04:	8fbe0020 	lw	s8,32(sp)
 c003dd08:	27bd0028 	addiu	sp,sp,40
 c003dd0c:	03e00008 	jr	ra
 c003dd10:	00000000 	nop
+
+gdb_mon_cp0_info:
 c003dd14:	27bdffd8 	addiu	sp,sp,-40
 c003dd18:	afbf0024 	sw	ra,36(sp)
 c003dd1c:	afbe0020 	sw	s8,32(sp)
@@ -64695,7 +65305,7 @@ c003dd48:	27c20014 	addiu	v0,s8,20
 c003dd4c:	00402021 	move	a0,v0
 c003dd50:	8fc50010 	lw	a1,16(s8)
 c003dd54:	24060004 	li	a2,4
-c003dd58:	0c00e14a 	jal	0xc0038528
+c003dd58:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003dd5c:	24070001 	li	a3,1
 c003dd60:	afc20010 	sw	v0,16(s8)
 c003dd64:	40028000 	mfc0	v0,c0_config
@@ -64706,7 +65316,7 @@ c003dd74:	27c20014 	addiu	v0,s8,20
 c003dd78:	00402021 	move	a0,v0
 c003dd7c:	8fc50010 	lw	a1,16(s8)
 c003dd80:	24060004 	li	a2,4
-c003dd84:	0c00e14a 	jal	0xc0038528
+c003dd84:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003dd88:	24070001 	li	a3,1
 c003dd8c:	afc20010 	sw	v0,16(s8)
 c003dd90:	40028001 	mfc0	v0,c0_config1
@@ -64717,7 +65327,7 @@ c003dda0:	27c20014 	addiu	v0,s8,20
 c003dda4:	00402021 	move	a0,v0
 c003dda8:	8fc50010 	lw	a1,16(s8)
 c003ddac:	24060004 	li	a2,4
-c003ddb0:	0c00e14a 	jal	0xc0038528
+c003ddb0:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003ddb4:	24070001 	li	a3,1
 c003ddb8:	afc20010 	sw	v0,16(s8)
 c003ddbc:	40028002 	mfc0	v0,c0_config2
@@ -64728,7 +65338,7 @@ c003ddcc:	27c20014 	addiu	v0,s8,20
 c003ddd0:	00402021 	move	a0,v0
 c003ddd4:	8fc50010 	lw	a1,16(s8)
 c003ddd8:	24060004 	li	a2,4
-c003dddc:	0c00e14a 	jal	0xc0038528
+c003dddc:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003dde0:	24070001 	li	a3,1
 c003dde4:	afc20010 	sw	v0,16(s8)
 c003dde8:	40028003 	mfc0	v0,c0_config3
@@ -64739,7 +65349,7 @@ c003ddf8:	27c20014 	addiu	v0,s8,20
 c003ddfc:	00402021 	move	a0,v0
 c003de00:	8fc50010 	lw	a1,16(s8)
 c003de04:	24060004 	li	a2,4
-c003de08:	0c00e14a 	jal	0xc0038528
+c003de08:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003de0c:	24070001 	li	a3,1
 c003de10:	afc20010 	sw	v0,16(s8)
 c003de14:	4002b800 	mfc0	v0,c0_debug
@@ -64753,7 +65363,7 @@ c003de30:	27c20014 	addiu	v0,s8,20
 c003de34:	00402021 	move	a0,v0
 c003de38:	8fc50010 	lw	a1,16(s8)
 c003de3c:	24060004 	li	a2,4
-c003de40:	0c00e14a 	jal	0xc0038528
+c003de40:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003de44:	24070001 	li	a3,1
 c003de48:	afc20010 	sw	v0,16(s8)
 c003de4c:	00001021 	move	v0,zero
@@ -64762,6 +65372,8 @@ c003de54:	8fbf0024 	lw	ra,36(sp)
 c003de58:	8fbe0020 	lw	s8,32(sp)
 c003de5c:	03e00008 	jr	ra
 c003de60:	27bd0028 	addiu	sp,sp,40
+
+gdb_mon_cache_flush:
 c003de64:	27bdffd0 	addiu	sp,sp,-48
 c003de68:	afbf002c 	sw	ra,44(sp)
 c003de6c:	afbe0028 	sw	s8,40(sp)
@@ -64796,7 +65408,7 @@ c003dedc:	8fc20010 	lw	v0,16(s8)
 c003dee0:	90420000 	lbu	v0,0(v0)
 c003dee4:	14400006 	bnez	v0,0xc003df00
 c003dee8:	00000000 	nop
-c003deec:	0c00fcc8 	jal	0xc003f320
+c003deec:	0c00fcc8 	jal	0xc003f320 <gdb_flush_icache_all>
 c003def0:	00000000 	nop
 c003def4:	afc00020 	sw	zero,32(s8)
 c003def8:	1000004f 	b	0xc003e038
@@ -64804,7 +65416,7 @@ c003defc:	00000000 	nop
 c003df00:	27c20018 	addiu	v0,s8,24
 c003df04:	27c40010 	addiu	a0,s8,16
 c003df08:	00402821 	move	a1,v0
-c003df0c:	0c00e822 	jal	0xc003a088
+c003df0c:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003df10:	00000000 	nop
 c003df14:	10400048 	beqz	v0,0xc003e038
 c003df18:	00000000 	nop
@@ -64819,13 +65431,13 @@ c003df38:	00000000 	nop
 c003df3c:	27c2001c 	addiu	v0,s8,28
 c003df40:	27c40010 	addiu	a0,s8,16
 c003df44:	00402821 	move	a1,v0
-c003df48:	0c00e822 	jal	0xc003a088
+c003df48:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003df4c:	00000000 	nop
 c003df50:	10400039 	beqz	v0,0xc003e038
 c003df54:	00000000 	nop
 c003df58:	8fc40018 	lw	a0,24(s8)
 c003df5c:	8fc5001c 	lw	a1,28(s8)
-c003df60:	0c00fcf4 	jal	0xc003f3d0
+c003df60:	0c00fcf4 	jal	0xc003f3d0 <gdb_flush_icache_range>
 c003df64:	00000000 	nop
 c003df68:	afc00020 	sw	zero,32(s8)
 c003df6c:	10000032 	b	0xc003e038
@@ -64847,7 +65459,7 @@ c003dfa8:	8fc20010 	lw	v0,16(s8)
 c003dfac:	90420000 	lbu	v0,0(v0)
 c003dfb0:	14400006 	bnez	v0,0xc003dfcc
 c003dfb4:	00000000 	nop
-c003dfb8:	0c00fcd6 	jal	0xc003f358
+c003dfb8:	0c00fcd6 	jal	0xc003f358 <gdb_flush_dcache_all>
 c003dfbc:	00000000 	nop
 c003dfc0:	afc00020 	sw	zero,32(s8)
 c003dfc4:	1000001c 	b	0xc003e038
@@ -64855,7 +65467,7 @@ c003dfc8:	00000000 	nop
 c003dfcc:	27c20018 	addiu	v0,s8,24
 c003dfd0:	27c40010 	addiu	a0,s8,16
 c003dfd4:	00402821 	move	a1,v0
-c003dfd8:	0c00e822 	jal	0xc003a088
+c003dfd8:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003dfdc:	00000000 	nop
 c003dfe0:	10400015 	beqz	v0,0xc003e038
 c003dfe4:	00000000 	nop
@@ -64870,13 +65482,13 @@ c003e004:	00000000 	nop
 c003e008:	27c2001c 	addiu	v0,s8,28
 c003e00c:	27c40010 	addiu	a0,s8,16
 c003e010:	00402821 	move	a1,v0
-c003e014:	0c00e822 	jal	0xc003a088
+c003e014:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003e018:	00000000 	nop
 c003e01c:	10400006 	beqz	v0,0xc003e038
 c003e020:	00000000 	nop
 c003e024:	8fc40018 	lw	a0,24(s8)
 c003e028:	8fc5001c 	lw	a1,28(s8)
-c003e02c:	0c00fd04 	jal	0xc003f410
+c003e02c:	0c00fd04 	jal	0xc003f410 <gdb_dcache_wback_inv_range>
 c003e030:	00000000 	nop
 c003e034:	afc00020 	sw	zero,32(s8)
 c003e038:	8fc30020 	lw	v1,32(s8)
@@ -64884,7 +65496,7 @@ c003e03c:	24020001 	li	v0,1
 c003e040:	14620006 	bne	v1,v0,0xc003e05c
 c003e044:	00000000 	nop
 c003e048:	8fc40034 	lw	a0,52(s8)
-c003e04c:	0c00fa5b 	jal	0xc003e96c
+c003e04c:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003e050:	00000000 	nop
 c003e054:	10000004 	b	0xc003e068
 c003e058:	00000000 	nop
@@ -64898,6 +65510,8 @@ c003e074:	8fbe0028 	lw	s8,40(sp)
 c003e078:	27bd0030 	addiu	sp,sp,48
 c003e07c:	03e00008 	jr	ra
 c003e080:	00000000 	nop
+
+gdb_mon_cache_dump:
 c003e084:	27bdffc8 	addiu	sp,sp,-56
 c003e088:	afbf0034 	sw	ra,52(sp)
 c003e08c:	afbe0030 	sw	s8,48(sp)
@@ -64926,7 +65540,7 @@ c003e0e4:	afc20010 	sw	v0,16(s8)
 c003e0e8:	27c2001c 	addiu	v0,s8,28
 c003e0ec:	27c40010 	addiu	a0,s8,16
 c003e0f0:	00402821 	move	a1,v0
-c003e0f4:	0c00e822 	jal	0xc003a088
+c003e0f4:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003e0f8:	00000000 	nop
 c003e0fc:	10400012 	beqz	v0,0xc003e148
 c003e100:	00000000 	nop
@@ -64941,14 +65555,14 @@ c003e120:	00000000 	nop
 c003e124:	27c20020 	addiu	v0,s8,32
 c003e128:	27c40010 	addiu	a0,s8,16
 c003e12c:	00402821 	move	a1,v0
-c003e130:	0c00e822 	jal	0xc003a088
+c003e130:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003e134:	00000000 	nop
 c003e138:	10400003 	beqz	v0,0xc003e148
 c003e13c:	00000000 	nop
 c003e140:	10000007 	b	0xc003e160
 c003e144:	00000000 	nop
 c003e148:	8fc4003c 	lw	a0,60(s8)
-c003e14c:	0c00fa5b 	jal	0xc003e96c
+c003e14c:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003e150:	00000000 	nop
 c003e154:	afc00028 	sw	zero,40(s8)
 c003e158:	10000043 	b	0xc003e268
@@ -64977,7 +65591,7 @@ c003e1b0:	00402021 	move	a0,v0
 c003e1b4:	8fc50010 	lw	a1,16(s8)
 c003e1b8:	24060004 	li	a2,4
 c003e1bc:	24070001 	li	a3,1
-c003e1c0:	0c00e14a 	jal	0xc0038528
+c003e1c0:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e1c4:	00000000 	nop
 c003e1c8:	afc20010 	sw	v0,16(s8)
 c003e1cc:	8fc20018 	lw	v0,24(s8)
@@ -65007,7 +65621,7 @@ c003e228:	00402021 	move	a0,v0
 c003e22c:	8fc50010 	lw	a1,16(s8)
 c003e230:	24060004 	li	a2,4
 c003e234:	24070001 	li	a3,1
-c003e238:	0c00e14a 	jal	0xc0038528
+c003e238:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e23c:	00000000 	nop
 c003e240:	afc20010 	sw	v0,16(s8)
 c003e244:	8fc20018 	lw	v0,24(s8)
@@ -65016,7 +65630,7 @@ c003e24c:	afc20018 	sw	v0,24(s8)
 c003e250:	1000ffef 	b	0xc003e210
 c003e254:	00000000 	nop
 c003e258:	8fc4003c 	lw	a0,60(s8)
-c003e25c:	0c00fa5b 	jal	0xc003e96c
+c003e25c:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003e260:	00000000 	nop
 c003e264:	afc00028 	sw	zero,40(s8)
 c003e268:	8fc20028 	lw	v0,40(s8)
@@ -65026,6 +65640,8 @@ c003e274:	8fbe0030 	lw	s8,48(sp)
 c003e278:	27bd0038 	addiu	sp,sp,56
 c003e27c:	03e00008 	jr	ra
 c003e280:	00000000 	nop
+
+gdb_mon_tlb:
 c003e284:	27bdffb0 	addiu	sp,sp,-80
 c003e288:	afbf004c 	sw	ra,76(sp)
 c003e28c:	afbe0048 	sw	s8,72(sp)
@@ -65050,7 +65666,7 @@ c003e2d4:	00021642 	srl	v0,v0,0x19
 c003e2d8:	3042003f 	andi	v0,v0,0x3f
 c003e2dc:	10000005 	b	0xc003e2f4
 c003e2e0:	afc20020 	sw	v0,32(s8)
-c003e2e4:	0c00fa5b 	jal	0xc003e96c
+c003e2e4:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003e2e8:	8fc40054 	lw	a0,84(s8)
 c003e2ec:	1000007e 	b	0xc003e4e8
 c003e2f0:	afc00040 	sw	zero,64(s8)
@@ -65062,7 +65678,7 @@ c003e304:	1000001b 	b	0xc003e374
 c003e308:	afc0001c 	sw	zero,28(s8)
 c003e30c:	27c2001c 	addiu	v0,s8,28
 c003e310:	27c40010 	addiu	a0,s8,16
-c003e314:	0c00e822 	jal	0xc003a088
+c003e314:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003e318:	00402821 	move	a1,v0
 c003e31c:	10400011 	beqz	v0,0xc003e364
 c003e320:	00000000 	nop
@@ -65076,13 +65692,13 @@ c003e33c:	14620009 	bne	v1,v0,0xc003e364
 c003e340:	00000000 	nop
 c003e344:	27c20020 	addiu	v0,s8,32
 c003e348:	27c40010 	addiu	a0,s8,16
-c003e34c:	0c00e822 	jal	0xc003a088
+c003e34c:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003e350:	00402821 	move	a1,v0
 c003e354:	10400003 	beqz	v0,0xc003e364
 c003e358:	00000000 	nop
 c003e35c:	10000005 	b	0xc003e374
 c003e360:	00000000 	nop
-c003e364:	0c00fa5b 	jal	0xc003e96c
+c003e364:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003e368:	8fc40054 	lw	a0,84(s8)
 c003e36c:	1000005e 	b	0xc003e4e8
 c003e370:	afc00040 	sw	zero,64(s8)
@@ -65128,7 +65744,7 @@ c003e40c:	27c20018 	addiu	v0,s8,24
 c003e410:	00402021 	move	a0,v0
 c003e414:	8fc50010 	lw	a1,16(s8)
 c003e418:	24060004 	li	a2,4
-c003e41c:	0c00e14a 	jal	0xc0038528
+c003e41c:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e420:	24070001 	li	a3,1
 c003e424:	afc20010 	sw	v0,16(s8)
 c003e428:	40025000 	mfc0	v0,c0_entryhi
@@ -65139,7 +65755,7 @@ c003e438:	27c20018 	addiu	v0,s8,24
 c003e43c:	00402021 	move	a0,v0
 c003e440:	8fc50010 	lw	a1,16(s8)
 c003e444:	24060004 	li	a2,4
-c003e448:	0c00e14a 	jal	0xc0038528
+c003e448:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e44c:	24070001 	li	a3,1
 c003e450:	afc20010 	sw	v0,16(s8)
 c003e454:	40021000 	mfc0	v0,c0_entrylo0
@@ -65150,7 +65766,7 @@ c003e464:	27c20018 	addiu	v0,s8,24
 c003e468:	00402021 	move	a0,v0
 c003e46c:	8fc50010 	lw	a1,16(s8)
 c003e470:	24060004 	li	a2,4
-c003e474:	0c00e14a 	jal	0xc0038528
+c003e474:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e478:	24070001 	li	a3,1
 c003e47c:	afc20010 	sw	v0,16(s8)
 c003e480:	40021800 	mfc0	v0,c0_entrylo1
@@ -65161,7 +65777,7 @@ c003e490:	27c20018 	addiu	v0,s8,24
 c003e494:	00402021 	move	a0,v0
 c003e498:	8fc50010 	lw	a1,16(s8)
 c003e49c:	24060004 	li	a2,4
-c003e4a0:	0c00e14a 	jal	0xc0038528
+c003e4a0:	0c00e14a 	jal	0xc0038528 <mem2hex_nofault>
 c003e4a4:	24070001 	li	a3,1
 c003e4a8:	afc20010 	sw	v0,16(s8)
 c003e4ac:	8fc20014 	lw	v0,20(s8)
@@ -65185,6 +65801,8 @@ c003e4f0:	8fbf004c 	lw	ra,76(sp)
 c003e4f4:	8fbe0048 	lw	s8,72(sp)
 c003e4f8:	03e00008 	jr	ra
 c003e4fc:	27bd0050 	addiu	sp,sp,80
+
+gdb_mon_perfctl:
 c003e500:	27bdffb8 	addiu	sp,sp,-72
 c003e504:	afbf0044 	sw	ra,68(sp)
 c003e508:	afbe0040 	sw	s8,64(sp)
@@ -65197,7 +65815,7 @@ c003e520:	afc20010 	sw	v0,16(s8)
 c003e524:	afc00038 	sw	zero,56(s8)
 c003e528:	27c20018 	addiu	v0,s8,24
 c003e52c:	00402021 	move	a0,v0
-c003e530:	0c00fd35 	jal	0xc003f4d4
+c003e530:	0c00fd35 	jal	0xc003f4d4 <gdb_parse_hex_words>
 c003e534:	8fc50010 	lw	a1,16(s8)
 c003e538:	8fc2001c 	lw	v0,28(s8)
 c003e53c:	00021940 	sll	v1,v0,0x5
@@ -65234,6 +65852,8 @@ c003e5b4:	8fbf0044 	lw	ra,68(sp)
 c003e5b8:	8fbe0040 	lw	s8,64(sp)
 c003e5bc:	03e00008 	jr	ra
 c003e5c0:	27bd0048 	addiu	sp,sp,72
+
+gdb_mon_set_load_from_pc:
 c003e5c4:	27bdffe0 	addiu	sp,sp,-32
 c003e5c8:	afbf001c 	sw	ra,28(sp)
 c003e5cc:	afbe0018 	sw	s8,24(sp)
@@ -65246,7 +65866,7 @@ c003e5e4:	afc20014 	sw	v0,20(s8)
 c003e5e8:	27c20014 	addiu	v0,s8,20
 c003e5ec:	00402021 	move	a0,v0
 c003e5f0:	27c50010 	addiu	a1,s8,16
-c003e5f4:	0c00e963 	jal	0xc003a58c
+c003e5f4:	0c00e963 	jal	0xc003a58c <hex2byte>
 c003e5f8:	00000000 	nop
 c003e5fc:	93c20010 	lbu	v0,16(s8)
 c003e600:	00402021 	move	a0,v0
@@ -65262,6 +65882,8 @@ c003e624:	8fbe0018 	lw	s8,24(sp)
 c003e628:	27bd0020 	addiu	sp,sp,32
 c003e62c:	03e00008 	jr	ra
 c003e630:	00000000 	nop
+
+gdb_mon_set_image_path:
 c003e634:	27bdffe0 	addiu	sp,sp,-32
 c003e638:	afbf001c 	sw	ra,28(sp)
 c003e63c:	afbe0018 	sw	s8,24(sp)
@@ -65274,7 +65896,7 @@ c003e654:	afc20014 	sw	v0,20(s8)
 c003e658:	27c20014 	addiu	v0,s8,20
 c003e65c:	00402021 	move	a0,v0
 c003e660:	27c50010 	addiu	a1,s8,16
-c003e664:	0c00e963 	jal	0xc003a58c
+c003e664:	0c00e963 	jal	0xc003a58c <hex2byte>
 c003e668:	00000000 	nop
 c003e66c:	93c20010 	lbu	v0,16(s8)
 c003e670:	00402021 	move	a0,v0
@@ -65291,6 +65913,8 @@ c003e698:	8fbe0018 	lw	s8,24(sp)
 c003e69c:	27bd0020 	addiu	sp,sp,32
 c003e6a0:	03e00008 	jr	ra
 c003e6a4:	00000000 	nop
+
+gdb_mon_breakpoints:
 c003e6a8:	27bdffe0 	addiu	sp,sp,-32
 c003e6ac:	afbf001c 	sw	ra,28(sp)
 c003e6b0:	afbe0018 	sw	s8,24(sp)
@@ -65303,11 +65927,11 @@ c003e6c8:	afc20014 	sw	v0,20(s8)
 c003e6cc:	27c20014 	addiu	v0,s8,20
 c003e6d0:	00402021 	move	a0,v0
 c003e6d4:	27c50010 	addiu	a1,s8,16
-c003e6d8:	0c00e963 	jal	0xc003a58c
+c003e6d8:	0c00e963 	jal	0xc003a58c <hex2byte>
 c003e6dc:	00000000 	nop
 c003e6e0:	93c20010 	lbu	v0,16(s8)
 c003e6e4:	00402021 	move	a0,v0
-c003e6e8:	0c00f393 	jal	0xc003ce4c
+c003e6e8:	0c00f393 	jal	0xc003ce4c <gdb_set_breakpoints_enabled>
 c003e6ec:	00000000 	nop
 c003e6f0:	8fc40024 	lw	a0,36(s8)
 c003e6f4:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -65319,6 +65943,8 @@ c003e708:	8fbe0018 	lw	s8,24(sp)
 c003e70c:	27bd0020 	addiu	sp,sp,32
 c003e710:	03e00008 	jr	ra
 c003e714:	00000000 	nop
+
+gdb_mon_module_load:
 c003e718:	27bdffd0 	addiu	sp,sp,-48
 c003e71c:	afbf002c 	sw	ra,44(sp)
 c003e720:	afbe0028 	sw	s8,40(sp)
@@ -65333,7 +65959,7 @@ c003e740:	afc20010 	sw	v0,16(s8)
 c003e744:	27c2001c 	addiu	v0,s8,28
 c003e748:	27c40010 	addiu	a0,s8,16
 c003e74c:	00402821 	move	a1,v0
-c003e750:	0c00e87c 	jal	0xc003a1f0
+c003e750:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c003e754:	00000000 	nop
 c003e758:	8fc20010 	lw	v0,16(s8)
 c003e75c:	90430000 	lbu	v1,0(v0)
@@ -65403,6 +66029,8 @@ c003e858:	8fbe0028 	lw	s8,40(sp)
 c003e85c:	27bd0030 	addiu	sp,sp,48
 c003e860:	03e00008 	jr	ra
 c003e864:	00000000 	nop
+
+gdb_mon_reset:
 c003e868:	27bdffe8 	addiu	sp,sp,-24
 c003e86c:	afbf0014 	sw	ra,20(sp)
 c003e870:	afbe0010 	sw	s8,16(sp)
@@ -65415,12 +66043,12 @@ c003e888:	00000000 	nop
 c003e88c:	24040024 	li	a0,36
 c003e890:	3c02b001 	lui	v0,0xb001
 c003e894:	3445801c 	ori	a1,v0,0x801c
-c003e898:	0c00fa34 	jal	0xc003e8d0
+c003e898:	0c00fa34 	jal	0xc003e8d0 <gdb_mon_writel>
 c003e89c:	00000000 	nop
 c003e8a0:	24040034 	li	a0,52
 c003e8a4:	3c02b001 	lui	v0,0xb001
 c003e8a8:	3445801c 	ori	a1,v0,0x801c
-c003e8ac:	0c00fa34 	jal	0xc003e8d0
+c003e8ac:	0c00fa34 	jal	0xc003e8d0 <gdb_mon_writel>
 c003e8b0:	00000000 	nop
 c003e8b4:	00001021 	move	v0,zero
 c003e8b8:	03c0e821 	move	sp,s8
@@ -65429,6 +66057,8 @@ c003e8c0:	8fbe0010 	lw	s8,16(sp)
 c003e8c4:	27bd0018 	addiu	sp,sp,24
 c003e8c8:	03e00008 	jr	ra
 c003e8cc:	00000000 	nop
+
+gdb_mon_writel:
 c003e8d0:	27bdfff8 	addiu	sp,sp,-8
 c003e8d4:	afbe0000 	sw	s8,0(sp)
 c003e8d8:	03a0f021 	move	s8,sp
@@ -65442,6 +66072,8 @@ c003e8f4:	8fbe0000 	lw	s8,0(sp)
 c003e8f8:	27bd0008 	addiu	sp,sp,8
 c003e8fc:	03e00008 	jr	ra
 c003e900:	00000000 	nop
+
+gdb_monitor_cmd12:
 c003e904:	27bdffe0 	addiu	sp,sp,-32
 c003e908:	afbf001c 	sw	ra,28(sp)
 c003e90c:	afbe0018 	sw	s8,24(sp)
@@ -65456,7 +66088,7 @@ c003e92c:	24420020 	addiu	v0,v0,32
 c003e930:	27c40010 	addiu	a0,s8,16
 c003e934:	00402821 	move	a1,v0
 c003e938:	24060008 	li	a2,8
-c003e93c:	0c00e8ec 	jal	0xc003a3b0
+c003e93c:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003e940:	00000000 	nop
 c003e944:	8fc40028 	lw	a0,40(s8)
 c003e948:	0c00d074 	jal	0xc00341d0 <gdb_put_ok>
@@ -65468,6 +66100,8 @@ c003e95c:	8fbe0018 	lw	s8,24(sp)
 c003e960:	27bd0020 	addiu	sp,sp,32
 c003e964:	03e00008 	jr	ra
 c003e968:	00000000 	nop
+
+gdb_mon_bad_cmd:
 c003e96c:	27bdffe8 	addiu	sp,sp,-24
 c003e970:	afbf0014 	sw	ra,20(sp)
 c003e974:	afbe0010 	sw	s8,16(sp)
@@ -65483,6 +66117,8 @@ c003e998:	8fbe0010 	lw	s8,16(sp)
 c003e99c:	27bd0018 	addiu	sp,sp,24
 c003e9a0:	03e00008 	jr	ra
 c003e9a4:	00000000 	nop
+
+gdb_mon_set_hook_switch:
 c003e9a8:	27bdffd0 	addiu	sp,sp,-48
 c003e9ac:	afbf002c 	sw	ra,44(sp)
 c003e9b0:	afbe0028 	sw	s8,40(sp)
@@ -65497,7 +66133,7 @@ c003e9d0:	8fc20030 	lw	v0,48(s8)
 c003e9d4:	afc20014 	sw	v0,20(s8)
 c003e9d8:	27c20014 	addiu	v0,s8,20
 c003e9dc:	00402021 	move	a0,v0
-c003e9e0:	0c00e854 	jal	0xc003a150
+c003e9e0:	0c00e854 	jal	0xc003a150 <hex_digit_count>
 c003e9e4:	00000000 	nop
 c003e9e8:	afc20018 	sw	v0,24(s8)
 c003e9ec:	8fc20030 	lw	v0,48(s8)
@@ -65511,7 +66147,7 @@ c003ea08:	00000000 	nop
 c003ea0c:	27c20014 	addiu	v0,s8,20
 c003ea10:	00402021 	move	a0,v0
 c003ea14:	27c50010 	addiu	a1,s8,16
-c003ea18:	0c00e963 	jal	0xc003a58c
+c003ea18:	0c00e963 	jal	0xc003a58c <hex2byte>
 c003ea1c:	00000000 	nop
 c003ea20:	93c20010 	lbu	v0,16(s8)
 c003ea24:	10400005 	beqz	v0,0xc003ea3c
@@ -65542,6 +66178,8 @@ c003ea84:	8fbe0028 	lw	s8,40(sp)
 c003ea88:	27bd0030 	addiu	sp,sp,48
 c003ea8c:	03e00008 	jr	ra
 c003ea90:	00000000 	nop
+
+gdb_mon_addr_to_module:
 c003ea94:	27bdff80 	addiu	sp,sp,-128
 c003ea98:	afbf007c 	sw	ra,124(sp)
 c003ea9c:	afbe0078 	sw	s8,120(sp)
@@ -65560,7 +66198,7 @@ c003eacc:	0c004400 	jal	0xc0011000 <printf>
 c003ead0:	8fc50010 	lw	a1,16(s8)
 c003ead4:	27c20018 	addiu	v0,s8,24
 c003ead8:	27c40010 	addiu	a0,s8,16
-c003eadc:	0c00e87c 	jal	0xc003a1f0
+c003eadc:	0c00e87c 	jal	0xc003a1f0 <hexToAddr>
 c003eae0:	00402821 	move	a1,v0
 c003eae4:	10400121 	beqz	v0,0xc003ef6c
 c003eae8:	00000000 	nop
@@ -65574,7 +66212,7 @@ c003eb04:	14620119 	bne	v1,v0,0xc003ef6c
 c003eb08:	00000000 	nop
 c003eb0c:	27c2001c 	addiu	v0,s8,28
 c003eb10:	27c40010 	addiu	a0,s8,16
-c003eb14:	0c00e822 	jal	0xc003a088
+c003eb14:	0c00e822 	jal	0xc003a088 <hexToInt>
 c003eb18:	00402821 	move	a1,v0
 c003eb1c:	10400113 	beqz	v0,0xc003ef6c
 c003eb20:	00000000 	nop
@@ -65863,6 +66501,8 @@ c003ef88:	8fbf007c 	lw	ra,124(sp)
 c003ef8c:	8fbe0078 	lw	s8,120(sp)
 c003ef90:	03e00008 	jr	ra
 c003ef94:	27bd0080 	addiu	sp,sp,128
+
+gdb_monitor_star_cmd:
 c003ef98:	27bdffd8 	addiu	sp,sp,-40
 c003ef9c:	afbf0024 	sw	ra,36(sp)
 c003efa0:	afbe0020 	sw	s8,32(sp)
@@ -65897,84 +66537,84 @@ c003f010:	00400008 	jr	v0
 c003f014:	00000000 	nop
 c003f018:	8fc40018 	lw	a0,24(s8)
 c003f01c:	8fc50030 	lw	a1,48(s8)
-c003f020:	0c00f745 	jal	0xc003dd14
+c003f020:	0c00f745 	jal	0xc003dd14 <gdb_mon_cp0_info>
 c003f024:	00000000 	nop
 c003f028:	1000004c 	b	0xc003f15c
 c003f02c:	00000000 	nop
 c003f030:	8fc40018 	lw	a0,24(s8)
 c003f034:	8fc50030 	lw	a1,48(s8)
-c003f038:	0c00f799 	jal	0xc003de64
+c003f038:	0c00f799 	jal	0xc003de64 <gdb_mon_cache_flush>
 c003f03c:	00000000 	nop
 c003f040:	10000046 	b	0xc003f15c
 c003f044:	00000000 	nop
 c003f048:	8fc40018 	lw	a0,24(s8)
 c003f04c:	8fc50030 	lw	a1,48(s8)
-c003f050:	0c00f821 	jal	0xc003e084
+c003f050:	0c00f821 	jal	0xc003e084 <gdb_mon_cache_dump>
 c003f054:	00000000 	nop
 c003f058:	10000040 	b	0xc003f15c
 c003f05c:	00000000 	nop
 c003f060:	8fc40018 	lw	a0,24(s8)
 c003f064:	8fc50030 	lw	a1,48(s8)
-c003f068:	0c00f8a1 	jal	0xc003e284
+c003f068:	0c00f8a1 	jal	0xc003e284 <gdb_mon_tlb>
 c003f06c:	00000000 	nop
 c003f070:	1000003a 	b	0xc003f15c
 c003f074:	00000000 	nop
 c003f078:	8fc40018 	lw	a0,24(s8)
 c003f07c:	8fc50030 	lw	a1,48(s8)
-c003f080:	0c00f6cf 	jal	0xc003db3c
+c003f080:	0c00f6cf 	jal	0xc003db3c <gdb_mon_exec_read>
 c003f084:	00000000 	nop
 c003f088:	10000034 	b	0xc003f15c
 c003f08c:	00000000 	nop
 c003f090:	8fc40018 	lw	a0,24(s8)
 c003f094:	8fc50030 	lw	a1,48(s8)
-c003f098:	0c00f705 	jal	0xc003dc14
+c003f098:	0c00f705 	jal	0xc003dc14 <gdb_mon_exec_write>
 c003f09c:	00000000 	nop
 c003f0a0:	1000002e 	b	0xc003f15c
 c003f0a4:	00000000 	nop
 c003f0a8:	8fc40018 	lw	a0,24(s8)
 c003f0ac:	8fc50030 	lw	a1,48(s8)
-c003f0b0:	0c00f940 	jal	0xc003e500
+c003f0b0:	0c00f940 	jal	0xc003e500 <gdb_mon_perfctl>
 c003f0b4:	00000000 	nop
 c003f0b8:	10000028 	b	0xc003f15c
 c003f0bc:	00000000 	nop
 c003f0c0:	8fc40018 	lw	a0,24(s8)
 c003f0c4:	8fc50030 	lw	a1,48(s8)
-c003f0c8:	0c00f971 	jal	0xc003e5c4
+c003f0c8:	0c00f971 	jal	0xc003e5c4 <gdb_mon_set_load_from_pc>
 c003f0cc:	00000000 	nop
 c003f0d0:	10000022 	b	0xc003f15c
 c003f0d4:	00000000 	nop
 c003f0d8:	8fc40018 	lw	a0,24(s8)
 c003f0dc:	8fc50030 	lw	a1,48(s8)
-c003f0e0:	0c00f98d 	jal	0xc003e634
+c003f0e0:	0c00f98d 	jal	0xc003e634 <gdb_mon_set_image_path>
 c003f0e4:	00000000 	nop
 c003f0e8:	1000001c 	b	0xc003f15c
 c003f0ec:	00000000 	nop
 c003f0f0:	8fc40018 	lw	a0,24(s8)
 c003f0f4:	8fc50030 	lw	a1,48(s8)
-c003f0f8:	0c00f9aa 	jal	0xc003e6a8
+c003f0f8:	0c00f9aa 	jal	0xc003e6a8 <gdb_mon_breakpoints>
 c003f0fc:	00000000 	nop
 c003f100:	10000016 	b	0xc003f15c
 c003f104:	00000000 	nop
 c003f108:	8fc40018 	lw	a0,24(s8)
 c003f10c:	8fc50030 	lw	a1,48(s8)
-c003f110:	0c00f9c6 	jal	0xc003e718
+c003f110:	0c00f9c6 	jal	0xc003e718 <gdb_mon_module_load>
 c003f114:	00000000 	nop
 c003f118:	10000010 	b	0xc003f15c
 c003f11c:	00000000 	nop
 c003f120:	8fc40018 	lw	a0,24(s8)
 c003f124:	8fc50030 	lw	a1,48(s8)
-c003f128:	0c00fa6a 	jal	0xc003e9a8
+c003f128:	0c00fa6a 	jal	0xc003e9a8 <gdb_mon_set_hook_switch>
 c003f12c:	00000000 	nop
 c003f130:	1000000a 	b	0xc003f15c
 c003f134:	00000000 	nop
 c003f138:	8fc40018 	lw	a0,24(s8)
 c003f13c:	8fc50030 	lw	a1,48(s8)
-c003f140:	0c00faa5 	jal	0xc003ea94
+c003f140:	0c00faa5 	jal	0xc003ea94 <gdb_mon_addr_to_module>
 c003f144:	00000000 	nop
 c003f148:	10000004 	b	0xc003f15c
 c003f14c:	00000000 	nop
 c003f150:	8fc40030 	lw	a0,48(s8)
-c003f154:	0c00fa5b 	jal	0xc003e96c
+c003f154:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003f158:	00000000 	nop
 c003f15c:	8fc20010 	lw	v0,16(s8)
 c003f160:	03c0e821 	move	sp,s8
@@ -65983,6 +66623,8 @@ c003f168:	8fbe0020 	lw	s8,32(sp)
 c003f16c:	27bd0028 	addiu	sp,sp,40
 c003f170:	03e00008 	jr	ra
 c003f174:	00000000 	nop
+
+gdb_monitor_at_cmd:
 c003f178:	27bdffd8 	addiu	sp,sp,-40
 c003f17c:	afbf0024 	sw	ra,36(sp)
 c003f180:	afbe0020 	sw	s8,32(sp)
@@ -65999,7 +66641,7 @@ c003f1a8:	27c30014 	addiu	v1,s8,20
 c003f1ac:	00402021 	move	a0,v0
 c003f1b0:	00602821 	move	a1,v1
 c003f1b4:	24060004 	li	a2,4
-c003f1b8:	0c00e8ec 	jal	0xc003a3b0
+c003f1b8:	0c00e8ec 	jal	0xc003a3b0 <hexToIntN>
 c003f1bc:	00000000 	nop
 c003f1c0:	8fc20014 	lw	v0,20(s8)
 c003f1c4:	2442fffd 	addiu	v0,v0,-3
@@ -66018,32 +66660,32 @@ c003f1f4:	00400008 	jr	v0
 c003f1f8:	00000000 	nop
 c003f1fc:	8fc40018 	lw	a0,24(s8)
 c003f200:	8fc50030 	lw	a1,48(s8)
-c003f204:	0c00fa1a 	jal	0xc003e868
+c003f204:	0c00fa1a 	jal	0xc003e868 <gdb_mon_reset>
 c003f208:	00000000 	nop
 c003f20c:	1000002b 	b	0xc003f2bc
 c003f210:	00000000 	nop
 c003f214:	8fc40018 	lw	a0,24(s8)
 c003f218:	8fc50030 	lw	a1,48(s8)
-c003f21c:	0c00f672 	jal	0xc003d9c8
+c003f21c:	0c00f672 	jal	0xc003d9c8 <gdb_mon_at8>
 c003f220:	00000000 	nop
 c003f224:	10000025 	b	0xc003f2bc
 c003f228:	00000000 	nop
 c003f22c:	8fc40018 	lw	a0,24(s8)
 c003f230:	8fc50030 	lw	a1,48(s8)
-c003f234:	0c00f5ea 	jal	0xc003d7a8
+c003f234:	0c00f5ea 	jal	0xc003d7a8 <gdb_mon_fb_send>
 c003f238:	00000000 	nop
 c003f23c:	1000001f 	b	0xc003f2bc
 c003f240:	00000000 	nop
 c003f244:	8fc40018 	lw	a0,24(s8)
 c003f248:	8fc50030 	lw	a1,48(s8)
-c003f24c:	0c00f62a 	jal	0xc003d8a8
+c003f24c:	0c00f62a 	jal	0xc003d8a8 <gdb_mon_fb_send2>
 c003f250:	00000000 	nop
 c003f254:	10000019 	b	0xc003f2bc
 c003f258:	00000000 	nop
 c003f25c:	8fc40028 	lw	a0,40(s8)
 c003f260:	8fc50018 	lw	a1,24(s8)
 c003f264:	8fc60030 	lw	a2,48(s8)
-c003f268:	0c00fa41 	jal	0xc003e904
+c003f268:	0c00fa41 	jal	0xc003e904 <gdb_monitor_cmd12>
 c003f26c:	00000000 	nop
 c003f270:	2402000a 	li	v0,10
 c003f274:	afc20010 	sw	v0,16(s8)
@@ -66051,18 +66693,18 @@ c003f278:	10000010 	b	0xc003f2bc
 c003f27c:	00000000 	nop
 c003f280:	8fc40018 	lw	a0,24(s8)
 c003f284:	8fc50030 	lw	a1,48(s8)
-c003f288:	0c00f6a2 	jal	0xc003da88
+c003f288:	0c00f6a2 	jal	0xc003da88 <gdb_mon_post_sysmsg10>
 c003f28c:	00000000 	nop
 c003f290:	1000000a 	b	0xc003f2bc
 c003f294:	00000000 	nop
 c003f298:	8fc40018 	lw	a0,24(s8)
 c003f29c:	8fc50030 	lw	a1,48(s8)
-c003f2a0:	0c00f5d1 	jal	0xc003d744
+c003f2a0:	0c00f5d1 	jal	0xc003d744 <gdb_mon_at14>
 c003f2a4:	00000000 	nop
 c003f2a8:	10000004 	b	0xc003f2bc
 c003f2ac:	00000000 	nop
 c003f2b0:	8fc40030 	lw	a0,48(s8)
-c003f2b4:	0c00fa5b 	jal	0xc003e96c
+c003f2b4:	0c00fa5b 	jal	0xc003e96c <gdb_mon_bad_cmd>
 c003f2b8:	00000000 	nop
 c003f2bc:	8fc20010 	lw	v0,16(s8)
 c003f2c0:	03c0e821 	move	sp,s8
@@ -66071,6 +66713,8 @@ c003f2c8:	8fbe0020 	lw	s8,32(sp)
 c003f2cc:	27bd0028 	addiu	sp,sp,40
 c003f2d0:	03e00008 	jr	ra
 c003f2d4:	00000000 	nop
+
+gdb_flush_caches_32k:
 c003f2d8:	27bdffe8 	addiu	sp,sp,-24
 c003f2dc:	afbf0014 	sw	ra,20(sp)
 c003f2e0:	afbe0010 	sw	s8,16(sp)
@@ -66089,6 +66733,8 @@ c003f310:	8fbe0010 	lw	s8,16(sp)
 c003f314:	27bd0018 	addiu	sp,sp,24
 c003f318:	03e00008 	jr	ra
 c003f31c:	00000000 	nop
+
+gdb_flush_icache_all:
 c003f320:	27bdffe8 	addiu	sp,sp,-24
 c003f324:	afbf0014 	sw	ra,20(sp)
 c003f328:	afbe0010 	sw	s8,16(sp)
@@ -66103,6 +66749,8 @@ c003f348:	8fbe0010 	lw	s8,16(sp)
 c003f34c:	27bd0018 	addiu	sp,sp,24
 c003f350:	03e00008 	jr	ra
 c003f354:	00000000 	nop
+
+gdb_flush_dcache_all:
 c003f358:	27bdffe8 	addiu	sp,sp,-24
 c003f35c:	afbf0014 	sw	ra,20(sp)
 c003f360:	afbe0010 	sw	s8,16(sp)
@@ -66117,6 +66765,8 @@ c003f380:	8fbe0010 	lw	s8,16(sp)
 c003f384:	27bd0018 	addiu	sp,sp,24
 c003f388:	03e00008 	jr	ra
 c003f38c:	00000000 	nop
+
+gdb_dcache_inv_range:
 c003f390:	27bdffe8 	addiu	sp,sp,-24
 c003f394:	afbf0014 	sw	ra,20(sp)
 c003f398:	afbe0010 	sw	s8,16(sp)
@@ -66133,6 +66783,8 @@ c003f3c0:	8fbe0010 	lw	s8,16(sp)
 c003f3c4:	27bd0018 	addiu	sp,sp,24
 c003f3c8:	03e00008 	jr	ra
 c003f3cc:	00000000 	nop
+
+gdb_flush_icache_range:
 c003f3d0:	27bdffe8 	addiu	sp,sp,-24
 c003f3d4:	afbf0014 	sw	ra,20(sp)
 c003f3d8:	afbe0010 	sw	s8,16(sp)
@@ -66149,6 +66801,8 @@ c003f400:	8fbe0010 	lw	s8,16(sp)
 c003f404:	27bd0018 	addiu	sp,sp,24
 c003f408:	03e00008 	jr	ra
 c003f40c:	00000000 	nop
+
+gdb_dcache_wback_inv_range:
 c003f410:	27bdffe8 	addiu	sp,sp,-24
 c003f414:	afbf0014 	sw	ra,20(sp)
 c003f418:	afbe0010 	sw	s8,16(sp)
@@ -66204,6 +66858,8 @@ gdb_setjmp:
 c003f4c8:	03a02821 	move	a1,sp
 c003f4cc:	0800de11 	j	0xc0037844 <__gdb_setjmp>
 c003f4d0:	03c03021 	move	a2,s8
+
+gdb_parse_hex_words:
 c003f4d4:	27bdffe0 	addiu	sp,sp,-32
 c003f4d8:	afbf001c 	sw	ra,28(sp)
 c003f4dc:	afbe0018 	sw	s8,24(sp)
@@ -69230,6 +69886,8 @@ c00423dc:	656c6946 	.word	0x656c6946
 c00423e0:	4f2f492d 	.word	0x4f2f492d
 c00423e4:	73655220 	.word	0x73655220
 c00423e8:	00746c75 	.word	0x746c75
+
+gdb_cmd_jumptable:
 c00423ec:	c0034d88 	ll	v1,19848(zero)
 c00423f0:	c003610c 	ll	v1,24844(zero)
 c00423f4:	c003610c 	ll	v1,24844(zero)
@@ -69600,6 +70258,8 @@ c004299c:	202c7825 	addi	t4,at,30757
 c00429a0:	3a6e656c 	xori	t6,s3,0x656c
 c00429a4:	78257830 	.word	0x78257830
 c00429a8:	0000000a 	movz	zero,zero,zero
+
+gdb_mon_star_jumptable:
 c00429ac:	c003f0f0 	ll	v1,-3856(zero)
 c00429b0:	c003f030 	ll	v1,-4048(zero)
 c00429b4:	c003f150 	ll	v1,-3760(zero)
@@ -69642,6 +70302,8 @@ c0042a44:	c003f150 	ll	v1,-3760(zero)
 c0042a48:	c003f150 	ll	v1,-3760(zero)
 c0042a4c:	c003f150 	ll	v1,-3760(zero)
 c0042a50:	c003f078 	ll	v1,-3976(zero)
+
+gdb_mon_at_jumptable:
 c0042a54:	c003f1fc 	ll	v1,-3588(zero)
 c0042a58:	c003f2b0 	ll	v1,-3408(zero)
 c0042a5c:	c003f2b0 	ll	v1,-3408(zero)
@@ -72166,17 +72828,17 @@ c0045194:	03a0f021 	move	s8,sp
 c0045198:	2404fdff 	li	a0,-513
 c004519c:	3c02b002 	lui	v0,0xb002
 c00451a0:	34450008 	ori	a1,v0,0x8
-c00451a4:	0c001541 	jal	0xc0005504
+c00451a4:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c00451a8:	00000000 	nop
 c00451ac:	24040200 	li	a0,512
 c00451b0:	3c02b002 	lui	v0,0xb002
 c00451b4:	3445000c 	ori	a1,v0,0xc
-c00451b8:	0c001541 	jal	0xc0005504
+c00451b8:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c00451bc:	00000000 	nop
 c00451c0:	00002021 	move	a0,zero
 c00451c4:	3c02b002 	lui	v0,0xb002
 c00451c8:	34450010 	ori	a1,v0,0x10
-c00451cc:	0c001541 	jal	0xc0005504
+c00451cc:	0c001541 	jal	0xc0005504 <irq_act_writel>
 c00451d0:	00000000 	nop
 c00451d4:	3c02c005 	lui	v0,0xc005
 c00451d8:	24428d40 	addiu	v0,v0,-29376
@@ -72265,6 +72927,8 @@ c0045318:	8fbe0010 	lw	s8,16(sp)
 c004531c:	27bd0018 	addiu	sp,sp,24
 c0045320:	03e00008 	jr	ra
 c0045324:	00000000 	nop
+
+losc_init:
 c0045328:	27bdffe8 	addiu	sp,sp,-24
 c004532c:	afbf0014 	sw	ra,20(sp)
 c0045330:	afbe0010 	sw	s8,16(sp)
@@ -72275,13 +72939,13 @@ c0045340:	1440000f 	bnez	v0,0xc0045380
 c0045344:	00000000 	nop
 c0045348:	3c02b001 	lui	v0,0xb001
 c004534c:	34448000 	ori	a0,v0,0x8000
-c0045350:	0c0018a4 	jal	0xc0006290
+c0045350:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045354:	00000000 	nop
 c0045358:	34420020 	ori	v0,v0,0x20
 c004535c:	00402021 	move	a0,v0
 c0045360:	3c02b001 	lui	v0,0xb001
 c0045364:	34458000 	ori	a1,v0,0x8000
-c0045368:	0c0018af 	jal	0xc00062bc
+c0045368:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c004536c:	00000000 	nop
 c0045370:	0c01156d 	jal	0xc00455b4 <start_losc_switch_timer>
 c0045374:	00000000 	nop
@@ -72289,7 +72953,7 @@ c0045378:	1000000d 	b	0xc00453b0
 c004537c:	00000000 	nop
 c0045380:	3c02b001 	lui	v0,0xb001
 c0045384:	34448000 	ori	a0,v0,0x8000
-c0045388:	0c0018a4 	jal	0xc0006290
+c0045388:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c004538c:	00000000 	nop
 c0045390:	00401821 	move	v1,v0
 c0045394:	2402ffdf 	li	v0,-33
@@ -72297,7 +72961,7 @@ c0045398:	00621024 	and	v0,v1,v0
 c004539c:	00402021 	move	a0,v0
 c00453a0:	3c02b001 	lui	v0,0xb001
 c00453a4:	34458000 	ori	a1,v0,0x8000
-c00453a8:	0c0018af 	jal	0xc00062bc
+c00453a8:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c00453ac:	00000000 	nop
 c00453b0:	03c0e821 	move	sp,s8
 c00453b4:	8fbf0014 	lw	ra,20(sp)
@@ -72305,6 +72969,8 @@ c00453b8:	8fbe0010 	lw	s8,16(sp)
 c00453bc:	27bd0018 	addiu	sp,sp,24
 c00453c0:	03e00008 	jr	ra
 c00453c4:	00000000 	nop
+
+time_init:
 c00453c8:	27bdffd8 	addiu	sp,sp,-40
 c00453cc:	afbf0024 	sw	ra,36(sp)
 c00453d0:	afbe0020 	sw	s8,32(sp)
@@ -72312,42 +72978,42 @@ c00453d4:	03a0f021 	move	s8,sp
 c00453d8:	24040200 	li	a0,512
 c00453dc:	3c02b002 	lui	v0,0xb002
 c00453e0:	34450004 	ori	a1,v0,0x4
-c00453e4:	0c0018af 	jal	0xc00062bc
+c00453e4:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c00453e8:	00000000 	nop
 c00453ec:	00002021 	move	a0,zero
 c00453f0:	3c02b001 	lui	v0,0xb001
 c00453f4:	34458020 	ori	a1,v0,0x8020
-c00453f8:	0c0018af 	jal	0xc00062bc
+c00453f8:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c00453fc:	00000000 	nop
 c0045400:	00002021 	move	a0,zero
 c0045404:	3c02b001 	lui	v0,0xb001
 c0045408:	34458028 	ori	a1,v0,0x8028
-c004540c:	0c0018af 	jal	0xc00062bc
+c004540c:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045410:	00000000 	nop
 c0045414:	3c02b001 	lui	v0,0xb001
 c0045418:	34448020 	ori	a0,v0,0x8020
-c004541c:	0c0018a4 	jal	0xc0006290
+c004541c:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045420:	00000000 	nop
 c0045424:	00402021 	move	a0,v0
 c0045428:	3c02b001 	lui	v0,0xb001
 c004542c:	34458020 	ori	a1,v0,0x8020
-c0045430:	0c0018af 	jal	0xc00062bc
+c0045430:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045434:	00000000 	nop
 c0045438:	3c02b001 	lui	v0,0xb001
 c004543c:	34448028 	ori	a0,v0,0x8028
-c0045440:	0c0018a4 	jal	0xc0006290
+c0045440:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045444:	00000000 	nop
 c0045448:	00402021 	move	a0,v0
 c004544c:	3c02b001 	lui	v0,0xb001
 c0045450:	34458028 	ori	a1,v0,0x8028
-c0045454:	0c0018af 	jal	0xc00062bc
+c0045454:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045458:	00000000 	nop
-c004545c:	0c001890 	jal	0xc0006240
+c004545c:	0c001890 	jal	0xc0006240 <get_corepll_mhz>
 c0045460:	00000000 	nop
 c0045464:	afc20010 	sw	v0,16(s8)
 c0045468:	3c02b001 	lui	v0,0xb001
 c004546c:	34440010 	ori	a0,v0,0x10
-c0045470:	0c0018a4 	jal	0xc0006290
+c0045470:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045474:	00000000 	nop
 c0045478:	00021102 	srl	v0,v0,0x4
 c004547c:	30420003 	andi	v0,v0,0x3
@@ -72355,7 +73021,7 @@ c0045480:	24420001 	addiu	v0,v0,1
 c0045484:	afc20014 	sw	v0,20(s8)
 c0045488:	3c02b001 	lui	v0,0xb001
 c004548c:	34440010 	ori	a0,v0,0x10
-c0045490:	0c0018a4 	jal	0xc0006290
+c0045490:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045494:	00000000 	nop
 c0045498:	00021182 	srl	v0,v0,0x6
 c004549c:	30420003 	andi	v0,v0,0x3
@@ -72363,7 +73029,7 @@ c00454a0:	24420001 	addiu	v0,v0,1
 c00454a4:	afc20018 	sw	v0,24(s8)
 c00454a8:	3c02b001 	lui	v0,0xb001
 c00454ac:	34440010 	ori	a0,v0,0x10
-c00454b0:	0c0018a4 	jal	0xc0006290
+c00454b0:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c00454b4:	00000000 	nop
 c00454b8:	00021202 	srl	v0,v0,0x8
 c00454bc:	3042000f 	andi	v0,v0,0xf
@@ -72383,26 +73049,26 @@ c00454f0:	70621002 	mul	v0,v1,v0
 c00454f4:	8fc40010 	lw	a0,16(s8)
 c00454f8:	00402821 	move	a1,v0
 c00454fc:	8fc60014 	lw	a2,20(s8)
-c0045500:	0c0018bc 	jal	0xc00062f0
+c0045500:	0c0018bc 	jal	0xc00062f0 <set_rtc_timer_reload>
 c0045504:	00000000 	nop
 c0045508:	24040026 	li	a0,38
 c004550c:	3c02b001 	lui	v0,0xb001
 c0045510:	34458020 	ori	a1,v0,0x8020
-c0045514:	0c0018af 	jal	0xc00062bc
+c0045514:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045518:	00000000 	nop
 c004551c:	24040026 	li	a0,38
 c0045520:	3c02b001 	lui	v0,0xb001
 c0045524:	34458028 	ori	a1,v0,0x8028
-c0045528:	0c0018af 	jal	0xc00062bc
+c0045528:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c004552c:	00000000 	nop
-c0045530:	0c0114ca 	jal	0xc0045328
+c0045530:	0c0114ca 	jal	0xc0045328 <losc_init>
 c0045534:	00000000 	nop
 c0045538:	2404000a 	li	a0,10
 c004553c:	0c000e56 	jal	0xc0003958 <mdelay>
 c0045540:	00000000 	nop
 c0045544:	3c02b001 	lui	v0,0xb001
 c0045548:	34448000 	ori	a0,v0,0x8000
-c004554c:	0c0018a4 	jal	0xc0006290
+c004554c:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045550:	00000000 	nop
 c0045554:	00401821 	move	v1,v0
 c0045558:	2402fbff 	li	v0,-1025
@@ -72410,17 +73076,17 @@ c004555c:	00621024 	and	v0,v1,v0
 c0045560:	00402021 	move	a0,v0
 c0045564:	3c02b001 	lui	v0,0xb001
 c0045568:	34458000 	ori	a1,v0,0x8000
-c004556c:	0c0018af 	jal	0xc00062bc
+c004556c:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045570:	00000000 	nop
 c0045574:	3c02b001 	lui	v0,0xb001
 c0045578:	34448010 	ori	a0,v0,0x8010
-c004557c:	0c0018a4 	jal	0xc0006290
+c004557c:	0c0018a4 	jal	0xc0006290 <time_act_readl>
 c0045580:	00000000 	nop
 c0045584:	34420008 	ori	v0,v0,0x8
 c0045588:	00402021 	move	a0,v0
 c004558c:	3c02b001 	lui	v0,0xb001
 c0045590:	34458010 	ori	a1,v0,0x8010
-c0045594:	0c0018af 	jal	0xc00062bc
+c0045594:	0c0018af 	jal	0xc00062bc <time_act_writel>
 c0045598:	00000000 	nop
 c004559c:	03c0e821 	move	sp,s8
 c00455a0:	8fbf0024 	lw	ra,36(sp)
@@ -72637,12 +73303,12 @@ c00458d0:	b8430000 	swr	v1,0(v0)
 c00458d4:	911f0005 	lbu	ra,5(t0)
 c00458d8:	03e99821 	addu	s3,ra,t1
 c00458dc:	ae13f1b0 	sw	s3,-3664(s0)
-c00458e0:	0c003bcb 	jal	0xc000ef2c
+c00458e0:	0c003bcb 	jal	0xc000ef2c <sort_mem_regions>
 c00458e4:	01202021 	move	a0,t1
 c00458e8:	3c09c005 	lui	t1,0xc005
-c00458ec:	0c003c0f 	jal	0xc000f03c
+c00458ec:	0c003c0f 	jal	0xc000f03c <mem_build_size_classes>
 c00458f0:	8d24f1d0 	lw	a0,-3632(t1)
-c00458f4:	0c003c8a 	jal	0xc000f228
+c00458f4:	0c003c8a 	jal	0xc000f228 <find_mem_region>
 c00458f8:	8fa40018 	lw	a0,24(sp)
 c00458fc:	3c0dc005 	lui	t5,0xc005
 c0045900:	00027300 	sll	t6,v0,0xc
@@ -73189,6 +73855,8 @@ c0046170:	0c004400 	jal	0xc0011000 <printf>
 c0046174:	24060d6f 	li	a2,3439
 c0046178:	1000ff1e 	b	0xc0045df4
 c004617c:	8faf0014 	lw	t7,20(sp)
+
+mem_init_late:
 c0046180:	3c06c005 	lui	a2,0xc005
 c0046184:	8cc3f19c 	lw	v1,-3684(a2)
 c0046188:	27bdffe8 	addiu	sp,sp,-24
@@ -73266,9 +73934,9 @@ c00462a4:	3c18c005 	lui	t8,0xc005
 c00462a8:	a9cf0007 	swl	t7,7(t6)
 c00462ac:	af07f194 	sw	a3,-3692(t8)
 c00462b0:	00002021 	move	a0,zero
-c00462b4:	0c003bcb 	jal	0xc000ef2c
+c00462b4:	0c003bcb 	jal	0xc000ef2c <sort_mem_regions>
 c00462b8:	b9cf0004 	swr	t7,4(t6)
-c00462bc:	0c003c85 	jal	0xc000f214
+c00462bc:	0c003c85 	jal	0xc000f214 <mem_clear_size_class0>
 c00462c0:	00000000 	nop
 c00462c4:	0c005372 	jal	0xc0014dc8 <OSSemCreate>
 c00462c8:	24040001 	li	a0,1
@@ -73636,8 +74304,12 @@ c004682c:	27bd0018 	addiu	sp,sp,24
 c0046830:	8fb00010 	lw	s0,16(sp)
 c0046834:	03e00008 	jr	ra
 c0046838:	27bd0018 	addiu	sp,sp,24
+
+unk_empty_init_c004683c:
 c004683c:	03e00008 	jr	ra
 c0046840:	00000000 	nop
+
+unk_empty_init_c0046844:
 c0046844:	03e00008 	jr	ra
 c0046848:	00000000 	nop
 
@@ -75481,6 +76153,8 @@ c0048488:	c0043c14 	ll	a0,15380(zero)
 c004848c:	c0043c28 	ll	a0,15400(zero)
 c0048490:	c0043c48 	ll	a0,15432(zero)
 c0048494:	c0043c54 	ll	a0,15444(zero)
+
+process_list:
 c0048498:	c0048498 	ll	a0,-31592(zero)
 c004849c:	c0048498 	ll	a0,-31592(zero)
 
@@ -75639,6 +76313,8 @@ c00486c8:	c0041ecc 	ll	a0,7884(zero)
 c00486cc:	00000101 	.word	0x101
 c00486d0:	0000011e 	.word	0x11e
 c00486d4:	0000000f 	sync
+
+aotg_udc:
 c00486d8:	00000000 	nop
 c00486dc:	00000000 	nop
 c00486e0:	c0041fd0 	ll	a0,8144(zero)
@@ -75720,6 +76396,8 @@ c004880c:	00000000 	nop
 c0048810:	00000000 	nop
 c0048814:	00000000 	nop
 c0048818:	00000000 	nop
+
+aotg_udc_ptr:
 c004881c:	c00486d8 	ll	a0,-31016(zero)
 c0048820:	02810507 	.word	0x2810507
 c0048824:	00000040 	ssnop
@@ -75765,6 +76443,8 @@ c00488c0:	00000009 	jalr	zero,zero
 c00488c4:	c0042118 	ll	a0,8472(zero)
 c00488c8:	00000000 	nop
 c00488cc:	00000000 	nop
+
+gs_serial_device_desc:
 c00488d0:	02000112 	.word	0x2000112
 c00488d4:	40000002 	mfc0	zero,c0_mvpconf0
 c00488d8:	82ff10d6 	lb	ra,4310(s7)
@@ -75829,6 +76509,8 @@ c00489c0:	00000009 	jalr	zero,zero
 c00489c4:	c00421d4 	ll	a0,8660(zero)
 c00489c8:	00000000 	nop
 c00489cc:	00000000 	nop
+
+gs_shell_device_desc:
 c00489d0:	02000112 	.word	0x2000112
 c00489d4:	40000002 	mfc0	zero,c0_mvpconf0
 c00489d8:	83ff10d6 	lb	ra,4310(ra)
@@ -75873,6 +76555,8 @@ c0048a70:	00000000 	nop
 c0048a74:	c0048850 	ll	a0,-30640(zero)
 c0048a78:	c004885c 	ll	a0,-30628(zero)
 c0048a7c:	c0048868 	ll	a0,-30616(zero)
+
+gs_stub_device_desc:
 c0048a80:	02000112 	.word	0x2000112
 c0048a84:	40000000 	mfc0	zero,c0_index
 c0048a88:	ff0010d6 	.word	0xff0010d6
@@ -75930,6 +76614,8 @@ c0048b54:	00000009 	jalr	zero,zero
 c0048b58:	c00422b8 	ll	a0,8888(zero)
 c0048b5c:	00000000 	nop
 c0048b60:	00000000 	nop
+
+gs_composite_device_desc:
 c0048b64:	02000112 	.word	0x2000112
 c0048b68:	400102ef 	.word	0x400102ef
 c0048b6c:	ff1710d6 	.word	0xff1710d6
@@ -75997,21 +76683,31 @@ c0048c60:	c0048868 	ll	a0,-30616(zero)
 c0048c64:	c0048bb0 	ll	a0,-29776(zero)
 c0048c68:	c0048bbc 	ll	a0,-29764(zero)
 c0048c6c:	80000000 	lb	zero,0(zero)
+
+hard_trap_info:
 c0048c70:	05170509 	.word	0x5170509
 c0048c74:	00000000 	nop
+
+shell_buf_desc:
 c0048c78:	00000100 	sll	zero,zero,0x4
 c0048c7c:	c004cd80 	ll	a0,-12928(zero)
 c0048c80:	c004cd80 	ll	a0,-12928(zero)
 c0048c84:	c004cd80 	ll	a0,-12928(zero)
 c0048c88:	c0048c78 	ll	a0,-29576(zero)
 c0048c8c:	00000002 	srl	zero,zero,0x0
+
+gs_ep0_complete_ptr:
 c0048c90:	c003b390 	ll	v1,-19568(zero)
+
+stub_ep_buf_sizes:
 c0048c94:	00000200 	sll	zero,zero,0x8
 c0048c98:	00004200 	sll	t0,zero,0x8
 c0048c9c:	00004200 	sll	t0,zero,0x8
 c0048ca0:	00004200 	sll	t0,zero,0x8
 c0048ca4:	00000200 	sll	zero,zero,0x8
 c0048ca8:	00000200 	sll	zero,zero,0x8
+
+gdb_break_insns:
 c0048cac:	0000014d 	break	0x0,0x5
 c0048cb0:	000001cd 	break	0x0,0x7
 c0048cb4:	0000028d 	break	0x0,0xa

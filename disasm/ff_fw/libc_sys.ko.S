@@ -12718,7 +12718,7 @@ c3c0c150:	0000000c 	syscall	# syscall 0x0001003e realloc
 c3c0c154 <stub_0001_0007>:
 c3c0c154:	3c030001 	lui	v1,0x1
 c3c0c158:	34630007 	ori	v1,v1,0x7
-c3c0c15c:	0000000c 	syscall	# syscall 0x00010007
+c3c0c15c:	0000000c 	syscall	# syscall 0x00010007 OSTaskDelForLibC
 
 c3c0c160 <stub_OSTaskChangePrio>:
 c3c0c160:	3c030001 	lui	v1,0x1

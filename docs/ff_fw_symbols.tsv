@@ -2388,6 +2388,7 @@ address	name	kind	module	source
 0xc000026c	syscall_saved_status	data	syscfg.sys	manual: Status saved by syscall_handler
 0xc0000300	api_tables	data	syscfg.sys	manual: u32 *api_tables[32], indexed by syscall MOD-1
 0xc0001400	kernel_entry	func	syscfg.sys	manual: BREC jumps here; sets gp = 0xc0049cb0, sp = 0xb4067f00
+0xc0001464	losc_switch_timer_rearm	func	syscfg.sys	Likely: mod_timer(&timer 0xC004E0F8, jiffies+200); start_losc_switch_timer sets up the same timer with losc_switch as its function; only caller rtc_irq_handler (on a 2 Hz RTC interrupt)
 0xc00014ac	OSTaskStkInit	func	syscfg.sys	Confirmed: uC/OS-II port function called by OSTaskCreate and OSTaskCreateExt (task, pdata, ptos, opt): builds the initial register frame with Status/HI/LO and the 0xdead marker
 0xc000198c	set_task_private	func	syscfg.sys	Likely: kernel API MOD2 0x60: stores a non-NULL pointer in the per-priority table 0xc004f370[OSPrioCur] (cleared by OSTCBInitHook), returns -22 for NULL; used by fs.ko; our name
 0xc0001a00	get_task_private	func	syscfg.sys	Likely: kernel API MOD2 0x61: returns 0xc004f370[OSPrioCur]; used by sys_chdir and fs.ko; our name
@@ -2395,10 +2396,12 @@ address	name	kind	module	source
 0xc0001a70	set_hook_switch	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:75; confirmed by kernel export table 0xc0047c58
 0xc0001b4c	get_hook_switch	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0001c18	set_uview_mode	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:135; confirmed by kernel export table 0xc0047c58
+0xc0001d6c	IS_ERR	func	syscfg.sys	Likely: returns 1 when the argument is >= (unsigned)-19999 (error-pointer test); out-of-line -O0 copy, only caller set_uview_mode; StartTask inlines the same sltiu -19999 test on kernel_sym results; Linux name
 0xc0001d9c	get_os_hkswitch	func	syscfg.sys	Likely: returns the "os_hkswitch" flag (0xc0048ccc) printed by set_hook_switch; checked by every reporting hook; our name
 0xc0001dc4	OSTaskCreateHook	func	syscfg.sys	Confirmed: called by OS_TCBInit after OSTCBInitHook; builds a "task_<prio hex>" name and, when the OS hook switch is on, calls the uview callback (0xc004d700) with event 128
 0xc0001eac	OSTaskDelHook	func	syscfg.sys	Confirmed: called by OSTaskDel; reports event 129 to the uview callback when the OS hook switch is on
 0xc0001f2c	OSTaskChangePrioHook	func	syscfg.sys	Likely: called by OSTaskChangePrio; reports event 130 to the uview callback; Actions addition, our name
+0xc0001fa4	OSTaskStatHook	func	syscfg.sys	Likely: empty -O0 function with no callers, between OSTaskChangePrioHook and the task-switch debug code; it is the only uC/OS-II V2.52 port hook (os_cpu_c.c) not found elsewhere, and nothing calls it because there is no statistics task
 0xc0001fc4	ostasksw_debug_cfg	func	syscfg.sys	printk: ../mips/Os_debug_hook.c:290; confirmed by kernel export table 0xc0047c58
 0xc0002098	ostask_debug_account	func	syscfg.sys	Likely: called by OSTaskSwHook; reads performance counters (get_pcnt 0/1) and adds the deltas to ostask_debug_data[prio]; our name
 0xc0002254	os_debug_start_hook	func	syscfg.sys	Likely: called once from OSStart; records get_ab_timer into two start-time words (0xc0048cf8/cfc) used by OSTaskSwHook accounting; our name
@@ -2424,22 +2427,42 @@ address	name	kind	module	source
 0xc0002ab0	get_pcnt	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0002b8c	config_pcnt	func	syscfg.sys	printk: ../mips/Os_pm_hook.c:116; confirmed by kernel export table 0xc0047c58
 0xc0002ccc	get_regs	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0002d14	unk_return1_c0002d14	func	syscfg.sys	Unknown purpose: -O0 function that returns 1; no callers, no table or pointer refers to it; sits between get_regs and save_boot_info
 0xc0002d38	save_boot_info	func	syscfg.sys	manual: copies boot2kernel_info (1,048 bytes) to 0xc004d9c0 and the two 80-byte arrays to 0xc004d920/0xc004d970
 0xc0002dbc	trap_init	func	syscfg.sys	Likely: called by kernel_init: set_except_vector for all 32 codes with handle_default_exception, then 8 = syscall_handler, 2/3 = tlb_fault_handler, and slot 32; Linux name
 0xc0002e74	kernel_init	func	syscfg.sys	manual: called from kernel_entry; reads init_param bits 0/1/3
+0xc0002fa4	kinit_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0 (act_writel(val, reg)); -O0 copy of the inline register writer; only caller kernel_init (sets bits in CMU 0xB0010080 and writes DMA 0xB0220008)
+0xc0002fd8	kinit_act_readl	func	syscfg.sys	Confirmed: returns *(a0) (act_readl(reg)); -O0 copy; only caller kernel_init
 0xc0003004	cpu_cp0_init	func	syscfg.sys	Likely: called by kernel_init: sets Status/Cause (IV), EBase from 0xc004f230, clears Count, Compare=-1, PageMask=0x1800, enables the DSP ASE bit if Config3 reports it; descriptive name
+0xc00030a0	timeval_add	func	syscfg.sys	Confirmed: tv->tv_sec += a0; tv->tv_usec += a1; if usec > 999999 moves whole seconds into tv_sec (0x431BDE83 = divide by 1,000,000); callers timeval_add_cp0_count and count_compare_interrupt
+0xc0003184	timeval_add_cp0_count	func	syscfg.sys	Likely: reads CP0 Count, divides it by the CPU cycles per microsecond (core PLL = CMU 0xB0010000 & 0x7F x 6 MHz, divided by 2 x (CMU 0xB0010010 bits 4-5 + 1)) and adds the result to *a0 with timeval_add; assert ../mips/count.c:79; only caller do_gettimeofday
+0xc00032dc	count_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl in ../mips/count.c; callers timeval_add_cp0_count and get_ab_timer
+0xc0003308	count_compare_interrupt	func	syscfg.sys	Confirmed: handle_int calls it when Cause bit 15 (IP7, the CP0 timer) is set; writes Compare = -1, adds one full Count period (0xC0048D10) to the base time 0xC0048D34, adds 0xC0048D18 to 0xC0048D1C and increments the 64-bit wrap counter 0xC0048D20
 0xc00033a8	do_gettimeofday	func	syscfg.sys	printk: ../mips/count.c:174
 0xc0003514	sys_gettimeofday	func	syscfg.sys	Likely: kernel API MOD1 0x7e: -22 for a NULL pointer, else do_gettimeofday into the user buffer; our name
 0xc0003574	get_ab_timer	func	syscfg.sys	printk: ../mips/count.c:245; confirmed by kernel export table 0xc0047c58
 0xc0003760	get_ab_ticks	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00037b0	counter_clkadjust_cb	func	syscfg.sys	Confirmed: StartTask registers it with pm.ko request_clkadjust(7, fn, "counter"); stage 0 saves do_gettimeofday/get_ab_timer/get_ab_ticks and zeroes CP0 Count, stage 1 recomputes the Count period from the new clock values; asserts ../mips/count.c:294 and :331
 0xc0003958	mdelay	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00039bc	udelay	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0003a94	udelay_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl; only caller udelay (reads CMU 0xB0010000 and 0xB0010010)
 0xc0003ac0	dma_init	func	syscfg.sys	Likely: -O0 code in ../mips/dma.c just before get_dma_chan; called by OSInitHookBegin; fills the DMA channel table at 0xc004ddd8 (24-byte entries, the table get_dma_chan uses) with register addresses from 0xb0220100; Linux-style name
 0xc0003ba0	get_dma_chan	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0003c34	request_act213x_dma	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0003f04	dma_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0; -O0 copy of act_writel used by the ../mips/dma.c functions (DMA block 0xB0220000)
+0xc0003f38	dma_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl used by the ../mips/dma.c functions
+0xc0003f64	dma_clear_pend_bit1	func	syscfg.sys	Confirmed: for DMA channel n (checked with get_dma_chan) writes 1 << (2n+1) to 0xB0220008 (write-1-to-clear pending bits); returns -1 for a bad channel; callers request_act213x_dma and free_act213x_dma. Which event bit 2n+1 is (half or full transfer) is unknown: the DMA block is not in the ATJ227X datasheet
+0xc0003fec	dma_clear_pend_bit0	func	syscfg.sys	Confirmed: for DMA channel n writes 1 << 2n to 0xB0220008; returns -1 for a bad channel; callers request_act213x_dma and free_act213x_dma
 0xc0004070	free_act213x_dma	func	syscfg.sys	printk: ../mips/dma.c:172; confirmed by kernel export table 0xc0047c58
+0xc00041d4	dma_disable_irq_bit0	func	syscfg.sys	Confirmed: with interrupts off clears bit 2n of 0xB0220004 (DMA interrupt enable) for channel n; only caller free_act213x_dma
+0xc0004284	dma_disable_irq_bit1	func	syscfg.sys	Confirmed: with interrupts off clears bit 2n+1 of 0xB0220004 for channel n; only caller free_act213x_dma
+0xc0004338	dma_set_ctl_chan_bit	func	syscfg.sys	Confirmed: with interrupts off sets bit 16+n of 0xB0220000 for channel n; only caller free_act213x_dma. Likely a channel reset or stop bit; the register is not in the ATJ227X datasheet
+0xc00043cc	dma_set_reg0c_chan_bit	func	syscfg.sys	Confirmed: with interrupts off sets bit n of 0xB022000C for channel n; only caller free_act213x_dma; meaning of the register unknown (not in the datasheet)
 0xc0004468	switch_jtag	func	syscfg.sys	Likely: rewrites bits 24-28 of the pin-mux register 0xb01c001c to 0x0b (JTAG pins); called by show_exception after printing "Switch jtag:" and by panic; descriptive name
+0xc00044cc	jtag_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0; -O0 copy of act_writel; only caller switch_jtag (writes MFP 0xB01C001C)
+0xc0004500	jtag_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl; only caller switch_jtag
 0xc000452c	set_except_vector	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from set_exception_handler; manual: (code 1..32, handler) -> old handler or -EINVAL)
+0xc00045e8	ERR_PTR	func	syscfg.sys	Likely: returns its argument unchanged; only caller set_except_vector, which passes -22 (EINVAL) for a bad vector number; Linux name
 0xc0004610	show_task_info	func	syscfg.sys	Likely: prints "Process/Thread/Task:" cur_pid, OSPrioCur, OSPrioHighRdy, OSRdyGrp, OSRdyTbl and per-task pid/prio/state/delay lines; only caller show_exception; descriptive name
 0xc00047ec	call_debug_exception_hook	func	syscfg.sys	Likely: calls exception_handlers[32] (0xc004dee8) if set; trap_init also installs slot 32; called first by show_exception and by handle_page_invalid; our name
 0xc000483c	show_code	func	syscfg.sys	Likely: prints "contents epc pointed to:" words around EPC; only caller show_exception; Linux MIPS name
@@ -2452,7 +2475,9 @@ address	name	kind	module	source
 0xc00051ac	dump_mem	func	syscfg.sys	Confirmed: its messages start with its name ("dump_mem: not support mode", "dump_mem: startaddr must be align by %d bytes!"); hex dump by 1/2/4-byte units; only caller print_mem
 0xc0005460	cpu_pause	func	syscfg.sys	Likely: prints "CPU PAUSE" and spins while a local flag is set; called by panic; descriptive name
 0xc00054bc	panic	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0005504	irq_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0; -O0 copy of act_writel; callers disable/enable/ack_act213x_irq and arch_init_irq (INTC_MSK 0xB0020004)
 0xc0005538	disable_act213x_irq	func	syscfg.sys	Likely: 'disable' slot of the "ACT213X Level" irq ops table; clears bit irq in the mask register 0xb0020004
+0xc00055a0	irq_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl; callers disable/enable/ack_act213x_irq
 0xc00055cc	enable_act213x_irq	func	syscfg.sys	Likely: 'enable' slot of the "ACT213X Level" irq ops table; sets bit irq in the interrupt mask register 0xb0020004
 0xc0005630	request_irq	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00057f4	free_irq	func	syscfg.sys	kernel export table 0xc0047c58
@@ -2462,24 +2487,40 @@ address	name	kind	module	source
 0xc0005a94	end_act213x_irq	func	syscfg.sys	Likely: 'end' slot of the "ACT213X Level" irq ops table; empty
 0xc0005ab8	setup_irq	func	syscfg.sys	Likely: only caller request_irq; with interrupts saved, links the irqaction into irq_desc[irq] (0xc004def0), returns -1 if busy, then starts the irq; Linux name
 0xc0005c20	plat_irq_dispatch	func	syscfg.sys	Likely: called from the interrupt entry with the saved registers; reads pending (0xb0020000) & mask (0xb0020004), serves irq 3 and 22 first, then the lowest set bit, through do_IRQ; afterwards wakes the prio-0 softirq thread if softirqs are pending; Linux MIPS name
+0xc0005da0	irqdisp_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl; only caller plat_irq_dispatch (reads INTC_PD 0xB0020000 and INTC_MSK 0xB0020004)
 0xc0005dcc	do_IRQ	func	syscfg.sys	Likely: Linux 2.4-style do_IRQ(irq, regs): irq_desc[irq] (16-byte entries at 0xc004def0): handler->ack, handle_IRQ_event, handler->end
 0xc0005e60	handle_IRQ_event	func	syscfg.sys	Likely: Linux handle_IRQ_event(irq, regs, action): calls action->handler(irq, dev_id, regs) for each action in the chain
 0xc0005ee0	timer_interrupt	func	syscfg.sys	Likely: irq handler: acks timer 0 (0xb0018020), jiffies++, OSTimeTick, raise_softirq(TIMER_SOFTIRQ=1) when a timer_header timer is due, OSTaskResume(30) when a timer_header_lo timer is due; registered in the .init code with name "rchtimer"/"softtimer"
+0xc0005fa0	timer_irq_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0; -O0 copy of act_writel; only caller timer_interrupt (writes back RTC_T0CTL 0xB0018020 to clear the pending bit)
+0xc0005fd4	timer_irq_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl; only caller timer_interrupt
 0xc0006000	unwind_stack	func	syscfg.sys	Likely: walks back up to 4 KB from pc looking for the "addiu sp,sp,-N" (0x27bd) and "sw ra,N(sp)" opcodes to find the caller's frame; only caller show_trace; Linux MIPS name
 0xc000618c	show_trace	func	syscfg.sys	Likely: prints "Call Trace:" and "[<0x%x>]" return addresses found by unwind_stack; only caller show_exception; Linux name
+0xc0006240	get_corepll_mhz	func	syscfg.sys	Confirmed: returns (CMU 0xB0010000 & 0x7F) x 6, the core PLL in MHz (same formula as pm.ko get_clock); only caller time_init
+0xc0006290	time_act_readl	func	syscfg.sys	Confirmed: returns *(a0); -O0 copy of act_readl in ../mips/time.c; callers losc_switch, rtc_irq_handler, time_init, losc_init, get_corepll_mhz
+0xc00062bc	time_act_writel	func	syscfg.sys	Confirmed: *(a1) = a0; -O0 copy of act_writel in ../mips/time.c; callers losc_switch, rtc_irq_handler, time_init, losc_init, set_rtc_timer_reload
+0xc00062f0	set_rtc_timer_reload	func	syscfg.sys	Confirmed: stores corepll_MHz x 1,000,000 in 0xC0048FC0, calls calc_rtc_timer_reload, then writes the reload value 0xC0048FC4 to RTC_T0 (0xB0018024) and RTC_T1 (0xB001802C); callers time_init and timer_clkadjust_cb
+0xc0006384	rtc_irq_handler	func	syscfg.sys	Confirmed: handler passed to request_irq(7, fn, 0, "rtc") by OSInitHookEnd (INTC source 7 = 2Hz/WatchDog); if RTC_CTL1 (0xB0018010) has 2HIP (bit 1) it writes the value back with ALIP cleared (clears the 2 Hz pending bit) and calls losc_switch_timer_rearm; if RTC_WDCTL (0xB001801C) has IRQP (bit 6) it writes it back to clear it; returns 1
 0xc0006440	get_count	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00064a4	get_c0_count	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00064cc	calc_rtc_timer_reload	func	syscfg.sys	Confirmed: 0xC0048FC4 = (hz / a1 + 50) / 100 (0x51EB851F = divide by 100, so a 100 Hz tick) and 0xC0048FC8 = hz / (a2 x 2000) (read by get_count); returns 0 if a divisor is 0, else 1; only caller set_rtc_timer_reload
 0xc0006594	losc_switch	func	syscfg.sys	printk: ../mips/time.c:268
+0xc0006614	timer_clkadjust_cb	func	syscfg.sys	Confirmed: StartTask registers it with pm.ko request_clkadjust(6, fn, "timer"); on stage 1 it calls set_rtc_timer_reload with the new core PLL and divider product from the clock struct
 0xc000669c	str_replace_char	func	syscfg.sys	Likely: ../act_tar.c helper: replaces every occurrence of one character in a string and returns the count; our name
 0xc0006714	mkdir_p	func	syscfg.sys	Likely: ../act_tar.c (assert line 101): creates each directory of a path with sys_mkdir; our name
+0xc0006870	atar_mkdir	func	syscfg.sys	Likely: snprintf("%s%s", a1, a0) into a 128-byte buffer, turns '\' into '/' with str_replace_char and creates it with mkdir_p; only caller parser_atar (../act_tar.c)
 0xc00068e0	parser_atar_file	func	syscfg.sys	printk: ../act_tar.c:199
 0xc0006b10	parser_atar	func	syscfg.sys	printk: ../act_tar.c:305
+0xc0006d0c	apm_verify_checksum	func	syscfg.sys	Likely: checks the "apm" magic, then sums code_checksum over the 28-byte header and over the body from +32 (length at +4) and compares with the word at +28; returns 0 or -1, -12 on kmalloc failure; assert ../act_tar.c:373; only caller install_apm
 0xc0006e44	install_apm	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0006f80	api_slot_check	func	syscfg.sys	manual: slot < 32 else -22
 0xc0006f94	api_install	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from api_register; manual: api_tables[slot] = table; refcount++ (also syscall 0x00010028))
 0xc0007014	api_uninstall	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from api_unregister; manual: refcount--, restores default table when it reaches 0)
 0xc0007094	default_null_syscall_handle	func	syscfg.sys	printk: ../api.c:149
+0xc00070ec	set_null_syscall_warn	func	syscfg.sys	Confirmed: stores a0 in 0xC0048FCC and returns 0; default_null_syscall_handle prints its "NULL syscall ... happen!" warning only when this word is set; StartTask calls it with 1 right after insmod mfp.ko
 0xc00070fc	api_tables_init	func	syscfg.sys	manual: fills api_default_table[100] and api_tables[32]
+0xc0007148	bcomprtab_lookup	func	syscfg.sys	Likely: walks a table {entries, count} of 16-byte records {vaddr, file offset, stored size, unpacked size} and returns the record whose range holds the page of a1; table is at module +144; callers handle_page_invalid (twice)
+0xc00071a8	elf_load_bcompr_blocks	func	syscfg.sys	Likely: for each __bcomprtab record seeks and reads the block through the loader's seek/read hooks (0xC004E128, 0xC004E11C), uncompress()es it to the KSEG1 alias of its address when stored size != unpacked size, then flushes the I-cache (r4k_flush_icache_range); assert ../binfmt_elf.c:158; only caller load_elf_binary
+0xc00075b0	elf_find_bcomprtab	func	syscfg.sys	Likely: reads the ELF section headers and the section-name table (sizes kept in 0xC004E12C/0xC004E130) and searches for the section "__bcomprtab" ("<none>"/"<corrupt>" for bad names); asserts ../binfmt_elf.c:208-244; only caller load_elf_binary
 0xc0007844	register_module	func	syscfg.sys	Likely: called by load_elf_binary, which prints "register_module fail" when it fails; reads ELF section and symbol names ("<none>", "<corrupt>")
 0xc0007aac	build_module_hash	func	syscfg.sys	Likely: called by load_elf_binary after parse_module; reads the ELF symbol table and inserts each symbol with dl_hash_insert; the caller's failure message wrongly says "addr_to_module_id fail"; our name
 0xc0007e18	parse_module	func	syscfg.sys	printk: ../binfmt_elf.c:552
@@ -2487,6 +2528,7 @@ address	name	kind	module	source
 0xc0008394	get_module_type	func	syscfg.sys	Likely: called by load_elf_binary: checks the name for ".ko" or ".so"; our name
 0xc00084ac	pre_load_dl	func	syscfg.sys	Likely: called by load_elf_binary, which prints "pre_load_dl fail" when it fails; ../binfmt_elf.c
 0xc000873c	load_elf_binary	func	syscfg.sys	printk: ../binfmt_elf.c:859
+0xc0008d90	bcompr_alloc_buf	func	syscfg.sys	Likely: for a __bcomprtab record, sets *a1 = unpacked size and, when stored size != unpacked size, sets *a3 = 1 and kmallocs a buffer into *a2 (-12 on failure, assert ../binfmt_elf.c:1027); callers handle_page_invalid (3 sites)
 0xc0008e2c	handle_page_invalid	func	syscfg.sys	printk: ../binfmt_elf.c:1451
 0xc00097ac	r4k_blast_dcache	func	syscfg.sys	Likely: walks the whole D-cache with cache op 1 (Index Writeback Invalidate D), unrolled by 32-byte lines; found by prologue; Linux r4k name
 0xc000990c	r4k_blast_icache	func	syscfg.sys	Likely: walks the whole I-cache (sizes from the cache description 0xc004d6e4) with cache op 0 (Index Invalidate I), unrolled by 32-byte lines; Linux r4k name
@@ -2498,6 +2540,9 @@ address	name	kind	module	source
 0xc0009dc8	code_checksum	func	syscfg.sys	Likely: ../code_checksum.c: sums a buffer as 2- or 4-byte words; our name
 0xc0009e80	cal_checksum	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0009f54	check_checksum_magic	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0009fa4	codecheck_file	func	syscfg.sys	Likely: opens a file, sys_fcntl(fd, 91) (returns -201 for a bad checksum), adds its size in 512-byte sectors to 0xC00491E0; on -201 under /mnt/sdisk marks the file in the 512-byte block at offset 0x1FF400 of /dev/appinfo and sends ioctl 900; asserts ../code_checksum.c:521/528; callers load_codecheck and codecheck_dir
+0xc000a1ac	codecheck_dir	func	syscfg.sys	Likely: sys_readdir loop over a directory fd (8 KB buffer, 32-byte entries), builds each path (using /mnt/sbakdisk/ for /dev/scodebak) and calls codecheck_file; only caller codecheck_path
+0xc000a368	codecheck_path	func	syscfg.sys	Likely: sys_open(path, 0x10000 = directory) then codecheck_dir and sys_close; only caller system_codecheck (with "/mnt/sdisk")
 0xc000a3b0	system_codecheck	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
 0xc000a584	load_codecheck	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000a79c	vsprintf_skip_atoi	func	syscfg.sys	Likely: second copy of skip_atoi, called only by vsprintf at 0xc000aa74; our name
@@ -2521,14 +2566,17 @@ address	name	kind	module	source
 0xc000b310	set_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b3cc	mod_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000b45c	del_irq_timer	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000b4e8	irq_timer_interrupt	func	syscfg.sys	Confirmed: handler passed to request_irq(8, fn, 0, "softtimer") by OSInitHookEnd (INTC source 8 = TIMER1); walks the 4 slots of 20 bytes at 0xC004E138 used by set_irq_timer/mod_irq_timer/del_irq_timer, subtracts the step 0xC00483A8, calls fn(data) when a slot expires and reloads it if periodic; returns 1
 0xc000b58c	api_stub_mod2	func	syscfg.sys	Likely: empty function (jr ra only) that fills kernel API slots MOD2 28-31 and 110-112; our name
 0xc000b594	init_bucket_desc	func	syscfg.sys	printk: ../malloc.c:115
 0xc000b81c	sys_free_s	func	syscfg.sys	printk: ../malloc.c:347
+0xc000ba2c	module_heap_charge	func	syscfg.sys	Likely: adds the size to the current module's heap-used counter (module info +24) if it stays under the limit at +28 and updates the peak at +61; returns the new total or 0; assert ../malloc.c:391; callers inner_malloc and realloc
 0xc000bb48	heap_node_err_print	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000bc10	inner_malloc	func	syscfg.sys	printk: ../malloc.c:474
 0xc000bf60	free	func	syscfg.sys	printk: ../malloc.c:693; confirmed by kernel export table 0xc0047c58
 0xc000c314	realloc	func	syscfg.sys	printk: ../malloc.c:831; confirmed by kernel export table 0xc0047c58
 0xc000c7b4	malloc	func	syscfg.sys	kernel export table 0xc0047c58
+0xc000c840	mem_alloc_by_type	func	syscfg.sys	Likely: inner_malloc from one of four heaps chosen by a1 (0..3: 0xC004F238, 0xC004E188, 0xC004F1CC, 0xC004F1A0, all set by mem_init) and records the block with add_malloc_node when resource_monitor == 1; callers sys_mem_allocate, shm_fs_mmap, shm_fs_ftruncate
 0xc000c8f4	sys_mem_allocate	func	syscfg.sys	printk: ../malloc.c:1866
 0xc000cae4	sys_mem_free	func	syscfg.sys	Likely: kernel API table MOD1 entry named by user-side syscall stub symbols
 0xc000cbc0	virt_to_phys	func	syscfg.sys	Likely: kernel API MOD1 0x74: KSEG0/KSEG1 (0x8.../0xa...) addresses masked with 0x1fffffff; 0x1... addresses return the offset in that segment; anything else 0; Linux-style name
@@ -2539,10 +2587,14 @@ address	name	kind	module	source
 0xc000ce04	paddr_to_vaddr	func	syscfg.sys	printk: :310
 0xc000cec4	addr_to_module_id	func	syscfg.sys	printk: ../page.c:702; start corrected from 0xc000cedc (callers/tables point here)
 0xc000cf48	paddr_to_pte	func	syscfg.sys	printk: :392
+0xc000d22c	module_id_to_struct	func	syscfg.sys	Likely: maps a module id to its record: 0-255 -> &module[id], 256-383 (shared libraries) -> module_so table indexed by (pid - 10) and id; asserts ../page.c:885 for a bad pid; callers free_map_page, unload_module_so, show_mem_info, cur_module_id_to_struct
 0xc000d2c8	free_pages	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000d3e8	free_page	func	syscfg.sys	Likely: free_pages(addr, 1); Linux name
 0xc000d3f0	free_map_page	func	syscfg.sys	printk: :532
 0xc000d6bc	move_page	func	syscfg.sys	printk: :444
+0xc000d94c	module_slot_free	func	syscfg.sys	Likely: with interrupts off pushes a module-info block onto the free list 0xC00493F0 (link at +116) that init_module_info_list builds; callers pre_load_dl, module_slot_release, alloc_module_slot
+0xc000d9a0	module_slot_release	func	syscfg.sys	Likely: clears a module record's {flags, info} pair, clears the info block's __bcomprtab pointer (+144) and returns it with module_slot_free; callers pre_load_dl, unload_module, unload_module_so
+0xc000da40	cur_module_id_to_struct	func	syscfg.sys	Confirmed: tail call module_id_to_struct(a0, cur_pid); 14 callers (allocator, loader, page fault)
 0xc000da4c	unload_module	func	syscfg.sys	printk: ../page.c:933
 0xc000dc84	unload_module_so	func	syscfg.sys	printk: ../page.c:1008
 0xc000ded4	copy_page_table	func	syscfg.sys	printk: ../page.c:1078
@@ -2553,11 +2605,23 @@ address	name	kind	module	source
 0xc000e45c	os_mem_query	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000e46c	print_mem	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000e48c	nr_free_pages	func	syscfg.sys	Likely: returns the free-page counter 0xc004f194 that free_pages increases and the page allocator decreases; caller inner_malloc; Linux name
+0xc000e498	shrink_memory_stub	func	syscfg.sys	Likely: returns -1 and does nothing; only caller inner_malloc, between two "total_map_page_num" printks when memory is short, i.e. an empty reclaim hook
+0xc000e4a0	alloc_page_range_low	func	syscfg.sys	Likely: with interrupts off scans the memory regions (0xC004F1D4, count 0xC004F1B0) from the bottom for a0 free page-table entries in a row, tags them with a1 and lowers the free map page count 0xC004F1B8; returns the first page index or -1; callers __get_free_pages_flag0/_flag2/_small
+0xc000e5f4	__get_free_pages_flag0	func	syscfg.sys	Likely: get_free_pages with flags 0: asserts a single page (../page.c:2643), alloc_page_range_low(n, 7), lowers free_page_count
+0xc000e658	__get_free_pages_flag2	func	syscfg.sys	Likely: get_free_pages with flags 2: asserts a single page (../page.c:2665), alloc_page_range_low(n, 8), lowers free_page_count
+0xc000e6bc	__get_free_pages_small	func	syscfg.sys	Likely: get_free_pages with flags 1 and at most 200 pages: alloc_page_range_low(n, 5), lowers free_page_count
+0xc000e6f8	__get_free_pages_large	func	syscfg.sys	Likely: get_free_pages with flags 1 and more than 200 pages: searches the regions from the top down, tags the pages with 10, lowers 0xC004F1B8 and free_page_count; returns the page index or -1
 0xc000e850	get_free_pages	func	syscfg.sys	printk: ../page.c:2769
 0xc000e960	init_module_info_list	func	syscfg.sys	printk: ../page.c:641
 0xc000eab8	__get_free_page	func	syscfg.sys	Likely: get_free_pages(1, gfp); Linux name
 0xc000eac4	get_zeroed_page	func	syscfg.sys	Likely: __get_free_page then memset to 0; Linux name
 0xc000eb1c	alloc_module_slot	func	syscfg.sys	Likely: called by load_elf_binary: init_module_info_list plus a zeroed page for a module/library id (ids 256-383 are .so slots per process); our name
+0xc000ec78	kmalloc_caller	func	syscfg.sys	Confirmed: kmalloc tail-calls it with a1 = its return address; allocates through init_bucket_desc, charges the caller's module (addr_to_module_id; module info +65, peak +69), marks the page owner in the page table 0xC004F234 and calls add_malloc_node when resource_monitor == 1; assert ../page.c:2847; also called by sys_mem_allocate
+0xc000ee34	kfree_caller	func	syscfg.sys	Confirmed: kfree tail-calls it with a1 = its return address; frees with sys_free_s, subtracts the size from the caller's module (+65) and calls add_free_node when resource_monitor == 1; assert ../page.c:2932; also called by sys_mem_free
+0xc000ef2c	sort_mem_regions	func	syscfg.sys	Likely: sorts the 8-byte {start page, page count} region records at 0xC004F1D4 (count 0xC004F1B0) from index a0 up, smallest count first, by swapping with memcpy; callers mem_init and mem_init_late
+0xc000f03c	mem_build_size_classes	func	syscfg.sys	Likely: splits the sorted regions into ranges by size (thresholds 512, 1024, 1280 pages) and writes four {first, last} index pairs to 0xC0049404-0xC004942B; no other code reads these pairs; only caller mem_init
+0xc000f214	mem_clear_size_class0	func	syscfg.sys	Confirmed: zeroes the first index pair at 0xC0049404; only caller mem_init_late
+0xc000f228	find_mem_region	func	syscfg.sys	Likely: returns the start of the first region record (from index 0xC004F1D0) with at least a0 pages, or -1; only caller mem_init
 0xc000f28c	free_welcome_buffer	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000f308	module_load	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000f348	rand	func	syscfg.sys	kernel export table 0xc0047c58
@@ -2565,18 +2629,24 @@ address	name	kind	module	source
 0xc000f644	add_free_node	func	syscfg.sys	printk: ../resource_monitor.c:192
 0xc000f898	inner_res_monitor	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc000fab0	res_monitor	func	syscfg.sys	printk: ../resource_monitor.c:326
+0xc000fc4c	uart_set_divisor	func	syscfg.sys	Likely: writes 24,000,000 / (baud x 8) - 1 to the UART clock divider register whose address uart_init stored in 0xC004943C (CMU 0xB0010044 or 0xB0010048); only caller reset_baudrate
 0xc000fc8c	reset_baudrate	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000fcac	uart_init	func	syscfg.sys	Likely: enables the UART clock (0xb0010084/0x8c), sets the pin mux (0xb01c001c), programs the UART at 0xb0160000/0xb0168000 and calls reset_baudrate; called by kernel_init and show_exception; descriptive name
+0xc000fe44	uart_clk_check	func	syscfg.sys	Confirmed: returns 0 if CMU 0xB0010084 bit 3 or bit 4 (the UART clock enables that uart_init sets) is set, else -1; only caller show_exception, which calls uart_init when it gets -1 so the crash dump can be printed
 0xc000fe78	serial_getc	func	syscfg.sys	kernel export table 0xc0047c58
 0xc000fea0	serial_putc	func	syscfg.sys	Likely: if serial_print_enable, writes a0 to the UART data register (pointer at 0xc0049448) and spins on status bit 6; descriptive name
 0xc000fee0	serial_write	func	syscfg.sys	Likely: writes a buffer one char at a time with serial_putc (mode 2 adds CR before LF); in run mode 1/2 it also tells mfp.ko (syscalls 0x001a0002/3) about the output; callers printk path; descriptive name
 0xc0010104	serial_putchar	func	syscfg.sys	Likely: kernel API MOD1 0x7f; writes one char through serial_write; descriptive name
 0xc001012c	serial_puts	func	syscfg.sys	Likely: strlen then serial_write in 16-byte chunks; called by printk and printf; descriptive name
+0xc00101b0	register_printk_hook	func	syscfg.sys	Confirmed: MOD2 0x64; if no hook is stored yet saves a0 in 0xC0049450 and sets 0xC0049438 = 2 (makes printk/printf print to the serial port), returns 0, else -16 (EBUSY); umonitor.ko passes its log-file writer. Nothing in the kernel reads 0xC0049450, so the hook is never called
+0xc00101dc	get_print_mode	func	syscfg.sys	Confirmed: MOD2 0x63; returns the word 0xC0049434; printk and printf send output through the USB debug link when it is negative (bit 31); umonitor.ko tests bits 31 and 30
+0xc00101e8	set_print_mode	func	syscfg.sys	Confirmed: stores a0 in 0xC0049434; only caller StartTask, which sets 0x80000000 after stub_start in USB debug mode
 0xc00101f4	number	func	syscfg.sys	Likely: Linux 2.6 vsprintf number(buf,end,u64 num,base,size,precision,type): flag tests 0x10 LEFT, 0x2 SIGN, 0x4 PLUS, 0x8 SPACE, 0x20 SPECIAL, 0x40 LARGE; only caller vsnprintf
 0xc0010794	skip_atoi	func	syscfg.sys	Confirmed: behaviour; parses decimal digits at **s and advances the pointer; only caller vsnprintf
 0xc00107f8	printk	func	syscfg.sys	manual: "<lvl>-%s,%d,%s---" file,line,func
 0xc00108ec	vsnprintf	func	syscfg.sys	Confirmed: its own name passed as __func__ in "Badness in %s at %s:%d" (Linux WARN_ON for size<0); format parser with %n/%p/%c/%s; called by printk, printf
 0xc0011000	printf	func	syscfg.sys	kernel export table 0xc0047c58
+0xc00110f4	uart_clkadjust_cb	func	syscfg.sys	Confirmed: StartTask registers it with pm.ko request_clkadjust(5, fn, "uart"); it only returns 0
 0xc00110fc	serial_print_enable	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0011124	__do_softirq	func	syscfg.sys	Confirmed: Linux __do_softirq: reads and clears the pending mask (0xc004955c) with irqs off, then calls softirq_vec[n].action for each set bit (vector at 0xc0049560, 8-byte entries)
 0xc00111a4	do_softirq	func	syscfg.sys	Confirmed: if any softirq pending, tail-calls __do_softirq
@@ -2614,6 +2684,7 @@ address	name	kind	module	source
 0xc0011d54	strstr	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0011e08	memchr	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0011e40	api_stub_mod1	func	syscfg.sys	Likely: empty function (jr ra only) that fills kernel API slots MOD1 42-49; our name
+0xc0011e48	get_shared_sysinfo	func	syscfg.sys	Likely: MOD1 0x71; returns the address of a kernel block at 0xC0049660 that the kernel itself never touches; apconfig.so compares word +0 with the DRM_TIME_OFF setting, init.exe sets byte +4 to 1, vram.ko copies 16 bytes from the pointer at +8
 0xc0011e54	OS_TaskIdle	func	syscfg.sys	Confirmed: uC/OS-II idle task: endless loop OSIdleCtr++ (0xc004f24c) then OSTaskIdleHook
 0xc0011e94	StartTask	func	syscfg.sys	printk: :358
 0xc0012454	flush_sysmsg	func	syscfg.sys	kernel export table 0xc0047c58
@@ -2655,6 +2726,8 @@ address	name	kind	module	source
 0xc00142ec	OSQPostByPrio	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0014568	OSQPostISR	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0014690	change_sem_owner	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc0014828	sem_get_owner_prio	func	syscfg.sys	Likely: checks that a0 is a semaphore (type 3) in OSEventTbl (60 x 36 bytes) or in the extra event blocks listed at 0xC004F5FC, then returns the owner priority byte at +28 (255 = none); only caller check_deadlock ("task:%d occupy sem")
+0xc0014900	sem_get_owner_caller	func	syscfg.sys	Likely: same lookup as sem_get_owner_prio but returns word +28 with the low byte cleared, i.e. the caller address that sem_owner_set stored with the priority; printed as "@0x%x" by check_deadlock
 0xc00149ec	task_pending_sem	func	syscfg.sys	Likely: returns the event a task (by prio) is waiting on if it is a semaphore (type 3), else NULL; used by check_deadlock; our name
 0xc0014a28	sem_owner_init	func	syscfg.sys	Likely: called by OSSemCreate: for an event of type 3 (OS_EVENT_TYPE_SEM) sets the Actions owner field (+28) to 255 if the count is 1, else 254 (not tracked); our name
 0xc0014a68	sem_owner_clear	func	syscfg.sys	Likely: called by OSSemDel: owner field (+28) = 255 for a semaphore event; our name
@@ -2673,6 +2746,7 @@ address	name	kind	module	source
 0xc0015a48	task_module_id	func	syscfg.sys	Likely: addr_to_module_id of the stack/entry field (+16) of OSTCBPrioTbl[prio]; only caller OSTaskCreateForLibC; our name
 0xc0015a68	OSTaskCreateForLibC	func	syscfg.sys	printk: ../os/Os_task.c:478
 0xc0015e64	OSTaskDel	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0016088	OSTaskDelForLibC	func	syscfg.sys	Likely: MOD1 0x07; finds the module with addr_to_module_id(a1), checks that the task bit given by bits 16-21 of a1 is set in that module's 64-bit task mask (module info +32), clears it with interrupts off and calls OSTaskDel(a0); assert ../os/Os_task.c:690; used by libc_sys.ko pthread_exit and process cleanup; name by analogy with OSTaskCreateForLibC
 0xc00161f4	OSTaskDelReq	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00162a8	OSTaskResume	func	syscfg.sys	kernel export table 0xc0047c58
 0xc00163a0	OSTaskStkChk	func	syscfg.sys	Confirmed: uC/OS-II; returns 42 (OS_ERR_PRIO_INVALID), zeroes OSFree/OSUsed of the result
@@ -2690,6 +2764,8 @@ address	name	kind	module	source
 0xc0016c74	blkdev_open	func	syscfg.sys	Likely: open slot (+24) of the block-device fops 0xc004841c; calls blkdev_get; Linux name
 0xc0016ce8	blkdev_close	func	syscfg.sys	Likely: release slot (+28) of the block-device fops 0xc004841c; calls blkdev_put; Linux name blkdev_close
 0xc0016d60	blkdev_llseek	func	syscfg.sys	Likely: slot +4 of the block-device fops: SEEK_SET/CUR/END against the device size, -22 if out of range, updates f_pos (+64); Linux name block_llseek
+0xc0016e34	blkdev_run_request	func	syscfg.sys	Likely: calls the request function of the disk's queue (+56, +0) and returns the request's sector count x 512, or 0 if it ended with an error (+24); only caller blkdev_rw_unaligned
+0xc0016eb0	blkdev_rw_unaligned	func	syscfg.sys	Likely: byte-offset block read/write under the disk semaphore: builds requests in the request block 0xC00496A0 and copies partial sectors through the 512-byte bounce buffer 0xC004969C (memcpy) around blkdev_run_request; assert ../vfs/blk_dev.c; only caller blkdev_request
 0xc0017338	blkdev_request	func	syscfg.sys	printk: ../vfs/blk_dev.c:558
 0xc0017930	blkdev_read	func	syscfg.sys	Likely: slot +8 of the block-device fops; calls blkdev_request (read); our name
 0xc0017954	blkdev_write	func	syscfg.sys	Likely: slot +12 of the block-device fops; calls blkdev_request (write); our name
@@ -2721,12 +2797,15 @@ address	name	kind	module	source
 0xc001896c	dl_alloc_lib	func	syscfg.sys	Likely: takes the first empty shared-library slot, copies the name with strlcpy and initialises its list; only caller __link_dll; our name
 0xc0018a00	__link_dll	func	syscfg.sys	printk: ../vfs/dl.c:224; start corrected from 0xc0018a0c (callers/tables point here)
 0xc0018b0c	set_cur_pid	func	syscfg.sys	Likely: same address-space switch as switch_task_mm for an explicit pid (cur_pid 0xc0049698, page table pointer 0xc004e190, EntryHi ASID) with interrupts saved; called by free_dll_by_pid; our name
+0xc0018b70	dl_find_loaded_instance	func	syscfg.sys	Likely: dl_find_lib(name) then walks that library's list (48 slots of 136 bytes at 0xC0049828) and returns the first entry already loaded (+8 set), or 0; assert ../vfs/dl.c:421; only caller pre_load_dl
 0xc0018c3c	dl_hash_insert	func	syscfg.sys	Likely: inserts a symbol into a module's hash table using elf_hash(name) % nbucket with interrupts saved; called while building a module's symbol table; our name
 0xc0018d00	dlopen	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0018f5c	dlclose_pid	func	syscfg.sys	Likely: dlclose tail-calls it with cur_pid; drops the handle's and library's use counts under the semaphore 0xC0050A88, calls the module's exit hook, unload_module/unload_module_so, unlinks and kfrees it, res_monitor; sets dlerror code 9 for a bad handle; asserts ../vfs/dl.c; also called by free_dll_by_pid
 0xc00191c4	free_dll_by_pid	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0019308	dlclose	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0019314	dlsym	func	syscfg.sys	kernel export table 0xc0047c58 (renamed from _dl_find_hash; printk: ../vfs/dl.c:529)
 0xc001943c	dlerror	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0019470	process_list_add	func	syscfg.sys	Likely: adds a0 at the head of the doubly linked list 0xC0048498 and returns 0; only caller _execve after load_elf_binary succeeds; _exit walks the same list
 0xc0019494	_exit	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0019634	_execve	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0019724	sys_fcntl	func	syscfg.sys	kernel export table 0xc0047c58
@@ -2750,6 +2829,9 @@ address	name	kind	module	source
 0xc0019fe0	add_disk	func	syscfg.sys	printk: ../vfs/genhd.c:299; confirmed by kernel export table 0xc0047c58
 0xc001a098	del_gendisk	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001a120	get_gendisk	func	syscfg.sys	Likely: finds the registered disk (list 0xc0050a8c) whose major matches and minor lies in its range; Linux name
+0xc001a1c0	get_gendisk_by_queue	func	syscfg.sys	Likely: with interrupts off returns the gendisk on gendisk_list whose queue (+56) is a0, or NULL; only caller blk_cleanup_queue, which then clears that field
+0xc001a21c	gendisk_check_valid	func	syscfg.sys	Likely: returns 0 if a0 is on gendisk_list, else -1; callers blkdev_request and blkdev_ioctl
+0xc001a29c	unk_kfree_wrapper_c001a29c	func	syscfg.sys	Unknown purpose: tail call kfree(a0); no callers or pointers; sits in ../vfs/ll_rw_blk.c code after the gendisk helpers
 0xc001a2a4	new_inode	func	syscfg.sys	Likely: kmalloc of a 40-byte inode, zeroed, added to the inode list 0xc00484a0; Linux name
 0xc001a30c	init_special_inode	func	syscfg.sys	Confirmed: Linux init_special_inode(inode, mode, rdev): S_IFCHR (0x2000) gets the char-device fops 0xc004843c, S_IFBLK (0x6000) the block-device fops 0xc004841c, and stores rdev
 0xc001a358	ramfs_get_inode	func	syscfg.sys	Likely: new_inode, set mode, init_special_inode; Linux ramfs name
@@ -2764,6 +2846,8 @@ address	name	kind	module	source
 0xc001a640	end_request	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001a658	sys_mmap	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001a73c	sys_munmap	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001a744	unk_malloc_wrapper_c001a744	func	syscfg.sys	Unknown purpose: returns malloc(a0), or 0 when a0 is 0; no callers or pointers; sits right after sys_munmap
+0xc001a75c	unk_free_wrapper_c001a75c	func	syscfg.sys	Unknown purpose: tail call free(a1) (frees its second argument); no callers or pointers; follows unk_malloc_wrapper_c001a744
 0xc001a764	module_list_add	func	syscfg.sys	Likely: adds a module to the module list 0xc00484a8; called by parse_module; our name
 0xc001a78c	find_module	func	syscfg.sys	Likely: walks the module list 0xc00484a8 comparing names with strcmp; Linux name
 0xc001a824	load_module	func	syscfg.sys	Likely: insmod helper: -17 (EEXIST) if find_module finds the name, else load_elf_binary and the module's init function (+96); Linux-style name
@@ -2776,6 +2860,8 @@ address	name	kind	module	source
 0xc001ab44	path_lookup	func	syscfg.sys	Likely: walks a path from the root dentry (0xc004c150) or cwd, splitting at '/', comparing child names with strcmp, creating dentries with d_alloc; fills a nameidata; called by lookup_dentry, sys_mkdir, sys_rename and others; Linux name
 0xc001ae18	sys_mkdir	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001afa4	sys_mknod	func	syscfg.sys	kernel export table 0xc0047c58
+0xc001b1c4	user_path_walk_mnt	func	syscfg.sys	Likely: getname, path_lookup(name, flags, nd), nd->mnt = lookup_mnt(nd->dentry), putname; like Linux __user_walk plus the mount lookup; only caller sys_umount
+0xc001b25c	path_release	func	syscfg.sys	Likely: drops the dentry use count (+44); when it reaches 0 calls detach_mnt and mntput on the vfsmount; only caller sys_umount; Linux name
 0xc001b2b8	sys_rename	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001b43c	sys_rmdir	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001b5dc	sys_readdir	func	syscfg.sys	kernel export table 0xc0047c58
@@ -2792,6 +2878,7 @@ address	name	kind	module	source
 0xc001bcf4	detach_mnt	func	syscfg.sys	Likely: list_del of the vfsmount from the mount list (LIST_POISON); called on umount; Linux name
 0xc001bd24	sys_umount	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001be4c	free_vfsmnt	func	syscfg.sys	Likely: kfree of the vfsmount's name and the vfsmount; Linux name
+0xc001beac	mntput	func	syscfg.sys	Likely: tail call free_vfsmnt; only caller path_release; Linux name
 0xc001beb4	do_kern_mount	func	syscfg.sys	Likely: get_fs_type, alloc_vfsmnt, path_lookup of the device, blkdev_get, fs->get_sb (+8); asserts in ../vfs/namespace.c; called by do_mount; Linux name
 0xc001c0cc	match_mnt_dev	func	syscfg.sys	kernel export table 0xc0047c58
 0xc001c14c	do_mount	func	syscfg.sys	Likely: path_lookup of the mount point, match_mnt_dev, do_kern_mount, attach_mnt; only caller sys_mount; Linux name
@@ -2818,6 +2905,7 @@ address	name	kind	module	source
 0xc001d33c	set_image_path_name_of_pc	func	syscfg.sys	printk: ../vfs/remote_io.c:107; confirmed by kernel export table 0xc0047c58
 0xc001d5cc	remote_io_path_check	func	syscfg.sys	Likely: strstr for "/mnt/diska" and "/mnt/disk0"; used by every remote_io path operation; our name
 0xc001d628	get_udisk_path_from_local_path	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc001d738	is_disk_path	func	syscfg.sys	Confirmed: tail call strstr(a0, "/disk"); no callers; sits between get_udisk_path_from_local_path and remote_io_open
 0xc001d744	remote_io_open	func	syscfg.sys	Likely: slot +0 of the remote_io file-system ops (0xc00484d0): maps "/mnt/diska|disk0" paths to the PC side ("cygdrive"), then host_open; prints "open path ok"/"fail to open path"; our name
 0xc001d904	remote_io_close	func	syscfg.sys	Likely: slot +4 of the remote_io ops: host_close then put_filp; our name
 0xc001d92c	remote_io_read	func	syscfg.sys	Likely: slot +8 of the remote_io ops: tail call host_read; our name
@@ -2840,6 +2928,7 @@ address	name	kind	module	source
 0xc001dc9c	remote_io_truncate	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc001dd4c	remote_io_ftruncate	func	syscfg.sys	Confirmed: slot +100 of the remote_io ops; calls host call 64, which the GDB stub sends as "Fftruncate"; our name
 0xc001dd54	remote_io_exit	func	syscfg.sys	Likely: unregister_filesystem(&remote_io_fs_type); found by its tail jump after remote_io_ftruncate; no callers; our name
+0xc001dd60	sdfs_alloc_priv	func	syscfg.sys	Likely: kmalloc of a zeroed 40-byte block (-12 on failure); only caller sdfs_open (per-open private data)
 0xc001ddac	sdfs_open	func	syscfg.sys	Likely: slot +0 of the sdfs ops (0xc0048568): opens "/dev/scode" or "/dev/scodebak" files by name; our name
 0xc001e148	sdfs_read	func	syscfg.sys	Likely: slot +8 of the sdfs ops: reads through the block device (blkdev_read); our name
 0xc001e1e8	sdfs_lseek	func	syscfg.sys	Likely: slot +16 of the sdfs ops; our name
@@ -2875,6 +2964,7 @@ address	name	kind	module	source
 0xc001f6b0	insert_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:113
 0xc001f824	del_symbol	func	syscfg.sys	printk: ../vfs/symbol.c:163
 0xc001f95c	kernel_sym	func	syscfg.sys	printk: ../vfs/symbol.c:231; confirmed by kernel export table 0xc0047c58
+0xc001fa64	dump_kernel_symbols	func	syscfg.sys	Confirmed: prints every name in the 100-bucket kernel symbol hash 0xC004C170 (the table insert_symbol, del_symbol and kernel_sym use) with "%s\n"; no callers
 0xc001fafc	timer_list_expired	func	syscfg.sys	Likely: walks a timer list head and returns 0 if any timer has expires <= jiffies, else -1; used by timer_interrupt; our name
 0xc001fb50	__run_timers	func	syscfg.sys	Likely: Linux __run_timers for one list head: detaches each expired timer (expires <= jiffies) and calls timer->function(data); called by run_timer_softirq and timer_thread_lo
 0xc001fbdc	run_timer_softirq	func	syscfg.sys	Confirmed: TIMER_SOFTIRQ action registered with open_softirq(1, 0xc001fbdc); calls __run_timers(timer_header)
@@ -2927,6 +3017,9 @@ address	name	kind	module	source
 0xc0021550	is_gzip_file	func	syscfg.sys	Likely: opens and reads the first bytes of a file and returns -202 if they are the gzip magic; called by load_elf_binary before it switches to gzopen; our name
 0xc00215c8	act_uncompress	func	syscfg.sys	kernel export table 0xc0047c58
 0xc0021688	act_uncompress2	func	syscfg.sys	kernel export table 0xc0047c58
+0xc0021838	atar_gz_open	func	syscfg.sys	Likely: kmallocs a 68-byte z_stream plus a 16 KB input buffer, sys_lseek(fd, offset) and inflateInit2_(strm, 31 = gzip, "1.2.3"); returns the stream or 0; only caller parser_atar
+0xc0021944	atar_gz_read	func	syscfg.sys	Likely: inflate into (buf, len), refilling the 16 KB input with sys_read; returns bytes produced (-6 on a read error); callers parser_atar and parser_atar_file
+0xc00219f8	atar_gz_close	func	syscfg.sys	Likely: inflateEnd, then kfrees the input buffer and the stream; only caller parser_atar
 0xc0021a5c	gzseek64	func	syscfg.sys	Likely: wrapper that passes a 64-bit offset (low word) and whence to gzseek and sign-extends the result; not in zlib 1.2.3; no callers; our name
 0xc0021a84	gzsetparams	func	syscfg.sys	Confirmed: zlib 1.2.3 gzio.c gzsetparams: calls deflateParams and the (stubbed) fwrite
 0xc0021b30	get_byte	func	syscfg.sys	Confirmed: gzio.c get_byte: refills inbuf with fread(16384) and checks ferror; returns -1 (EOF) at end of file
@@ -2963,6 +3056,7 @@ address	name	kind	module	source
 0xc0024d64	inflateCopy	func	syscfg.sys	Likely: zlib 1.2.3; allocates and memcpy()s state and window
 0xc0024edc	inflate_table	func	syscfg.sys	Likely: zlib 1.2.3 match (constants/struct offsets, size)
 0xc0025460	uncompress	func	syscfg.sys	Confirmed: zlib 1.2.3 match (constants/struct offsets and callees agree with a reference build)
+0xc0025544	gzio_unk_empty_c0025544	func	syscfg.sys	Unknown purpose: empty function (jr ra), no callers; first function of the gzio stdio shim file (before gzio_fopen); possibly the fputc shim, which zlib 1.2.3 gzio.c needs only for writing
 0xc002554c	gzio_fopen	func	syscfg.sys	Likely: stdio shim for gzio: fopen(path) = filp_open(path,0,0); our name
 0xc0025558	gzio_fdopen	func	syscfg.sys	Likely: stdio shim that returns NULL (gzdopen therefore fails); our name
 0xc0025560	gzio_fclose	func	syscfg.sys	Likely: stdio shim: filp_close(file, 0), returns 0; our name
@@ -2971,6 +3065,7 @@ address	name	kind	module	source
 0xc0025618	gzio_fwrite	func	syscfg.sys	Likely: stdio shim that returns 0 (no write support); our name
 0xc0025620	gzio_ftell	func	syscfg.sys	Likely: stdio shim calling the VFS tell function at 0xc001cbdc; our name
 0xc002563c	gzio_clearerr	func	syscfg.sys	Likely: empty stdio shim (jr ra) called by gzclearerr; our name
+0xc0025644	gzio_fflush	func	syscfg.sys	Likely: returns 0; no callers; sits in the gzio stdio shim block between gzio_clearerr and gzio_ferror; fflush is the one stdio call of zlib 1.2.3 gzio.c (used only when writing) without another shim
 0xc002564c	gzio_ferror	func	syscfg.sys	Likely: stdio shim that returns 0, called by get_byte/check_header/gzread; our name
 0xc0025654	gzio_fprintf	func	syscfg.sys	Likely: stdio shim that ignores its arguments and returns 0; called by gz_open (write-mode header); our name
 0xc0025664	zlibVersion	func	syscfg.sys	Confirmed: zlib 1.2.3; returns the string "1.2.3" at 0xc00442f8
@@ -3049,43 +3144,282 @@ address	name	kind	module	source
 0xc002b2ac	host_truncate	func	syscfg.sys	Confirmed: host call 63 ("Ftruncate"); caller remote_io_truncate
 0xc002b2c0	host_ftruncate	func	syscfg.sys	Confirmed: host call 64 ("Fftruncate"); caller remote_io_ftruncate
 0xc002b2d4	getpid	func	syscfg.sys	Confirmed: libc-style stub "syscall 0x70016" (getpid in docs/ff_fw_syscall_names.tsv); its caller dlopen compares the result with cur_pid; has no jr ra (returns via the syscall handler)
+0xc002b2e0	udc_set_state	func	syscfg.sys	Likely: stores its argument in word 0 of the gadget state struct 0xC00486D8; values 0-5 track init, unbound, bound, connected, reset, setup
+0xc002b32c	ep_irq_disable	func	syscfg.sys	Likely: clears the endpoint bit in AOTG IN07IEN (0xB0290194) or OUT07IEN (0xB0290196) by direction; same shape as ep_irq_disable in the Actions am7x_udc.c AOTG gadget driver
+0xc002b3e8	aotg_clearbits	func	syscfg.sys	Likely: read-modify-write byte helper that clears bits in an AOTG register; called by ep_irq_disable and the pullup code
+0xc002b430	ep_irq_enable	func	syscfg.sys	Likely: sets the endpoint bit in IN07IEN/OUT07IEN; mirror of ep_irq_disable, as ep_irq_enable in am7x_udc.c
+0xc002b4d8	aotg_setbits	func	syscfg.sys	Likely: read-modify-write byte helper that sets bits in an AOTG register
+0xc002b51c	ep_irq_clear	func	syscfg.sys	Likely: writes the endpoint bit to IN07IRQ (0xB0290188) or OUT07IRQ (0xB029018A), as ep_irq_clear in am7x_udc.c
+0xc002b5c4	aotg_writeb	func	syscfg.sys	Likely: one store-byte wrapper used for AOTG registers in the gadget core file
+0xc002b5fc	nuke	func	syscfg.sys	Likely: walks the endpoint request list and completes every request with an error status through done(); same role as nuke() in am7x_udc.c and other Linux UDC drivers
+0xc002b6a0	udc_list_empty	func	syscfg.sys	Likely: -O0 copy of the inline list_empty(): compares head->next with head
+0xc002b6d8	aotg_phy_write	func	syscfg.sys	Likely: writes a PHY register through AOTG VDCTRL (0xB0290408) and VDSTAT (0x409) with bit-banged strobes; called only from aotg_udc_hw_init
+0xc002b888	aotg_readb	func	syscfg.sys	Likely: load-byte wrapper used for AOTG registers in the gadget core file
+0xc002b8b8	udc_done	func	syscfg.sys	Likely: unlinks a request, stores its status and calls its complete() callback; same role as done() in am7x_udc.c
+0xc002b984	udc_list_del_init	func	syscfg.sys	Likely: -O0 copy of the inline list_del_init()
+0xc002b9e0	udc___list_del	func	syscfg.sys	Likely: -O0 copy of the inline __list_del()
+0xc002ba20	handle_status	func	syscfg.sys	Likely: sets EP0CS HSNAK (bit 1 of 0xB0290002) to finish the ep0 status stage; as handle_status in am7x_udc.c
+0xc002ba5c	write_ep0_packet	func	syscfg.sys	Likely: copies up to ep0 maxpacket bytes into EP0INDAT (0xB0290100) and writes IN0BC (0x01); as write_ep0_packet in am7x_udc.c
+0xc002bba0	aotg_writel	func	syscfg.sys	Likely: store-word wrapper used for AOTG FIFO and DMA registers
+0xc002bbd4	read_ep0_fifo	func	syscfg.sys	Likely: reads OUT0BC bytes from EP0OUTDAT (0xB0290140) into the ep0 request; as read_ep0_fifo in am7x_udc.c
+0xc002bd44	write_ep0_fifo	func	syscfg.sys	Likely: calls write_ep0_packet and completes the request when the last packet is short; as write_ep0_fifo in am7x_udc.c
+0xc002bdf0	write_packet	func	syscfg.sys	Likely: writes one packet to the endpoint FIFO data register and its byte count; as write_packet in am7x_udc.c
+0xc002bf60	write_fifo	func	syscfg.sys	Likely: loops write_packet over a bulk IN request and completes it; udc.ko keeps the string name write_fifo for the same code
+0xc002c0c0	read_fifo	func	syscfg.sys	Likely: reads OUTnBC bytes from the endpoint FIFO into the request and completes it on a short packet; udc.ko keeps the string name read_fifo
+0xc002c368	aotg_readl	func	syscfg.sys	Likely: load-word wrapper used for AOTG FIFO registers
+0xc002c394	aotg_readw	func	syscfg.sys	Likely: load-halfword wrapper used for AOTG byte-count registers
+0xc002c3c4	read_fifo_buf	func	syscfg.sys	Likely: variant of read_fifo that reads into a plain buffer instead of a request; no callers
+0xc002c608	write_packet_buf	func	syscfg.sys	Likely: variant of write_packet that writes from a plain buffer; no callers except write_fifo_sync
+0xc002c70c	write_fifo_sync	func	syscfg.sys	Likely: polled loop over write_packet_buf until the whole buffer is sent; no callers
+0xc002c848	aotg_ep_enable	func	syscfg.sys	Likely: takes an endpoint descriptor, sets maxpacket, type and VAL in OUTnCON/INnCON, resets the FIFO and enables the endpoint irq; as aotg_ep_enable in am7x_udc.c
+0xc002ca9c	aotg_ep_disable	func	syscfg.sys	Likely: calls nuke, clears VAL in the endpoint CON register and disables its irq; as aotg_ep_disable in am7x_udc.c
+0xc002cb68	aotg_ep_alloc_request	func	syscfg.sys	Likely: mallocs a 40-byte request and initialises its list head; as aotg_ep_alloc_request in am7x_udc.c
+0xc002cbfc	aotg_ep_free_request	func	syscfg.sys	Likely: frees a request; as aotg_ep_free_request in am7x_udc.c
+0xc002cc38	aotg_ep_reset	func	syscfg.sys	Likely: writes endpoint number and a reset mask to ENDPRST (0xB02901A2); as aotg_ep_reset in am7x_udc.c
+0xc002ccd0	aotg_alloc_buffer	func	syscfg.sys	Likely: kmalloc then cache write-back and conversion of the pointer to kseg1; used for DMA-able endpoint buffers
+0xc002cd6c	aotg_free_buffer	func	syscfg.sys	Likely: converts a kseg1 buffer pointer back and kfrees it; pair of aotg_alloc_buffer
+0xc002cdcc	aotg_ep_alloc_buffer	func	syscfg.sys	Likely: thin wrapper around aotg_alloc_buffer
+0xc002ce0c	aotg_ep_free_buffer	func	syscfg.sys	Likely: thin wrapper around aotg_free_buffer
+0xc002ce48	aotg_ep_queue	func	syscfg.sys	Likely: adds a request to the endpoint queue and starts it at once on ep0 or an idle endpoint (write_fifo/read_fifo); as aotg_ep_queue in am7x_udc.c
+0xc002d218	udc_list_add_tail	func	syscfg.sys	Likely: -O0 copy of the inline list_add_tail()
+0xc002d260	udc___list_add	func	syscfg.sys	Likely: -O0 copy of the inline __list_add()
+0xc002d2bc	aotg_ep_dequeue	func	syscfg.sys	Likely: finds a request in the endpoint queue and completes it with an error status; as aotg_ep_dequeue in am7x_udc.c; no callers
+0xc002d3f0	prefetch	func	syscfg.sys	Confirmed: body is pref 0,0(a0); an out-of-line copy of the Linux-style prefetch() inline, called by the aotg_ep_dequeue code
+0xc002d418	aotg_ep_set_halt	func	syscfg.sys	Likely: sets or clears STALL (0x40) in the endpoint CON register and resets the toggle; as aotg_ep_set_halt in am7x_udc.c; no callers
+0xc002d5dc	aotg_ep_fifo_flush	func	syscfg.sys	Likely: aotg_ep_reset with mask 0x40 (ENDPRST FIFOREST); as aotg_ep_fifo_flush in am7x_udc.c
+0xc002d63c	aotg_ep_reset_toggle	func	syscfg.sys	Likely: aotg_ep_reset with mask 0x20 (ENDPRST TOGRST)
+0xc002d69c	aotg_udc_get_frame	func	syscfg.sys	Likely: reads FRMNRL (0xB02901A4); as aotg_udc_get_frame in am7x_udc.c; no callers
+0xc002d714	aotg_udc_pullup	func	syscfg.sys	Likely: clears or sets USBCS DISCONN (0x40 in 0xB02901A3) to connect or disconnect from the host; stub_start calls it with 1
+0xc002d798	gs_notify_disconnect	func	syscfg.sys	Likely: sets gadget state 2 and posts system message 9
+0xc002d7f0	gs_post_sysmsg10	func	syscfg.sys	Likely: posts system message 10; only caller is the GDB monitor command @13
+0xc002d824	gs_notify_configured	func	syscfg.sys	Likely: posts system message 8; called when the host selects a configuration
+0xc002d858	gs_notify_disconnect2	func	syscfg.sys	Likely: second copy of the disconnect notification (state 2 and message 9) used from the irq path
+0xc002d8b0	stub_vbus_present	func	syscfg.sys	Likely: checks the VBUS source chosen by stub_config; prints "USB_CFG_VUBS_PIN error" for a bad pin
+0xc002d96c	stub_read_vbus_gpio	func	syscfg.sys	Likely: reads the GPIO pin stub_config chose as VBUS detect
+0xc002dae8	aotg_udc_hw_init	func	syscfg.sys	Likely: enables USBOTG and USBPHY clocks in CMU_DEVCLKEN 0xB0010080, pulses reset bit 9 of 0xB0010088, clears USBERES, sets FIFO start addresses per personality and writes PHY registers 0xE2/0xE7/0xE3
+0xc002df64	pmu_usb_bit25_ctl	func	syscfg.sys	Likely: sets or clears bit 25 of 0xB000002C; called during USB init; the meaning of the bit is Unknown
+0xc002e00c	pmu_usb_bit27_ctl	func	syscfg.sys	Likely: sets or clears bit 27 of 0xB000002C; the meaning of the bit is Unknown
+0xc002e0b4	aotg_udc_irq_reset	func	syscfg.sys	Likely: clears USBERES and all endpoint irq enables
+0xc002e128	aotg_udc_clear_all_irqs	func	syscfg.sys	Likely: writes all-ones to the AOTG irq status registers; no callers
+0xc002e180	aotg_udc_hw_stop	func	syscfg.sys	Likely: sets USBCS DISCONN and turns the USB clocks off
+0xc002e270	gs_unbind	func	syscfg.sys	Likely: do_set_config(0), frees endpoint buffers and the exception stack, free_irq(22), gdb_stub_uninstall
+0xc002e3e0	gs_bind	func	syscfg.sys	Likely: allocates requests and buffers, request_irq(22, aotg_udc_irq), calls gdb_stub_install unless the personality is serial (1) or shell (3)
+0xc002e7d4	stub_dma_request	func	syscfg.sys	Likely: requests two DMA channels named "STUB" for the bulk endpoints
+0xc002e8c4	stub_dma_clear_pending	func	syscfg.sys	Likely: clears the pending bit of a STUB DMA channel
+0xc002e948	stub_dma_irq_enable	func	syscfg.sys	Likely: sets the irq-enable bit of a STUB DMA channel
+0xc002e9f4	stub_dma_reset	func	syscfg.sys	Likely: resets a STUB DMA channel
+0xc002ea88	stub_dma_free	func	syscfg.sys	Likely: frees the two STUB DMA channels
 0xc002eac0	stub_start	func	syscfg.sys	manual: stores mode, dispatches 1 -> 0xc00332a8, 2 -> 0xc00338ec, 3 -> 0xc0033578
 0xc002ec40	stub_config	func	syscfg.sys	manual: applies the stub settings word from boot_info+648
+0xc002ecf4	stub_config_vbus_pin	func	syscfg.sys	Likely: stores the VBUS detect type and pin (0xC004C8F0/0xC004C8F4); called by stub_config
+0xc002ef1c	stub_stop	func	syscfg.sys	Likely: aotg_udc_pullup, gs_unbind, aotg_udc_hw_stop: the reverse of stub_start; no callers
+0xc002ef60	stub_usb_read	func	syscfg.sys	Likely: polled read of a GDB packet from the bulk OUT endpoint into a buffer; used by gdb_getpacket
+0xc002f214	stub_usb_write	func	syscfg.sys	Likely: polled write of a buffer to a bulk IN endpoint (2 = serial, else the stub endpoint); used by gdb_putpacket and the printf fifo
+0xc002f55c	stub_dma_write_to_host	func	syscfg.sys	Likely: DMA from memory to the bulk IN FIFO with FIFOCTRL 0x30 (auto, IN); used by the 'y' binary read packet
+0xc002f8d4	stub_dma_clear	func	syscfg.sys	Likely: DMA register helper: clears a channel's control word
+0xc002f95c	stub_dma_busy	func	syscfg.sys	Likely: DMA register helper: tests the channel busy bit
+0xc002f9d8	stub_dma_start	func	syscfg.sys	Likely: DMA register helper: sets the start bit
+0xc002fa50	stub_dma_set_mode	func	syscfg.sys	Likely: DMA register helper: writes the mode word
+0xc002fab8	stub_dma_set_count	func	syscfg.sys	Likely: DMA register helper: writes the byte count
+0xc002fb3c	stub_dma_set_src	func	syscfg.sys	Likely: DMA register helper: writes the source address
+0xc002fbac	stub_dma_set_dst	func	syscfg.sys	Likely: DMA register helper: writes the destination address
+0xc002fc1c	stub_dma_read_from_host	func	syscfg.sys	Likely: DMA from the bulk OUT FIFO to memory with FIFOCTRL 0x20 (auto, OUT); used by the 'Y' binary write packet
+0xc002ff38	stub_rx_irq_enable	func	syscfg.sys	Likely: enables or disables the EP1 OUT irq with a nesting counter at 0xC004C8FC; gdb_command_loop turns it off on entry and on at exit
+0xc0030004	aotg_otg_idle	func	syscfg.sys	Likely: OTG state change to idle: disables USB irqs and calls the disconnect notification
+0xc00300e0	pmu_usb_bit25_ctl2	func	syscfg.sys	Likely: second copy of pmu_usb_bit25_ctl in the irq source file
+0xc0030188	aotg_irq_writel	func	syscfg.sys	Likely: irq-file copy of aotg_writel
+0xc00301bc	aotg_irq_readl	func	syscfg.sys	Likely: irq-file copy of aotg_readl
+0xc00301e8	aotg_irq_clearbits	func	syscfg.sys	Likely: irq-file copy of aotg_clearbits
+0xc0030230	aotg_otg_connect	func	syscfg.sys	Likely: OTG state change to peripheral: enables USBIEN and sets the connected flag 0xC004C904
+0xc0030278	aotg_irq_setbits	func	syscfg.sys	Likely: irq-file copy of aotg_setbits
+0xc00302bc	handle_ep0_in	func	syscfg.sys	Likely: IVECT 0x18 (EP0IN) handler: continues write_ep0_fifo or ends the status stage; same role as the ep0 IN part of handle_ep0 in am7x_udc.c
+0xc003044c	udc_irq_list_empty	func	syscfg.sys	Likely: irq-file copy of list_empty
+0xc0030484	handle_ep0_out	func	syscfg.sys	Likely: IVECT 0x1C (EP0OUT) handler: read_ep0_fifo for the control OUT data stage
+0xc00305e0	aotg_irq_writeb	func	syscfg.sys	Likely: irq-file copy of aotg_writeb
+0xc0030618	handle_setup	func	syscfg.sys	Likely: IVECT 0x00 (SUDAV) handler: reads SETUPDAT0-7 (0xB0290180) and dispatches standard requests through the table at 0xC0042004, others to gs_setup; as handle_setup in am7x_udc.c
+0xc0030d3c	aotg_irq_readb	func	syscfg.sys	Likely: irq-file copy of aotg_readb
+0xc0030d6c	shell_rx_irq	func	syscfg.sys	Likely: EP1 OUT handler in shell mode: copies characters into the shell line buffer and runs the line on CR
+0xc0030f9c	aotg_irq_readw	func	syscfg.sys	Likely: irq-file copy of aotg_readw
+0xc0030fcc	aotg_udc_irq	func	syscfg.sys	Likely: handler for irq 22 (registered by gs_bind); switches on IVECT (0xB02901A0): SUDAV, SUTOK, SUSPEND, USBRESET, HSPEED, EP0IN, EP0OUT, EP1OUT, EP2OUT, OTGIRQ; as aotg_udc_irq in am7x_udc.c
+0xc00317d4	aotg_irq_writew	func	syscfg.sys	Likely: irq-file copy of a store-halfword wrapper
+0xc003180c	usb_serial_ready	func	syscfg.sys	Likely: returns true when the host is connected (0xC004C904) and has set DTR (0xC004C908)
+0xc0031864	usb_serial_copy_crlf	func	syscfg.sys	Likely: copies text into a send buffer and turns LF into CR LF
+0xc003197c	usb_serial_send	func	syscfg.sys	Likely: sends a buffer to the CDC bulk IN endpoint with stub_usb_write
+0xc0031d28	__raw_writeb	func	syscfg.sys	Confirmed: stores byte a0 at address a1 (sb); out-of-line accessor used by the USB printf FIFO code
+0xc0031d60	__raw_writel	func	syscfg.sys	Confirmed: stores word a0 at address a1 (sw); out-of-line accessor used by the USB printf FIFO code
+0xc0031d94	__raw_readb	func	syscfg.sys	Confirmed: returns the byte at address a0 (lbu); out-of-line accessor used by the USB printf FIFO code
+0xc0031dc4	printf_fifo_put	func	syscfg.sys	Likely: appends text to the 4 KB printf fifo 0xC004CB30 when the serial port is not ready
+0xc0031e80	printf_fifo_flush	func	syscfg.sys	Likely: sends and empties the printf fifo once the serial port is ready; also called from gs_setup_complete
+0xc0031fb0	usb_serial_puts	func	syscfg.sys	Likely: sends a string in 512-byte chunks through usb_serial_send
+0xc0032010	usb_printf_output	func	syscfg.sys	Likely: output hook called by printk, printf and gdb_shell_command; flushes the fifo, sends or queues the text, prints "fifo buffer output over!" on overflow
+0xc00320d4	usb_descriptor_fillbuf	func	syscfg.sys	Likely: copies a NULL-terminated list of descriptors into a buffer; same structure as usb_descriptor_fillbuf in Linux drivers/usb/gadget/config.c
+0xc00321d0	usb_gadget_config_buf	func	syscfg.sys	Likely: writes the config descriptor, appends the list with usb_descriptor_fillbuf and patches wTotalLength; same structure as usb_gadget_config_buf in Linux config.c
+0xc003236c	gs_build_config_buf	func	syscfg.sys	Likely: chooses the high- or full-speed descriptor list and calls usb_gadget_config_buf; same role as gs_build_config_buf in Linux g_serial serial.c
+0xc0032458	utf8_to_utf16le	func	syscfg.sys	Likely: UTF-8 to UTF-16LE converter with the same structure as utf8_to_utf16le in Linux drivers/usb/gadget/usbstring.c
+0xc003268c	usb_gadget_get_string	func	syscfg.sys	Likely: looks up a string id in a gadget string table and builds a string descriptor (language id table for id 0); same structure as usb_gadget_get_string in Linux usbstring.c
+0xc003287c	do_set_interface	func	syscfg.sys	Likely: resets the endpoints, enables those of the chosen interface, sets the running bit and posts system message 8; msc.ko has the matching log text "in do set interface"
+0xc0032b10	do_set_config	func	syscfg.sys	Likely: SET_CONFIGURATION: tears down the old configuration and calls do_set_interface; structure like do_set_config in the Linux file_storage gadget
+0xc0032c38	gs_setup_standard	func	syscfg.sys	Likely: standard request handler (table 0xC0042058; GET_DESCRIPTOR sub-table 0xC0042070) for device, config, string and qualifier descriptors, SET_CONFIGURATION and SET_INTERFACE
+0xc0032f8c	gs_setup	func	syscfg.sys	Likely: setup entry: class requests go to the personality's class handler (gadget struct +320), the rest to gs_setup_standard, then queues the ep0 reply; same role as gs_setup in Linux g_serial
+0xc00330f4	gs_serial_class_setup	func	syscfg.sys	Likely: CDC-ACM class requests for the USB-2-Serial personality: 0x20 SET_LINE_CODING, 0x21 GET_LINE_CODING, 0x22 SET_CONTROL_LINE_STATE (DTR to 0xC004C908)
+0xc00332a8	gs_select_serial	func	syscfg.sys	Likely: selects the "USB-2-Serial" personality (PID 0x82FF): stores its descriptor and string pointers at 0xC004CB10-0xC004CB28 and allocates the printf fifo
+0xc0033388	gs_shell_class_setup	func	syscfg.sys	Likely: CDC-ACM class requests for the USB-Shell personality; also enables or disables the EP1 OUT irq when DTR changes
+0xc0033578	gs_select_shell	func	syscfg.sys	Likely: selects the "USB-Shell" personality (PID 0x83FF)
+0xc0033658	gs_stub_class_setup	func	syscfg.sys	Likely: class handler of the vendor-only stub personality; always returns -22 (EINVAL)
+0xc0033680	gs_select_stub	func	syscfg.sys	Likely: selects the vendor-only "ATD Tools" personality (PID 0xFF00)
+0xc0033738	gs_composite_class_setup	func	syscfg.sys	Likely: CDC-ACM class requests for the composite personality (only the CDC interfaces)
+0xc00338ec	gs_select_composite	func	syscfg.sys	Likely: selects the composite "ATD Tools" personality (PID 0xFF17, config string "Gadget Stub and Serial")
+0xc00339cc	gdb_unknown_exception_hook	func	syscfg.sys	Likely: empty function called just before the stub hangs on an exception it cannot handle
+0xc00339f0	gdb_wait_ack	func	syscfg.sys	Likely: reads from the USB link until the host sends '+'
+0xc0033a48	gdb_getpacket	func	syscfg.sys	Likely: reads "$data#cs", checks the checksum and answers '+' or '-'; debug text "get command"; buffer 16896 bytes; same structure as getpacket in Linux arch/mips/kernel/gdb-stub.c
 0xc0033ca4	gdb_stub_install	func	syscfg.sys	Likely: asserts at ../src/gdb_stub.c:294; only caller f_c002e3e0 in the USB gadget code; pairs with gdb_stub_uninstall; our name
 0xc0033da8	gdb_stub_uninstall	func	syscfg.sys	Likely: asserts at ../src/gdb_stub.c:319; only caller f_c002e270 in the USB gadget code; our name
+0xc0033e88	computeSignal	func	syscfg.sys	Likely: maps the CP0 Cause exception code to a signal through the table 0xC0048C70 (9 and 23 to 5); same structure as computeSignal and hard_trap_info in the Linux MIPS gdb stub
 0xc0033f20	gdb_putpacket	func	syscfg.sys	Likely: sends a packet as '$' data '#' plus a two-digit hex checksum, as putpacket in the classic gdb stubs; our name
+0xc0034080	gdb_reset_target	func	syscfg.sys	Likely: resets the chip by writing 0x24 and then 0x34 to the watchdog control register; used by the 'r' packet
+0xc00340d0	gdb_writel	func	syscfg.sys	Likely: store-word helper used by gdb_reset_target
 0xc0034104	gdb_put_error	func	syscfg.sys	Likely: builds an "E" + two hex digits error reply; 8 callers in the GDB stub; our name
 0xc00341d0	gdb_put_ok	func	syscfg.sys	Likely: sends the "OK" reply; 14 callers in the GDB stub; our name
+0xc0034210	gdb_handle_debug_mode	func	syscfg.sys	Likely: path taken when CP0 Debug.DM is set: reads DEPC and the Debug DBp bit to build the stop reply
 0xc003429c	gdb_send_stop_reply	func	syscfg.sys	Likely: builds the stop reply packets ('T'/'S' with signal numbers, and "watch"/"rwatch"/"awatch" for watchpoint hits); our name
 0xc0034bb4	gdb_command_loop	func	syscfg.sys	Likely: the main packet loop of ../src/gdb_stub.c ("E00", "Supported", "PacketSize=" replies); only caller the GDB exception entry; our name
+0xc0036164	PTR_ERR	func	syscfg.sys	Likely: -O0 copy of the inline PTR_ERR(): returns its pointer argument as a long; next to IS_ERR in gdb_stub.c
+0xc003618c	IS_ERR	func	syscfg.sys	Likely: -O0 copy of an inline IS_ERR(): returns (unsigned)x >= (unsigned)-19999, so error codes go down to -19999 instead of Linux's -4095
 0xc00361bc	gdb_fileio_request	func	syscfg.sys	Confirmed: switch on the host call number (jump table 0xc0042724, 65 entries): 1 "Fopen", 2 "Fread", 3 "Fwrite", 4 "Fclose", 5 "Flseek", 16 "Fsystem", 33 "Frpc", 49 "Ftell" ... 64 "Fftruncate" (GDB File-I/O packets); our name
+0xc00377e4	deref_word	func	syscfg.sys	Confirmed: returns the word at address a0 (lw); unoptimised inline helper in the GDB stub
+0xc0037810	gdb_breakpoint	func	syscfg.sys	Likely: contains the stub's own break 5 at 0xC0037824; stop handling adds 4 to the PC when it stops there; same idea as breakpoint()/breakinst in the Linux MIPS gdb stub
 0xc0037844	__gdb_setjmp	func	syscfg.sys	Likely: saves gp, s0-s7, ra and the passed sp/s8 into a 48-byte buffer and returns 0; only caller gdb_setjmp; our name
 0xc00378d8	gdb_longjmp	func	syscfg.sys	Likely: restores the registers saved by __gdb_setjmp; only caller gdb_handle_exception; our name
 0xc0037968	gdb_handle_exception	func	syscfg.sys	Likely: no direct callers (reached from the debug exception path); if a GDB memory access faulted it calls gdb_longjmp, else saves CP0 Status/Cause/EPC/BadVAddr/Index/Random into the register block and runs gdb_command_loop; our name
 0xc0037ce0	gdb_hex	func	syscfg.sys	Likely: converts one hex digit ('a'-'f', 'A'-'F', '0'-'9') to its value or -1, as hex() in the classic gdb stubs; 12 callers in the GDB stub; our name
+0xc0037db0	mem2hex	func	syscfg.sys	Likely: converts memory to hex text under the gdb_setjmp fault guard; used by 'm'; same role as mem2hex(may_fault) in the Linux MIPS gdb stub
+0xc00381a8	return_arg	func	syscfg.sys	Confirmed: returns its argument unchanged; an out-of-line cast helper in the GDB stub
+0xc00381d0	hex2mem	func	syscfg.sys	Likely: converts hex text to memory under the fault guard; used by 'M'
+0xc0038528	mem2hex_nofault	func	syscfg.sys	Likely: mem2hex without the fault guard; used for registers and monitor replies
+0xc0038b90	ebin2mem	func	syscfg.sys	Likely: decodes escaped binary (escape 0x7D, xor 0x20) into memory; used by 'X'; same role as kgdb_ebin2mem in Linux kgdb
+0xc0038f2c	mem2bin	func	syscfg.sys	Likely: copies memory into a binary reply with escaping; used by 'x'
+0xc0038ffc	hex2mem_nofault	func	syscfg.sys	Likely: hex2mem without the fault guard; used by 'G' and 'P'
 0xc00395fc	gdb_put_hex32	func	syscfg.sys	Likely: writes a 32-bit value as 8 hex digits into the reply buffer; our name
 0xc00397cc	gdb_put_hex_arg	func	syscfg.sys	Likely: hex-encodes an argument into a File-I/O request; only caller gdb_fileio_request; our name
+0xc003999c	gdb_byte_to_hex_unused	func	syscfg.sys	Confirmed: writes the two hex digits of byte a0 through the char pointer *a2 using the digit table at 0xC0042828 and advances it; no callers
+0xc0039a3c	gdb_put_hex64	func	syscfg.sys	Likely: formats a 64-bit value as hex for replies; contains leftover debug printf calls
+0xc003a088	hexToInt	func	syscfg.sys	Likely: parses hex digits into an int and advances the pointer; returns the digit count; same role as hexToInt in the Linux MIPS gdb stub
+0xc003a150	hex_digit_count	func	syscfg.sys	Likely: counts hex digits at a pointer
+0xc003a1f0	hexToAddr	func	syscfg.sys	Likely: code identical to hexToInt, used where an address is parsed
+0xc003a2b8	hexToInt64	func	syscfg.sys	Likely: parses hex into a 64-bit value; used by the 'F' reply
+0xc003a3b0	hexToIntN	func	syscfg.sys	Likely: parses at most N hex digits; used by the '@' monitor command
+0xc003a498	gdb_hex_to_long_unused	func	syscfg.sys	Likely: parses hex digits from *a0 with gdb_hex into *a1, limited by a2; no callers
+0xc003a58c	hex2byte	func	syscfg.sys	Likely: parses two hex digits; used by the '*' monitor subcommands
+0xc003a66c	shell_init	func	syscfg.sys	Likely: sets up the shell buffer descriptor 0xC0048C78 (size 256, data 0xC004CD80) and creates its semaphore with OSSemCreate (handle at 0xC004CC70); stub_start calls it in personality 3
+0xc003a708	shell_rb_count	func	syscfg.sys	Likely: returns (in + size - out) % size for the shell ring buffer described at 0xC0048C78 (pointer at 0xC0048C88)
+0xc003a76c	shell_rb_space	func	syscfg.sys	Likely: returns (out + size - in - 1) % size, the free space of the shell ring buffer
+0xc003a7d4	shell_rb_put	func	syscfg.sys	Likely: copies bytes into the shell ring buffer with wrap-around (two memcpy calls); called three times from shell_rx_irq
+0xc003a980	shell_rb_get	func	syscfg.sys	Likely: copies bytes out of the shell ring buffer with wrap-around; called by shell_process_line and shell_wait_line
+0xc003ab2c	shell_read_buf	func	syscfg.sys	Likely: copies up to a2 bytes out of the ring buffer at *0xC0048C88 (fields +8/+12 = read/write positions); USB-Shell helper
+0xc003ac84	shell_copy_lf_to_crlf	func	syscfg.sys	Likely: copies a buffer, writing "\r" before each "\n"; USB-Shell output helper
+0xc003ad98	shell_char_class	func	syscfg.sys	Confirmed: returns 1 for '\n' or '\r', 2 for backspace (8), else 0; USB-Shell line editing
+0xc003ae58	shell_strcmp	func	syscfg.sys	Confirmed: byte-wise string compare returning the signed difference; called twice by the USB-Shell command matcher
 0xc003aee4	gdb_shell_command	func	syscfg.sys	Likely: parses "help"/"exit" monitor commands and prints "currently supported command:"; our name
+0xc003b018	shell_process_line	func	syscfg.sys	Likely: reads a line of up to 256 bytes from the shell ring buffer 0xC004CC78, stops at CR or LF and runs it with gdb_shell_command; no callers
+0xc003b13c	shell_wait_line	func	syscfg.sys	Likely: pends on the shell semaphore (0xC004CC70) with interrupts saved, then reads the ring buffer; no callers
+0xc003b25c	shell_line_ready	func	syscfg.sys	Likely: posts the shell semaphore when shell_rx_irq has a full line
+0xc003b2d0	shell_toggle_block	func	syscfg.sys	Confirmed: prints "shell output blocked" or "shell output unblocked" and flips 0xC004CC74
+0xc003b390	gs_setup_complete	func	syscfg.sys	Likely: ep0 request completion; on status -131 it flushes the printf fifo
+0xc003b3e0	gs_ep0_queue	func	syscfg.sys	Likely: queues the ep0 request with aotg_ep_queue
+0xc003b434	gs_ep0_queue_busy	func	syscfg.sys	Likely: variant of gs_ep0_queue guarded by a busy flag; no callers
+0xc003b4a4	gdb_state_below_6	func	syscfg.sys	Likely: returns whether the word at **0xC004881C is below 6 (a GDB stub state check); meaning of the states unknown
+0xc003b4d4	gdb_empty_c003b4d4	func	syscfg.sys	Confirmed: empty function (frame set-up and return only)
+0xc003b500	gdb_debug_nop	func	syscfg.sys	Confirmed: empty function called from 27 places in the GDB stub; Likely a debug print compiled out
+0xc003b52c	gdb_in_debug_mode	func	syscfg.sys	Likely: returns CP0 Debug.DM
 0xc003b584	gdb_get_mem	func	syscfg.sys	Confirmed: __func__ "gdb_get_mem" in "%s:Insight wants to access invalid address 0x%x"
 0xc003b684	gdb_set_mem	func	syscfg.sys	Confirmed: __func__ "gdb_set_mem" in the same message
+0xc003b784	gdb_hw_break_alloc	func	syscfg.sys	Likely: finds a free hardware watch slot and computes its address mask; returns -17 when full and -7 on a bad length
+0xc003b994	gdb_set_hw_break	func	syscfg.sys	Likely: Z1-Z4: fills a hardware watch slot (table 0xC004D66C) for execute, write, read or access
+0xc003bb28	gdb_remove_hw_break	func	syscfg.sys	Likely: z1-z4: frees a hardware watch slot
+0xc003bd38	gdb_empty_c003bd38	func	syscfg.sys	Confirmed: empty function (frame set-up and return only)
+0xc003bd58	gdb_arch_read_instr	func	syscfg.sys	Likely: reads the instruction word at a breakpoint address under the fault guard
+0xc003bdac	gdb_arch_set_breakpoint	func	syscfg.sys	Likely: saves the original instruction and writes the break 5 word, then flushes caches; same role as kgdb_arch_set_breakpoint in Linux kgdb
+0xc003be58	gdb_arch_remove_breakpoint	func	syscfg.sys	Likely: writes the saved instruction back and flushes caches; same role as kgdb_arch_remove_breakpoint
+0xc003bec8	gdb_write_watch_regs	func	syscfg.sys	Likely: writes CP0 WatchLo for watch pair 0 and sets WatchHi to 0x40000007 (G bit and the write-1-to-clear hit bits); any other pair number returns -246, so only one hardware watch exists
+0xc003bf2c	gdb_read_watch_status	func	syscfg.sys	Likely: reads the watch hit status for the stop reply
+0xc003c020	gdb_hw_slot_disarm	func	syscfg.sys	Likely: writes 0 to WatchLo for the pair a hardware-break slot uses; called by gdb_disable_hw_breaks
+0xc003c064	gdb_hw_slot_arm	func	syscfg.sys	Likely: loads the slot address from the table 0xC004D66C (20-byte entries), clears the low 3 bits, sets bit 2 (I, instruction fetch) and writes it to WatchLo; called by gdb_correct_hw_break
+0xc003c0e0	gdb_set_hw_slot_variant_unused	func	syscfg.sys	Likely: variant of the hardware breakpoint/watchpoint slot set-up (table at 0xC004D680, 20-byte entries, types 0-3); no callers
+0xc003c208	gdb_activate_sw_breakpoints	func	syscfg.sys	Likely: writes break instructions for all table entries in state 2 (set) and moves them to 3 (active); same structure as kgdb_activate_sw_breakpoints in Linux 2.6.26 kgdb.c
+0xc003c384	gdb_correct_hw_break	func	syscfg.sys	Likely: re-arms watch registers after the host changed them (flag 0xC004CB90); name from kgdb's correct_hw_break hook
+0xc003c47c	gdb_set_sw_break	func	syscfg.sys	Likely: adds an address to the 100-entry breakpoint table 0xC004CE9C or bumps its reference count; Z0; like kgdb_set_sw_break
+0xc003c768	gdb_deactivate_sw_breakpoints	func	syscfg.sys	Likely: restores the original instruction for every active entry and moves it back to state 2; like kgdb_deactivate_sw_breakpoints
+0xc003c8fc	gdb_disable_hw_breaks	func	syscfg.sys	Likely: clears all watch registers; name from kgdb's disable_hw_break hook
+0xc003ca8c	gdb_remove_sw_break	func	syscfg.sys	Likely: marks a table entry removed (state 1) when its reference count drops to 0; z0; like kgdb_remove_sw_break
+0xc003cbf8	gdb_isremovedbreak	func	syscfg.sys	Likely: tests for a removed entry at an address; like kgdb_isremovedbreak; no callers
+0xc003ccbc	gdb_remove_all_break	func	syscfg.sys	Likely: restores and clears every table entry; like remove_all_break in kgdb.c; no callers
+0xc003ce04	gdb_sdbbp	func	syscfg.sys	Confirmed: executes sdbbp (EJTAG software debug breakpoint) and returns
+0xc003ce2c	gdb_empty_c003ce2c	func	syscfg.sys	Confirmed: empty function (frame set-up and return only)
+0xc003ce4c	gdb_set_breakpoints_enabled	func	syscfg.sys	Likely: stores the breakpoints-enabled byte 0xC004CE98; used by D/k and monitor *B
+0xc003ce80	gdb_hw_break_hit	func	syscfg.sys	Likely: tells whether the last stop was a watch hit
+0xc003cf5c	gdb_hw_break_hit_addr	func	syscfg.sys	Likely: returns the data address of the watch hit for the watch/rwatch/awatch stop reply
+0xc003cfa4	gdb_hw_break_hit_type	func	syscfg.sys	Likely: returns the type of the watch hit
+0xc003cfec	gdb_set_prof_point	func	syscfg.sys	Likely: Z5/Z6: stores a profiling point (tables 0xC004D6BC/0xC004D6C0) that uses break 10 or break 11
+0xc003d1d8	gdb_remove_prof_point	func	syscfg.sys	Likely: z5/z6: removes a profiling point
+0xc003d2ec	gdb_activate_prof_points	func	syscfg.sys	Likely: writes the break 10/11 words for all profiling points before resuming
+0xc003d474	gdb_deactivate_prof_points	func	syscfg.sys	Likely: restores the original instructions of all profiling points
+0xc003d60c	gdb_rearm_prof_point	func	syscfg.sys	Likely: steps a profiling point after a hit so it can fire again
+0xc003d744	gdb_mon_at14	func	syscfg.sys	Likely: monitor command @14: parses a 2-digit argument and answers OK without doing anything else
+0xc003d7a8	gdb_mon_fb_send	func	syscfg.sys	Likely: monitor command @9: ioctl 0x4662 on /dev/fb, then sends the frame buffer to the host as raw data
+0xc003d8a8	gdb_mon_fb_send2	func	syscfg.sys	Likely: monitor command @10: same as @9 with ioctl 0x4663
+0xc003d9c8	gdb_mon_at8	func	syscfg.sys	Likely: monitor command @8: parses two 8-digit arguments, checks the first is 0 or 1 and answers OK; the values are not used
+0xc003da88	gdb_mon_post_sysmsg10	func	syscfg.sys	Likely: monitor command @13: posts system message 10 through gs_post_sysmsg10
+0xc003db00	gdb_mon_exec_slot	func	syscfg.sys	Confirmed: function whose middle three words are zero and are patched at run time: *k and *K write a host-supplied instruction word into 0xC003DB1C, flush caches and call it
+0xc003db3c	gdb_mon_exec_read	func	syscfg.sys	Confirmed: monitor command *k: patches the instruction slot in gdb_mon_exec_slot with the host's word, runs it with a0=0 and returns v0 as hex
+0xc003dc14	gdb_mon_exec_write	func	syscfg.sys	Confirmed: monitor command *K insn,val: patches the instruction slot, runs it with a0=val and answers OK
+0xc003dd14	gdb_mon_cp0_info	func	syscfg.sys	Confirmed: monitor command *a: returns CP0 PRId, Config, Config1, Config2, Config3 and Debug as hex
+0xc003de64	gdb_mon_cache_flush	func	syscfg.sys	Likely: monitor command *C: flushes the whole I-cache and D-cache
+0xc003e084	gdb_mon_cache_dump	func	syscfg.sys	Likely: monitor command *c with i/I or d/D and an index range: loops over the range for the I-cache or D-cache but never reads the cache; it sends the same uninitialised local word for every index
+0xc003e284	gdb_mon_tlb	func	syscfg.sys	Confirmed: monitor command *T: reads a TLB entry by index with tlbr and returns PageMask, EntryHi, EntryLo0, EntryLo1; restores the CP0 registers afterwards
+0xc003e500	gdb_mon_perfctl	func	syscfg.sys	Confirmed: monitor command *P: parses hex words and writes the CP0 performance-counter control registers (PerfCnt select 0 and 2)
+0xc003e5c4	gdb_mon_set_load_from_pc	func	syscfg.sys	Confirmed: monitor command *L: calls set_load_from_pc with a 2-digit flag
+0xc003e634	gdb_mon_set_image_path	func	syscfg.sys	Confirmed: monitor command *I: calls set_image_path_name_of_pc
+0xc003e6a8	gdb_mon_breakpoints	func	syscfg.sys	Confirmed: monitor command *B: calls gdb_set_breakpoints_enabled
+0xc003e718	gdb_mon_module_load	func	syscfg.sys	Confirmed: monitor command *Q addr,...: calls module_load and returns the result as hex
+0xc003e868	gdb_mon_reset	func	syscfg.sys	Likely: monitor command @3: answers OK, then writes 0x24 and 0x34 to the watchdog register 0xB001801C
+0xc003e8d0	gdb_mon_writel	func	syscfg.sys	Likely: store-word helper used by gdb_mon_reset
+0xc003e904	gdb_monitor_cmd12	func	syscfg.sys	Likely: monitor command @12; copies 8 bytes from the argument block at +32 with 0xC003A3B0, then replies OK with gdb_put_ok; purpose unknown
+0xc003e96c	gdb_mon_bad_cmd	func	syscfg.sys	Likely: answers an unknown monitor subcommand with an error (-2)
+0xc003e9a8	gdb_mon_set_hook_switch	func	syscfg.sys	Confirmed: monitor command *S: calls set_hook_switch
+0xc003ea94	gdb_mon_addr_to_module	func	syscfg.sys	Likely: monitor command *H addr,len: checks the range and calls addr_to_module_id; prints "virtual addr: 0x%x, len:0x%x"
+0xc003ef98	gdb_monitor_star_cmd	func	syscfg.sys	Likely: dispatches '*' packets on the letter after '*' through the jump table 0xC00429AC (letters B C H I K L P Q S T a c k)
+0xc003f178	gdb_monitor_at_cmd	func	syscfg.sys	Likely: dispatches '@' packets on a hex number through the jump table 0xC0042A54 (3, 8, 9, 10, 12, 13, 14)
+0xc003f2d8	gdb_flush_caches_32k	func	syscfg.sys	Confirmed: write-back-invalidates the data cache and flushes the instruction cache for 0x80000000-0x80008000 (r4k_dma_cache_wback_inv, r4k_flush_icache_range)
+0xc003f320	gdb_flush_icache_all	func	syscfg.sys	Likely: calls r4k_flush_icache_range(0x80000000, 0x8000), i.e. the whole 32 KB I-cache
+0xc003f358	gdb_flush_dcache_all	func	syscfg.sys	Likely: calls r4k_dma_cache_wback_inv(0x80000000, 0x8000), i.e. the whole 32 KB D-cache
+0xc003f390	gdb_dcache_inv_range	func	syscfg.sys	Likely: wrapper around r4k_dma_cache_inv(addr, len)
+0xc003f3d0	gdb_flush_icache_range	func	syscfg.sys	Likely: wrapper around r4k_flush_icache_range(addr, len); used after breakpoint writes and by *k/*K
+0xc003f410	gdb_dcache_wback_inv_range	func	syscfg.sys	Likely: wrapper around r4k_dma_cache_wback_inv(addr, len)
 0xc003f450	read_dcache_tag	func	syscfg.sys	Likely: cache op 5 (Index Load Tag D) then reads TagLo; no callers (GDB stub helper); our name
 0xc003f48c	read_icache_tag	func	syscfg.sys	Likely: cache op 4 (Index Load Tag I) then reads TagLo; no callers (GDB stub helper); our name
 0xc003f4c8	gdb_setjmp	func	syscfg.sys	Likely: passes sp and s8 to __gdb_setjmp; used by gdb_get_mem, gdb_set_mem and other GDB memory accessors to catch bad-address faults; our name
+0xc003f4d4	gdb_parse_hex_words	func	syscfg.sys	Likely: clears a 32-byte buffer and ORs hex nibbles into it with gdb_hex (16 calls); used by *P
 0xc003f908	multip_get_pinowner	func	syscfg.sys	Confirmed: syscall stub 0x1a0002 (multip_get_pinowner in docs/ff_fw_syscall_names.tsv); called twice by f_c000fee0, a pin-sharing routine next to the UART code
 0xc003f914	multip_release_pinowner	func	syscfg.sys	Confirmed: syscall stub 0x1a0003 (multip_release_pinowner in docs/ff_fw_syscall_names.tsv); tail-jumped to from f_c000fee0
 0xc0040450	kernel_api_table_mod2	data	syscfg.sys	manual: registered as slot 1 (MOD 0x02)
 0xc0040998	kernel_api_table_mod1	data	syscfg.sys	manual: registered as slot 0 (MOD 0x01)
 0xc0040bb8	OSUnMapTbl	data	syscfg.sys	Confirmed: uC/OS-II table, starts 0,0,1,0,2,0,1,0
 0xc0040cb8	OSMapTbl	data	syscfg.sys	Confirmed: uC/OS-II table 1,2,4..128
+0xc00423ec	gdb_cmd_jumptable	data	syscfg.sys	Confirmed: jump table of gdb_command_loop indexed by the packet's first character minus 33 ('!')
 0xc0042724	gdb_fileio_jumptable	data	syscfg.sys	Confirmed: 65-entry switch table of gdb_fileio_request indexed by host call number
+0xc00429ac	gdb_mon_star_jumptable	data	syscfg.sys	Confirmed: jump table of gdb_monitor_star_cmd indexed by letter minus 'B' (42 entries)
+0xc0042a54	gdb_mon_at_jumptable	data	syscfg.sys	Confirmed: jump table of gdb_monitor_at_cmd indexed by number minus 3 (12 entries)
 0xc0045000	OSInitHookBegin	func	syscfg.sys	Confirmed: first call in OSInit (uC/OS-II V2.52 order); calls the chip-version and DMA set-up functions
 0xc0045038	OSInitHookEnd	func	syscfg.sys	Confirmed: tail-called at the end of OSInit (uC/OS-II V2.52 order); creates four semaphores with OSSemCreate(1), calls cpu_cache_init, installs the "rchtimer", "softtimer" and "rtc" interrupts with request_irq, then pcnt_irq_init
 0xc004513c	pcnt_irq_init	func	syscfg.sys	Likely: called by OSInitHookEnd: request_irq(6, pcnt_irq_handler, ..., "pcnt"); our name
 0xc0045188	arch_init_irq	func	syscfg.sys	Likely: only caller init_IRQ: writes the interrupt controller registers 0xb0020008/0c/10, links 32 irqaction blocks of 20 bytes (0xc0048d40) into a free list (head 0xc004deec), then for all 32 irqs calls disable_act213x_irq and sets irq_desc[i] (0xc004def0, 16 bytes) to the hw_interrupt_type 0xc0048384, status 1 (disabled), no action; Linux MIPS name
 0xc00452f8	init_IRQ	func	syscfg.sys	Likely: called by kernel_init; its only work is to call arch_init_irq, as Linux MIPS init_IRQ; Linux name
+0xc0045328	losc_init	func	syscfg.sys	Likely: if boot_info byte 0 is 0 sets RTC_CTL0 (0xB0018000) bit 5 CKSS1 (external crystal for LOSC) and calls start_losc_switch_timer, else clears bit 5 (built-in oscillator); only caller time_init
+0xc00453c8	time_init	func	syscfg.sys	Likely: init-only; writes 0x200 to INTC_MSK (0xB0020004), which enables only source 9 (TIMER0), stops RTC Timer0/1 (0xB0018020/28), computes the reload from the core PLL and CMU 0xB0010010 dividers (set_rtc_timer_reload), starts both timers with 0x26 (EN, RELO, ZIEN), calls losc_init, mdelay(10), clears RTC_CTL0 bit 10 (VERI) and sets RTC_CTL1 bit 3 (2HIE); last call of kernel_init
 0xc00455b4	start_losc_switch_timer	func	syscfg.sys	Likely: .init code: init_timer + add_timer of a timer (0xc004e0f8) that calls losc_switch 200 jiffies later; our name
 0xc0045628	cpu_cache_init	func	syscfg.sys	Likely: fills the cache description at 0xc004d6e4: I and D caches each 32-byte lines, 4 ways, 4096 bytes per way (16 KB); read by the cache flush functions; descriptive name
 0xc0045660	mem_init	func	syscfg.sys	manual: hangs if run_mode == 11; reads the memory layout at boot_info+0x64
+0xc0046180	mem_init_late	func	syscfg.sys	Likely: init-only; marks the pages from 0xC004F19C to +a0 as used, gives the rest of that area (up to the size at +172 of the struct 0xC004F1C8) back as free map pages, adds it as a region, then sort_mem_regions and mem_clear_size_class0; only caller StartTask, right before insert_symbol_range
 0xc004631c	create_softirq_thread	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
 0xc00463fc	init_kernel_symbols	func	syscfg.sys	Confirmed: .init code called by StartTask: insert_symbol for every 8-byte entry of the export table 0xc0047c58..0xc0048370; our name
 0xc0046474	insert_symbol_range	func	syscfg.sys	Likely: insert_symbol for every 8-byte {addr,name} entry between the start/end pointers at +4/+8 of its argument; called by StartTask; our name
@@ -3094,6 +3428,8 @@ address	name	kind	module	source
 0xc0046570	OSStart	func	syscfg.sys	Confirmed: uC/OS-II; if !OSRunning, sets OSPrioHighRdy/OSPrioCur/OSTCBHighRdy/OSTCBCur and jumps to OSStartHighRdy
 0xc0046610	OSInit	func	syscfg.sys	Likely: uC/OS-II; zeroes OSTime, OSIntNesting, OSLockNesting, OSRunning and the 5-entry OSRdyTbl (OS_InitMisc/OS_InitRdyList inlined)
 0xc00467c0	blkdev_init	func	syscfg.sys	Confirmed: its own __func__ string in a printk call
+0xc004683c	unk_empty_init_c004683c	func	syscfg.sys	Unknown purpose: empty function (jr ra) in the init-only section between blkdev_init and init_mount_list; no callers
+0xc0046844	unk_empty_init_c0046844	func	syscfg.sys	Unknown purpose: empty function (jr ra) right after unk_empty_init_c004683c; no callers
 0xc004684c	init_mount_list	func	syscfg.sys	Likely: makes the list head 0xc004845c (the mount list walked by lookup_mnt) empty; our name
 0xc0046860	vfs_init	func	syscfg.sys	Likely: .init code called by StartTask: initialises the mount list (0xc004845c), the root inode and dentry, blkdev_init and the dl tables; our name
 0xc004688c	init_root_dentry	func	syscfg.sys	Likely: creates a directory inode (mode 040755) with ramfs_get_inode and the root dentry with d_alloc_root, stored in 0xc004c150 (the start of every path lookup); our name
@@ -3109,6 +3445,7 @@ address	name	kind	module	source
 0xc004843c	def_chr_fops	data	syscfg.sys	Confirmed: fops given to S_IFCHR inodes by init_special_inode; only open (chrdev_open) is set; Linux name
 0xc004845c	vfsmount_list	data	syscfg.sys	Likely: list head of mounted file systems, used by attach_mnt, detach_mnt and lookup_mnt; our name
 0xc0048464	device_driver_header	data	syscfg.sys	kernel export table 0xc0047c58
+0xc0048498	process_list	data	syscfg.sys	Likely: list head filled by process_list_add from _execve and walked by _exit
 0xc00484a0	inode_list	data	syscfg.sys	Likely: list of all inodes; new_inode adds to it; our name
 0xc00484a8	module_list	data	syscfg.sys	Likely: list of loaded kernel modules used by find_module, module_list_add and print_modules; our name
 0xc00484b0	remote_io_fs_type	data	syscfg.sys	Confirmed: file-system type "remote_io" registered by remote_io_init; its ops table starts at +32 (0xc00484d0)
@@ -3116,14 +3453,30 @@ address	name	kind	module	source
 0xc00485ec	shmfs_fs_type	data	syscfg.sys	Likely: file-system type unregistered by shm_fs_exit; ops table at +32 (0xc004860c)
 0xc004868c	timer_header_lo	data	syscfg.sys	kernel export table 0xc0047c58
 0xc0048694	timer_header	data	syscfg.sys	kernel export table 0xc0047c58
+0xc00486d8	aotg_udc	data	syscfg.sys	Likely: gadget/UDC state struct: +0 state, +4 ep0 state, +8 endpoint array (44 bytes each: desc, queue, maxpacket, address, CS/CON/BC/FIFO register addresses), +304 config and flag bits (bit 25 = enumerated), +308 speed, +312 personality, +316 endpoint count, +320 class-setup handler; written by udc_set_state, aotg_ep_enable and gs_setup
+0xc004881c	aotg_udc_ptr	data	syscfg.sys	Likely: pointer to aotg_udc loaded by every USB function
+0xc00488d0	gs_serial_device_desc	data	syscfg.sys	Confirmed: USB device descriptor: class 2 (CDC), VID 0x10D6, PID 0x82FF; personality "USB-2-Serial"
+0xc00489d0	gs_shell_device_desc	data	syscfg.sys	Confirmed: USB device descriptor: class 2 (CDC), VID 0x10D6, PID 0x83FF; personality "USB-Shell"
+0xc0048a80	gs_stub_device_desc	data	syscfg.sys	Confirmed: USB device descriptor: class 0, VID 0x10D6, PID 0xFF00; vendor-only "ATD Tools" personality
+0xc0048b64	gs_composite_device_desc	data	syscfg.sys	Confirmed: USB device descriptor: class EF/02/01 (IAD composite), VID 0x10D6, PID 0xFF17; "ATD Tools" composite personality
+0xc0048c70	hard_trap_info	data	syscfg.sys	Likely: byte pairs {9, 5}, {23, 5}, 0: exception code to signal (Bp and Watch to SIGTRAP), read by computeSignal; same layout as hard_trap_info in the Linux MIPS gdb stub
+0xc0048c78	shell_buf_desc	data	syscfg.sys	Likely: shell ring-buffer descriptor (size 256, data pointer 0xC004CD80) set up by shell_init
+0xc0048c90	gs_ep0_complete_ptr	data	syscfg.sys	Confirmed: holds the address of gs_setup_complete; used as the ep0 request completion callback
+0xc0048c94	stub_ep_buf_sizes	data	syscfg.sys	Confirmed: six words {0x200, 0x4200, 0x4200, 0x4200, 0x200, 0x200}: sizes of the endpoint buffers gs_bind allocates
+0xc0048cac	gdb_break_insns	data	syscfg.sys	Confirmed: four instruction words break 5, break 7, break 10, break 11 used for breakpoints and profiling points
 0xc0048d40	irqaction_pool	data	syscfg.sys	Likely: 32 irqaction blocks of 20 bytes linked into a free list by arch_init_irq (free-list head 0xc004deec); our name
+0xc0048fcc	null_syscall_warn	data	syscfg.sys	Confirmed: word set by set_null_syscall_warn and tested by default_null_syscall_handle
 0xc0048fd0	api_refcount	data	syscfg.sys	manual: u32[32]
 0xc0049050	api_default_table	data	syscfg.sys	manual: 100 x default_null_syscall_handle
 0xc00493e4	stub_installed	data	syscfg.sys	manual: read by is_stub_installed, written by install_stub
+0xc0049434	print_mode	data	syscfg.sys	Confirmed: word read by get_print_mode (MOD2 0x63) and written by set_print_mode; bit 31 sends printk/printf output over the USB debug link
+0xc0049438	print_force_serial	data	syscfg.sys	Confirmed: set to 2 by register_printk_hook; printk and printf print to the serial port when it is non-zero
+0xc0049450	printk_hook	data	syscfg.sys	Confirmed: function pointer stored by register_printk_hook; never read
 0xc0049554	tasklet_hi_vec	data	syscfg.sys	Likely: high-priority tasklet list used by tasklet_hi_action; Linux name
 0xc0049558	tasklet_vec	data	syscfg.sys	Likely: per-CPU tasklet list used by tasklet_action; Linux name
 0xc004955c	softirq_pending	data	syscfg.sys	Likely: pending-softirq bit mask set by raise_softirq and cleared by __do_softirq; our name
 0xc0049560	softirq_vec	data	syscfg.sys	Likely: softirq handler table filled by open_softirq; Linux name
+0xc0049660	shared_sysinfo	data	syscfg.sys	Likely: block whose address get_shared_sysinfo (MOD1 0x71) returns; used only by apconfig.so, init.exe and vram.ko
 0xc0049698	cur_pid	data	syscfg.sys	Likely: id of the process whose address space is mapped; written by switch_task_mm and set_cur_pid, compared with getpid() in dlopen; our name
 0xc00496a4	chrdevs	data	syscfg.sys	Likely: character-device table indexed by major, searched by chrdev_open; Linux name
 0xc00496e8	dl_hash_buckets	data	syscfg.sys	Likely: 16 buckets of 12 bytes initialised by dl_init; our name
@@ -3131,8 +3484,30 @@ address	name	kind	module	source
 0xc004b12c	fd_table	data	syscfg.sys	Likely: 512 entries of 8 bytes {fd, file}; used by fget, fd_install, put_unused_fd; our name
 0xc004c12c	file_systems	data	syscfg.sys	Likely: head of the registered file-system list walked by find_filesystem; Linux name
 0xc004c150	root_dentry	data	syscfg.sys	Likely: root of the dentry tree, set by init_root_dentry, start of path_lookup; our name
+0xc004c170	kernel_sym_hash	data	syscfg.sys	Confirmed: 100 bucket heads of the kernel symbol hash used by insert_symbol, del_symbol, kernel_sym and dump_kernel_symbols
+0xc004c8f0	stub_vbus_type	data	syscfg.sys	Likely: VBUS detect type stored by stub_config_vbus_pin
+0xc004c8f4	stub_vbus_pin	data	syscfg.sys	Likely: VBUS detect GPIO pin stored by stub_config_vbus_pin
+0xc004c8fc	stub_rx_irq_nesting	data	syscfg.sys	Likely: nesting counter of stub_rx_irq_enable
+0xc004c900	stub_exception_stack	data	syscfg.sys	Likely: 16 KB stack allocated in personalities 0 and 2; its top minus 32 is stored at 0xC0000284 for the exception path; freed by gs_unbind
+0xc004c904	usb_host_connected	data	syscfg.sys	Likely: set by aotg_otg_connect, cleared on disconnect; read by usb_serial_ready
+0xc004c908	cdc_control_line_state	data	syscfg.sys	Likely: wValue of the last CDC SET_CONTROL_LINE_STATE (bit 0 = DTR); read by usb_serial_ready
+0xc004c90c	printf_fifo_count	data	syscfg.sys	Likely: number of bytes held in the printf fifo
+0xc004cb30	printf_fifo_buf	data	syscfg.sys	Likely: pointer to the 4 KB printf fifo kmalloc'd by gs_select_serial, gs_select_shell and gs_select_composite (not in the vendor-only mode 0)
 0xc004cb50	gdb_mem_fault	data	syscfg.sys	Likely: set by gdb_get_mem/gdb_set_mem before touching memory; gdb_handle_exception tests and clears it and longjmps; our name
+0xc004cb54	gdb_async_break	data	syscfg.sys	Likely: set to 1 when the host sends Ctrl-C on EP1 OUT; the stop reply then restores the saved EPC
+0xc004cb58	gdb_async_saved_epc	data	syscfg.sys	Likely: EPC saved when the host breaks in asynchronously
 0xc004cb60	gdb_mem_jmpbuf	data	syscfg.sys	Likely: the jump buffer passed to gdb_setjmp by the GDB memory accessors; our name
+0xc004cb90	gdb_hw_breaks_changed	data	syscfg.sys	Likely: set when Z1-Z4/z1-z4 change the watch table; makes resume call gdb_correct_hw_break
+0xc004cb94	gdb_fileio_pending	data	syscfg.sys	Likely: set while a File-I/O host call waits for the host's F reply
+0xc004cb98	gdb_out_buf	data	syscfg.sys	Likely: pointer to the packet input buffer (endpoint buffer 1, 0x4200 bytes)
+0xc004cb9c	gdb_in_buf	data	syscfg.sys	Likely: pointer to the reply buffer (endpoint buffer 2, 0x4200 bytes)
+0xc004cba0	gdb_signal	data	syscfg.sys	Likely: signal number reported by '?' and the stop reply
+0xc004cc74	shell_output_blocked	data	syscfg.sys	Confirmed: flipped by shell_toggle_block ("shell output blocked/unblocked")
+0xc004ce80	stub_ep_bufs	data	syscfg.sys	Likely: six endpoint buffer pointers allocated by gs_bind with the sizes in stub_ep_buf_sizes
+0xc004ce98	gdb_breakpoints_enabled	data	syscfg.sys	Likely: byte written by gdb_set_breakpoints_enabled (D, k, *B)
+0xc004ce9c	gdb_sw_breakpoints	data	syscfg.sys	Likely: 100 entries of 20 bytes {address, saved instruction, reference count, ?, state 1 removed / 2 set / 3 active}; states match Linux kgdb BP_REMOVED/BP_SET/BP_ACTIVE
+0xc004d66c	gdb_hw_watch_table	data	syscfg.sys	Likely: hardware watchpoint slots used by gdb_set_hw_break and gdb_uninstall_hw_breaks
+0xc004d6bc	gdb_prof_points	data	syscfg.sys	Likely: profiling-point tables (Z5 at 0xC004D6BC, Z6 at 0xC004D6C0)
 0xc004d6e4	cpu_cache_info	data	syscfg.sys	Likely: I- and D-cache line size, ways and way size filled by cpu_cache_init and read by the cache flush and lock functions; our name
 0xc004d708	ostask_debug_data	data	syscfg.sys	kernel export table 0xc0047c58
 0xc004d920	chipid_buf	data	syscfg.sys	kernel export table 0xc0047c58
@@ -3140,7 +3515,9 @@ address	name	kind	module	source
 0xc004ddd8	dma_chan_table	data	syscfg.sys	Likely: DMA channel table (24-byte entries) filled by dma_init and used by get_dma_chan; our name
 0xc004de68	exception_handlers	data	syscfg.sys	manual: handler per Cause.ExcCode (BSS)
 0xc004def0	irq_desc	data	syscfg.sys	Likely: 32 entries of 16 bytes {handler, action, ..., status}; set by arch_init_irq, used by do_IRQ; Linux name
+0xc004e0f8	losc_switch_timer	data	syscfg.sys	Confirmed: timer_list set up by start_losc_switch_timer (function losc_switch, expires jiffies+200) and re-armed by losc_switch_timer_rearm
 0xc004e110	jiffies	data	syscfg.sys	kernel export table 0xc0047c58
+0xc004e138	irq_timer_slots	data	syscfg.sys	Confirmed: 4 slots of 20 bytes {fn, period, remaining, data, periodic flag, active flag} used by set_irq_timer, mod_irq_timer, del_irq_timer and irq_timer_interrupt
 0xc004e190	cur_page_table	data	syscfg.sys	Likely: page-table pointer loaded by the TLB refill handler; switched with cur_pid by switch_task_mm; our name
 0xc004e194	module	data	syscfg.sys	kernel export table 0xc0047c58
 0xc004f194	free_page_count	data	syscfg.sys	Likely: free-page counter returned by nr_free_pages; increased by free_pages, decreased by the page allocator; our name

@@ -7179,10 +7179,10 @@ c2806f20:	34630062 	ori	v1,v1,0x62
 c2806f24:	0000000c 	syscall	# syscall 0x00020062 printk
 c2806f28:	3c030002 	lui	v1,0x2
 c2806f2c:	34630063 	ori	v1,v1,0x63
-c2806f30:	0000000c 	syscall	# syscall 0x00020063
+c2806f30:	0000000c 	syscall	# syscall 0x00020063 get_print_mode
 c2806f34:	3c030002 	lui	v1,0x2
 c2806f38:	34630064 	ori	v1,v1,0x64
-c2806f3c:	0000000c 	syscall	# syscall 0x00020064
+c2806f3c:	0000000c 	syscall	# syscall 0x00020064 register_printk_hook
 c2806f40:	3c03001a 	lui	v1,0x1a
 c2806f44:	34630004 	ori	v1,v1,0x4
 c2806f48:	0000000c 	syscall	# syscall 0x001a0004 enable_module_clk
@@ -7970,7 +7970,7 @@ c2807b64:	ac628130 	sw	v0,-32464(v1)
 c2807b68:	afc00020 	sw	zero,32(s8)
 c2807b6c:	1000007c 	b	0xc2807d60
 c2807b70:	00000000 	nop
-c2807b74:	0ca01bca 	jal	0xc2806f28 <syscall_00020063>
+c2807b74:	0ca01bca 	jal	0xc2806f28 <get_print_mode>
 c2807b78:	00000000 	nop
 c2807b7c:	afc20014 	sw	v0,20(s8)
 c2807b80:	8fc30014 	lw	v1,20(s8)
@@ -8024,7 +8024,7 @@ c2807c3c:	0ca007ef 	jal	0xc2801fbc
 c2807c40:	00000000 	nop
 c2807c44:	3c02c280 	lui	v0,0xc280
 c2807c48:	24441fbc 	addiu	a0,v0,8124
-c2807c4c:	0ca01bcd 	jal	0xc2806f34 <syscall_00020064>
+c2807c4c:	0ca01bcd 	jal	0xc2806f34 <register_printk_hook>
 c2807c50:	00000000 	nop
 c2807c54:	3c02c280 	lui	v0,0xc280
 c2807c58:	24447480 	addiu	a0,v0,29824

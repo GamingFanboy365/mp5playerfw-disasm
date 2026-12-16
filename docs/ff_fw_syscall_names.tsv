@@ -6,6 +6,7 @@ syscall	name	source
 0x00010004	OSTaskCreate	table syscfg.sys 0xc00158e8
 0x00010005	OSTaskCreateForLibC	table syscfg.sys 0xc0015a68
 0x00010006	OSTaskDel	table syscfg.sys 0xc0015e64
+0x00010007	OSTaskDelForLibC	table syscfg.sys 0xc0016088
 0x00010008	OSTaskDelReq	table syscfg.sys 0xc00161f4
 0x00010009	OSTaskChangePrio	table syscfg.sys 0xc00154f8
 0x0001000a	OSTaskResume	table syscfg.sys 0xc00162a8
@@ -111,6 +112,7 @@ syscall	name	source
 0x0001006e	dlsym	table syscfg.sys 0xc0019314
 0x0001006f	dlerror	table syscfg.sys 0xc001943c
 0x00010070	do_gettimeofday	table syscfg.sys 0xc00033a8
+0x00010071	get_shared_sysinfo	table syscfg.sys 0xc0011e48
 0x00010072	sys_mem_allocate	table syscfg.sys 0xc000c8f4
 0x00010073	sys_mem_free	table syscfg.sys 0xc000cae4
 0x00010074	virt_to_phys	table syscfg.sys 0xc000cbc0
@@ -226,6 +228,8 @@ syscall	name	source
 0x00020060	set_task_private	table syscfg.sys 0xc000198c
 0x00020061	get_task_private	table syscfg.sys 0xc0001a00
 0x00020062	printk	table syscfg.sys 0xc00107f8
+0x00020063	get_print_mode	table syscfg.sys 0xc00101dc
+0x00020064	register_printk_hook	table syscfg.sys 0xc00101b0
 0x00020065	set_uview_mode	table syscfg.sys 0xc0001c18
 0x00020066	icache_lock_range	table syscfg.sys 0xc0009b00
 0x00020067	dcache_lock_range	table syscfg.sys 0xc0009b80

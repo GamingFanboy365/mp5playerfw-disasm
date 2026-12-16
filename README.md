@@ -9,9 +9,9 @@ identified by its SHA-256 in its notes page under `docs/`.
 
 ### Firmware 1: `ff.fw` (Actions ATJ2279B, MIPS32r2, µC/OS) · [notes](docs/ff_fw.md)
 
-**Overall: 95%** `███████████████████░`
+**Overall: 99%** `████████████████████`
 
-The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (123). Unweighted, the average would be 98%.
+The overall figure is weighted by effort: each step has a weight for roughly how much work it is (1 for the smallest steps, 15 for the biggest open-ended jobs), and the overall is the sum of weight × % divided by the total weight (123). Unweighted, the average would be 99%.
 
 | Step | Weight | % | Status |
 |---|---|---|---|
@@ -24,14 +24,14 @@ The overall figure is weighted by effort: each step has a weight for roughly how
 | Identify the SoC model and CPU architecture | 1 | 100% | ✅ Done: ATJ2279B, MIPS32r2 little-endian |
 | Map module load addresses | 1 | 100% | ✅ Done: fixed-address ELFs, see notes |
 | Work out the call ABI between modules | 2 | 100% | ✅ Done: `lui v1,MOD / ori v1,FUNC / syscall` stubs |
-| Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels and 99.9% of syscalls named (1,082 syscall names) |
+| Disassemble the ELF modules | 3 | 100% | ✅ Done: all 174 ELF files (136 firmware, 38 hidden disk) in `disasm/ff_fw/`, with labels; 7,281 of 7,283 syscalls named (1,086 syscall names) |
 | Hand-annotate the ELF modules (beyond automatic labels) | 15 | 100% | ✅ First pass done for all 174: system programs, media engines, plugins, 35 kernel drivers ([I/O](docs/ff_fw_drivers_io.md), [display/power/input](docs/ff_fw_drivers_av.md)), [system libraries](docs/ff_fw_syslibs.md), [emulator cores](docs/ff_fw_emulator_cores.md) and every hidden-disk app ([media](docs/ff_fw_apps_media.md), [tools](docs/ff_fw_apps_tools.md), [small apps and launchers](docs/ff_fw_apps_small.md)). Big stripped modules (GUI, SQLite, FreeType, emulator cores) are mapped by structure and API, not function by function |
 | Tie syscall module IDs to their exporting modules | 2 | 100% | ✅ Done for 20 IDs (including the hidden-disk app framework's 0x0d, 0x12, 0x13, 0x17): `tools/syscall_map.py`, `docs/ff_fw_syscall_mods.tsv`; no exporter found for 0x04, 0x05, 0x0e–0x10, 0x14 and 0x19 |
 | Find load addresses of the raw boot binaries | 2 | 100% | ✅ Done: `docs/ff_fw_loadmap.tsv` |
 | Work out the boot chain (ROM → MBREC → BREC → kernel) | 6 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md) |
 | Decode `storage.bin` (boot-time NAND driver and FTL) | 4 | 100% | ✅ Done: [`docs/ff_fw_storage.md`](docs/ff_fw_storage.md) (24 commands, 107 labels; chip tables are in the upgrade files) |
 | Disassemble the boot chain | 2 | 100% | ✅ Done: labelled listings in `disasm/ff_fw/` |
-| Annotate the kernel (`syscfg.sys`) | 15 | 68% | ⏳ In progress: 713 of 1,047 functions named ([`docs/ff_fw_kernel.md`](docs/ff_fw_kernel.md): VFS, µC/OS-II V2.52, zlib 1.2.3, ELF loader, GDB stub, timers, interrupts); the USB controller code (~140) and GDB stub internals (~110) are the main gaps |
+| Annotate the kernel (`syscfg.sys`) | 15 | 100% | ✅ Done: all 1,046 functions named ([`docs/ff_fw_kernel.md`](docs/ff_fw_kernel.md): µC/OS-II V2.52, VFS, zlib 1.2.3, ELF loader, USB debug link, GDB stub, timers, interrupts). Most names are ours, from behaviour; each row is marked Confirmed, Likely or Unknown purpose (7) |
 | Trace the kernel boot flags (run mode, `init_param`, USB debug mode) | 3 | 100% | ✅ Done: [`docs/ff_fw_boot.md`](docs/ff_fw_boot.md#stage-4-kernel-syscfgsys) |
 | Decode the boot keys and button map (`key.bin`, `key.ko`) | 3 | 100% | ✅ Done: [`docs/ff_fw_keys.md`](docs/ff_fw_keys.md) |
 | Annotate `libc_sys.ko`, `fs.ko`, `sm.drv` | 5 | 100% | ✅ Done: [`docs/ff_fw_modules.md`](docs/ff_fw_modules.md) (POSIX layer, FAT file system, NAND driver/FTL; 266 symbols) |
