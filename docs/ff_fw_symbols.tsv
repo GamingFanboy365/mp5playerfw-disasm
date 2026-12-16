@@ -1,4 +1,47 @@
 address	name	kind	module	source
+0x4e000020	alc_dummy_09	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 9: varargs function that returns 0 (debug print compiled out); same name as the 0x0016xxxx stub rows in other modules
+0x4e000038	alc_printf	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 17: formats into a 1 KB stack buffer with alc_vsnprintf, then printf; same name as the 0x0016xxxx stub rows in other modules
+0x4e000088	alc_dummy_0c	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 12: varargs function that returns 0; same name as the 0x0016xxxx stub rows in other modules
+0x4e0000a0	alc_malloc	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 0: malloc of size rounded up to 4; falls back to sys_mem_allocate(size, 17); same name as the 0x0016xxxx stub rows in other modules
+0x4e000110	alc_free	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 1: sys_mem_free, and libc free if that fails; same name as the 0x0016xxxx stub rows in other modules
+0x4e000150	alc_phys_malloc_t18	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 2: sys_mem_allocate(size, 18); physical address (syscall 0x00010074, masked to 0x0fffffff) stored through a1; same name as the 0x0016xxxx stub rows in other modules
+0x4e0001a0	alc_phys_free_t18	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 3: sys_mem_free; same name as the 0x0016xxxx stub rows in other modules
+0x4e0001c0	alc_phys_malloc_t10	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 4: sys_mem_allocate(size, 10) plus physical address through a1; same name as the 0x0016xxxx stub rows in other modules
+0x4e000210	alc_phys_free_t10	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 5: sys_mem_free; same name as the 0x0016xxxx stub rows in other modules
+0x4e000230	alc_phys_malloc_t6	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 6: sys_mem_allocate(size, 6); the returned address masked to 0x0fffffff is stored through a1; same name as the 0x0016xxxx stub rows in other modules
+0x4e000268	alc_phys_free_t6	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 7: sys_mem_free; same name as the 0x0016xxxx stub rows in other modules
+0x4e000288	alc_virt_to_phys	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 8: tail-jumps to syscall 0x00010074 (virtual to physical address); same name as the 0x0016xxxx stub rows in other modules
+0x4e000290	alc_get_chip_id	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 11: get_ic_type() | get_ic_version() << 8; same name as the 0x0016xxxx stub rows in other modules
+0x4e0002c0	alc_dummy_0a	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 10: returns a 64-bit 0 (timer stub); same name as the 0x0016xxxx stub rows in other modules
+0x4e0002d0	alc_memcpy	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 13: jumps to the prefetching memcpy at 0x4e000f00; same name as the 0x0016xxxx stub rows in other modules
+0x4e0002d8	alc_memset	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 14: jumps to memset at 0x4e001100; same name as the 0x0016xxxx stub rows in other modules
+0x4e0002e0	alc_hexdump	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 15: prints a1 words from a0, 8 per line, with printf; same name as the 0x0016xxxx stub rows in other modules
+0x4e000398	alc_msleep	func	libalc.so	Confirmed: libalc API table 0x4e002018 slot 16: milliseconds to nanosleep; same name as the 0x0016xxxx stub rows in other modules
+0x4e000408	alc_module_init	func	libalc.so	Confirmed: only .ctors entry; api_install(21, 0x4e002018), i.e. MOD 0x16
+0x4e000430	alc_module_exit	func	libalc.so	Confirmed: only .dtors entry; api_uninstall(21)
+0x4e000450	alc_vsnprintf	func	libalc.so	Likely: (buf, size, fmt, va_list) wrapper around the formatter at 0x4e0007ac; NUL-terminates at size-1; used by alc_printf
+0x4e0004ec	alc_skip_atoi	func	libalc.so	Likely: reads decimal digits from *a0 (subtracts 0x30) and advances the pointer; called twice by alc_vformat for width/precision
+0x4e000550	alc_format_number	func	libalc.so	Likely: number-to-text helper of the formatter; uses the lower/upper digit strings and a flags word (0x40 test)
+0x4e0007ac	alc_vformat	func	libalc.so	Likely: printf-style formatter core; uses the "0123456789abcdef..." digit strings and "<NULL>"
+0x4e000f00	memcpy	func	libalc.so	Likely: prefetching (pref) word/byte copy; target of alc_memcpy
+0x4e001100	memset	func	libalc.so	Likely: byte value replicated with ins into a word, then word stores; target of alc_memset
+0x4e0012a4	crt_run_dtors	func	libalc.so	Confirmed: called from .fini; walks the .dtors list
+0x4e00130c	crt_run_ctors	func	libalc.so	Confirmed: called from .init; walks the .ctors list
+0x4e002018	alc_api_table	data	libalc.so	Confirmed: 18-entry function table passed to api_install(21) by alc_module_init = syscall MOD 0x16 (docs/ff_fw_syscall_mods.tsv)
+0x4e400148	mmm_ai_cmd	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 1 = syscall 0x00150001; audioin.c; 65-entry switch on cmd - 0x4d414901 ("MAI" commands), ioctls on /dev/sound
+0x4e4005e8	mmm_ai_data	func	libsound.so	Likely: sound API table 0x4e412068 slot 2 = syscall 0x00150002; audioin.c; reads captured PCM ("%s, read error") (0x00150002 has no name in docs/ff_fw_syscall_names.tsv; libmmmmr logs "mmm_ai_data error" after it)
+0x4e4007d0	mmm_ai_close	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 3 = syscall 0x00150003; audioin.c; releases "/.audioin_shm"
+0x4e400908	mmm_ai_open	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 0 = syscall 0x00150000; audioin.c; opens /dev/sound, shared memory "/.audioin_shm"
+0x4e401980	mmm_ao_cmd	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 5 = syscall 0x00150005; audiout.c; "cmd = %#X", "cmd %#X does not exist"; switch on cmd - 0x4d414f01 ("MAO" commands, 72 entries)
+0x4e402530	mmm_ao_data	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 6 = syscall 0x00150006; audiout.c; writes PCM to the output buffer; log text "mix sample rate from %d to %d err", "file end, loop"
+0x4e402b18	mmm_ao_close	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 7 = syscall 0x00150007; audiout.c; "mmm_ao_close, base_addr = %#X", "all process terminated."
+0x4e402da0	mmm_ao_open	func	libsound.so	Confirmed: sound API table 0x4e412068 slot 4 = syscall 0x00150004; audiout.c; opens /dev/sound, "/.audiout_shm" and "/.audiout_sem", mmaps the sound driver
+0x4e403608	sound_module_init	func	libsound.so	Confirmed: only .ctors entry (mmm_entry.c); dlopen("libalc.so"), then api_install(20, 0x4e412068), i.e. MOD 0x15
+0x4e403680	sound_module_exit	func	libsound.so	Confirmed: only .dtors entry; api_uninstall(20)
+0x4e40a530	vps_oem_feature_check	func	libsound.so	Likely: insmod /mnt/sdisk/oem.ko, kernel_sym("get_oem_feature"), asks feature 0x1001, rmmod; returns 1 if enabled, else -1000 ("vps IC_type err", "vps insmod err", "vps kernel_sym err")
+0x4e40fba8	crt_run_dtors	func	libsound.so	Confirmed: called from .fini; walks the .dtors list
+0x4e40fc10	crt_run_ctors	func	libsound.so	Confirmed: called from .init; walks the .ctors list
+0x4e412068	sound_api_table	data	libsound.so	Confirmed: 8-entry function table passed to api_install(20) = syscall MOD 0x15 (docs/ff_fw_syscall_mods.tsv)
 0x4e800020	vp_malloc	func	libmmmvp.so	Likely: allocates from libalc (mode 1) or with sys_mem_allocate (other modes)
 0x4e8000a8	vp_free	func	libmmmvp.so	Likely: frees with libalc free (mode 1) or sys_mem_free
 0x4e800228	audio_fifo_create	func	libmmmvp.so	Confirmed: "malloc audio_fifo_io failed!", "malloc audio_fifo_io->port failed!"; builds a stream_fifo for audio packets
@@ -1011,6 +1054,443 @@ address	name	kind	module	source
 0x50804948	strlen	func	libemu.so	Confirmed: counts bytes to NUL
 0x50804aa0	memcpy	func	libemu.so	Confirmed: prefetching word/byte copy
 0x50805204	simcomm_dispatch_table	data	libemu.so	Confirmed: 20-entry jump table on msg.type
+0x53000020	ad_dispose	func	adAIFF.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x530000b0	ad_open	func	adAIFF.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x530000c8	ad_open	func	adMPC.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53000180	ad_frame_decode	func	adMPC.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "Decode finish. total samples"
+0x53000318	ad_frame_decode	func	adAIFF.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); own log text "aif_frame_decode finish"
+0x530003d8	ad_ex_ops	func	adMPC.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it); own log text "mpc_ex_ops EX_OPS_CHUNK_RESET"
+0x53000418	ad_ex_ops	func	adAIFF.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it); own log text "aifdec_ex_ops EX_OPS_CHUNK_RESET"
+0x53000480	ad_dispose	func	adMPC.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x530005c0	ad_open	func	adAAC.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8; log text "aac profile = LC/MAIN"
+0x53000630	ad_open	func	adACELP.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53000738	ad_frame_decode	func	adACELP.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x53000750	ad_frame_decode	func	adAAC.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "aac_use_sbr_flag err", "frame decode input data NULL"
+0x53000850	ad_dispose	func	adMP3.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53000888	ad_ex_ops	func	adACELP.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53000898	ad_frame_decode	func	adPCM.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x530008a0	ad_open	func	adAMR.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x530008b0	ad_dispose	func	adACELP.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x530008b8	ad_open	func	adMP3.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x530008f8	ad_frame_decode	func	adAMR.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x530009e8	ad_frame_decode	func	adMP3.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); mpglib messages "invalid layer", "MAXFRAMESIZE not large enough"
+0x53000a78	ad_ex_ops	func	adPCM.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53000a80	ad_dispose	func	adPCM.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53000b48	ad_open	func	adPCM.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53000c58	ad_ex_ops	func	adAAC.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53000d28	ad_dispose	func	adAAC.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53000d40	ad_dispose	func	adAMR.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53000d60	ad_ex_ops	func	adAMR.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53000d78	ad_open	func	adDTS.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8; log text "dtsdec_open"
+0x53000f10	ad_frame_decode	func	adDTS.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x53001388	dev_enable	func	adAIFF.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53001440	ad_ex_ops	func	adDTS.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53001460	ad_dispose	func	adDTS.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53001598	dev_disable	func	adAIFF.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53001638	dev_enable	func	adPCM.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x530017d0	dev_mapper_open	func	adAIFF.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53001848	dev_disable	func	adPCM.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x530018a8	dev_mapper_close	func	adAIFF.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53001a80	dev_mapper_open	func	adPCM.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53001b58	dev_mapper_close	func	adPCM.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53001b70	ad_ex_ops	func	adMP3.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53001d70	ad_frame_decode	func	adFLAC.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); own log text "flac_frame_decode ..."
+0x53002058	ad_ex_ops	func	adFLAC.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it); own log text "flac_ex_ops"
+0x53002088	ad_dispose	func	adFLAC.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change; own log text "flac_dispose end"
+0x53002220	ad_open	func	adFLAC.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8; own log text "flac_open end/malloc error"
+0x53002790	ad_open	func	adAPE.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x530028f0	ad_frame_decode	func	adAPE.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "Error: FrameIndex=%d", "CRC Error."
+0x53002a10	ad_dispose	func	adWMASTD.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53002a40	ad_open	func	adWMASTD.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53002b98	ad_frame_decode	func	adWMASTD.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "wma_frame_decode"
+0x53002bd0	ad_frame_decode	func	adCOOK.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x53002d20	ad_ex_ops	func	adCOOK.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53002d28	ad_dispose	func	adCOOK.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53002d30	ad_open	func	adCOOK.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53002d48	ad_ex_ops	func	adWMASTD.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x530033c0	ad_ex_ops	func	adAPE.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x530033e8	ad_dispose	func	adAPE.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53003940	dev_enable	func	adCOOK.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53003960	dev_enable	func	adDTS.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53003a28	dev_enable	func	adMPC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53003b50	dev_disable	func	adCOOK.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53003b70	dev_disable	func	adDTS.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53003b90	get_plugin_info	func	adAIFF.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53005018; engines dlsym "get_plugin_info"
+0x53003ba0	plugin_ctor_nop	func	adAIFF.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53003ba8	plugin_dtor_nop	func	adAIFF.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53003c38	dev_disable	func	adMPC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53003c50	crt_run_dtors	func	adAIFF.so	Confirmed: called from .fini; walks the .dtors list
+0x53003cb8	crt_run_ctors	func	adAIFF.so	Confirmed: called from .init; walks the .ctors list
+0x53003d88	dev_mapper_open	func	adCOOK.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53003da8	dev_mapper_open	func	adDTS.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53003e40	get_plugin_info	func	adPCM.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x530050d0; engines dlsym "get_plugin_info"
+0x53003e50	plugin_ctor_nop	func	adPCM.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53003e58	plugin_dtor_nop	func	adPCM.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53003e60	dev_mapper_close	func	adCOOK.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53003e70	dev_mapper_open	func	adMPC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53003e80	dev_mapper_close	func	adDTS.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53003ef4	crt_run_dtors	func	adPCM.so	Confirmed: called from .fini; walks the .dtors list
+0x53003f48	dev_mapper_close	func	adMPC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53003f5c	crt_run_ctors	func	adPCM.so	Confirmed: called from .init; walks the .ctors list
+0x53004058	dev_enable	func	adAPE.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53004268	dev_disable	func	adAPE.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53004418	ad_open	func	adAC3.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8; log text "ac3_dec_flow malloc erro", "ac3dec_decode_init err"
+0x530044a0	dev_mapper_open	func	adAPE.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x530044b0	ad_frame_decode	func	adAC3.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "ac3dec_frame: ..."
+0x53004578	dev_mapper_close	func	adAPE.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53004a78	ad_ex_ops	func	adAC3.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x53004aa8	dev_enable	func	adFLAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53004af0	ad_dispose	func	adAC3.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x53004cb8	dev_disable	func	adFLAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53004ef0	dev_mapper_open	func	adFLAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53004fc8	dev_mapper_close	func	adFLAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53005018	ad_plugin_info	data	adAIFF.so	Confirmed: returned by get_plugin_info; char name[8]="AIFF" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x530050d0	ad_plugin_info	data	adPCM.so	Confirmed: returned by get_plugin_info; char name[8]="PCM" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53005858	dev_enable	func	adAC3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53005a68	dev_disable	func	adAC3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53005c48	ad_open	func	adOGG.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x53005ca0	dev_mapper_open	func	adAC3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53005d78	dev_mapper_close	func	adAC3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53005f08	ad_frame_decode	func	adOGG.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); log text "ogg decoder input data NULL!"
+0x53006148	get_plugin_info	func	adCOOK.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53015018; engines dlsym "get_plugin_info"
+0x53006158	plugin_ctor_nop	func	adCOOK.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53006160	plugin_dtor_nop	func	adCOOK.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53006168	get_plugin_info	func	adDTS.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53017018; engines dlsym "get_plugin_info"
+0x53006178	plugin_ctor_nop	func	adDTS.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53006180	plugin_dtor_nop	func	adDTS.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53006180	ad_dispose	func	adOGG.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change
+0x530061b8	ad_ex_ops	func	adOGG.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it)
+0x530061f0	crt_run_dtors	func	adCOOK.so	Confirmed: called from .fini; walks the .dtors list
+0x53006204	crt_run_dtors	func	adDTS.so	Confirmed: called from .fini; walks the .dtors list
+0x53006230	get_plugin_info	func	adMPC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53009058; engines dlsym "get_plugin_info"
+0x53006240	plugin_ctor_nop	func	adMPC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53006248	plugin_dtor_nop	func	adMPC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53006258	crt_run_ctors	func	adCOOK.so	Confirmed: called from .init; walks the .ctors list
+0x5300626c	crt_run_ctors	func	adDTS.so	Confirmed: called from .init; walks the .ctors list
+0x530062d8	crt_run_dtors	func	adMPC.so	Confirmed: called from .fini; walks the .dtors list
+0x53006340	crt_run_ctors	func	adMPC.so	Confirmed: called from .init; walks the .ctors list
+0x530064f0	dev_enable	func	adMP3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53006698	dev_enable	func	adACELP.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53006700	dev_disable	func	adMP3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53006860	get_plugin_info	func	adAPE.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53008018; engines dlsym "get_plugin_info"
+0x53006870	plugin_ctor_nop	func	adAPE.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53006878	plugin_dtor_nop	func	adAPE.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x530068a8	dev_disable	func	adACELP.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53006914	crt_run_dtors	func	adAPE.so	Confirmed: called from .fini; walks the .dtors list
+0x53006938	dev_mapper_open	func	adMP3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x5300697c	crt_run_ctors	func	adAPE.so	Confirmed: called from .init; walks the .ctors list
+0x53006a10	dev_mapper_close	func	adMP3.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53006ae0	dev_mapper_open	func	adACELP.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53006bb8	dev_mapper_close	func	adACELP.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x530072b0	get_plugin_info	func	adFLAC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53008018; engines dlsym "get_plugin_info"
+0x530072c0	plugin_ctor_nop	func	adFLAC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x530072c8	plugin_dtor_nop	func	adFLAC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53007358	crt_run_dtors	func	adFLAC.so	Confirmed: called from .fini; walks the .dtors list
+0x530073c0	crt_run_ctors	func	adFLAC.so	Confirmed: called from .init; walks the .ctors list
+0x53008018	ad_plugin_info	data	adAPE.so	Confirmed: returned by get_plugin_info; char name[8]="APE" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53008018	ad_plugin_info	data	adFLAC.so	Confirmed: returned by get_plugin_info; char name[8]="FLAC" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53008060	get_plugin_info	func	adAC3.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5300a148; engines dlsym "get_plugin_info"
+0x53008070	plugin_ctor_nop	func	adAC3.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53008078	plugin_dtor_nop	func	adAC3.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x530080fc	crt_run_dtors	func	adAC3.so	Confirmed: called from .fini; walks the .dtors list
+0x53008164	crt_run_ctors	func	adAC3.so	Confirmed: called from .init; walks the .ctors list
+0x53008cf8	get_plugin_info	func	adMP3.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5300f33c; engines dlsym "get_plugin_info"
+0x53008d08	plugin_ctor_nop	func	adMP3.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53008d10	plugin_dtor_nop	func	adMP3.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53008d94	crt_run_dtors	func	adMP3.so	Confirmed: called from .fini; walks the .dtors list
+0x53008dfc	crt_run_ctors	func	adMP3.so	Confirmed: called from .init; walks the .ctors list
+0x53008ea0	get_plugin_info	func	adACELP.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5300a168; engines dlsym "get_plugin_info"
+0x53008eb0	plugin_ctor_nop	func	adACELP.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53008eb8	plugin_dtor_nop	func	adACELP.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53008f3c	crt_run_dtors	func	adACELP.so	Confirmed: called from .fini; walks the .dtors list
+0x53008fa4	crt_run_ctors	func	adACELP.so	Confirmed: called from .init; walks the .ctors list
+0x53009058	ad_plugin_info	data	adMPC.so	Confirmed: returned by get_plugin_info; char name[8]="MPC" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53009938	dev_enable	func	adOGG.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53009b48	dev_disable	func	adOGG.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53009d80	dev_mapper_open	func	adOGG.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53009e58	dev_mapper_close	func	adOGG.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x5300a148	ad_plugin_info	data	adAC3.so	Confirmed: returned by get_plugin_info; char name[8]="AC3" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x5300a168	ad_plugin_info	data	adACELP.so	Confirmed: returned by get_plugin_info; char name[8]="ACELP" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x5300a980	ad_frame_decode	func	adWMALSL.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used); own log text "wmalsl_frame_decode ..."
+0x5300aba0	ad_ex_ops	func	adWMALSL.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it); own log text "wmalsl_ex_ops reset"
+0x5300ac38	ad_dispose	func	adWMALSL.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change; own log text "wmalsl_dispose end"
+0x5300ad00	ad_open	func	adWMALSL.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8; own log text "wmalsl_open ..."
+0x5300c140	get_plugin_info	func	adOGG.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53018808; engines dlsym "get_plugin_info"
+0x5300c150	plugin_ctor_nop	func	adOGG.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x5300c158	plugin_dtor_nop	func	adOGG.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5300c1dc	crt_run_dtors	func	adOGG.so	Confirmed: called from .fini; walks the .dtors list
+0x5300c244	crt_run_ctors	func	adOGG.so	Confirmed: called from .init; walks the .ctors list
+0x5300c2d8	dev_enable	func	adAMR.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x5300c4e8	dev_disable	func	adAMR.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x5300c720	dev_mapper_open	func	adAMR.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x5300c7f8	dev_mapper_close	func	adAMR.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x5300ca88	dev_enable	func	adWMALSL.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x5300cc98	dev_disable	func	adWMALSL.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x5300ced0	dev_mapper_open	func	adWMALSL.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x5300cfa8	dev_mapper_close	func	adWMALSL.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x5300eae0	get_plugin_info	func	adAMR.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53014018; engines dlsym "get_plugin_info"
+0x5300eaf0	plugin_ctor_nop	func	adAMR.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x5300eaf8	plugin_dtor_nop	func	adAMR.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5300eb7c	crt_run_dtors	func	adAMR.so	Confirmed: called from .fini; walks the .dtors list
+0x5300ebe4	crt_run_ctors	func	adAMR.so	Confirmed: called from .init; walks the .ctors list
+0x5300f290	get_plugin_info	func	adWMALSL.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5301123c; engines dlsym "get_plugin_info"
+0x5300f2a0	plugin_ctor_nop	func	adWMALSL.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x5300f2a8	plugin_dtor_nop	func	adWMALSL.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5300f33c	ad_plugin_info	data	adMP3.so	Confirmed: returned by get_plugin_info; char name[8]="MP3" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x5300f3f8	dev_enable	func	adWMASTD.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x5300f608	dev_disable	func	adWMASTD.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x5300f840	dev_mapper_open	func	adWMASTD.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x5300f918	dev_mapper_close	func	adWMASTD.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x5300f9d4	crt_run_dtors	func	adWMALSL.so	Confirmed: called from .fini; walks the .dtors list
+0x5300fa3c	crt_run_ctors	func	adWMALSL.so	Confirmed: called from .init; walks the .ctors list
+0x5301123c	ad_plugin_info	data	adWMALSL.so	Confirmed: returned by get_plugin_info; char name[8]="WMALSL" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53011c00	get_plugin_info	func	adWMASTD.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53026d1c; engines dlsym "get_plugin_info"
+0x53011c10	plugin_ctor_nop	func	adWMASTD.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53011c18	plugin_dtor_nop	func	adWMASTD.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53012684	crt_run_dtors	func	adWMASTD.so	Confirmed: called from .fini; walks the .dtors list
+0x530126ec	crt_run_ctors	func	adWMASTD.so	Confirmed: called from .init; walks the .ctors list
+0x53014018	ad_plugin_info	data	adAMR.so	Confirmed: returned by get_plugin_info; char name[8]="AMR" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x530143c8	dev_enable	func	adAAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x530145d8	dev_disable	func	adAAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53014810	dev_mapper_open	func	adAAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x530148e8	dev_mapper_close	func	adAAC.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x53015018	ad_plugin_info	data	adCOOK.so	Confirmed: returned by get_plugin_info; char name[8]="COOK" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53016bd0	get_plugin_info	func	adAAC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53024018; engines dlsym "get_plugin_info"
+0x53016be0	plugin_ctor_nop	func	adAAC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53016be8	plugin_dtor_nop	func	adAAC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53017018	ad_plugin_info	data	adDTS.so	Confirmed: returned by get_plugin_info; char name[8]="DTS" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x5301742c	crt_run_dtors	func	adAAC.so	Confirmed: called from .fini; walks the .dtors list
+0x53017494	crt_run_ctors	func	adAAC.so	Confirmed: called from .init; walks the .ctors list
+0x53018808	ad_plugin_info	data	adOGG.so	Confirmed: returned by get_plugin_info; char name[8]="OGG" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53024018	ad_plugin_info	data	adAAC.so	Confirmed: returned by get_plugin_info; char name[8]="AAC" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53026d1c	ad_plugin_info	data	adWMASTD.so	Confirmed: returned by get_plugin_info; char name[8]="WMA" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53055708	ad_frame_decode	func	adWMAPRO.so	Confirmed: plugin info slot +12; decodes one chunk to PCM; libmmmmp audio_decoder_decode_frame calls it through info+12 with (handle, buf, len, pcm_out, &used)
+0x53055908	ad_ex_ops	func	adWMAPRO.so	Confirmed: plugin info slot +16; extra-operations entry; libmmmmp calls it through info+16 with 0x455802 (EX_OPS_CHUNK_RESET) and 0x455801 (output mode; only AC3 and DTS act on it); own log text "wmapro_ex_ops reset"
+0x530559d0	ad_dispose	func	adWMAPRO.so	Confirmed: plugin info slot +20; frees the instance; called through info+20 on close or decoder change; own log text "wmapro_dispose end"
+0x53055ac0	ad_open	func	adWMAPRO.so	Confirmed: plugin info slot +8; creates a decoder instance from the stream info the parser filled; libmmmmp audio_decoder_cmd calls it through info+8
+0x530579c0	dev_enable	func	adWMAPRO.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "enable AE", "enable VE", "dev_srami_config_HANTRO : SRAMI_CTL"
+0x53057bd0	dev_disable	func	adWMAPRO.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "disable AE", "disable VE"
+0x53057e08	dev_mapper_open	func	adWMAPRO.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already open"; opens /dev/hantro
+0x53057ee0	dev_mapper_close	func	adWMAPRO.so	Likely: shared hardware helper ("DEV_ADDR" messages) linked into every decoder; log text "== dev mapper is already closed"
+0x5305a1c8	get_plugin_info	func	adWMAPRO.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53078548; engines dlsym "get_plugin_info"
+0x5305a1d8	plugin_ctor_nop	func	adWMAPRO.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x5305a1e0	plugin_dtor_nop	func	adWMAPRO.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5305b4bc	crt_run_dtors	func	adWMAPRO.so	Confirmed: called from .fini; walks the .dtors list
+0x5305b524	crt_run_ctors	func	adWMAPRO.so	Confirmed: called from .init; walks the .ctors list
+0x53078548	ad_plugin_info	data	adWMAPRO.so	Confirmed: returned by get_plugin_info; char name[8]="WMAPRO" then 4 function pointers (open, frame_decode, ex_ops, dispose)
+0x53400020	ap_open	func	apAIFF.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400020	ap_get_chunk	func	apDTS.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400020	ap_read_headers	func	apMPC.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "MPC-format not supporting ..."
+0x53400020	ap_open	func	apOGG.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400020	ap_get_chunk	func	apWAV.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400020	ap_get_chunk	func	apWMA.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400020	ap_get_chunk	func	apWMAPRO.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x5340008c	ap_read_headers	func	apAIFF.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "This file is not the AIFF/AIFC format!"
+0x53400090	ap_open	func	apAMR.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x534000a0	ap_read_headers	func	apOGG.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "ogg parser head erro"
+0x534000e8	ap_read_headers	func	apAMR.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; checks "#!AMR" / "#!AMR-WB" magic ("Invalid magic number: %s")
+0x534000f0	ap_seek	func	apDTS.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x53400150	ap_read_headers	func	apWAV.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; copies "PCM" into the stream-info decoder name
+0x53400220	ap_open	func	apRMA.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400278	ap_read_headers	func	apRMA.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12
+0x534002d8	ap_read_headers	func	apFLAC.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; own log text "flac_parser_read_headers ..."
+0x53400320	ap_seek	func	apWMAPRO.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x534003f8	ap_open	func	apAAC.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400450	ap_read_headers	func	apAAC.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "this AAC is ADTS header", "ADIF header", "MP4 header"
+0x53400490	ap_get_chunk	func	apAMR.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x534004c8	ap_read_headers	func	apDTS.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12
+0x534004e0	ap_seek	func	apAMR.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); log text "seek error"
+0x53400520	ap_ex_ops	func	apWAV.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400528	ap_dispose	func	apWAV.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400530	ap_seek	func	apWMA.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x53400548	ap_open	func	apWAV.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x534005b8	ap_seek	func	apWAV.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x534005e0	ap_ex_ops	func	apMPC.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400698	ap_dispose	func	apAMR.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x534006a0	ap_ex_ops	func	apAMR.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x534006a8	get_plugin_info	func	apAMR.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53401018; engines dlsym "get_plugin_info"
+0x534006b8	plugin_ctor_nop	func	apAMR.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534006c0	plugin_dtor_nop	func	apAMR.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534006d8	ap_get_chunk	func	apMPC.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16; own log text "mpc_getchunk ..."
+0x5340073c	ap_get_chunk	func	apAIFF.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400764	crt_run_dtors	func	apAMR.so	Confirmed: called from .fini; walks the .dtors list
+0x53400788	ap_open	func	apAPE.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x534007cc	crt_run_ctors	func	apAMR.so	Confirmed: called from .init; walks the .ctors list
+0x53400810	ap_open	func	apAC3.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400828	ap_read_headers	func	apWMAPRO.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12
+0x53400830	ap_get_chunk	func	apOGG.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400840	ap_read_headers	func	apAPE.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "Failed to find \"MAC \""
+0x53400858	get_plugin_info	func	apWAV.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53402018; engines dlsym "get_plugin_info"
+0x53400868	plugin_ctor_nop	func	apWAV.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53400870	plugin_dtor_nop	func	apWAV.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53400880	ap_read_headers	func	apAC3.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; log text "decode: not ac3 file"
+0x534008bc	ap_seek	func	apAIFF.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); own log text "aif_seek ..."
+0x534009c0	ap_read_headers	func	apWMA.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12
+0x53400a08	ap_seek	func	apMPC.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); own log text "mpc_seek ..."
+0x53400a20	ap_dispose	func	apWMAPRO.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400a80	ap_open	func	apWMAPRO.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400ad8	ap_seek	func	apOGG.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x53400ad8	ap_ex_ops	func	apWMAPRO.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400b50	ap_ex_ops	func	apDTS.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400b58	ap_dispose	func	apDTS.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400b60	ap_open	func	apDTS.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400b7c	ap_dispose	func	apAIFF.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400bc4	ap_ex_ops	func	apAIFF.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400c50	ap_get_chunk	func	apAC3.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53400cb8	ap_get_chunk	func	apAPE.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16; log text "APE PARSER read not enough data"
+0x53400ce8	ap_open	func	apMP3.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400d40	ap_read_headers	func	apMP3.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; mpg123 ID3 message "Bad tag length (not synchsafe)"
+0x53400d68	ap_dispose	func	apWMA.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400dc8	get_plugin_info	func	apDTS.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53402018; engines dlsym "get_plugin_info"
+0x53400dc8	ap_open	func	apWMA.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53400dd8	plugin_ctor_nop	func	apDTS.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53400de0	ap_seek	func	apAC3.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); log text "ac3_seek ..."
+0x53400de0	plugin_dtor_nop	func	apDTS.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53400e20	ap_ex_ops	func	apWMA.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53400ed8	ap_get_chunk	func	apFLAC.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16; own log text "flac getchunk ..."/"flac_getchunk"
+0x53400f50	ap_dispose	func	apMPC.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53400fd8	crt_run_dtors	func	apWAV.so	Confirmed: called from .fini; walks the .dtors list
+0x53400ff0	ap_seek	func	apAPE.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x53400ff8	ap_open	func	apMPC.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8
+0x53401018	ap_plugin_info	data	apAMR.so	Confirmed: returned by get_plugin_info; char name[8]="AMR" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53401038	ap_ex_ops	func	apAC3.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53401040	ap_dispose	func	apAC3.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53401040	crt_run_ctors	func	apWAV.so	Confirmed: called from .init; walks the .ctors list
+0x53401050	get_plugin_info	func	apMPC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53402018; engines dlsym "get_plugin_info"
+0x53401060	plugin_ctor_nop	func	apMPC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53401068	plugin_dtor_nop	func	apMPC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53401110	ap_dispose	func	apOGG.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53401180	ap_ex_ops	func	apOGG.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x534011a0	ap_get_chunk	func	apAAC.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16; log text "AAC frame need more data"
+0x53401340	ap_seek	func	apFLAC.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); own log text "flac_seek ..."
+0x53401390	ap_seek	func	apAAC.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x534013c8	ap_ex_ops	func	apAPE.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x534013d0	ap_dispose	func	apAPE.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x534013d0	ap_get_chunk	func	apRMA.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x534014b0	get_plugin_info	func	apAPE.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53403018; engines dlsym "get_plugin_info"
+0x534014c0	plugin_ctor_nop	func	apAPE.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534014c8	plugin_dtor_nop	func	apAPE.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534014d0	crt_run_dtors	func	apDTS.so	Confirmed: called from .fini; walks the .dtors list
+0x53401538	crt_run_ctors	func	apDTS.so	Confirmed: called from .init; walks the .ctors list
+0x53401630	ap_ex_ops	func	apAAC.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x53401638	ap_dispose	func	apAAC.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x534016a0	ap_read_headers	func	apWMALSL.so	Confirmed: plugin info slot +12; reads the file header and fills the stream-info struct (decoder name, rate, channels, time); called through info+12; own log text "wmalsl_parser_read_headers"
+0x534016e0	get_plugin_info	func	apAAC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53402018; engines dlsym "get_plugin_info"
+0x534016f0	plugin_ctor_nop	func	apAAC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534016f8	plugin_dtor_nop	func	apAAC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53401738	get_plugin_info	func	apAC3.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53403018; engines dlsym "get_plugin_info"
+0x53401744	crt_run_dtors	func	apMPC.so	Confirmed: called from .fini; walks the .dtors list
+0x53401748	plugin_ctor_nop	func	apAC3.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53401750	plugin_dtor_nop	func	apAC3.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534017ac	crt_run_ctors	func	apMPC.so	Confirmed: called from .init; walks the .ctors list
+0x534017b8	crt_run_dtors	func	apAAC.so	Confirmed: called from .fini; walks the .dtors list
+0x53401820	crt_run_ctors	func	apAAC.so	Confirmed: called from .init; walks the .ctors list
+0x53401a40	ap_get_chunk	func	apWMALSL.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16; own log text "wmalsl_getchunk"
+0x53401c30	crt_run_dtors	func	apAPE.so	Confirmed: called from .fini; walks the .dtors list
+0x53401c68	ap_seek	func	apWMALSL.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); own log text "wmalsl_seek"
+0x53401c98	crt_run_ctors	func	apAPE.so	Confirmed: called from .init; walks the .ctors list
+0x53401d90	ap_seek	func	apRMA.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result)
+0x53401da0	ap_seek	func	apMP3.so	Confirmed: plugin info slot +20; seeks to a time; called through info+20 with (handle, time, mode, &result); log text "parser_seek, invalid direction"
+0x53401e58	crt_run_dtors	func	apAC3.so	Confirmed: called from .fini; walks the .dtors list
+0x53401e70	ap_ex_ops	func	apFLAC.so	Confirmed: plugin info slot +24; extra-operations entry at info+24; own log text "flac_ex_ops, flac not support this command"
+0x53401ea0	ap_dispose	func	apFLAC.so	Confirmed: plugin info slot +28; frees the instance; called through info+28; own log text "flac_dispose end"
+0x53401ec0	crt_run_ctors	func	apAC3.so	Confirmed: called from .init; walks the .ctors list
+0x53401f38	ap_open	func	apFLAC.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8; own log text "flac_open end"
+0x53402010	get_plugin_info	func	apFLAC.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53404018; engines dlsym "get_plugin_info"
+0x53402018	ap_plugin_info	data	apAAC.so	Confirmed: returned by get_plugin_info; char name[8]="AAC" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53402018	ap_plugin_info	data	apDTS.so	Confirmed: returned by get_plugin_info; char name[8]="DTS" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53402018	ap_plugin_info	data	apMPC.so	Confirmed: returned by get_plugin_info; char name[8]="MPC" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53402018	ap_plugin_info	data	apWAV.so	Confirmed: returned by get_plugin_info; char name[8]="WAV" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53402020	plugin_ctor_nop	func	apFLAC.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53402028	plugin_dtor_nop	func	apFLAC.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534021c8	get_plugin_info	func	apAIFF.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53403018; engines dlsym "get_plugin_info"
+0x534021d8	plugin_ctor_nop	func	apAIFF.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534021e0	plugin_dtor_nop	func	apAIFF.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534021f8	ap_ex_ops	func	apWMALSL.so	Confirmed: plugin info slot +24; extra-operations entry at info+24; own log text "wmalsl_ex_ops, wmalsl not support this command"
+0x53402228	ap_dispose	func	apWMALSL.so	Confirmed: plugin info slot +28; frees the instance; called through info+28; own log text "wmalsl_dispose end"
+0x534022c0	ap_open	func	apWMALSL.so	Confirmed: plugin info slot +8; creates a parser instance; libmmmmp music_parser_cmd calls it through info+8; own log text "wmalsl_open end"
+0x534023b0	get_plugin_info	func	apWMALSL.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53404018; engines dlsym "get_plugin_info"
+0x534023c0	plugin_ctor_nop	func	apWMALSL.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534023c8	plugin_dtor_nop	func	apWMALSL.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534023e0	ap_ex_ops	func	apRMA.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x534023e8	ap_dispose	func	apRMA.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x534024b8	get_plugin_info	func	apRMA.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53403018; engines dlsym "get_plugin_info"
+0x534024c8	plugin_ctor_nop	func	apRMA.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534024d0	plugin_dtor_nop	func	apRMA.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5340253c	crt_run_dtors	func	apRMA.so	Confirmed: called from .fini; walks the .dtors list
+0x534025a4	crt_run_ctors	func	apRMA.so	Confirmed: called from .init; walks the .ctors list
+0x53402608	ap_get_chunk	func	apMP3.so	Confirmed: plugin info slot +16; returns the next compressed chunk; libmmmmp music_parser_get_chunk calls it through info+16
+0x53402704	crt_run_dtors	func	apFLAC.so	Confirmed: called from .fini; walks the .dtors list
+0x5340276c	crt_run_ctors	func	apFLAC.so	Confirmed: called from .init; walks the .ctors list
+0x534027b0	ap_ex_ops	func	apMP3.so	Confirmed: plugin info slot +24; extra-operations entry at info+24
+0x534027b8	ap_dispose	func	apMP3.so	Confirmed: plugin info slot +28; frees the instance; called through info+28
+0x53402890	get_plugin_info	func	apMP3.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53404018; engines dlsym "get_plugin_info"
+0x534028a0	plugin_ctor_nop	func	apMP3.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534028a8	plugin_dtor_nop	func	apMP3.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534029b8	crt_run_dtors	func	apAIFF.so	Confirmed: called from .fini; walks the .dtors list
+0x53402a20	crt_run_ctors	func	apAIFF.so	Confirmed: called from .init; walks the .ctors list
+0x53402a98	crt_run_dtors	func	apWMALSL.so	Confirmed: called from .fini; walks the .dtors list
+0x53402b00	crt_run_ctors	func	apWMALSL.so	Confirmed: called from .init; walks the .ctors list
+0x53402fb0	crt_run_dtors	func	apMP3.so	Confirmed: called from .fini; walks the .dtors list
+0x53402ff0	get_plugin_info	func	apOGG.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53404018; engines dlsym "get_plugin_info"
+0x53403000	plugin_ctor_nop	func	apOGG.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53403008	plugin_dtor_nop	func	apOGG.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53403018	ap_plugin_info	data	apAC3.so	Confirmed: returned by get_plugin_info; char name[8]="AC3" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53403018	ap_plugin_info	data	apAIFF.so	Confirmed: returned by get_plugin_info; char name[8]="AIFF" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53403018	ap_plugin_info	data	apAPE.so	Confirmed: returned by get_plugin_info; char name[8]="APE" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53403018	crt_run_ctors	func	apMP3.so	Confirmed: called from .init; walks the .ctors list
+0x53403018	ap_plugin_info	data	apRMA.so	Confirmed: returned by get_plugin_info; char name[8]="RMA" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53403710	crt_run_dtors	func	apOGG.so	Confirmed: called from .fini; walks the .dtors list
+0x53403778	crt_run_ctors	func	apOGG.so	Confirmed: called from .init; walks the .ctors list
+0x53404018	ap_plugin_info	data	apFLAC.so	Confirmed: returned by get_plugin_info; char name[8]="FLAC" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53404018	ap_plugin_info	data	apMP3.so	Confirmed: returned by get_plugin_info; char name[8]="MP3" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53404018	ap_plugin_info	data	apOGG.so	Confirmed: returned by get_plugin_info; char name[8]="OGG" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53404018	ap_plugin_info	data	apWMALSL.so	Confirmed: returned by get_plugin_info; char name[8]="WMALSL" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x53405838	get_plugin_info	func	apWMAPRO.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53406018; engines dlsym "get_plugin_info"
+0x53405848	plugin_ctor_nop	func	apWMAPRO.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53405850	plugin_dtor_nop	func	apWMAPRO.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x5340591c	crt_run_dtors	func	apWMAPRO.so	Confirmed: called from .fini; walks the .dtors list
+0x53405984	crt_run_ctors	func	apWMAPRO.so	Confirmed: called from .init; walks the .ctors list
+0x53406018	ap_plugin_info	data	apWMAPRO.so	Confirmed: returned by get_plugin_info; char name[8]="WMAPRO" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x534065b0	get_plugin_info	func	apWMA.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x53407018; engines dlsym "get_plugin_info"
+0x534065c0	plugin_ctor_nop	func	apWMA.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x534065c8	plugin_dtor_nop	func	apWMA.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x534067cc	crt_run_dtors	func	apWMA.so	Confirmed: called from .fini; walks the .dtors list
+0x53406834	crt_run_ctors	func	apWMA.so	Confirmed: called from .init; walks the .ctors list
+0x53407018	ap_plugin_info	data	apWMA.so	Confirmed: returned by get_plugin_info; char name[8]="WMA" then 6 function pointers (open, read_headers, get_chunk, seek, ex_ops, dispose)
+0x538004a0	ae_encode_frame	func	aeWAV.so	Confirmed: plugin info slot +20; encodes one PCM block; libmmmmr audio_encoder_thread calls it through info+20
+0x53800510	ae_get_info	func	aeWAV.so	Confirmed: plugin info slot +12; fills a 4-word info block (samples per frame, chunk size); libmmmmr logs "chunk_size = %#X, samples_per_frame = %#X" after the call through info+12
+0x53800538	ae_get_header	func	aeWAV.so	Confirmed: plugin info slot +16; returns (header_buf, header_len) that libmmmmr writes at file offset 0 when recording stops; called through info+16; writes the "RIFF"/"WAVE" header bytes
+0x538006a0	ae_dispose	func	aeWAV.so	Confirmed: plugin info slot +24; frees the instance; called through info+24
+0x53800728	ae_open	func	aeWAV.so	Confirmed: plugin info slot +8; creates an encoder from the record parameters; libmmmmr calls it through info+8 right after get_plugin_info; log text "fs = %d, ch = %d, chunk_time ..."
+0x53800a00	get_plugin_info	func	aeWAV.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x538011bc; engines dlsym "get_plugin_info"
+0x53800a10	plugin_ctor_nop	func	aeWAV.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53800a18	plugin_dtor_nop	func	aeWAV.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x53800a58	crt_run_dtors	func	aeWAV.so	Confirmed: called from .fini; walks the .dtors list
+0x53800ac0	crt_run_ctors	func	aeWAV.so	Confirmed: called from .init; walks the .ctors list
+0x538011bc	ae_plugin_info	data	aeWAV.so	Confirmed: returned by get_plugin_info; char name[8]="WAV" then 5 function pointers (open, get_info, get_header, encode_frame, dispose)
+0x53801c90	ae_encode_frame	func	aeMP3.so	Confirmed: plugin info slot +20; encodes one PCM block; libmmmmr audio_encoder_thread calls it through info+20
+0x53801d30	ae_get_info	func	aeMP3.so	Confirmed: plugin info slot +12; fills a 4-word info block (samples per frame, chunk size); libmmmmr logs "chunk_size = %#X, samples_per_frame = %#X" after the call through info+12
+0x53801d50	ae_get_header	func	aeMP3.so	Confirmed: plugin info slot +16; returns (header_buf, header_len) that libmmmmr writes at file offset 0 when recording stops; called through info+16; returns an empty header (len 0)
+0x53801d60	ae_dispose	func	aeMP3.so	Confirmed: plugin info slot +24; frees the instance; called through info+24
+0x53801d78	ae_open	func	aeMP3.so	Confirmed: plugin info slot +8; creates an encoder from the record parameters; libmmmmr calls it through info+8 right after get_plugin_info
+0x53804fd0	get_plugin_info	func	aeMP3.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5380a600; engines dlsym "get_plugin_info"
+0x53804fe0	plugin_ctor_nop	func	aeMP3.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53804fe8	plugin_dtor_nop	func	aeMP3.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x538056b8	crt_run_dtors	func	aeMP3.so	Confirmed: called from .fini; walks the .dtors list
+0x53805720	crt_run_ctors	func	aeMP3.so	Confirmed: called from .init; walks the .ctors list
+0x5380a600	ae_plugin_info	data	aeMP3.so	Confirmed: returned by get_plugin_info; char name[8]="MP3" then 5 function pointers (open, get_info, get_header, encode_frame, dispose)
+0x538160c0	ae_encode_frame	func	aeWMA.so	Confirmed: plugin info slot +20; encodes one PCM block; libmmmmr audio_encoder_thread calls it through info+20
+0x53816200	ae_get_header	func	aeWMA.so	Confirmed: plugin info slot +16; returns (header_buf, header_len) that libmmmmr writes at file offset 0 when recording stops; called through info+16
+0x538162c0	ae_dispose	func	aeWMA.so	Confirmed: plugin info slot +24; frees the instance; called through info+24
+0x53816308	ae_open	func	aeWMA.so	Confirmed: plugin info slot +8; creates an encoder from the record parameters; libmmmmr calls it through info+8 right after get_plugin_info; log text "WMA ENC param ERROR: sample_rate"
+0x538164d0	ae_get_info	func	aeWMA.so	Confirmed: plugin info slot +12; fills a 4-word info block (samples per frame, chunk size); libmmmmr logs "chunk_size = %#X, samples_per_frame = %#X" after the call through info+12
+0x53816548	get_plugin_info	func	aeWMA.so	Confirmed: only entry in the module's .dlsym export table (name in .dlstr); returns the plugin info struct at 0x5382de40; engines dlsym "get_plugin_info"
+0x53816558	plugin_ctor_nop	func	aeWMA.so	Confirmed: only .ctors entry; returns 0 and does nothing
+0x53816560	plugin_dtor_nop	func	aeWMA.so	Confirmed: only .dtors entry; returns 0 and does nothing
+0x538165a0	crt_run_dtors	func	aeWMA.so	Confirmed: called from .fini; walks the .dtors list
+0x53816608	crt_run_ctors	func	aeWMA.so	Confirmed: called from .init; walks the .ctors list
+0x5382de40	ae_plugin_info	data	aeWMA.so	Confirmed: returned by get_plugin_info; char name[8]="WMA" then 5 function pointers (open, get_info, get_header, encode_frame, dispose)
 0x7900013c	parse_decimal	func	init.exe	Likely: leaf; subtracts '0' per digit; used by set_default_date_time
 0x790001a0	reset_drm_time	func	init.exe	Likely: opens /dev/rtc, sets DRM_TIME_OFF, RTC_GET/SET_DRM_DATE_TIME messages; called after "reset drm time now"
 0x790002fc	set_default_date_time	func	init.exe	Confirmed: own __func__ string; reads TIME and DATE from config, "date format error"
