@@ -59,6 +59,21 @@ settings, the scripts the PC tool runs, and the original build paths and times o
 | Emulator BIOS files || 3 || <code>SCPH1001.BIN</code>, <code>g1_bios.dat</code>, <code>mv1_bios.dat</code>
 |}
 
+=== Home screen ===
+The launcher (<code>launcher.app</code> with the theme's <code>desktop.so</code>) shows 3 pages of 10 round tiles on the 800×480 screen. Page 1 holds the apps: video, music, photo, e-book, browser, calculator, clock, calendar, recorder and settings. Pages 2 and 3 hold 17 game shortcuts plus the emulator's file list and two built-in game folders.
+
+Picking a tile stores its number in the setting <code>CUR_APP_ID</code>. <code>launcher.app</code> then starts the matching program through <code>manager.app</code>, for example <code>emulator.app playing /mnt/diska/res_diska/launcher/sf2.zip</code>. The game ROMs aren't in the firmware.
+[[File:ATJ2279B_ff_launcher_pages.png|frame|none|The three home-screen pages, rebuilt from the theme's pictures and the tile positions in <code>desktop.so</code> (ID labels added)]]
+Details are in <code>docs/ff_fw_launcher.md</code>.
+
+=== Start-up program ===
+After the kernel, <code>init.exe</code> runs:
+# loads <code>vram.ko</code> and sets up clocks and voltage scaling;
+# loads <code>fs.ko</code> and mounts the hidden disk at <code>/mnt/diska</code>;
+# creates the device nodes and checks the settings and the clock;
+# starts <code>manager.app</code>, which starts the launcher.
+It also has an unused Windows Media DRM start-up path. Details are in <code>docs/ff_fw_init.md</code>.
+
 === Emulators ===
 Each emulator core is a shared library that registers in syscall slot 8 when loaded:
 {| class="wikitable"
@@ -92,7 +107,7 @@ Every core can load encrypted ROMs. These have a 128-byte header that starts wit
 * Some header versions also need a 64-byte key file. The <code>key_*.txt</code> files (one per system, all identical) are these key files, not button maps.
 The full format is in <code>docs/ff_fw_emulators.md</code> in the repository.
 
-The 40 game entries in the live menu point to ROM files on the user's disk, which aren't part of the firmware.
+The home screen's 17 game tiles, and the 40 <code>game*.desktop</code> entries (not loaded with the shipped settings), point to ROMs in <code>/mnt/diska/res_diska/launcher/</code> on the hidden disk. That folder isn't in the firmware (see [[#Home screen|Home screen]]).
 
 ==== Front end ====
 <code>emulator.app</code> (menus, file list, settings, save slots) loads the shared engine <code>libemu.so</code> and talks to it through three message queues under <code>/tmp/emulator/</code>, with about 13 numbered commands (play, continue, reset, save, sound, display mode, key map, exit, thumbnail, choose core, key file, change disc). The engine loads one core, picked by the file extension, and calls it through the 3-function table in syscall slot 8 (run, key event, control).

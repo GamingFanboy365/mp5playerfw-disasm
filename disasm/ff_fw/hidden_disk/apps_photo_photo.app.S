@@ -24087,7 +24087,7 @@ Disassembly of section .text:
 
 67c16d6c <adjust_proc_gui>:
 67c16d6c:	3c030013 	lui	v1,0x13
-67c16d70:	0000000c 	syscall	# syscall 0x00130000
+67c16d70:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 67c16d74 <menuview_paint_bitmap>:
 67c16d74:	3c030013 	lui	v1,0x13
@@ -24241,7 +24241,7 @@ Disassembly of section .text:
 
 67c16ee4 <open_style_file>:
 67c16ee4:	3c03000d 	lui	v1,0xd
-67c16ee8:	0000000c 	syscall	# syscall 0x000d0000
+67c16ee8:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 67c16eec:	00000000 	nop
 
 67c16ef0 <get_picregion_frame>:
@@ -24617,7 +24617,7 @@ Disassembly of section .text:
 
 67c1726c <fusion_set_effect>:
 67c1726c:	3c030017 	lui	v1,0x17
-67c17270:	0000000c 	syscall	# syscall 0x00170000
+67c17270:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 67c17274 <__do_global_dtors_aux>:
 67c17274:	27bdffe0 	addiu	sp,sp,-32
@@ -24921,7 +24921,7 @@ Disassembly of section .text:
 
 67c176bc <fsel_open>:
 67c176bc:	3c03000a 	lui	v1,0xa
-67c176c0:	0000000c 	syscall	# syscall 0x000a0000
+67c176c0:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 67c176c4 <fsel_listdir>:
 67c176c4:	3c03000a 	lui	v1,0xa
@@ -25015,7 +25015,7 @@ Disassembly of section .text:
 
 67c1779c <plist_init>:
 67c1779c:	3c03000b 	lui	v1,0xb
-67c177a0:	0000000c 	syscall	# syscall 0x000b0000
+67c177a0:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 67c177a4 <__kernel_release_pid>:
 67c177a4:	3c030007 	lui	v1,0x7
@@ -25194,7 +25194,7 @@ Disassembly of section .text:
 
 67c17948 <open>:
 67c17948:	3c030006 	lui	v1,0x6
-67c1794c:	0000000c 	syscall	# syscall 0x00060000
+67c1794c:	0000000c 	syscall	# syscall 0x00060000 open
 
 67c17950 <snprintf>:
 67c17950:	27bdffe8 	addiu	sp,sp,-24
@@ -26418,7 +26418,7 @@ Disassembly of section .text:
 
 67c18af0 <get_config>:
 67c18af0:	3c030011 	lui	v1,0x11
-67c18af4:	0000000c 	syscall	# syscall 0x00110000
+67c18af4:	0000000c 	syscall	# syscall 0x00110000 get_config
 67c18af8:	00000000 	nop
 
 67c18afc <mmm_id_cmd>:
@@ -26433,7 +26433,7 @@ Disassembly of section .text:
 
 67c18b14 <mmm_id_open>:
 67c18b14:	3c030018 	lui	v1,0x18
-67c18b18:	0000000c 	syscall	# syscall 0x00180000
+67c18b18:	0000000c 	syscall	# syscall 0x00180000 mmm_id_open
 
 67c18b1c <id_ipp_cmd>:
 67c18b1c:	3c03001b 	lui	v1,0x1b
@@ -26447,7 +26447,7 @@ Disassembly of section .text:
 
 67c18b34 <id_ipp_open>:
 67c18b34:	3c03001b 	lui	v1,0x1b
-67c18b38:	0000000c 	syscall	# syscall 0x001b0000
+67c18b38:	0000000c 	syscall	# syscall 0x001b0000 id_ipp_open
 
 67c18b3c <os_time_dly>:
 67c18b3c:	3c030001 	lui	v1,0x1

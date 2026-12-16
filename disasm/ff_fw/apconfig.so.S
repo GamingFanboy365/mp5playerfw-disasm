@@ -3158,7 +3158,7 @@ Disassembly of section .text:
 414030c8:	3463003f 	ori	v1,v1,0x3f
 414030cc:	0000000c 	syscall	# syscall 0x0006003f ioctl
 414030d0:	3c030006 	lui	v1,0x6
-414030d4:	0000000c 	syscall	# syscall 0x00060000
+414030d4:	0000000c 	syscall	# syscall 0x00060000 open
 414030d8:	90820000 	lbu	v0,0(a0)
 414030dc:	90a30000 	lbu	v1,0(a1)
 414030e0:	24840001 	addiu	a0,a0,1

@@ -14365,7 +14365,7 @@ Disassembly of section .text:
 
 6880d864 <adjust_proc_gui>:
 6880d864:	3c030013 	lui	v1,0x13
-6880d868:	0000000c 	syscall	# syscall 0x00130000
+6880d868:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 6880d86c <msgbox_proc_gui>:
 6880d86c:	3c030013 	lui	v1,0x13
@@ -14464,7 +14464,7 @@ Disassembly of section .text:
 
 6880d958 <open_style_file>:
 6880d958:	3c03000d 	lui	v1,0xd
-6880d95c:	0000000c 	syscall	# syscall 0x000d0000
+6880d95c:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6880d960:	00000000 	nop
 
 6880d964 <sys_forbid_screensaver>:
@@ -14749,7 +14749,7 @@ Disassembly of section .text:
 
 6880dc04 <fusion_set_effect>:
 6880dc04:	3c030017 	lui	v1,0x17
-6880dc08:	0000000c 	syscall	# syscall 0x00170000
+6880dc08:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6880dc0c <__do_global_dtors_aux>:
 6880dc0c:	27bdffe0 	addiu	sp,sp,-32
@@ -15073,7 +15073,7 @@ Disassembly of section .text:
 
 6880e084 <plist_init>:
 6880e084:	3c03000b 	lui	v1,0xb
-6880e088:	0000000c 	syscall	# syscall 0x000b0000
+6880e088:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 6880e08c <__kernel_release_pid>:
 6880e08c:	3c030007 	lui	v1,0x7
@@ -15282,7 +15282,7 @@ Disassembly of section .text:
 
 6880e278 <open>:
 6880e278:	3c030006 	lui	v1,0x6
-6880e27c:	0000000c 	syscall	# syscall 0x00060000
+6880e27c:	0000000c 	syscall	# syscall 0x00060000 open
 
 6880e280 <sprintf>:
 6880e280:	27bdffe8 	addiu	sp,sp,-24
@@ -16493,7 +16493,7 @@ Disassembly of section .text:
 
 6880f40c <get_config>:
 6880f40c:	3c030011 	lui	v1,0x11
-6880f410:	0000000c 	syscall	# syscall 0x00110000
+6880f410:	0000000c 	syscall	# syscall 0x00110000 get_config
 6880f414:	00000000 	nop
 
 6880f418 <os_sched_lock>:

@@ -7577,7 +7577,7 @@ Disassembly of section .text:
 
 69407034 <open>:
 69407034:	3c030006 	lui	v1,0x6
-69407038:	0000000c 	syscall	# syscall 0x00060000
+69407038:	0000000c 	syscall	# syscall 0x00060000 open
 
 6940703c <sprintf>:
 6940703c:	27bdffe8 	addiu	sp,sp,-24
@@ -8576,7 +8576,7 @@ Disassembly of section .text:
 
 69407f10 <get_config>:
 69407f10:	3c030011 	lui	v1,0x11
-69407f14:	0000000c 	syscall	# syscall 0x00110000
+69407f14:	0000000c 	syscall	# syscall 0x00110000 get_config
 69407f18:	00000000 	nop
 
 69407f1c <os_sched_lock>:

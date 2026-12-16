@@ -10874,7 +10874,7 @@ Disassembly of section .text:
 
 6400a3b8 <open_style_file>:
 6400a3b8:	3c03000d 	lui	v1,0xd
-6400a3bc:	0000000c 	syscall	# syscall 0x000d0000
+6400a3bc:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6400a3c0:	00000000 	nop
 
 6400a3c4 <sys_pm_set_clk_domain>:
@@ -11124,7 +11124,7 @@ Disassembly of section .text:
 
 6400a610 <fusion_set_effect>:
 6400a610:	3c030017 	lui	v1,0x17
-6400a614:	0000000c 	syscall	# syscall 0x00170000
+6400a614:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6400a618 <__do_global_dtors_aux>:
 6400a618:	27bdffe0 	addiu	sp,sp,-32
@@ -11428,7 +11428,7 @@ Disassembly of section .text:
 
 6400aa60 <fsel_open>:
 6400aa60:	3c03000a 	lui	v1,0xa
-6400aa64:	0000000c 	syscall	# syscall 0x000a0000
+6400aa64:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 6400aa68 <fsel_listdir>:
 6400aa68:	3c03000a 	lui	v1,0xa
@@ -11642,7 +11642,7 @@ Disassembly of section .text:
 
 6400ac60 <open>:
 6400ac60:	3c030006 	lui	v1,0x6
-6400ac64:	0000000c 	syscall	# syscall 0x00060000
+6400ac64:	0000000c 	syscall	# syscall 0x00060000 open
 
 6400ac68 <rename>:
 6400ac68:	3c030006 	lui	v1,0x6
@@ -12910,7 +12910,7 @@ Disassembly of section .text:
 
 6400bec0 <get_config>:
 6400bec0:	3c030011 	lui	v1,0x11
-6400bec4:	0000000c 	syscall	# syscall 0x00110000
+6400bec4:	0000000c 	syscall	# syscall 0x00110000 get_config
 6400bec8:	00000000 	nop
 
 6400becc <os_sched_lock>:

@@ -2120,7 +2120,7 @@ Disassembly of section .text:
 
 60401f98 <open_style_file>:
 60401f98:	3c03000d 	lui	v1,0xd
-60401f9c:	0000000c 	syscall	# syscall 0x000d0000
+60401f9c:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 60401fa0:	00000000 	nop
 
 60401fa4 <get_picregion_frame>:
@@ -2646,7 +2646,7 @@ Disassembly of section .text:
 
 60402600 <plist_init>:
 60402600:	3c03000b 	lui	v1,0xb
-60402604:	0000000c 	syscall	# syscall 0x000b0000
+60402604:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 60402608 <__kernel_release_pid>:
 60402608:	3c030007 	lui	v1,0x7
@@ -3583,7 +3583,7 @@ Disassembly of section .text:
 
 60403354 <get_config>:
 60403354:	3c030011 	lui	v1,0x11
-60403358:	0000000c 	syscall	# syscall 0x00110000
+60403358:	0000000c 	syscall	# syscall 0x00110000 get_config
 6040335c:	00000000 	nop
 
 60403360 <os_sched_lock>:

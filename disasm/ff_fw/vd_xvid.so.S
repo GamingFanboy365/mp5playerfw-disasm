@@ -19336,7 +19336,7 @@ Disassembly of section .text:
 53c12d70:	3463003f 	ori	v1,v1,0x3f
 53c12d74:	0000000c 	syscall	# syscall 0x0006003f ioctl
 53c12d78:	3c030006 	lui	v1,0x6
-53c12d7c:	0000000c 	syscall	# syscall 0x00060000
+53c12d7c:	0000000c 	syscall	# syscall 0x00060000 open
 53c12d80:	3c030001 	lui	v1,0x1
 53c12d84:	34630032 	ori	v1,v1,0x32
 53c12d88:	0000000c 	syscall	# syscall 0x00010032 printf

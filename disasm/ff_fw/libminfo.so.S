@@ -4901,7 +4901,7 @@ Disassembly of section .text:
 51004be4:	34630048 	ori	v1,v1,0x48
 51004be8:	0000000c 	syscall	# syscall 0x00060048
 51004bec:	3c030006 	lui	v1,0x6
-51004bf0:	0000000c 	syscall	# syscall 0x00060000
+51004bf0:	0000000c 	syscall	# syscall 0x00060000 open
 51004bf4:	3c030001 	lui	v1,0x1
 51004bf8:	34630032 	ori	v1,v1,0x32
 51004bfc:	0000000c 	syscall	# syscall 0x00010032 printf

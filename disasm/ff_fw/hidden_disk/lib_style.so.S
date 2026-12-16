@@ -465,7 +465,7 @@ Disassembly of section .text:
 
 470005dc <open>:
 470005dc:	3c030006 	lui	v1,0x6
-470005e0:	0000000c 	syscall	# syscall 0x00060000
+470005e0:	0000000c 	syscall	# syscall 0x00060000 open
 
 470005e4 <api_install>:
 470005e4:	3c030001 	lui	v1,0x1

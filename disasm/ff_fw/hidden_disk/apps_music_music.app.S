@@ -28245,7 +28245,7 @@ Disassembly of section .text:
 
 6481aab4 <adjust_proc_gui>:
 6481aab4:	3c030013 	lui	v1,0x13
-6481aab8:	0000000c 	syscall	# syscall 0x00130000
+6481aab8:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 6481aabc <menuview_paint_bitmap>:
 6481aabc:	3c030013 	lui	v1,0x13
@@ -28389,7 +28389,7 @@ Disassembly of section .text:
 
 6481ac14 <open_style_file>:
 6481ac14:	3c03000d 	lui	v1,0xd
-6481ac18:	0000000c 	syscall	# syscall 0x000d0000
+6481ac18:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6481ac1c:	00000000 	nop
 
 6481ac20 <sys_forbid_screensaver>:
@@ -28754,7 +28754,7 @@ Disassembly of section .text:
 
 6481af80 <fusion_set_effect>:
 6481af80:	3c030017 	lui	v1,0x17
-6481af84:	0000000c 	syscall	# syscall 0x00170000
+6481af84:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6481af88 <pf_malloc>:
 6481af88:	27bdffe8 	addiu	sp,sp,-24
@@ -32606,7 +32606,7 @@ Disassembly of section .text:
 
 6481e978 <plist_init>:
 6481e978:	3c03000b 	lui	v1,0xb
-6481e97c:	0000000c 	syscall	# syscall 0x000b0000
+6481e97c:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 6481e980 <plist_get_listnum_by_type>:
 6481e980:	3c03000b 	lui	v1,0xb
@@ -33015,7 +33015,7 @@ Disassembly of section .text:
 
 6481eec4 <open>:
 6481eec4:	3c030006 	lui	v1,0x6
-6481eec8:	0000000c 	syscall	# syscall 0x00060000
+6481eec8:	0000000c 	syscall	# syscall 0x00060000 open
 
 6481eecc <snprintf>:
 6481eecc:	27bdffe8 	addiu	sp,sp,-24
@@ -34263,7 +34263,7 @@ Disassembly of section .text:
 
 648200b4 <get_config>:
 648200b4:	3c030011 	lui	v1,0x11
-648200b8:	0000000c 	syscall	# syscall 0x00110000
+648200b8:	0000000c 	syscall	# syscall 0x00110000 get_config
 648200bc:	00000000 	nop
 
 648200c0 <mmm_id_cmd>:
@@ -34278,7 +34278,7 @@ Disassembly of section .text:
 
 648200d8 <mmm_id_open>:
 648200d8:	3c030018 	lui	v1,0x18
-648200dc:	0000000c 	syscall	# syscall 0x00180000
+648200dc:	0000000c 	syscall	# syscall 0x00180000 mmm_id_open
 
 648200e0 <id_ipp_cmd>:
 648200e0:	3c03001b 	lui	v1,0x1b
@@ -34292,7 +34292,7 @@ Disassembly of section .text:
 
 648200f8 <id_ipp_open>:
 648200f8:	3c03001b 	lui	v1,0x1b
-648200fc:	0000000c 	syscall	# syscall 0x001b0000
+648200fc:	0000000c 	syscall	# syscall 0x001b0000 id_ipp_open
 
 64820100 <os_sched_lock>:
 64820100:	3c030001 	lui	v1,0x1

@@ -1901,7 +1901,7 @@ Disassembly of section .text:
 
 60c01c44 <open_style_file>:
 60c01c44:	3c03000d 	lui	v1,0xd
-60c01c48:	0000000c 	syscall	# syscall 0x000d0000
+60c01c48:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 60c01c4c:	00000000 	nop
 
 60c01c50 <get_picregion_frame>:
@@ -2347,7 +2347,7 @@ Disassembly of section .text:
 
 60c021ec <open>:
 60c021ec:	3c030006 	lui	v1,0x6
-60c021f0:	0000000c 	syscall	# syscall 0x00060000
+60c021f0:	0000000c 	syscall	# syscall 0x00060000 open
 
 60c021f4 <snprintf>:
 60c021f4:	27bdffe8 	addiu	sp,sp,-24
@@ -3208,7 +3208,7 @@ Disassembly of section .text:
 
 60c02eb8 <get_config>:
 60c02eb8:	3c030011 	lui	v1,0x11
-60c02ebc:	0000000c 	syscall	# syscall 0x00110000
+60c02ebc:	0000000c 	syscall	# syscall 0x00110000 get_config
 60c02ec0:	00000000 	nop
 
 60c02ec4 <mmm_id_cmd>:
@@ -3223,7 +3223,7 @@ Disassembly of section .text:
 
 60c02edc <mmm_id_open>:
 60c02edc:	3c030018 	lui	v1,0x18
-60c02ee0:	0000000c 	syscall	# syscall 0x00180000
+60c02ee0:	0000000c 	syscall	# syscall 0x00180000 mmm_id_open
 
 60c02ee4 <id_ipp_cmd>:
 60c02ee4:	3c03001b 	lui	v1,0x1b
@@ -3237,7 +3237,7 @@ Disassembly of section .text:
 
 60c02efc <id_ipp_open>:
 60c02efc:	3c03001b 	lui	v1,0x1b
-60c02f00:	0000000c 	syscall	# syscall 0x001b0000
+60c02f00:	0000000c 	syscall	# syscall 0x001b0000 id_ipp_open
 
 60c02f04 <os_sched_lock>:
 60c02f04:	3c030001 	lui	v1,0x1

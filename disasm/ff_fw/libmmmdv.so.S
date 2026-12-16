@@ -21122,7 +21122,7 @@ Disassembly of section .text:
 4ec14968:	ae450018 	sw	a1,24(s2)
 4ec1496c:	3c124d41 	lui	s2,0x4d41
 4ec14970:	36454903 	ori	a1,s2,0x4903
-4ec14974:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec14974:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec14978:	00003021 	move	a2,zero
 4ec1497c:	8e240018 	lw	a0,24(s1)
 4ec14980:	36454f03 	ori	a1,s2,0x4f03
@@ -21255,7 +21255,7 @@ Disassembly of section .text:
 4ec14b7c:	8e640014 	lw	a0,20(s3)
 4ec14b80:	3c034d41 	lui	v1,0x4d41
 4ec14b84:	34654902 	ori	a1,v1,0x4902
-4ec14b88:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec14b88:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec14b8c:	00003021 	move	a2,zero
 4ec14b90:	2404000a 	li	a0,10
 4ec14b94:	0fb055a4 	jal	0x4ec15690 <syscall_00160010>
@@ -21397,7 +21397,7 @@ Disassembly of section .text:
 4ec14db4:	3c124d41 	lui	s2,0x4d41
 4ec14db8:	8e640014 	lw	a0,20(s3)
 4ec14dbc:	36454903 	ori	a1,s2,0x4903
-4ec14dc0:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec14dc0:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec14dc4:	00003021 	move	a2,zero
 4ec14dc8:	1000ff78 	b	0x4ec14bac
 4ec14dcc:	240f0001 	li	t7,1
@@ -21440,7 +21440,7 @@ Disassembly of section .text:
 4ec14e60:	00a41021 	addu	v0,a1,a0
 4ec14e64:	aea20000 	sw	v0,0(s5)
 4ec14e68:	37e54941 	ori	a1,ra,0x4941
-4ec14e6c:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec14e6c:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec14e70:	8e640014 	lw	a0,20(s3)
 4ec14e74:	8fb30018 	lw	s3,24(sp)
 4ec14e78:	8ea50000 	lw	a1,0(s5)
@@ -21508,7 +21508,7 @@ Disassembly of section .text:
 4ec14f70:	8e640014 	lw	a0,20(s3)
 4ec14f74:	3c104d41 	lui	s0,0x4d41
 4ec14f78:	36054902 	ori	a1,s0,0x4902
-4ec14f7c:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec14f7c:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec14f80:	00003021 	move	a2,zero
 4ec14f84:	8e640018 	lw	a0,24(s3)
 4ec14f88:	36054f02 	ori	a1,s0,0x4f02
@@ -21631,7 +21631,7 @@ Disassembly of section .text:
 4ec1515c:	27a60088 	addiu	a2,sp,136
 4ec15160:	2a15000d 	slti	s5,s0,13
 4ec15164:	afa30090 	sw	v1,144(sp)
-4ec15168:	0fb05586 	jal	0x4ec15618 <mmm_ai_open>
+4ec15168:	0fb05586 	jal	0x4ec15618 <mmm_ai_cmd>
 4ec1516c:	afa90088 	sw	t1,136(sp)
 4ec15170:	12a00021 	beqz	s5,0x4ec151f8
 4ec15174:	8e640018 	lw	a0,24(s3)
@@ -21930,10 +21930,10 @@ Disassembly of section .text:
 4ec15608:	02201021 	move	v0,s1
 4ec1560c:	00000000 	nop
 4ec15610:	3c030015 	lui	v1,0x15
-4ec15614:	0000000c 	syscall	# syscall 0x00150000
+4ec15614:	0000000c 	syscall	# syscall 0x00150000 mmm_ai_open
 4ec15618:	3c030015 	lui	v1,0x15
 4ec1561c:	34630001 	ori	v1,v1,0x1
-4ec15620:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_open
+4ec15620:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_cmd
 4ec15624:	3c030015 	lui	v1,0x15
 4ec15628:	34630002 	ori	v1,v1,0x2
 4ec1562c:	0000000c 	syscall	# syscall 0x00150002
@@ -24260,7 +24260,7 @@ Disassembly of section .text:
 4ec17a70:	34630048 	ori	v1,v1,0x48
 4ec17a74:	0000000c 	syscall	# syscall 0x00060048
 4ec17a78:	3c030006 	lui	v1,0x6
-4ec17a7c:	0000000c 	syscall	# syscall 0x00060000
+4ec17a7c:	0000000c 	syscall	# syscall 0x00060000 open
 4ec17a80:	3c030001 	lui	v1,0x1
 4ec17a84:	34630028 	ori	v1,v1,0x28
 4ec17a88:	0000000c 	syscall	# syscall 0x00010028 api_install

@@ -30675,7 +30675,7 @@ Disassembly of section .text:
 
 4781d1b4 <fsel_open>:
 4781d1b4:	3c03000a 	lui	v1,0xa
-4781d1b8:	0000000c 	syscall	# syscall 0x000a0000
+4781d1b8:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 4781d1bc <fsel_listdir>:
 4781d1bc:	3c03000a 	lui	v1,0xa
@@ -30759,7 +30759,7 @@ Disassembly of section .text:
 
 4781d27c <open>:
 4781d27c:	3c030006 	lui	v1,0x6
-4781d280:	0000000c 	syscall	# syscall 0x00060000
+4781d280:	0000000c 	syscall	# syscall 0x00060000 open
 
 4781d284 <sprintf>:
 4781d284:	27bdffe8 	addiu	sp,sp,-24
@@ -31923,7 +31923,7 @@ Disassembly of section .text:
 
 4781e344 <get_config>:
 4781e344:	3c030011 	lui	v1,0x11
-4781e348:	0000000c 	syscall	# syscall 0x00110000
+4781e348:	0000000c 	syscall	# syscall 0x00110000 get_config
 4781e34c:	00000000 	nop
 
 4781e350 <api_install>:

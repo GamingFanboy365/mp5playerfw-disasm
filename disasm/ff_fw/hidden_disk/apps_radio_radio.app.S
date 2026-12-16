@@ -14490,7 +14490,7 @@ Disassembly of section .text:
 
 6440dc78 <adjust_proc_gui>:
 6440dc78:	3c030013 	lui	v1,0x13
-6440dc7c:	0000000c 	syscall	# syscall 0x00130000
+6440dc7c:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 6440dc80 <msgbox_proc_gui>:
 6440dc80:	3c030013 	lui	v1,0x13
@@ -14584,7 +14584,7 @@ Disassembly of section .text:
 
 6440dd60 <open_style_file>:
 6440dd60:	3c03000d 	lui	v1,0xd
-6440dd64:	0000000c 	syscall	# syscall 0x000d0000
+6440dd64:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6440dd68:	00000000 	nop
 
 6440dd6c <get_picregion_frame>:
@@ -14930,7 +14930,7 @@ Disassembly of section .text:
 
 6440e0a0 <fusion_set_effect>:
 6440e0a0:	3c030017 	lui	v1,0x17
-6440e0a4:	0000000c 	syscall	# syscall 0x00170000
+6440e0a4:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6440e0a8 <mmm_mr_cmd>:
 6440e0a8:	3c030008 	lui	v1,0x8
@@ -14948,12 +14948,12 @@ Disassembly of section .text:
 
 6440e0c8 <mmm_ai_open>:
 6440e0c8:	3c030015 	lui	v1,0x15
-6440e0cc:	0000000c 	syscall	# syscall 0x00150000
+6440e0cc:	0000000c 	syscall	# syscall 0x00150000 mmm_ai_open
 
 6440e0d0 <mmm_ai_cmd>:
 6440e0d0:	3c030015 	lui	v1,0x15
 6440e0d4:	34630001 	ori	v1,v1,0x1
-6440e0d8:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_open
+6440e0d8:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_cmd
 
 6440e0dc <mmm_ai_close>:
 6440e0dc:	3c030015 	lui	v1,0x15
@@ -15267,7 +15267,7 @@ Disassembly of section .text:
 
 6440e53c <fsel_open>:
 6440e53c:	3c03000a 	lui	v1,0xa
-6440e540:	0000000c 	syscall	# syscall 0x000a0000
+6440e540:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 6440e544 <__kernel_release_pid>:
 6440e544:	3c030007 	lui	v1,0x7
@@ -15396,7 +15396,7 @@ Disassembly of section .text:
 
 6440e670 <open>:
 6440e670:	3c030006 	lui	v1,0x6
-6440e674:	0000000c 	syscall	# syscall 0x00060000
+6440e674:	0000000c 	syscall	# syscall 0x00060000 open
 
 6440e678 <sprintf>:
 6440e678:	27bdffe8 	addiu	sp,sp,-24
@@ -16462,7 +16462,7 @@ Disassembly of section .text:
 
 6440f5e0 <get_config>:
 6440f5e0:	3c030011 	lui	v1,0x11
-6440f5e4:	0000000c 	syscall	# syscall 0x00110000
+6440f5e4:	0000000c 	syscall	# syscall 0x00110000 get_config
 6440f5e8:	00000000 	nop
 
 6440f5ec <os_sched_lock>:

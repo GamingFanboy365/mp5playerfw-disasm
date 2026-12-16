@@ -7444,7 +7444,7 @@ Disassembly of section .text:
 
 65807050 <open_style_file>:
 65807050:	3c03000d 	lui	v1,0xd
-65807054:	0000000c 	syscall	# syscall 0x000d0000
+65807054:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 65807058:	00000000 	nop
 
 6580705c <sys_pm_set_clk_domain>:
@@ -7674,7 +7674,7 @@ Disassembly of section .text:
 
 65807278 <fusion_set_effect>:
 65807278:	3c030017 	lui	v1,0x17
-6580727c:	0000000c 	syscall	# syscall 0x00170000
+6580727c:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 65807280 <__do_global_dtors_aux>:
 65807280:	27bdffe0 	addiu	sp,sp,-32

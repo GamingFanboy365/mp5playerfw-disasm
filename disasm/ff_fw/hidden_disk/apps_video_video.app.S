@@ -17603,7 +17603,7 @@ Disassembly of section .text:
 
 66c10924 <adjust_proc_gui>:
 66c10924:	3c030013 	lui	v1,0x13
-66c10928:	0000000c 	syscall	# syscall 0x00130000
+66c10928:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 66c1092c <menuview_paint_bitmap>:
 66c1092c:	3c030013 	lui	v1,0x13
@@ -17747,7 +17747,7 @@ Disassembly of section .text:
 
 66c10a84 <open_style_file>:
 66c10a84:	3c03000d 	lui	v1,0xd
-66c10a88:	0000000c 	syscall	# syscall 0x000d0000
+66c10a88:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 66c10a8c:	00000000 	nop
 
 66c10a90 <get_picregion_frame>:
@@ -18853,7 +18853,7 @@ Disassembly of section .text:
 
 66c1193c <fusion_set_effect>:
 66c1193c:	3c030017 	lui	v1,0x17
-66c11940:	0000000c 	syscall	# syscall 0x00170000
+66c11940:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 66c11944 <mmm_vp_cmd>:
 66c11944:	3c030008 	lui	v1,0x8
@@ -35109,7 +35109,7 @@ Disassembly of section .text:
 
 66c2125c <fsel_open>:
 66c2125c:	3c03000a 	lui	v1,0xa
-66c21260:	0000000c 	syscall	# syscall 0x000a0000
+66c21260:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 66c21264 <fsel_sortstyle>:
 66c21264:	3c03000a 	lui	v1,0xa
@@ -35208,7 +35208,7 @@ Disassembly of section .text:
 
 66c21348 <plist_init>:
 66c21348:	3c03000b 	lui	v1,0xb
-66c2134c:	0000000c 	syscall	# syscall 0x000b0000
+66c2134c:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 66c21350 <__kernel_release_pid>:
 66c21350:	3c030007 	lui	v1,0x7
@@ -35377,7 +35377,7 @@ Disassembly of section .text:
 
 66c214dc <open>:
 66c214dc:	3c030006 	lui	v1,0x6
-66c214e0:	0000000c 	syscall	# syscall 0x00060000
+66c214e0:	0000000c 	syscall	# syscall 0x00060000 open
 
 66c214e4 <snprintf>:
 66c214e4:	27bdffe8 	addiu	sp,sp,-24
@@ -37800,7 +37800,7 @@ Disassembly of section .text:
 
 66c238c8 <get_config>:
 66c238c8:	3c030011 	lui	v1,0x11
-66c238cc:	0000000c 	syscall	# syscall 0x00110000
+66c238cc:	0000000c 	syscall	# syscall 0x00110000 get_config
 66c238d0:	00000000 	nop
 
 66c238d4 <get_ddr_prio>:

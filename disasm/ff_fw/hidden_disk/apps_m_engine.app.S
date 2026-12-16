@@ -5736,7 +5736,7 @@ Disassembly of section .text:
 
 69005588 <plist_init>:
 69005588:	3c03000b 	lui	v1,0xb
-6900558c:	0000000c 	syscall	# syscall 0x000b0000
+6900558c:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 69005590 <__do_global_dtors_aux>:
 69005590:	27bdffe0 	addiu	sp,sp,-32
@@ -6035,7 +6035,7 @@ Disassembly of section .text:
 
 690059cc <fsel_open>:
 690059cc:	3c03000a 	lui	v1,0xa
-690059d0:	0000000c 	syscall	# syscall 0x000a0000
+690059d0:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 690059d4 <fsel_sortstyle>:
 690059d4:	3c03000a 	lui	v1,0xa
@@ -6582,7 +6582,7 @@ Disassembly of section .text:
 
 690060f0 <get_config>:
 690060f0:	3c030011 	lui	v1,0x11
-690060f4:	0000000c 	syscall	# syscall 0x00110000
+690060f4:	0000000c 	syscall	# syscall 0x00110000 get_config
 690060f8:	00000000 	nop
 
 690060fc <mmm_mp_cmd>:

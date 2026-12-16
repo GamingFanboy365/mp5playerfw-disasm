@@ -24754,7 +24754,7 @@ Disassembly of section .text:
 42818238:	34630006 	ori	v1,v1,0x6
 4281823c:	0000000c 	syscall	# syscall 0x000a0006 fsel_listfile
 42818240:	3c03000a 	lui	v1,0xa
-42818244:	0000000c 	syscall	# syscall 0x000a0000
+42818244:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 42818248:	3c030006 	lui	v1,0x6
 4281824c:	34630014 	ori	v1,v1,0x14
 42818250:	0000000c 	syscall	# syscall 0x00060014 fopen
@@ -24897,7 +24897,7 @@ Disassembly of section .text:
 42818474:	34630041 	ori	v1,v1,0x41
 42818478:	0000000c 	syscall	# syscall 0x00090041
 4281847c:	3c030009 	lui	v1,0x9
-42818480:	0000000c 	syscall	# syscall 0x00090000
+42818480:	0000000c 	syscall	# syscall 0x00090000 sqlite3_open
 42818484:	3c030009 	lui	v1,0x9
 42818488:	3463004d 	ori	v1,v1,0x4d
 4281848c:	0000000c 	syscall	# syscall 0x0009004d sqlite3_soft_heap_limit
@@ -24956,7 +24956,7 @@ Disassembly of section .text:
 42818560:	34630004 	ori	v1,v1,0x4
 42818564:	0000000c 	syscall	# syscall 0x000c0004 mlang_mbcs_to_utf8
 42818568:	3c03000c 	lui	v1,0xc
-4281856c:	0000000c 	syscall	# syscall 0x000c0000
+4281856c:	0000000c 	syscall	# syscall 0x000c0000 mlang_unicode_to_mbcs
 42818570:	27bdffe8 	addiu	sp,sp,-24
 42818574:	afa70024 	sw	a3,36(sp)
 42818578:	27a70024 	addiu	a3,sp,36

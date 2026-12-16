@@ -9422,7 +9422,7 @@ Disassembly of section .text:
 54c09290:	3463003f 	ori	v1,v1,0x3f
 54c09294:	0000000c 	syscall	# syscall 0x0006003f ioctl
 54c09298:	3c030006 	lui	v1,0x6
-54c0929c:	0000000c 	syscall	# syscall 0x00060000
+54c0929c:	0000000c 	syscall	# syscall 0x00060000 open
 54c092a0:	3c030001 	lui	v1,0x1
 54c092a4:	34630032 	ori	v1,v1,0x32
 54c092a8:	0000000c 	syscall	# syscall 0x00010032 printf

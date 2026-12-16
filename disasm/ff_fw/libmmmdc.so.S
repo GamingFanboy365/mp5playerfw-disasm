@@ -14091,7 +14091,7 @@ Disassembly of section .text:
 4f40db8c:	34630048 	ori	v1,v1,0x48
 4f40db90:	0000000c 	syscall	# syscall 0x00060048
 4f40db94:	3c030006 	lui	v1,0x6
-4f40db98:	0000000c 	syscall	# syscall 0x00060000
+4f40db98:	0000000c 	syscall	# syscall 0x00060000 open
 4f40db9c:	3c030001 	lui	v1,0x1
 4f40dba0:	34630028 	ori	v1,v1,0x28
 4f40dba4:	0000000c 	syscall	# syscall 0x00010028 api_install

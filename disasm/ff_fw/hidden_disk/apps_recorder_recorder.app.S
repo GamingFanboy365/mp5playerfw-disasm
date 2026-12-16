@@ -6977,7 +6977,7 @@ Disassembly of section .text:
 
 674068ec <adjust_proc_gui>:
 674068ec:	3c030013 	lui	v1,0x13
-674068f0:	0000000c 	syscall	# syscall 0x00130000
+674068f0:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 674068f4 <msgbox_proc_gui>:
 674068f4:	3c030013 	lui	v1,0x13
@@ -7071,7 +7071,7 @@ Disassembly of section .text:
 
 674069d4 <open_style_file>:
 674069d4:	3c03000d 	lui	v1,0xd
-674069d8:	0000000c 	syscall	# syscall 0x000d0000
+674069d8:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 674069dc:	00000000 	nop
 
 674069e0 <get_picregion_frame>:
@@ -7372,7 +7372,7 @@ Disassembly of section .text:
 
 67406ca8 <fusion_set_effect>:
 67406ca8:	3c030017 	lui	v1,0x17
-67406cac:	0000000c 	syscall	# syscall 0x00170000
+67406cac:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 67406cb0 <mmm_mr_cmd>:
 67406cb0:	3c030008 	lui	v1,0x8
@@ -7390,12 +7390,12 @@ Disassembly of section .text:
 
 67406cd0 <mmm_ai_open>:
 67406cd0:	3c030015 	lui	v1,0x15
-67406cd4:	0000000c 	syscall	# syscall 0x00150000
+67406cd4:	0000000c 	syscall	# syscall 0x00150000 mmm_ai_open
 
 67406cd8 <mmm_ai_cmd>:
 67406cd8:	3c030015 	lui	v1,0x15
 67406cdc:	34630001 	ori	v1,v1,0x1
-67406ce0:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_open
+67406ce0:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_cmd
 
 67406ce4 <mmm_ai_close>:
 67406ce4:	3c030015 	lui	v1,0x15
@@ -8745,7 +8745,7 @@ Disassembly of section .text:
 
 67408054 <get_config>:
 67408054:	3c030011 	lui	v1,0x11
-67408058:	0000000c 	syscall	# syscall 0x00110000
+67408058:	0000000c 	syscall	# syscall 0x00110000 get_config
 6740805c:	00000000 	nop
 
 67408060 <os_sched_lock>:

@@ -6633,7 +6633,7 @@ Disassembly of section .text:
 
 6600633c <open_style_file>:
 6600633c:	3c03000d 	lui	v1,0xd
-66006340:	0000000c 	syscall	# syscall 0x000d0000
+66006340:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 66006344:	00000000 	nop
 
 66006348 <sys_pm_set_clk_domain>:
@@ -6868,7 +6868,7 @@ Disassembly of section .text:
 
 66006570 <fusion_set_effect>:
 66006570:	3c030017 	lui	v1,0x17
-66006574:	0000000c 	syscall	# syscall 0x00170000
+66006574:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 66006578 <__do_global_dtors_aux>:
 66006578:	27bdffe0 	addiu	sp,sp,-32
@@ -7152,7 +7152,7 @@ Disassembly of section .text:
 
 66006990 <mlang_unicode_to_mbcs>:
 66006990:	3c03000c 	lui	v1,0xc
-66006994:	0000000c 	syscall	# syscall 0x000c0000
+66006994:	0000000c 	syscall	# syscall 0x000c0000 mlang_unicode_to_mbcs
 
 66006998 <__kernel_release_pid>:
 66006998:	3c030007 	lui	v1,0x7
@@ -8548,7 +8548,7 @@ Disassembly of section .text:
 
 66007d28 <get_config>:
 66007d28:	3c030011 	lui	v1,0x11
-66007d2c:	0000000c 	syscall	# syscall 0x00110000
+66007d2c:	0000000c 	syscall	# syscall 0x00110000 get_config
 66007d30:	00000000 	nop
 
 66007d34 <mmm_mp_cmd>:

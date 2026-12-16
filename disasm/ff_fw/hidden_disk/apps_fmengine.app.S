@@ -2113,7 +2113,7 @@ Disassembly of section .text:
 
 68c01e84 <open>:
 68c01e84:	3c030006 	lui	v1,0x6
-68c01e88:	0000000c 	syscall	# syscall 0x00060000
+68c01e88:	0000000c 	syscall	# syscall 0x00060000 open
 68c01e8c:	00000000 	nop
 68c01e90:	00000000 	nop
 68c01e94:	00000000 	nop
@@ -2350,7 +2350,7 @@ Disassembly of section .text:
 
 68c021c0 <get_config>:
 68c021c0:	3c030011 	lui	v1,0x11
-68c021c4:	0000000c 	syscall	# syscall 0x00110000
+68c021c4:	0000000c 	syscall	# syscall 0x00110000 get_config
 68c021c8:	00000000 	nop
 
 68c021cc <os_sched_lock>:
@@ -2389,12 +2389,12 @@ Disassembly of section .text:
 
 68c0221c <mmm_ai_open>:
 68c0221c:	3c030015 	lui	v1,0x15
-68c02220:	0000000c 	syscall	# syscall 0x00150000
+68c02220:	0000000c 	syscall	# syscall 0x00150000 mmm_ai_open
 
 68c02224 <mmm_ai_cmd>:
 68c02224:	3c030015 	lui	v1,0x15
 68c02228:	34630001 	ori	v1,v1,0x1
-68c0222c:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_open
+68c0222c:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_cmd
 
 68c02230 <mmm_ai_close>:
 68c02230:	3c030015 	lui	v1,0x15

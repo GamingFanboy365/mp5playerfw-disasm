@@ -28723,7 +28723,7 @@ Disassembly of section .text:
 
 6801b454 <adjust_proc_gui>:
 6801b454:	3c030013 	lui	v1,0x13
-6801b458:	0000000c 	syscall	# syscall 0x00130000
+6801b458:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 6801b45c <msgbox_proc_gui>:
 6801b45c:	3c030013 	lui	v1,0x13
@@ -28807,7 +28807,7 @@ Disassembly of section .text:
 
 6801b524 <open_style_file>:
 6801b524:	3c03000d 	lui	v1,0xd
-6801b528:	0000000c 	syscall	# syscall 0x000d0000
+6801b528:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6801b52c:	00000000 	nop
 
 6801b530 <get_picregion_frame>:
@@ -29183,7 +29183,7 @@ Disassembly of section .text:
 
 6801b8ac <fusion_set_effect>:
 6801b8ac:	3c030017 	lui	v1,0x17
-6801b8b0:	0000000c 	syscall	# syscall 0x00170000
+6801b8b0:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6801b8b4 <mmm_id_cmd>:
 6801b8b4:	3c030018 	lui	v1,0x18
@@ -29197,7 +29197,7 @@ Disassembly of section .text:
 
 6801b8cc <mmm_id_open>:
 6801b8cc:	3c030018 	lui	v1,0x18
-6801b8d0:	0000000c 	syscall	# syscall 0x00180000
+6801b8d0:	0000000c 	syscall	# syscall 0x00180000 mmm_id_open
 
 6801b8d4 <mmm_cam_cmd>:
 6801b8d4:	3c030008 	lui	v1,0x8
@@ -29215,12 +29215,12 @@ Disassembly of section .text:
 
 6801b8f4 <mmm_ai_open>:
 6801b8f4:	3c030015 	lui	v1,0x15
-6801b8f8:	0000000c 	syscall	# syscall 0x00150000
+6801b8f8:	0000000c 	syscall	# syscall 0x00150000 mmm_ai_open
 
 6801b8fc <mmm_ai_cmd>:
 6801b8fc:	3c030015 	lui	v1,0x15
 6801b900:	34630001 	ori	v1,v1,0x1
-6801b904:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_open
+6801b904:	0000000c 	syscall	# syscall 0x00150001 mmm_ai_cmd
 
 6801b908 <mmm_ai_close>:
 6801b908:	3c030015 	lui	v1,0x15
@@ -29509,7 +29509,7 @@ Disassembly of section .text:
 
 6801bd2c <fsel_open>:
 6801bd2c:	3c03000a 	lui	v1,0xa
-6801bd30:	0000000c 	syscall	# syscall 0x000a0000
+6801bd30:	0000000c 	syscall	# syscall 0x000a0000 fsel_open
 
 6801bd34 <__kernel_release_pid>:
 6801bd34:	3c030007 	lui	v1,0x7
@@ -29688,7 +29688,7 @@ Disassembly of section .text:
 
 6801bed8 <open>:
 6801bed8:	3c030006 	lui	v1,0x6
-6801bedc:	0000000c 	syscall	# syscall 0x00060000
+6801bedc:	0000000c 	syscall	# syscall 0x00060000 open
 
 6801bee0 <snprintf>:
 6801bee0:	27bdffe8 	addiu	sp,sp,-24
@@ -30875,7 +30875,7 @@ Disassembly of section .text:
 
 6801d004 <get_config>:
 6801d004:	3c030011 	lui	v1,0x11
-6801d008:	0000000c 	syscall	# syscall 0x00110000
+6801d008:	0000000c 	syscall	# syscall 0x00110000 get_config
 6801d00c:	00000000 	nop
 
 6801d010 <id_ipp_cmd>:
@@ -30890,7 +30890,7 @@ Disassembly of section .text:
 
 6801d028 <id_ipp_open>:
 6801d028:	3c03001b 	lui	v1,0x1b
-6801d02c:	0000000c 	syscall	# syscall 0x001b0000
+6801d02c:	0000000c 	syscall	# syscall 0x001b0000 id_ipp_open
 
 6801d030 <get_ddr_prio>:
 6801d030:	3c030001 	lui	v1,0x1

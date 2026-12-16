@@ -26412,7 +26412,7 @@ Disassembly of section .text:
 52819c00:	3463003f 	ori	v1,v1,0x3f
 52819c04:	0000000c 	syscall	# syscall 0x0006003f ioctl
 52819c08:	3c030006 	lui	v1,0x6
-52819c0c:	0000000c 	syscall	# syscall 0x00060000
+52819c0c:	0000000c 	syscall	# syscall 0x00060000 open
 52819c10:	3c030001 	lui	v1,0x1
 52819c14:	34630032 	ori	v1,v1,0x32
 52819c18:	0000000c 	syscall	# syscall 0x00010032 printf

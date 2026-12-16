@@ -4725,7 +4725,7 @@ Disassembly of section .text:
 
 700045c4 <adjust_proc_gui>:
 700045c4:	3c030013 	lui	v1,0x13
-700045c8:	0000000c 	syscall	# syscall 0x00130000
+700045c8:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 700045cc <msgbox_proc_gui>:
 700045cc:	3c030013 	lui	v1,0x13
@@ -5073,7 +5073,7 @@ Disassembly of section .text:
 
 7000490c <fusion_set_effect>:
 7000490c:	3c030017 	lui	v1,0x17
-70004910:	0000000c 	syscall	# syscall 0x00170000
+70004910:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 70004914 <__do_global_dtors_aux>:
 70004914:	27bdffe0 	addiu	sp,sp,-32
@@ -5457,7 +5457,7 @@ Disassembly of section .text:
 
 70004e1c <open>:
 70004e1c:	3c030006 	lui	v1,0x6
-70004e20:	0000000c 	syscall	# syscall 0x00060000
+70004e20:	0000000c 	syscall	# syscall 0x00060000 open
 
 70004e24 <sprintf>:
 70004e24:	27bdffe8 	addiu	sp,sp,-24
@@ -6540,7 +6540,7 @@ Disassembly of section .text:
 
 70005de0 <get_config>:
 70005de0:	3c030011 	lui	v1,0x11
-70005de4:	0000000c 	syscall	# syscall 0x00110000
+70005de4:	0000000c 	syscall	# syscall 0x00110000 get_config
 70005de8:	00000000 	nop
 
 70005dec <os_sched_lock>:

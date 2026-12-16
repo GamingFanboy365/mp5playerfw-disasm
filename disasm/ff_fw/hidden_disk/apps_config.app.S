@@ -5409,7 +5409,7 @@ Disassembly of section .text:
 
 69c05124 <open>:
 69c05124:	3c030006 	lui	v1,0x6
-69c05128:	0000000c 	syscall	# syscall 0x00060000
+69c05128:	0000000c 	syscall	# syscall 0x00060000 open
 
 69c0512c <strcasecmp>:
 69c0512c:	10850018 	beq	a0,a1,69c05190 <strcasecmp+0x64>
@@ -5882,7 +5882,7 @@ Disassembly of section .text:
 
 69c057a0 <get_config>:
 69c057a0:	3c030011 	lui	v1,0x11
-69c057a4:	0000000c 	syscall	# syscall 0x00110000
+69c057a4:	0000000c 	syscall	# syscall 0x00110000 get_config
 69c057a8:	00000000 	nop
 
 69c057ac <sync_config>:

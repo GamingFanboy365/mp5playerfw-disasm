@@ -51,28 +51,11 @@ The launcher's `.desktop` files start it as `emulator.app`, `emulator.app GBC`, 
 
 ### Built-in game shortcuts in the launcher
 
-**Confirmed:** `launcher.app` (and `launcher_flashgame.app`) has a fixed list of what to
-start for each `CUR_APP_ID`, a setting the 800×480 desktop (`s480272_style_1/desktop.so`)
-writes when a tile is chosen. That desktop's tiles are `Gvideo`, `music`, `photo`, `ebook`,
-`browser`, `calculator`, `watch`, `calendar`, `recorder`, `setting` and `game1`–`game17`.
-
-| `CUR_APP_ID` | Starts |
-|---|---|
-| 0–9 | the video, music, photo, e-book, browser, calculator, clock, calendar, recorder and settings apps |
-| 20 | `emulator.app` (file list) |
-| 21, 22 | `emulator.app built_in_gba`, `emulator.app built_in_128bit_game` |
-| 10–19, 23–29 | `emulator.app playing /mnt/diska/res_diska/launcher/<game>` |
-
-The 17 fixed games (by file name, ID order): `wof.zip`, `sf2.zip`,
-`The_King_of_Fighters.gba` (ID 12, **Likely**), `Metal_Slug.gba`, `fatfury2.zip`,
-`progear.zip`, `samsho4.zip`, `punisher.zip`, `ffight.zip`, `dino.zip`,
-`Battle_City.NES`, `Super_Mario.nes`, `captcomm.zip`, `3wonders.zip`, `Contra.nes`,
-`knights.zip`, `Dragon_Ball.gba`.
-
-**None of these ROMs, and no `res_diska` folder, ship in this firmware.** So the
-shortcuts would open nothing, unless the factory copies the games onto the hidden disk
-separately. Whether the `game1`–`game17` tiles are drawn on screen with this theme isn't
-checked.
+**Confirmed:** pages 2 and 3 of the home screen are 20 tiles that start the emulator
+directly: 17 fixed games (`emulator.app playing /mnt/diska/res_diska/launcher/<file>`),
+the game file list, and the two built-in folders above. **None of those ROMs ship in the
+firmware.** The full table, with the tile icons, is in
+[`ff_fw_launcher.md`](ff_fw_launcher.md#what-each-tile-starts).
 
 ### Which core a file goes to
 

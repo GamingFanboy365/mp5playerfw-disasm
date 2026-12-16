@@ -14498,7 +14498,7 @@ Disassembly of section .text:
 
 6700da80 <adjust_proc_gui>:
 6700da80:	3c030013 	lui	v1,0x13
-6700da84:	0000000c 	syscall	# syscall 0x00130000
+6700da84:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 6700da88 <msgbox_proc_gui>:
 6700da88:	3c030013 	lui	v1,0x13
@@ -14662,7 +14662,7 @@ Disassembly of section .text:
 
 6700dc10 <open_style_file>:
 6700dc10:	3c03000d 	lui	v1,0xd
-6700dc14:	0000000c 	syscall	# syscall 0x000d0000
+6700dc14:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 6700dc18:	00000000 	nop
 
 6700dc1c <sys_check_media_dir>:
@@ -15042,7 +15042,7 @@ Disassembly of section .text:
 
 6700dfa0 <fusion_set_effect>:
 6700dfa0:	3c030017 	lui	v1,0x17
-6700dfa4:	0000000c 	syscall	# syscall 0x00170000
+6700dfa4:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 6700dfa8 <vfat_set_bit>:
 6700dfa8:	27bdffe8 	addiu	sp,sp,-24
@@ -17993,7 +17993,7 @@ Disassembly of section .text:
 
 67010c64 <open>:
 67010c64:	3c030006 	lui	v1,0x6
-67010c68:	0000000c 	syscall	# syscall 0x00060000
+67010c68:	0000000c 	syscall	# syscall 0x00060000 open
 
 67010c6c <snprintf>:
 67010c6c:	27bdffe8 	addiu	sp,sp,-24
@@ -19302,7 +19302,7 @@ Disassembly of section .text:
 
 67011f60 <get_config>:
 67011f60:	3c030011 	lui	v1,0x11
-67011f64:	0000000c 	syscall	# syscall 0x00110000
+67011f64:	0000000c 	syscall	# syscall 0x00110000 get_config
 67011f68:	00000000 	nop
 
 67011f6c <sync_config>:

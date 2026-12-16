@@ -2464,7 +2464,7 @@ Disassembly of section .text:
 
 47c023c8 <open_style_file>:
 47c023c8:	3c03000d 	lui	v1,0xd
-47c023cc:	0000000c 	syscall	# syscall 0x000d0000
+47c023cc:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 47c023d0:	00000000 	nop
 
 47c023d4 <sys_pm_set_clk_domain>:
@@ -2750,7 +2750,7 @@ Disassembly of section .text:
 
 47c026c0 <open>:
 47c026c0:	3c030006 	lui	v1,0x6
-47c026c4:	0000000c 	syscall	# syscall 0x00060000
+47c026c4:	0000000c 	syscall	# syscall 0x00060000 open
 
 47c026c8 <sprintf>:
 47c026c8:	27bdffe8 	addiu	sp,sp,-24
@@ -3647,7 +3647,7 @@ Disassembly of section .text:
 
 47c033cc <get_config>:
 47c033cc:	3c030011 	lui	v1,0x11
-47c033d0:	0000000c 	syscall	# syscall 0x00110000
+47c033d0:	0000000c 	syscall	# syscall 0x00110000 get_config
 47c033d4:	00000000 	nop
 
 47c033d8 <api_install>:

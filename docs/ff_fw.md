@@ -146,10 +146,10 @@ This needs `binutils-mipsel-linux-gnu`. GNU objdump gives the right `jal` target
 file). Together they're about 134 MB. `tools/label_listings.py` adds to objdump's output:
 - labels from `ff_fw_symbols.tsv`, and those names on bare `jal` targets;
 - a comment on every syscall with its number and name, for example
-  `syscall # syscall 0x00070012 execlp`. 6,534 of the 7,283 syscalls (90%) get a name. A `jal` to a one-syscall
+  `syscall # syscall 0x00070012 execlp`. 6,748 of the 7,283 syscalls (93%) get a name. A `jal` to a one-syscall
   stub is labelled with that syscall's name too.
 
-The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (813 numbers),
+The names come from [`ff_fw_syscall_names.tsv`](ff_fw_syscall_names.tsv) (826 numbers),
 built by `tools/syscall_names.py` from two sources, best first:
 - the exporting module's own API table: entry *n* points at a function whose name is
   known (the kernel's tables for MOD 1 and 2, `libc_sys.ko`'s for MOD 7);
@@ -173,6 +173,8 @@ Listings with extra hand annotation:
 | `syscfg.sys` (kernel) | labelled listing, 399 symbols (227 from the kernel export table at `0xC0047C58`, 56 zlib functions) |
 | `libc_sys.ko` (POSIX layer, syscall module `0x07`) | labelled listing, 173 symbols; see [`ff_fw_modules.md`](ff_fw_modules.md) |
 | `fs.ko` (FAT file system) | labelled listing, 31 symbols |
+| `init.exe` (first user program) | labelled listing, 8 symbols; notes in [`ff_fw_init.md`](ff_fw_init.md) |
+| `launcher.app`, `desktop.so` (hidden disk) | own symbol tables and DWARF; notes in [`ff_fw_launcher.md`](ff_fw_launcher.md) |
 | `emulator.app` (hidden disk) | its own symbol table and DWARF (413 functions); notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
 | `libemu.so` (emulator engine) | labelled listing, 29 symbols; notes in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md) |
 | `sm.drv` (NAND driver and flash translation layer) | labelled listing, 62 symbols |

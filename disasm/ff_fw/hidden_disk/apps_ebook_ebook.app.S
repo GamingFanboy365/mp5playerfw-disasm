@@ -21472,7 +21472,7 @@ Disassembly of section .text:
 
 67812f78 <adjust_proc_gui>:
 67812f78:	3c030013 	lui	v1,0x13
-67812f7c:	0000000c 	syscall	# syscall 0x00130000
+67812f7c:	0000000c 	syscall	# syscall 0x00130000 adjust_proc_gui
 
 67812f80 <msgbox_proc_gui>:
 67812f80:	3c030013 	lui	v1,0x13
@@ -21872,7 +21872,7 @@ Disassembly of section .text:
 
 67813338 <fusion_set_effect>:
 67813338:	3c030017 	lui	v1,0x17
-6781333c:	0000000c 	syscall	# syscall 0x00170000
+6781333c:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 67813340 <GetCentralDirPos>:
 67813340:	27bdffc8 	addiu	sp,sp,-56
@@ -25960,7 +25960,7 @@ Disassembly of section .text:
 
 67817200 <plist_init>:
 67817200:	3c03000b 	lui	v1,0xb
-67817204:	0000000c 	syscall	# syscall 0x000b0000
+67817204:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 67817208:	00000000 	nop
 6781720c:	00000000 	nop
 
@@ -26246,7 +26246,7 @@ Disassembly of section .text:
 
 67817628 <mlang_unicode_to_mbcs>:
 67817628:	3c03000c 	lui	v1,0xc
-6781762c:	0000000c 	syscall	# syscall 0x000c0000
+6781762c:	0000000c 	syscall	# syscall 0x000c0000 mlang_unicode_to_mbcs
 
 67817630 <fsel_update>:
 67817630:	3c03000a 	lui	v1,0xa
@@ -26425,7 +26425,7 @@ Disassembly of section .text:
 
 678177d4 <open>:
 678177d4:	3c030006 	lui	v1,0x6
-678177d8:	0000000c 	syscall	# syscall 0x00060000
+678177d8:	0000000c 	syscall	# syscall 0x00060000 open
 
 678177dc <snprintf>:
 678177dc:	27bdffe8 	addiu	sp,sp,-24
@@ -27926,7 +27926,7 @@ Disassembly of section .text:
 
 67818d80 <get_config>:
 67818d80:	3c030011 	lui	v1,0x11
-67818d84:	0000000c 	syscall	# syscall 0x00110000
+67818d84:	0000000c 	syscall	# syscall 0x00110000 get_config
 67818d88:	00000000 	nop
 
 67818d8c <os_sched_lock>:

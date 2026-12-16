@@ -5738,7 +5738,7 @@ Disassembly of section .text:
 
 65c05688 <open_style_file>:
 65c05688:	3c03000d 	lui	v1,0xd
-65c0568c:	0000000c 	syscall	# syscall 0x000d0000
+65c0568c:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 65c05690:	00000000 	nop
 
 65c05694 <get_picregion_frame>:
@@ -5969,7 +5969,7 @@ Disassembly of section .text:
 
 65c058b4 <fusion_set_effect>:
 65c058b4:	3c030017 	lui	v1,0x17
-65c058b8:	0000000c 	syscall	# syscall 0x00170000
+65c058b8:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 65c058bc <__do_global_dtors_aux>:
 65c058bc:	27bdffe0 	addiu	sp,sp,-32
@@ -6323,7 +6323,7 @@ Disassembly of section .text:
 
 65c05d7c <open>:
 65c05d7c:	3c030006 	lui	v1,0x6
-65c05d80:	0000000c 	syscall	# syscall 0x00060000
+65c05d80:	0000000c 	syscall	# syscall 0x00060000 open
 
 65c05d84 <sprintf>:
 65c05d84:	27bdffe8 	addiu	sp,sp,-24

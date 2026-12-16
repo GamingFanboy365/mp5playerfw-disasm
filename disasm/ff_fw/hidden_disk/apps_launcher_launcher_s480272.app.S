@@ -756,7 +756,7 @@ Disassembly of section .text:
 
 66400ac8 <launcher_scene_desktop>:
 66400ac8:	3c030014 	lui	v1,0x14
-66400acc:	0000000c 	syscall	# syscall 0x00140000
+66400acc:	0000000c 	syscall	# syscall 0x00140000 launcher_scene_desktop
 
 66400ad0 <_init_name_lang_key>:
 66400ad0:	27bdffe0 	addiu	sp,sp,-32
@@ -3042,7 +3042,7 @@ Disassembly of section .text:
 
 66402c30 <get_config>:
 66402c30:	3c030011 	lui	v1,0x11
-66402c34:	0000000c 	syscall	# syscall 0x00110000
+66402c34:	0000000c 	syscall	# syscall 0x00110000 get_config
 66402c38:	00000000 	nop
 
 66402c3c <os_sched_lock>:

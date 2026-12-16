@@ -39081,7 +39081,7 @@ Disassembly of section .text:
 40c26214:	3463003f 	ori	v1,v1,0x3f
 40c26218:	0000000c 	syscall	# syscall 0x0006003f ioctl
 40c2621c:	3c030006 	lui	v1,0x6
-40c26220:	0000000c 	syscall	# syscall 0x00060000
+40c26220:	0000000c 	syscall	# syscall 0x00060000 open
 40c26224:	3c030001 	lui	v1,0x1
 40c26228:	34630012 	ori	v1,v1,0x12
 40c2622c:	0000000c 	syscall	# syscall 0x00010012 OSTimeGet

@@ -1878,7 +1878,7 @@ Disassembly of section .text:
 
 68801c18 <open_style_file>:
 68801c18:	3c03000d 	lui	v1,0xd
-68801c1c:	0000000c 	syscall	# syscall 0x000d0000
+68801c1c:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 68801c20:	00000000 	nop
 
 68801c24 <sys_pm_set_clk_domain>:

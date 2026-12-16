@@ -9840,7 +9840,7 @@ Disassembly of section .text:
 
 48009748 <open>:
 48009748:	3c030006 	lui	v1,0x6
-4800974c:	0000000c 	syscall	# syscall 0x00060000
+4800974c:	0000000c 	syscall	# syscall 0x00060000 open
 
 48009750 <strcmp>:
 48009750:	90820000 	lbu	v0,0(a0)
@@ -10194,7 +10194,7 @@ Disassembly of section .text:
 
 48009c28 <get_config>:
 48009c28:	3c030011 	lui	v1,0x11
-48009c2c:	0000000c 	syscall	# syscall 0x00110000
+48009c2c:	0000000c 	syscall	# syscall 0x00110000 get_config
 48009c30:	00000000 	nop
 
 48009c34 <api_install>:

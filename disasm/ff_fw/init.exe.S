@@ -112,6 +112,8 @@ Disassembly of section .text:
 79000130:	93a30021 	lbu	v1,33(sp)
 79000134:	1000ffed 	b	0x790000ec
 79000138:	2411fd06 	li	s1,-762
+
+7900013c <parse_decimal>:
 7900013c:	00803021 	move	a2,a0
 79000140:	00003821 	move	a3,zero
 79000144:	10800014 	beqz	a0,0x79000198
@@ -137,6 +139,8 @@ Disassembly of section .text:
 79000194:	00e01021 	move	v0,a3
 79000198:	03e00008 	jr	ra
 7900019c:	00000000 	nop
+
+790001a0 <reset_drm_time>:
 790001a0:	27bdffb0 	addiu	sp,sp,-80
 790001a4:	3c027900 	lui	v0,0x7900
 790001a8:	afb00040 	sw	s0,64(sp)
@@ -224,6 +228,8 @@ Disassembly of section .text:
 790002f0:	00000000 	nop
 790002f4:	1000ffec 	b	0x790002a8
 790002f8:	2402ffff 	li	v0,-1
+
+790002fc <set_default_date_time>:
 790002fc:	27bdff20 	addiu	sp,sp,-224
 79000300:	3c027900 	lui	v0,0x7900
 79000304:	afb000b8 	sw	s0,184(sp)
@@ -281,7 +287,7 @@ Disassembly of section .text:
 790003d4:	02003021 	move	a2,s0
 790003d8:	02707021 	addu	t6,s3,s0
 790003dc:	02802021 	move	a0,s4
-790003e0:	0e40004f 	jal	0x7900013c
+790003e0:	0e40004f 	jal	0x7900013c <parse_decimal>
 790003e4:	a1c00048 	sb	zero,72(t6)
 790003e8:	2c4d0018 	sltiu	t5,v0,24
 790003ec:	15a00002 	bnez	t5,0x790003f8
@@ -340,7 +346,7 @@ Disassembly of section .text:
 790004c0:	02003021 	move	a2,s0
 790004c4:	0270f821 	addu	ra,s3,s0
 790004c8:	a3e00048 	sb	zero,72(ra)
-790004cc:	0e40004f 	jal	0x7900013c
+790004cc:	0e40004f 	jal	0x7900013c <parse_decimal>
 790004d0:	02802021 	move	a0,s4
 790004d4:	2c52003c 	sltiu	s2,v0,60
 790004d8:	16400002 	bnez	s2,0x790004e4
@@ -385,7 +391,7 @@ Disassembly of section .text:
 79000574:	02003021 	move	a2,s0
 79000578:	02704021 	addu	t0,s3,s0
 7900057c:	02802021 	move	a0,s4
-79000580:	0e40004f 	jal	0x7900013c
+79000580:	0e40004f 	jal	0x7900013c <parse_decimal>
 79000584:	a1000088 	sb	zero,136(t0)
 79000588:	284707d0 	slti	a3,v0,2000
 7900058c:	10e00003 	beqz	a3,0x7900059c
@@ -422,7 +428,7 @@ Disassembly of section .text:
 79000608:	0e4005cd 	jal	0x79001734 <memcpy>
 7900060c:	02758021 	addu	s0,s3,s5
 79000610:	02802021 	move	a0,s4
-79000614:	0e40004f 	jal	0x7900013c
+79000614:	0e40004f 	jal	0x7900013c <parse_decimal>
 79000618:	a2000088 	sb	zero,136(s0)
 7900061c:	245fffff 	addiu	ra,v0,-1
 79000620:	2ff2000c 	sltiu	s2,ra,12
@@ -491,7 +497,7 @@ Disassembly of section .text:
 7900071c:	02403021 	move	a2,s2
 79000720:	02724021 	addu	t0,s3,s2
 79000724:	02802021 	move	a0,s4
-79000728:	0e40004f 	jal	0x7900013c
+79000728:	0e40004f 	jal	0x7900013c <parse_decimal>
 7900072c:	a1000088 	sb	zero,136(t0)
 79000730:	2447ffff 	addiu	a3,v0,-1
 79000734:	2cf4001f 	sltiu	s4,a3,31
@@ -515,7 +521,7 @@ Disassembly of section .text:
 7900077c:	00000000 	nop
 79000780:	1000ff35 	b	0x79000458
 79000784:	00001021 	move	v0,zero
-79000788:	0e400068 	jal	0x790001a0
+79000788:	0e400068 	jal	0x790001a0 <reset_drm_time>
 7900078c:	00000000 	nop
 79000790:	1000ff31 	b	0x79000458
 79000794:	00001021 	move	v0,zero
@@ -551,6 +557,8 @@ Disassembly of section .text:
 7900080c:	2406007e 	li	a2,126
 79000810:	1000ffbf 	b	0x79000710
 79000814:	02119023 	subu	s2,s0,s1
+
+79000818 <init_main>:
 79000818:	27bdfd98 	addiu	sp,sp,-616
 7900081c:	3c047900 	lui	a0,0x7900
 79000820:	27a60234 	addiu	a2,sp,564
@@ -884,7 +892,7 @@ Disassembly of section .text:
 79000d40:	02e02821 	move	a1,s7
 79000d44:	0e4005db 	jal	0x7900176c <printk>
 79000d48:	24060136 	li	a2,310
-79000d4c:	0e4000bf 	jal	0x790002fc
+79000d4c:	0e4000bf 	jal	0x790002fc <set_default_date_time>
 79000d50:	00000000 	nop
 79000d54:	1000ffbd 	b	0x79000c4c
 79000d58:	8e4b2014 	lw	t3,8212(s2)
@@ -892,7 +900,7 @@ Disassembly of section .text:
 79000d60:	02e02821 	move	a1,s7
 79000d64:	0e4005ac 	jal	0x790016b0 <printf>
 79000d68:	2406028b 	li	a2,651
-79000d6c:	0e400068 	jal	0x790001a0
+79000d6c:	0e400068 	jal	0x790001a0 <reset_drm_time>
 79000d70:	00000000 	nop
 79000d74:	02202021 	move	a0,s1
 79000d78:	02002821 	move	a1,s0
@@ -932,7 +940,7 @@ Disassembly of section .text:
 79000e00:	24060004 	li	a2,4
 79000e04:	0e4005de 	jal	0x79001778 <set_config>
 79000e08:	afb90238 	sw	t9,568(sp)
-79000e0c:	0e4000bf 	jal	0x790002fc
+79000e0c:	0e4000bf 	jal	0x790002fc <set_default_date_time>
 79000e10:	00000000 	nop
 79000e14:	3c187900 	lui	t8,0x7900
 79000e18:	340f910c 	li	t7,0x910c
@@ -1161,6 +1169,8 @@ Disassembly of section .text:
 79001194:	27a40208 	addiu	a0,sp,520
 79001198:	1000fe2b 	b	0x79000a48
 7900119c:	3c0f7900 	lui	t7,0x7900
+
+790011a0 <run_ctors>:
 790011a0:	27bdffe0 	addiu	sp,sp,-32
 790011a4:	afbf001c 	sw	ra,28(sp)
 790011a8:	afbe0018 	sw	s8,24(sp)
@@ -1189,6 +1199,8 @@ Disassembly of section .text:
 79001204:	00000000 	nop
 79001208:	03e00008 	jr	ra
 7900120c:	00001021 	move	v0,zero
+
+79001210 <process_start>:
 79001210:	27bdffe0 	addiu	sp,sp,-32
 79001214:	afbf001c 	sw	ra,28(sp)
 79001218:	afb10014 	sw	s1,20(sp)
@@ -1217,7 +1229,7 @@ Disassembly of section .text:
 79001274:	5040000c 	beqzl	v0,0x790012a8
 79001278:	02002021 	move	a0,s0
 7900127c:	02202021 	move	a0,s1
-79001280:	0e400206 	jal	0x79000818
+79001280:	0e400206 	jal	0x79000818 <init_main>
 79001284:	02402821 	move	a1,s2
 79001288:	0e400592 	jal	0x79001648 <exit>
 7900128c:	00002021 	move	a0,zero
@@ -1256,6 +1268,8 @@ Disassembly of section .text:
 79001310:	02002021 	move	a0,s0
 79001314:	1000ffde 	b	0x79001290
 79001318:	00001021 	move	v0,zero
+
+7900131c <__start>:
 7900131c:	27bdffb0 	addiu	sp,sp,-80
 79001320:	afbf004c 	sw	ra,76(sp)
 79001324:	afb20048 	sw	s2,72(sp)
@@ -1478,7 +1492,7 @@ Disassembly of section .text:
 79001688:	3463003f 	ori	v1,v1,0x3f
 7900168c:	0000000c 	syscall	# syscall 0x0006003f ioctl
 79001690:	3c030006 	lui	v1,0x6
-79001694:	0000000c 	syscall	# syscall 0x00060000
+79001694:	0000000c 	syscall	# syscall 0x00060000 open
 79001698:	3c030001 	lui	v1,0x1
 7900169c:	34630002 	ori	v1,v1,0x2
 790016a0:	0000000c 	syscall	# syscall 0x00010002 OSSchedLock
@@ -1552,7 +1566,7 @@ Disassembly of section .text:
 790017b0:	0000000c 	syscall	# syscall 0x00110005
 790017b4:	00000000 	nop
 790017b8:	3c030011 	lui	v1,0x11
-790017bc:	0000000c 	syscall	# syscall 0x00110000
+790017bc:	0000000c 	syscall	# syscall 0x00110000 get_config
 790017c0:	00000000 	nop
 790017c4:	3c030011 	lui	v1,0x11
 790017c8:	34630006 	ori	v1,v1,0x6
@@ -1988,7 +2002,7 @@ Disassembly of section .fini:
 79001e70 <.fini>:
 79001e70:	27bdffe0 	addiu	sp,sp,-32
 79001e74:	afbf0014 	sw	ra,20(sp)
-79001e78:	0e400468 	jal	0x790011a0
+79001e78:	0e400468 	jal	0x790011a0 <run_ctors>
 79001e7c:	00000000 	nop
 79001e80:	8fbf0014 	lw	ra,20(sp)
 79001e84:	27bd0020 	addiu	sp,sp,32

@@ -28,6 +28,14 @@ address	name	kind	module	source
 0x50804948	strlen	func	libemu.so	Confirmed: counts bytes to NUL
 0x50804aa0	memcpy	func	libemu.so	Confirmed: prefetching word/byte copy
 0x50805204	simcomm_dispatch_table	data	libemu.so	Confirmed: 20-entry jump table on msg.type
+0x7900013c	parse_decimal	func	init.exe	Likely: leaf; subtracts '0' per digit; used by set_default_date_time
+0x790001a0	reset_drm_time	func	init.exe	Likely: opens /dev/rtc, sets DRM_TIME_OFF, RTC_GET/SET_DRM_DATE_TIME messages; called after "reset drm time now"
+0x790002fc	set_default_date_time	func	init.exe	Confirmed: own __func__ string; reads TIME and DATE from config, "date format error"
+0x79000818	init_main	func	init.exe	Likely: "init main fail" message; insmods vram.ko and fs.ko, mounts /dev/flasha on /mnt/diska, starts manager.app
+0x790011a0	run_ctors	func	init.exe	Likely: walks a function-pointer list at 0x7900200c until a zero entry
+0x79001210	process_start	func	init.exe	Confirmed: own __func__ string; thread that dlopens libc_fs.so and calls init_main
+0x7900131c	__start	func	init.exe	Confirmed: ELF entry point and own __func__ string; creates the process_start thread
+0x79002014	amtp_present	data	init.exe	Likely: set to 1 when /mnt/sdisk/amtp.ko can be opened; selects the DRM path
 0xb4060400	brom_nand_read	func	boot ROM	manual: called by MBREC stage 1 (k0 = 0xb4060400)
 0xb4062800	mbrec_stage1	func	mbrcf091.bin	manual: NAND sector 0, run by the boot ROM
 0xb4062a00	mbrec_stage2	func	mbrcf091.bin	manual: second stage entry (word 8 of MBREC)

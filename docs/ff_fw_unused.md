@@ -127,11 +127,25 @@ Details are in [`ff_fw_emulator_frontend.md`](ff_fw_emulator_frontend.md).
 | Item | Status | Why |
 |---|---|---|
 | Built-in game folders `/mnt/diska/res_diska/game_gba` and `game_128bit_game` (arguments `built_in_gba`, `built_in_128bit_game`) | Confirmed missing | `emulator.app` opens them, and the launcher passes those arguments for `CUR_APP_ID` 21 and 22, but neither folder is on the hidden disk image |
-| 17 fixed game shortcuts to `/mnt/diska/res_diska/launcher/*.zip`, `.gba`, `.nes` (Street Fighter II, Metal Slug, Contra and others, by file name) | Confirmed missing | `launcher.app` starts them for `CUR_APP_ID` 10–19 and 23–29 (desktop tiles `game1`–`game17`). No ROMs ship; the factory may have copied them on separately |
+| 17 home-screen game tiles pointing to `/mnt/diska/res_diska/launcher/*.zip`, `.gba`, `.nes` (*Street Fighter*, *Metal Slug*, *Contra* and others, by file name and icon) | Confirmed missing | pages 2 and 3 of the home screen (`CUR_APP_ID` 10–19 and 23–29). The tiles and icons ship; the ROMs don't. The factory may have copied them on separately. See [`ff_fw_launcher.md`](ff_fw_launcher.md) |
+| `game1.desktop`–`game40.desktop` (40 entries; 23 more games beyond the tiles, such as `18_Tekken_Advance.gba` and `kf2k3pcb.zip`) | Confirmed not loaded | `GameApplications = ""` in `config.txt`; the 40-entry list is commented out. The files they name are missing too |
+| `FLASHGAME_PATH` `/mnt/diska/res/flash/` and the `flash1`–`flash6` entries (`mouse.swf`…) | Confirmed missing | no `res` folder on the hidden disk |
 | The Flash (`.swf`) path inside `emulator.app` (`open_flash`, `flash_*`, 13 `emu_flash_key_*` settings) | Likely unused | `config.txt` comments out `app_support_ext_emulator_flash="swf"`, so no `.swf` file is sent to the emulator; `flash.app` plays them instead |
 | Settings `emu_hide_emulator`, `app_support_ext_emulator_classic`, `app_support_ext_emulator_3d` | Confirmed absent from `config.txt` | the app reads them, so they keep their built-in defaults. "3d" hints at a planned 3D game category |
 | Per-console key files `key_md.txt`, `key_ps.txt` and the rest (7 files) | Likely unread | `emu_path_mode = 0` (the config comment says "0: all formats share one key file, 1: each format uses its own"), so only `key_all.txt` is read. All eight files are identical anyway |
 | Engine commands 10 and 19, and the shared default case 3, 11, 15, 16 | Likely unused | nothing in `emulator.app` sends them |
+
+### Windows Media DRM start-up in `init.exe`: Likely unused
+
+`init.exe` has a branch that loads `libmdrm.so`, calls `amtp_wmdrmpd_command`, and clears
+the DRM store `/mnt/sdisk/HDSFrame.hds`. It also keeps a separate DRM clock when
+`/mnt/sdisk/amtp.ko` exists. Neither `libmdrm.so` nor `amtp.ko` ships, so this never runs.
+See [`ff_fw_init.md`](ff_fw_init.md#the-drm--mtp-path).
+
+### `Type=Dict` launcher entries: Confirmed unused
+
+`launcher.app` starts `.desktop` entries of `Type=Dict` with `dict.app playing …`, but only
+the unused `launcher.ui1` menu set has such entries.
 
 ### `1234.txt`: Confirmed unreferenced
 

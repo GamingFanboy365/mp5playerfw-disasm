@@ -23357,7 +23357,7 @@ Disassembly of section .text:
 4e816c54:	34630048 	ori	v1,v1,0x48
 4e816c58:	0000000c 	syscall	# syscall 0x00060048
 4e816c5c:	3c030006 	lui	v1,0x6
-4e816c60:	0000000c 	syscall	# syscall 0x00060000
+4e816c60:	0000000c 	syscall	# syscall 0x00060000 open
 4e816c64:	3c030001 	lui	v1,0x1
 4e816c68:	34630028 	ori	v1,v1,0x28
 4e816c6c:	0000000c 	syscall	# syscall 0x00010028 api_install

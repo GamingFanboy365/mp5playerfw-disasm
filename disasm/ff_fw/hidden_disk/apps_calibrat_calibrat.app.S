@@ -1601,7 +1601,7 @@ Disassembly of section .text:
 
 64c0178c <open_style_file>:
 64c0178c:	3c03000d 	lui	v1,0xd
-64c01790:	0000000c 	syscall	# syscall 0x000d0000
+64c01790:	0000000c 	syscall	# syscall 0x000d0000 open_style_file
 64c01794:	00000000 	nop
 
 64c01798 <sys_forbid_screensaver>:
@@ -2106,7 +2106,7 @@ Disassembly of section .text:
 
 64c01dc0 <open>:
 64c01dc0:	3c030006 	lui	v1,0x6
-64c01dc4:	0000000c 	syscall	# syscall 0x00060000
+64c01dc4:	0000000c 	syscall	# syscall 0x00060000 open
 
 64c01dc8 <sprintf>:
 64c01dc8:	27bdffe8 	addiu	sp,sp,-24
@@ -3051,7 +3051,7 @@ Disassembly of section .text:
 
 64c02ba4 <get_config>:
 64c02ba4:	3c030011 	lui	v1,0x11
-64c02ba8:	0000000c 	syscall	# syscall 0x00110000
+64c02ba8:	0000000c 	syscall	# syscall 0x00110000 get_config
 64c02bac:	00000000 	nop
 
 64c02bb0 <sync_config>:

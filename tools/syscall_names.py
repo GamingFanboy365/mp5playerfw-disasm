@@ -6,7 +6,8 @@ Two sources, best first:
      entry FUNC points at a function, named from that module's ELF symbols or from
      docs/ff_fw_symbols.tsv. The kernel's MOD 1/2 tables are at 0xC0040998/0xC0040450.
   2. "stub": modules that kept their symbol tables have one-function stubs
-     (lui v1,MOD / ori v1,v1,FUNC / syscall); the stub's own name is a vote.
+     (lui v1,MOD / ori v1,v1,FUNC / syscall, or lui v1,MOD / syscall for FUNC 0);
+     the stub's own name is a vote.
 
 Usage: syscall_names.py <elf list file> <syscfg.sys> <out.tsv>
 The ELF list holds one path per line; the kernel image is raw, given separately.
@@ -102,6 +103,10 @@ def main(listfile, kernel, out):
             for i in range(3):
                 if ws[i] >> 16 == 0x3C03 and ws[i + 1] >> 16 == 0x3463 and ws[i + 2] == 0xC:
                     votes[(ws[i] & 0xFFFF, ws[i + 1] & 0xFFFF)][n] += 1
+                    break
+                # FUNC 0 needs no ori: lui v1,MOD / syscall
+                if ws[i] >> 16 == 0x3C03 and ws[i + 1] == 0xC:
+                    votes[(ws[i] & 0xFFFF, 0)][n] += 1
                     break
     # MOD 0x08 is a shared plugin slot: emulator cores and media engines each put their
     # own 3-function table there, so a stub name from one plugin is wrong for another.

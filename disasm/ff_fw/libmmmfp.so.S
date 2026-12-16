@@ -274789,7 +274789,7 @@ Disassembly of section .text:
 5050c4ec:	34630007 	ori	v1,v1,0x7
 5050c4f0:	0000000c 	syscall	# syscall 0x00060007 remove
 5050c4f4:	3c030006 	lui	v1,0x6
-5050c4f8:	0000000c 	syscall	# syscall 0x00060000
+5050c4f8:	0000000c 	syscall	# syscall 0x00060000 open
 5050c4fc:	3c030006 	lui	v1,0x6
 5050c500:	34630008 	ori	v1,v1,0x8
 5050c504:	0000000c 	syscall	# syscall 0x00060008 rename

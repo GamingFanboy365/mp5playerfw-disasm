@@ -2095,7 +2095,7 @@ Disassembly of section .text:
 
 60001dc4 <open>:
 60001dc4:	3c030006 	lui	v1,0x6
-60001dc8:	0000000c 	syscall	# syscall 0x00060000
+60001dc8:	0000000c 	syscall	# syscall 0x00060000 open
 
 60001dcc <strcat>:
 60001dcc:	2c870001 	sltiu	a3,a0,1
@@ -2476,7 +2476,7 @@ Disassembly of section .text:
 
 60002300 <get_config>:
 60002300:	3c030011 	lui	v1,0x11
-60002304:	0000000c 	syscall	# syscall 0x00110000
+60002304:	0000000c 	syscall	# syscall 0x00110000 get_config
 60002308:	00000000 	nop
 
 6000230c <os_sched_lock>:

@@ -117842,7 +117842,7 @@ Disassembly of section .text:
 51473090:	34630007 	ori	v1,v1,0x7
 51473094:	0000000c 	syscall	# syscall 0x00060007 remove
 51473098:	3c030006 	lui	v1,0x6
-5147309c:	0000000c 	syscall	# syscall 0x00060000
+5147309c:	0000000c 	syscall	# syscall 0x00060000 open
 514730a0:	3c030001 	lui	v1,0x1
 514730a4:	34630002 	ori	v1,v1,0x2
 514730a8:	0000000c 	syscall	# syscall 0x00010002 OSSchedLock

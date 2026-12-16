@@ -6160,7 +6160,7 @@ Disassembly of section .text:
 
 62c05a80 <fusion_set_effect>:
 62c05a80:	3c030017 	lui	v1,0x17
-62c05a84:	0000000c 	syscall	# syscall 0x00170000
+62c05a84:	0000000c 	syscall	# syscall 0x00170000 fusion_set_effect
 
 62c05a88 <mtp_init>:
 62c05a88:	27bdffd8 	addiu	sp,sp,-40
@@ -59956,7 +59956,7 @@ Disassembly of section .text:
 
 62c39780 <plist_init>:
 62c39780:	3c03000b 	lui	v1,0xb
-62c39784:	0000000c 	syscall	# syscall 0x000b0000
+62c39784:	0000000c 	syscall	# syscall 0x000b0000 plist_init
 
 62c39788 <sqlite3_close>:
 62c39788:	3c030009 	lui	v1,0x9
@@ -60040,7 +60040,7 @@ Disassembly of section .text:
 
 62c39848 <sqlite3_open>:
 62c39848:	3c030009 	lui	v1,0x9
-62c3984c:	0000000c 	syscall	# syscall 0x00090000
+62c3984c:	0000000c 	syscall	# syscall 0x00090000 sqlite3_open
 
 62c39850 <sqlite3_soft_heap_limit>:
 62c39850:	3c030009 	lui	v1,0x9
@@ -60254,7 +60254,7 @@ Disassembly of section .text:
 
 62c39a48 <open>:
 62c39a48:	3c030006 	lui	v1,0x6
-62c39a4c:	0000000c 	syscall	# syscall 0x00060000
+62c39a4c:	0000000c 	syscall	# syscall 0x00060000 open
 
 62c39a50 <rename>:
 62c39a50:	3c030006 	lui	v1,0x6
@@ -61621,7 +61621,7 @@ Disassembly of section .text:
 
 62c3ae3c <get_config>:
 62c3ae3c:	3c030011 	lui	v1,0x11
-62c3ae40:	0000000c 	syscall	# syscall 0x00110000
+62c3ae40:	0000000c 	syscall	# syscall 0x00110000 get_config
 62c3ae44:	00000000 	nop
 
 62c3ae48 <sync_config>:
